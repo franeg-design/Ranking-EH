@@ -1947,7 +1947,10 @@ function fina(pr,cs,f,largo){const T=f?tablesAt(f):null;
   return Math.floor(1000*Math.pow(b/(cs/100),3));}
 /* Atajo para cuando se tiene el registro entero, que es casi siempre. */
 function finaR(r){return r?fina(r.prueba,toCs(r.tiempo),r.fecha,es50(r.competi)):0;}
-function fmtDate(f){const p=f.split("-");if(p.length<3)return f;const mes=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][(+p[1])-1];return (+p[2])+" "+mes+" "+p[0].slice(2);}
+/* JORNADA PARTIDA EN DOS FINES DE SEMANA (Fran, 28-nov-2026, DIARIO §27): en data.csv va con el último día;
+   aquí se apuntan los otros días para que la app los enseñe todos («21 y 28 nov 26»). Clave «Fecha|Competicion». */
+const JOR_DIAS={"2026-11-28|3ª Jornada Alevín Gipuzkoa":[21]};
+function fmtDate(f,c){const p=f.split("-");if(p.length<3)return f;const mes=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][(+p[1])-1];const o=c!=null&&JOR_DIAS[f+"|"+c];return (o?o.join(", ")+" y ":"")+(+p[2])+" "+mes+" "+p[0].slice(2);}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function normName(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/,/g," ").replace(/\s+/g," ").trim();}
 function titleCase(s){return s.toLowerCase().split(" ").map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(" ");}
@@ -2139,7 +2142,7 @@ function noofCard(FE){const FD=jorD(FE),L=poolRecs(noofScope()).filter(r=>jorK(r
   const comp=L[0].competi||"Competición",sw=new Set(L.map(r=>r.nadadora));
   const ps=[...new Set(L.map(r=>r.prueba))].sort((a,b)=>(PRUEBA_ORDER.indexOf(a)-PRUEBA_ORDER.indexOf(b))||a.localeCompare(b));
   const md=["🥇","🥈","🥉"],GK=r=>claveMed(r.anio,FD);
-  let h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">· ${fmtDate(FD)}</span></div>`
+  let h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">· ${fmtDate(FD,comp)}</span></div>`
    +`<div class="sumstats"><div class="sst"><span class="n">${sw.size}</span>${sexFilter==="M"?"nadadores":"nadadoras"}</div><div class="sst"><span class="n">${L.length}</span>marcas</div><div class="sst"><span class="n">${ps.length}</span>prueba${ps.length===1?"":"s"}</div></div>`
    +`<div class="sumNote" style="margin:0 2px 8px">Solo se nadaron pruebas no oficiales: no dan puntos FINA, mínimas ni insignias.</div>`;
   ps.forEach(p=>{const rk=noofRank(L,p);const gs=grupoAnios([...new Set(rk.map(GK))],FD);
@@ -3481,7 +3484,7 @@ function fichCompCard(name,FE){
   const sw=ALLRECS.filter(r=>r.nadadora===name&&jorK(r)===FE);if(!sw.length)return "";
   const comp=sw[0].competi||"";
   sw.sort((a,b)=>PRUEBA_ORDER.indexOf(a.prueba)-PRUEBA_ORDER.indexOf(b.prueba)||a.prueba.localeCompare(b.prueba));
-  let h=`<div class="ccCard"><div class="ccHead">${esc(comp)} · ${fmtDate(jorD(FE))}</div>`;
+  let h=`<div class="ccCard"><div class="ccHead">${esc(comp)} · ${fmtDate(jorD(FE),comp)}</div>`;
   h+=`<div class="pcList">`;
   sw.forEach(r=>{
     const an=pcAnalyse(r.prueba,r.parciales,r.nadadora,r.fecha,r.competi);
@@ -3521,7 +3524,7 @@ function renderComps(vw,name){
     vw.innerHTML=fichCompCard(name,compFecha);
     animateBars(vw);return;
   }
-  const rows=fechas.map(f=>{const c=(sw.find(r=>jorK(r)===f)||{}).competi||"";const n=sw.filter(r=>jorK(r)===f).length;return `<button class="compItem" data-f="${esc(f)}"><span class="ciMain"><span class="ciName">${esc(c)}</span><span class="ciMeta">${fmtDate(jorD(f))} · ${n} prueba${n===1?"":"s"}</span></span><span class="ciArrow">›</span></button>`;}).join("");
+  const rows=fechas.map(f=>{const c=(sw.find(r=>jorK(r)===f)||{}).competi||"";const n=sw.filter(r=>jorK(r)===f).length;return `<button class="compItem" data-f="${esc(f)}"><span class="ciMain"><span class="ciName">${esc(c)}</span><span class="ciMeta">${fmtDate(jorD(f),c)} · ${n} prueba${n===1?"":"s"}</span></span><span class="ciArrow">›</span></button>`;}).join("");
   vw.innerHTML=`<div class="compList">${rows||('<div class="empty tall">Sin competiciones '+(isHist()?"registradas":"esta temporada")+'.</div>')}</div>`;
 }
 function renderFichSummary(box){
@@ -3805,7 +3808,7 @@ function renderSummary(fecha){
     minNuevas(r,FD,TBS).forEach(t=>newmin.push({n:shortName(r.nadadora),p:r.prueba,t:t}));
   });
   bests.sort((a,b)=>b.f-a.f);gains.sort((a,b)=>b.g-a.g);
-  h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">· ${fmtDate(FD)}</span></div>`;
+  h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">· ${fmtDate(FD,comp)}</span></div>`;
   /* (§4.86) Pestañas Resumen / Resultados, solo si hay clasificación de esta competición en el ámbito. */
   const CLV=claVista(comp,FD);
   if(CLV.length)h+=resTabs();
@@ -3854,7 +3857,7 @@ function renderSummary(fecha){
   /* Disputadas: las jornadas con filas y, entre ellas por fecha, las del calendario que ya pasaron
      sin acta cargada. Próximas: arriba, de la más cercana a la más lejana. Cuántas se ven: §4.89, más abajo. */
   const hoy=hoyISO();
-  const disp=fechas.map(f=>{const c=(RECORDS.find(r=>jorK(r)===f)||ALLNOOF.find(r=>jorK(r)===f)||{}).competi||"";return {d:jorD(f),h:`<button class="sumOpt" data-f="${esc(f)}"><span class="soDate">${fmtDate(jorD(f))}</span><span class="soName">${esc(c)}</span></button>`};});
+  const disp=fechas.map(f=>{const c=(RECORDS.find(r=>jorK(r)===f)||ALLNOOF.find(r=>jorK(r)===f)||{}).competi||"";return {d:jorD(f),h:`<button class="sumOpt" data-f="${esc(f)}"><span class="soDate">${fmtDate(jorD(f),c)}</span><span class="soName">${esc(c)}</span></button>`};});
   CALS.filter(e=>e.f<hoy).forEach(e=>disp.push({d:e.f,h:calRow(e,hoy,false)}));
   disp.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
   const prox=CALS.filter(e=>e.f>=hoy).sort((a,b)=>(a.d||a.f).localeCompare(b.d||b.f)||a.n.localeCompare(b.n));
@@ -4367,11 +4370,11 @@ function medLine(name,p){
      campeonato. El detalle con su clasificación va dentro, en medDet(). */
   const M=medRecs(name,p);if(!M.length)return"";
   const n={};M.forEach(r=>{const c=compCorta(r.competi);n[c]=(n[c]||0)+1;});
-  return M.map(r=>{const c=compCorta(r.competi);return `<div class="rmLine"><span class="rmCoins">${r.medalla.map(x=>`<i class="${x.m}"></i>`).join("")}</span><span class="rmC">${esc(c.replace("Euskal Herria","EH"))}${n[c]>1?" · "+fmtDate(r.fecha):""}</span></div>`;}).join("");
+  return M.map(r=>{const c=compCorta(r.competi);return `<div class="rmLine"><span class="rmCoins">${r.medalla.map(x=>`<i class="${x.m}"></i>`).join("")}</span><span class="rmC">${esc(c.replace("Euskal Herria","EH"))}${n[c]>1?" · "+fmtDate(r.fecha,r.competi):""}</span></div>`;}).join("");
 }
 function medDet(name,p){
   const M=medRecs(name,p);if(!M.length)return"";
-  return `<div class="pSecH rmDet"><div class="rmDetT">Medallas oficiales</div>`+M.map(r=>`<div class="rmDetR"><div class="rmC">${esc(compCorta(r.competi))} · ${fmtDate(r.fecha)} · <span class="mono">${esc(r.tiempo)}</span></div><div class="rmPs">${rmPills(r.medalla)}</div></div>`).join("")+`</div>`;
+  return `<div class="pSecH rmDet"><div class="rmDetT">Medallas oficiales</div>`+M.map(r=>`<div class="rmDetR"><div class="rmC">${esc(compCorta(r.competi))} · ${fmtDate(r.fecha,r.competi)} · <span class="mono">${esc(r.tiempo)}</span></div><div class="rmPs">${rmPills(r.medalla)}</div></div>`).join("")+`</div>`;
 }
 function histBox(name,p){
   const all=histRows(name,p);
@@ -4380,9 +4383,9 @@ function histBox(name,p){
   return `<div class="histBox">`+all.map(r=>{
     if(r.dsq){
       const c=[esc(r.competi||""),r.motivo?esc(r.motivo.toLowerCase()):""].filter(Boolean).join(" · ");
-      return `<div class="histRow hdsq"><span class="hd">${fmtDate(r.fecha)}</span><span class="hc">${c}</span><span class="ht">DSQ</span></div>`;
+      return `<div class="histRow hdsq"><span class="hd">${fmtDate(r.fecha,r.competi)}</span><span class="hc">${c}</span><span class="ht">DSQ</span></div>`;
     }
-    return `<div class="histRow${r.cs===best?" hbest":""}"><span class="hd">${fmtDate(r.fecha)}</span><span class="hc">${esc(r.competi||"")}</span>${r.medalla&&r.medalla.length?rmPill(["oro","plata","bronce"][medBest(r.medalla)],true)+(r.medalla.length>1?`<span class="rmMas">+${r.medalla.length-1}</span>`:""):""}<span class="ht mono">${esc(r.tiempo)}</span>${r.cs===best?'<span class="hmmp">MMP</span>':""}</div>`;
+    return `<div class="histRow${r.cs===best?" hbest":""}"><span class="hd">${fmtDate(r.fecha,r.competi)}</span><span class="hc">${esc(r.competi||"")}</span>${r.medalla&&r.medalla.length?rmPill(["oro","plata","bronce"][medBest(r.medalla)],true)+(r.medalla.length>1?`<span class="rmMas">+${r.medalla.length-1}</span>`:""):""}<span class="ht mono">${esc(r.tiempo)}</span>${r.cs===best?'<span class="hmmp">MMP</span>':""}</div>`;
   }).join("")+`</div>`;
 }
 function renderCompare(vw){
@@ -4405,7 +4408,7 @@ function renderCompareInner(vw){
   const recB=RECORDS.find(r=>r.nadadora===cmpB);
   if(!recB){vw.innerHTML=`<div class="empty">No hay datos de <b>${esc(cmpB)}</b> en esta categoría. <button class="cmpClose" style="position:static;width:auto;border-radius:9px;padding:2px 10px;background:var(--chip);color:var(--brand-deep);border:1px solid var(--line)">Cerrar</button></div>`;return;}
   let wA=0,wB=0,fA=0,fB=0;const rowsB=[],rowsO=[];
-  const cell=(x,rk)=>x?`<span class="mono">${esc(x.tiempo)}</span>${rk?`<span class="cpos">Nº ${rk}</span>`:""}${!/^Ranking /.test(x.competi||"")?`<span class="cd">${fmtDate(x.fecha)}</span>`:""}`:"—";
+  const cell=(x,rk)=>x?`<span class="mono">${esc(x.tiempo)}</span>${rk?`<span class="cpos">Nº ${rk}</span>`:""}${!/^Ranking /.test(x.competi||"")?`<span class="cd">${fmtDate(x.fecha,x.competi)}</span>`:""}`:"—";
   PRUEBA_ORDER.forEach(p=>{
     const a=bestOf(RECORDS,cmpA,p),b=bestOf(RECORDS,cmpB,p);
     if(!a&&!b)return;
@@ -4971,7 +4974,7 @@ function render(){
   const rk=NO?noofRank(poolRecs(noofScope()),activePrueba):rankTime(RECORDS,activePrueba);
   const prev=NO?{}:rankMap(rankTime(BEFORE,activePrueba));
   const rows=rk.map(r=>{
-    if(NO){const m=medal(r.rank);const dstr=`<span class="tdate">${fmtDate(r.fecha)}</span>`;
+    if(NO){const m=medal(r.rank);const dstr=`<span class="tdate">${fmtDate(r.fecha,r.competi)}</span>`;
       const nm=`<div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div>`;
       const minV=view==="minimas";
       return `<div class="row${mioCls(r.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div></div><div class="mid">${nm}<div class="club">${CLUB_PROV[r.club]?`<span class="ptag">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)} · ${esc(r.anio)}</div>${minV?noofMinLines(r):""}</div><div class="right"><div class="time mono">${dstr}${esc(r.tiempo)}</div>${minV?"":`<div>${noofBadge(r)}</div>`}</div></div>`;}
@@ -4985,7 +4988,7 @@ function render(){
       const pm=isHist()?null:prevSeasonBest(r.name,r.prueba,season);
       if(pm&&pm.cs<r.cs)sub=`<div class="mmpPrev"><span class="lb">MMP</span><span class="mono">${esc(pm.t)}</span> · ${fmtDate(pm.f)}</div>`;
       const f=fina(r.prueba,r.cs,r.fecha,es50(r.competi));const ev=evolution(r.name,r.prueba);const dt=deltaTag(ev,1);
-      const dstr=!/^Ranking /.test(r.competi||"")?`<span class="tdate">${fmtDate(r.fecha)}</span>`:"";
+      const dstr=!/^Ranking /.test(r.competi||"")?`<span class="tdate">${fmtDate(r.fecha,r.competi)}</span>`:"";
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
       right=`<div class="time mono">${dstr}${esc(r.tiempo)}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>${(dt||badges)?("<div>"+badges+dt+"</div>"):""}`;
@@ -5290,7 +5293,7 @@ function renderProfile(vw){
     const rows=ordFicha.map(p=>{
       if(esNoof(p)){if(MPOOL&&_P50)return"";const L=noofRank(noofScope(),p),me=L.find(x=>x.name===name);if(!me)return"";
         const fN=finaNoof(me);const anim3=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
-        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no oficial</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${fN?` · ${fN} pts`:""}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtDate(me.fecha)}</span>${esc(me.tiempo)}</div></div></div>`;}
+        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no oficial</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${fN?` · ${fN} pts`:""}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtDate(me.fecha,me.competi)}</span>${esc(me.tiempo)}</div></div></div>`;}
       const b=bestOf(RECORDS,name,p);
       /* (22-nov-2026, §4.89) EN MÍNIMAS, TAMBIÉN LAS PRUEBAS SIN TIEMPO EN LA TEMPORADA (Fran): sale su
          mínima EH y ESP de 25 m como referencia y «Sin tiempo esta temporada». Solo si alguna de las dos
@@ -5316,7 +5319,7 @@ function renderProfile(vw){
          piscina y no el del total. Es correcto —allí nada se compara entre piscinas— y ahora se
          ve, que es justo lo que el percentil escondía. */
       const puestoTxt=rk?`Nº ${rk.rank} de ${rkList.length}`:"Nº -";
-      const dt=deltaTag(ev,0,1);const dstr=!/^Ranking /.test(b.competi||"")?`<span class="tdate">${fmtDate(b.fecha)}</span>`:"";
+      const dt=deltaTag(ev,0,1);const dstr=!/^Ranking /.test(b.competi||"")?`<span class="tdate">${fmtDate(b.fecha,b.competi)}</span>`:"";
       const f=fina(p,cs,b.fecha,es50(b.competi));
       let detail,recs="",stamp="";
       if(view==="topfina"){
@@ -5370,7 +5373,7 @@ function renderProfile(vw){
            incluidos. `Nº` no: ese es su puesto en el ranking y no depende de esta fila. */
         const mf=marcaFila(name,p)||b;
         const fMF=finaR(mf);
-        const dMF=!/^Ranking /.test(mf.competi||"")?`<span class="tdate">${fmtDate(mf.fecha)}</span>`:"";
+        const dMF=!/^Ranking /.test(mf.competi||"")?`<span class="tdate">${fmtDate(mf.fecha,mf.competi)}</span>`:"";
         /* ⚠️ SIN PASTILLA NI DESPLEGABLE (Fran, 22-ago-2026). El historial se pidió SOLO para
            MMP/progreso; se había extendido por mi cuenta a Mínimas y a Récords Álava «por
            coherencia» y no se había pedido. Al quitar la pastilla desaparece también el `histBox`
