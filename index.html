@@ -1947,7 +1947,7 @@ function fina(pr,cs,f,largo){const T=f?tablesAt(f):null;
   return Math.floor(1000*Math.pow(b/(cs/100),3));}
 /* Atajo para cuando se tiene el registro entero, que es casi siempre. */
 function finaR(r){return r?fina(r.prueba,toCs(r.tiempo),r.fecha,es50(r.competi)):0;}
-/* JORNADA PARTIDA EN DOS FINES DE SEMANA (Fran, 28-nov-2026, DIARIO §27): en data.csv va con el último día;
+/* JORNADA PARTIDA EN DOS FINES DE SEMANA (Fran, 28-nov-2026, DIARIO §31): en data.csv va con el último día;
    aquí se apuntan los otros días para que la app los enseñe todos («21 y 28 nov 26»). Clave «Fecha|Competicion». */
 const JOR_DIAS={"2026-11-28|3ª Jornada Alevín Gipuzkoa":[21]};
 function fmtDate(f,c){const p=f.split("-");if(p.length<3)return f;const mes=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][(+p[1])-1];const o=c!=null&&JOR_DIAS[f+"|"+c];return (o?o.join(", ")+" y ":"")+(+p[2])+" "+mes+" "+p[0].slice(2);}
