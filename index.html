@@ -1947,10 +1947,24 @@ function fina(pr,cs,f,largo){const T=f?tablesAt(f):null;
   return Math.floor(1000*Math.pow(b/(cs/100),3));}
 /* Atajo para cuando se tiene el registro entero, que es casi siempre. */
 function finaR(r){return r?fina(r.prueba,toCs(r.tiempo),r.fecha,es50(r.competi)):0;}
-/* JORNADA PARTIDA EN DOS FINES DE SEMANA (Fran, 28-nov-2026, DIARIO §31): en data.csv va con el último día;
-   aquí se apuntan los otros días para que la app los enseñe todos («21 y 28 nov 26»). Clave «Fecha|Competicion». */
-const JOR_DIAS={"2026-11-28|3ª Jornada Alevín Gipuzkoa":[21]};
-function fmtDate(f,c){const p=f.split("-");if(p.length<3)return f;const mes=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][(+p[1])-1];const o=c!=null&&JOR_DIAS[f+"|"+c];return (o?o.join(", ")+" y ":"")+(+p[2])+" "+mes+" "+p[0].slice(2);}
+/* COMPETICIONES DE VARIOS DÍAS (Fran, 28-nov-2026, DIARIO §31): data.csv lleva una sola fecha por competición (el
+   último día) y dias.csv («Fecha,Competicion,Dias») apunta todos sus días, desde el primer día: la app enseña
+   «28 y 29 nov 26», «21 y 28 nov 26» o «31 oct y 1 nov 26» donde sale la fecha de esa competición. Sin entrada, como siempre. */
+let JOR_DIAS={};
+const MES_C=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function parseDias(t){const M={};if(!t)return M;const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim());if(!L.length)return M;
+  const H=splitLine(L[0]).map(h=>h.trim()),iF=H.indexOf("Fecha"),iC=H.indexOf("Competicion"),iD=H.indexOf("Dias");if(iF<0||iC<0||iD<0)return M;
+  for(let i=1;i<L.length;i++){const c=splitLine(L[i]),f=(c[iF]||"").trim(),k=(c[iC]||"").trim();
+    const d=[...new Set((c[iD]||"").split(/[\s;]+/).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&x<=f).concat([f]))].sort();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(f)&&k&&d.length>1)M[f+"|"+k]=d;}
+  return M;}
+function fmtDate(f,c){const p=f.split("-");if(p.length<3)return f;const D=c!=null&&JOR_DIAS[f+"|"+c];
+  if(!D)return (+p[2])+" "+MES_C[(+p[1])-1]+" "+p[0].slice(2);
+  const G=[];D.forEach(x=>{const k=x.slice(0,7);let g=G[G.length-1];if(!g||g.k!==k){g={k:k,d:[]};G.push(g);}g.d.push(+x.slice(8));});
+  const y=(k=>k.slice(2,4)),m=(k=>MES_C[+k.slice(5,7)-1]),lista=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:String(a[0]);
+  const unAnio=G.every(g=>g.k.slice(0,4)===G[0].k.slice(0,4));
+  if(G.length===1)return lista(G[0].d)+" "+m(G[0].k)+" "+y(G[0].k);
+  return lista(G.map(g=>g.d.join(", ")+" "+m(g.k)+(unAnio?"":" "+y(g.k))))+(unAnio?" "+y(G[0].k):"");}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function normName(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/,/g," ").replace(/\s+/g," ").trim();}
 function titleCase(s){return s.toLowerCase().split(" ").map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(" ");}
@@ -5442,8 +5456,9 @@ function renderProfile(vw){
   animateBars(vw);
 }
 
-async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-store"});if(res.ok){const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);DATA_MAP=mapaCSV(t);}}}catch(e){}if(txt===null)txt=SAMPLE_CSV;
+async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-store"});if(res.ok){const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);DATA_MAP=mapaCSV(t);}}}catch(e){}if(txt===null)txt=SAMPLE_CSV;
   const tIns=await pIns;INSCRITOS=parseIns(tIns);INS_MAP=mapaCSV(tIns);
+  JOR_DIAS=parseDias(await pDias);
   ALLRECS=parseCSV(txt);_B50=null;_TPL=null;_T1=null;_PREVB=null;_PMMP=null;_ANIO=null;
   applySex();
   /* (§4.86) La clasificación completa llega después, sin hacer esperar a la app. */
