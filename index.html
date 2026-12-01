@@ -3883,11 +3883,17 @@ function renderSummary(fecha){
      listas enteras y abajo sale «✕ Cerrar», que lo cierra todo. ⛔ SUPERA el «4 por bloque y Ver N más»
      de §4.74: el «Ver menos» dejaba la pantalla en el ranking. `calAll` es ahora el estado de la lista
      entera (desplegada o no); al cerrar, vuelve a la vista corta. */
+  /* (1-dic-2026, DIARIO §34) «ÚLTIMAS» Y «PRÓXIMAS» POR SEMANA (Fran). Al abrir ya no sale una sola de
+     cada: «Últimas» = todas las de la semana (lunes a domingo) de la disputada más reciente; «Próximas» =
+     todas las de la semana de la próxima más cercana (si en esta semana quedan por nadar, es esta). */
+  const semK=d=>{const t=new Date(String(d).slice(0,10)+"T12:00:00Z");t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7));return t.toISOString().slice(0,10);};
+  const ultS=disp.length?disp.filter(x=>semK(x.d)===semK(disp[0].d)):[];
+  const proS=prox.length?prox.filter(e=>semK(e.d||e.f)===semK(prox[0].d||prox[0].f)):[];
   let rows="";
-  const resto=Math.max(0,disp.length-1)+Math.max(0,prox.length-1);
+  const resto=(disp.length-ultS.length)+(prox.length-proS.length);
   if(!calAll){
-    if(disp.length)rows+=`<div class="calSec">🏆 Última</div>`+disp[0].h;
-    if(prox.length)rows+=`<div class="calSec${disp.length?" sep":""}">📅 Próxima</div>`+calRow(prox[0],hoy,true);
+    if(ultS.length)rows+=`<div class="calSec">🏆 Últimas</div>`+ultS.map(x=>x.h).join("");
+    if(proS.length)rows+=`<div class="calSec${ultS.length?" sep":""}">📅 Próximas</div>`+proS.map((e,i)=>calRow(e,hoy,i===0)).join("");
     if(resto)rows+=`<button class="calMore" id="calMore">Ver todas · ${resto} más</button>`;
   }else{
     if(disp.length)rows+=`<div class="calSec">🏆 Disputadas</div>`+disp.map(x=>x.h).join("");
