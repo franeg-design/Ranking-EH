@@ -5462,6 +5462,7 @@ async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-store"}).then(
   JOR_DIAS=parseDias(await pDias);
   ALLRECS=parseCSV(txt);_B50=null;_TPL=null;_T1=null;_PREVB=null;_PMMP=null;_ANIO=null;
   applySex();
+  try{vistoAlArrancar();}catch(e){}
   /* (§4.86) La clasificación completa llega después, sin hacer esperar a la app. */
   window.__claP=pCla.then(t=>{CLAS=parseCla(t);if(sumShown)renderSummary(sumFecha);});}
 /* ⚠️ LA CATEGORÍA ES ÁMBITO, NO FILTRO DE TABLA (ago-2026). Fran: "cuando entras en alevines estás
@@ -5743,7 +5744,20 @@ try{
    TABLES de index.html. Orden: resultados, series, mínimas; dos líneas como mucho y «y N más». Si solo
    cambia la app, «Nueva versión de la app». Sale a todos, sin filtrar por ámbito (decisión de Fran). */
 var DATA_HUELLA=null,DATA_MAP=null,INS_MAP=null,APP_HUELLA=null,UPD_ULT=Date.now(),UPD_TIPO=null,
-    UPD_RES=[],UPD_SER=[],UPD_MIN=[],UPD_APP=false;
+    UPD_RES=[],UPD_SER=[],UPD_MIN=[],UPD_APP=false,UPD_YA=false,UPD_ND=null,UPD_NI=null;
+/* AL ABRIR DE CERO (Fran, 1-dic-2026; DIARIO §33). Si el móvil había cerrado la app, arrancaba ya con los datos
+   nuevos y no tenía con qué comparar: el aviso no salía nunca. Ahora se guarda en el móvil (localStorage) la
+   huella por jornada de lo último que se cargó; al arrancar se compara y, si hay jornadas o series nuevas, sale la
+   misma franja. Los datos ya están cargados, así que el botón dice «Cerrar» y solo la quita. Al tocar «Actualizar»
+   se guarda antes lo nuevo, para que tras recargar no vuelva a salir lo mismo. La primera vez no sale nada. */
+const VISTO_K="rehVisto";
+function guardaVisto(d,i){try{localStorage.setItem(VISTO_K,JSON.stringify({d:d||{},i:i||{}}));}catch(e){}}
+function vistoAlArrancar(){if(DATA_MAP===null)return;let v=null;
+  try{v=JSON.parse(localStorage.getItem(VISTO_K)||"null");}catch(e){v=null;}
+  guardaVisto(DATA_MAP,INS_MAP);
+  if(!v||typeof v!=="object"||!v.d||typeof v.d!=="object")return;
+  UPD_RES=cambiosMapa(v.d,DATA_MAP);UPD_SER=INS_MAP?cambiosMapa(v.i||{},INS_MAP):[];
+  if(UPD_RES.length+UPD_SER.length){UPD_YA=true;pintaUpd();}}
 function huellaTxt(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return t.length+":"+(h>>>0);}
 /* Huella por competición de un CSV: clave «Fecha|Competicion» → huella de sus líneas. Sin parseCSV, que
    rehace ALLDSQ/ALLNOOF y no debe tocarse aquí. */
@@ -5776,7 +5790,8 @@ function pintaUpd(){
   if(!L.length)L.push(updLinea("APP","Nueva versión de la app",null));
   const vis=L.length>3?L.slice(0,2):L,mas=L.length-vis.length;
   UPD_TIPO=UPD_APP?"app":"datos";
-  u.innerHTML=`<span class="updL">${vis.join("")}${mas?`<small>y ${mas} más</small>`:""}</span><b>${datos?"Actualizar":"Refrescar"}</b>`;
+  const bot=UPD_YA&&!UPD_APP?"Cerrar":datos?"Actualizar":"Refrescar";
+  u.innerHTML=`<span class="updL">${vis.join("")}${mas?`<small>y ${mas} más</small>`:""}</span><b>${bot}</b>`;
   document.body.classList.add("updOn");
 }
 function mirarDatosNuevos(){
@@ -5786,13 +5801,16 @@ function mirarDatosNuevos(){
     UPD_APP=true;const ya=tempMinApp();UPD_MIN=tempMinTxt(t).filter(s=>ya.indexOf(s)<0);pintaUpd();});
   if(DATA_MAP!==null)pedirTxt("data.csv").then(t=>{
     if(!t||huellaTxt(t)===DATA_HUELLA)return;const m=mapaCSV(t);if(!Object.keys(m).length)return;
-    UPD_RES=cambiosMapa(DATA_MAP,m);pintaUpd();});
+    UPD_YA=false;UPD_ND=m;UPD_RES=cambiosMapa(DATA_MAP,m);pintaUpd();});
   if(INS_MAP!==null)pedirTxt("inscritos.csv").then(t=>{
-    if(t===null)return;UPD_SER=cambiosMapa(INS_MAP,mapaCSV(t));pintaUpd();});
+    if(t===null)return;const m=mapaCSV(t),c=cambiosMapa(INS_MAP,m);if(!c.length)return;
+    UPD_YA=false;UPD_NI=m;UPD_SER=c;pintaUpd();});
 }
 try{
   const u=document.createElement("div");u.className="updBar";u.setAttribute("role","button");
-  u.addEventListener("click",()=>location.reload());document.body.appendChild(u);
+  u.addEventListener("click",()=>{
+    if(UPD_YA&&!UPD_APP){UPD_YA=false;UPD_RES=[];UPD_SER=[];document.body.classList.remove("updOn");return;}
+    if(UPD_ND||UPD_NI)guardaVisto(UPD_ND||DATA_MAP,UPD_NI||INS_MAP);location.reload();});document.body.appendChild(u);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)mirarDatosNuevos();});
   window.addEventListener("pageshow",e=>{if(e.persisted)mirarDatosNuevos();});
   setTimeout(()=>{try{pedirTxt(urlApp()).then(t=>{if(t&&/<html/i.test(t))APP_HUELLA=huellaTxt(t);});}catch(e){}},5000);
