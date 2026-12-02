@@ -773,7 +773,11 @@ body.mfich .body{padding-top:calc(10px + env(safe-area-inset-top))}
 .fHead{padding-right:0}
 /* MIS NADADORES (Fran, 27-nov-2026, DIARIO §24, variante A2). Estrella en la ficha; en las listas, fondo dorado
    claro y ★ delante del nombre. Sin borde propio: la franja de medalla de la izquierda sigue igual. */
-.stBtn{flex:none;margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font-size:23px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent}
+/* Estrella pequeña (Fran, 2-dic-2026, DIARIO §41, variante G): la de 44 px echaba fuera de la tarjeta
+   la estrella con apellidos muy largos (BEITIA ALCIBARARECHULUAGA). Si aun así el nombre no cabe, ajustaFName()
+   baja la letra lo justo (23→16) midiendo en el propio móvil: vale para nadadores nuevos sin listas. */
+.fNameWrap{min-width:0}
+.stBtn{flex:none;margin-left:auto;margin-right:-4px;align-self:flex-start;width:30px;height:30px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .stBtn.on{color:var(--gold);border-color:var(--gold);background:#fff8e6}
 .stI{color:#d39a1c;font-size:.85em;margin-right:4px}
 .row.mio,.rB.mio,.insNad.mio{background:#fff8e6}
@@ -3566,6 +3570,17 @@ function renderComps(vw,name){
   const rows=fechas.map(f=>{const c=(sw.find(r=>jorK(r)===f)||{}).competi||"";const n=sw.filter(r=>jorK(r)===f).length;return `<button class="compItem" data-f="${esc(f)}"><span class="ciMain"><span class="ciName">${esc(c)}</span><span class="ciMeta">${fmtDate(jorD(f),c)} · ${n} prueba${n===1?"":"s"}</span></span><span class="ciArrow">›</span></button>`;}).join("");
   vw.innerHTML=`<div class="compList">${rows||('<div class="empty tall">Sin competiciones '+(isHist()?"registradas":"esta temporada")+'.</div>')}</div>`;
 }
+/* Nombre de la ficha que no cabe (apellido larguísimo que no se puede partir): baja la letra de punto en punto
+   hasta 16 px; si ni así, se parte la palabra. Se vuelve a medir cuando llegan las fuentes y al girar. */
+function ajustaFName(box){
+  if(!box||typeof box.querySelector!=="function")return;
+  const w=box.querySelector(".fNameWrap"),n=w&&w.querySelector(".fName");if(!n)return;
+  const mide=()=>{if(!n.isConnected)return;n.style.fontSize="";n.style.overflowWrap="";let f=23;
+    while(n.scrollWidth>w.clientWidth+0.5&&f>16){f--;n.style.fontSize=f+"px";}
+    if(n.scrollWidth>w.clientWidth+0.5)n.style.overflowWrap="anywhere";};
+  mide();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mide);
+  if(!ajustaFName.rz){ajustaFName.rz=1;addEventListener("resize",()=>ajustaFName(document.querySelector(".fTitleCard")&&document.querySelector(".fTitleCard").parentNode));}
+}
 function renderFichSummary(box){
   const found=query.trim()?foundSwimmers():[];const name=found.length?found[0].name:null;
   if(!name){box.innerHTML="";return;}
@@ -3575,6 +3590,7 @@ function renderFichSummary(box){
   const pills=soloNoof(name)?`<div class="fPills"><span class="soloNoofNote">Solo marcas en pruebas no oficiales</span></div>`
     :`<div class="fPills"><button class="cmpBtn" data-n="${esc(name)}">Comparar</button><button class="badgeBtn" data-n="${esc(name)}">🏅 Insignias</button><button class="compBtn" data-n="${esc(name)}">Competiciones</button></div>`;
   box.innerHTML=`<div class="profile fTitleCard"><div class="pTop fTop"><div class="pHead fHead">${logoImg(rec0.club)}<div class="fNameWrap"><div class="pName fName">${esc(name)}</div><div class="pClub">${esc(rec0.club||"")} · ${esc(rec0.anio||"")}</div></div>${soloNoof(name)?"":`<button class="stBtn${MIOS.has(name)?" on":""}" data-n="${esc(name)}" aria-label="Marcar nadador">${MIOS.has(name)?"★":"☆"}</button>`}</div>${pills}</div></div>`+insFicha(name);
+  ajustaFName(box);
 }
 /* ===== PRÓXIMAS COMPETICIONES EN LA BANDA (2-nov-2026, DIARIO §4.72) ==========================
    ⚠️ «Hoy» sale de hoyISO() y de NADIE MÁS: el arnés fija window.__HOY para que el volcado no
