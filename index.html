@@ -5324,7 +5324,11 @@ function renderProfile(vw){
     const NOFR=noofScope().filter(r=>r.nadadora===name);
     const ordFicha=(view==="marcas"||view==="minimas")?ordPruebas([...PRUEBA_ORDER,...new Set(NOFR.map(r=>r.prueba))]):PRUEBA_ORDER;
     const rows=ordFicha.map(p=>{
-      if(esNoof(p)){if(MPOOL&&_P50)return"";const L=noofRank(noofScope(),p),me=L.find(x=>x.name===name);if(!me)return"";
+      if(esNoof(p)){if(MPOOL&&_P50)return"";
+        /* (§36) También el «Nº de N» de las no oficiales sigue a la provincia elegida, con la misma salida a las cuatro. */
+        const L0=noofRank(noofScope(),p);let L=L0;if(savedProv!=="all"){const o=provFilter;provFilter=savedProv;
+          try{const Lp=noofRank(poolRecs(noofScope()),p);if(Lp.some(x=>x.name===name))L=Lp;}finally{provFilter=o;}}
+        const me=L.find(x=>x.name===name);if(!me)return"";
         const fN=finaNoof(me);const anim3=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
         return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no oficial</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${fN?` · ${fN} pts`:""}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtDate(me.fecha,me.competi)}</span>${esc(me.tiempo)}</div></div></div>`;}
       const b=bestOf(RECORDS,name,p);
@@ -5345,7 +5349,15 @@ function renderProfile(vw){
         const anim2=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
         return `<div class="pRow tog pRowDsq" style="${anim2}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">Sin marca · ${nd} ${nd===1?"descalificación":"descalificaciones"}</div></div><div class="right"><div class="time dsqT">DSQ</div>${histPill(name,p)}</div></div>`+histBox(name,p);
       }
-      const cs=toCs(b.tiempo);const rkList=rankTime(RECORDS,p);const rk=rkList.find(x=>x.name===name);const ev=evolution(name,p);
+      const cs=toCs(b.tiempo);
+      /* PUESTO Y CURVA POR PROVINCIA (Fran, 2-dic-2026, DIARIO §36). El «Nº 4 de 16» y la montaña de
+         «Su sitio en la prueba» siguen al selector de la cabecera: Todas = las cuatro juntas; una
+         provincia = solo esa. La ficha trabaja con provFilter="all" (el resto de la ficha no cambia),
+         así que aquí se pone un momento el elegido. Si el nadador no es de esa provincia (llegó por
+         el buscador o el comparador), se usan las cuatro: con su provincia fuera no tendría puesto. */
+      const rkList=(()=>{if(savedProv==="all")return rankTime(RECORDS,p);const o=provFilter;provFilter=savedProv;
+        try{const L=rankTime(RECORDS,p);return L.some(x=>x.name===name)?L:null;}finally{provFilter=o;}})()||rankTime(RECORDS,p);
+      const rk=rkList.find(x=>x.name===name);const ev=evolution(name,p);
       /* `Nº 4 de 16` en LAS TRES pestañas. Sin `rk` no hay puesto y tampoco tiene sentido el
          recuento, así que se calla entero.
          ⚠️ En Récords Álava `RECORDS` va filtrado por piscina, de modo que el «de N» es el de ESA
