@@ -1925,12 +1925,13 @@ const el=id=>document.getElementById(id);
 
 function splitLine(line){const o=[];let c="",q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else{if(ch==='"')q=true;else if(ch===","){o.push(c);c="";}else c+=ch;}}o.push(c);return o;}
 function parseCSV(t){const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim());if(!L.length)return[];const H=splitLine(L[0]).map(h=>h.trim());const out=[];ALLDSQ=[];ALLNOOF=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};H.forEach((h,k)=>o[h]=(c[k]??"").trim());const r={prueba:o.Prueba||"",nadadora:o.Nadadora||"",anio:o["Año"]||o.Anio||"",club:o.Club||"",tiempo:o.Tiempo||"",fecha:o.Fecha||"",competi:o.Competicion||o["Competición"]||"",sexo:(String(o.Sexo||o.SEXO||"F").trim().toUpperCase()==="M"?"M":"F"),parciales:o.Parciales||o.parciales||"",medalla:normMed(o.Medalla)};
+    {const dm=DIA_MARCA[[r.fecha,r.competi,r.prueba,r.nadadora,r.tiempo].join("|")];if(dm)r.dia=dm;}
     /* DESCALIFICACIONES (jul-2026): filas con Estado=DSQ y Tiempo vacío. Van a ALLDSQ, nunca a la
        lista de marcas: no puntúan, no cuentan como MMP, no entran en ranking ni en insignias.
        Solo se muestran en el desplegable de la prueba dentro de la ficha (histBox). */
     if(!r.prueba||!r.nadadora)continue;
     if(r.tiempo){if(esNoof(r.prueba))ALLNOOF.push(r);else out.push(r);continue;}
-    if(String(o.Estado||"").trim().toUpperCase()==="DSQ")ALLDSQ.push({prueba:r.prueba,nadadora:r.nadadora,anio:r.anio,club:r.club,fecha:r.fecha,competi:r.competi,sexo:r.sexo,motivo:(o.Motivo||"").trim()});
+    if(String(o.Estado||"").trim().toUpperCase()==="DSQ")ALLDSQ.push({prueba:r.prueba,nadadora:r.nadadora,anio:r.anio,club:r.club,fecha:r.fecha,competi:r.competi,sexo:r.sexo,motivo:(o.Motivo||"").trim(),dia:r.dia});
   }unifyNames([out,ALLDSQ,ALLNOOF]);return out;}
 /* MISMO NADADOR, DOS GRAFÍAS (22-nov-2026, DIARIO §6). Las actas escriben a veces el mismo nombre con o sin
    tilde o en mayúsculas («SÁNCHEZ LOPETEGUI, Erika» / «SANCHEZ…»; «…, KHARLA» / «…, Kharla»). data.csv no se
@@ -1971,6 +1972,17 @@ function parseDias(t){const M={};if(!t)return M;const L=t.replace(/\r/g,"").spli
     const d=[...new Set((c[iD]||"").split(/[\s;]+/).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)&&x<=f).concat([f]))].sort();
     if(/^\d{4}-\d{2}-\d{2}$/.test(f)&&k&&d.length>1)M[f+"|"+k]=d;}
   return M;}
+/* DÍA EXACTO DE CADA MARCA (Fran, 2-dic-2026, DIARIO §37): en una competición de varios días cada marca se nadó un
+   día. dia_marca.csv («Fecha,Competicion,Prueba,Nadadora,Tiempo,Dia») lo apunta sin tocar data.csv; la marca de un
+   nadador (ficha, rankings, historial, medallas, comparador) enseña su día («21 nov 26») y la competición sigue con
+   todos sus días («21 y 28 nov 26»). Sin entrada, como antes. */
+let DIA_MARCA={};
+function parseDiaMarca(t){const M={};if(!t)return M;const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim());if(!L.length)return M;
+  const H=splitLine(L[0]).map(h=>h.trim()),ix=["Fecha","Competicion","Prueba","Nadadora","Tiempo","Dia"].map(h=>H.indexOf(h));if(ix.some(i=>i<0))return M;
+  for(let i=1;i<L.length;i++){const c=splitLine(L[i]).map(x=>(x||"").trim()),v=ix.map(k=>c[k]||"");
+    if(/^\d{4}-\d{2}-\d{2}$/.test(v[0])&&/^\d{4}-\d{2}-\d{2}$/.test(v[5])&&v[5]<=v[0]&&v[1]&&v[2]&&v[3])M[v.slice(0,5).join("|")]=v[5];}
+  return M;}
+function fmtMarca(x){return x&&x.dia?fmtDate(x.dia):fmtDate(x.fecha,x.competi);}
 function fmtDate(f,c){const p=f.split("-");if(p.length<3)return f;const D=c!=null&&JOR_DIAS[f+"|"+c];
   if(!D)return (+p[2])+" "+MES_C[(+p[1])-1]+" "+p[0].slice(2);
   const G=[];D.forEach(x=>{const k=x.slice(0,7);let g=G[G.length-1];if(!g||g.k!==k){g={k:k,d:[]};G.push(g);}g.d.push(+x.slice(8));});
@@ -3952,7 +3964,7 @@ function rankTime(recs,prueba){
   const k=sexFilter+"|"+catFilter+"|"+yearFilter.slice().sort().join("+")+"|"+clubFilter+"|"+provFilter+"|"+season+"|"+(_P50?"50":"25")+"|"+prueba;
   let m=RT_CACHE.get(recs);if(!m){m=new Map();RT_CACHE.set(recs,m);}
   const hit=m.get(k);if(hit)return hit;
-  const val=(function(){const rr=poolRecs(recs).filter(r=>r.prueba===prueba);const names=[...new Set(rr.map(r=>r.nadadora))];const arr=names.map(n=>{const b=bestOf(rr,n,prueba);return{name:n,prueba:prueba,club:b.club,anio:b.anio,cs:toCs(b.tiempo),tiempo:b.tiempo,fecha:b.fecha,competi:b.competi};});arr.sort((a,b)=>a.cs-b.cs||a.name.localeCompare(b.name));arr.forEach((x,i)=>{x.rank=(i>0&&x.cs===arr[i-1].cs)?arr[i-1].rank:i+1;});return arr;})();
+  const val=(function(){const rr=poolRecs(recs).filter(r=>r.prueba===prueba);const names=[...new Set(rr.map(r=>r.nadadora))];const arr=names.map(n=>{const b=bestOf(rr,n,prueba);return{name:n,prueba:prueba,club:b.club,anio:b.anio,cs:toCs(b.tiempo),tiempo:b.tiempo,fecha:b.fecha,competi:b.competi,dia:b.dia};});arr.sort((a,b)=>a.cs-b.cs||a.name.localeCompare(b.name));arr.forEach((x,i)=>{x.rank=(i>0&&x.cs===arr[i-1].cs)?arr[i-1].rank:i+1;});return arr;})();
   m.set(k,val);return val;
 }
 function rankMap(arr){const m={};arr.forEach(x=>m[x.name]=x.rank);return m;}
@@ -4375,12 +4387,12 @@ function dsqOf(name,prueba){
    se lo calculara por su cuenta acabaría pasando lo de `dsqOf` (§ago-2026): la pastilla diría
    "4 marcas" y el desplegable enseñaría otra cosa. Regla §0.6 del manual. */
 function histRows(name,p){
-  const rows=RECORDS.filter(r=>r.nadadora===name&&r.prueba===p).map(r=>({fecha:r.fecha,competi:r.competi,tiempo:r.tiempo,cs:toCs(r.tiempo),medalla:r.medalla||[]}));
+  const rows=RECORDS.filter(r=>r.nadadora===name&&r.prueba===p).map(r=>({fecha:r.fecha,competi:r.competi,tiempo:r.tiempo,cs:toCs(r.tiempo),medalla:r.medalla||[],dia:r.dia}));
   /* Las descalificaciones se cuelan aquí y SOLO aquí. No tienen tiempo, así que no pueden ser MMP
      ni afectar al mejor: se filtra el mismo sexo y temporada que RECORDS para no mezclar. */
   const dsq=dsqOf(name,p)
-    .map(r=>({fecha:r.fecha,competi:r.competi,dsq:true,motivo:r.motivo,cs:Infinity}));
-  return rows.concat(dsq).sort((a,b)=>a.fecha<b.fecha?-1:(a.fecha>b.fecha?1:a.cs-b.cs));
+    .map(r=>({fecha:r.fecha,competi:r.competi,dsq:true,motivo:r.motivo,cs:Infinity,dia:r.dia}));
+  const dd=x=>x.dia||x.fecha;return rows.concat(dsq).sort((a,b)=>dd(a)<dd(b)?-1:(dd(a)>dd(b)?1:a.cs-b.cs));
 }
 /* La pastilla que abre el desplegable. Va DENTRO de `.prueba`, en el sitio exacto donde estaba el
    ▾ suelto, así que las cuatro clases de fila (MMP/progreso, Mínimas, Récords y la de solo
@@ -4403,11 +4415,11 @@ function medLine(name,p){
      campeonato. El detalle con su clasificación va dentro, en medDet(). */
   const M=medRecs(name,p);if(!M.length)return"";
   const n={};M.forEach(r=>{const c=compCorta(r.competi);n[c]=(n[c]||0)+1;});
-  return M.map(r=>{const c=compCorta(r.competi);return `<div class="rmLine"><span class="rmCoins">${r.medalla.map(x=>`<i class="${x.m}"></i>`).join("")}</span><span class="rmC">${esc(c.replace("Euskal Herria","EH"))}${n[c]>1?" · "+fmtDate(r.fecha,r.competi):""}</span></div>`;}).join("");
+  return M.map(r=>{const c=compCorta(r.competi);return `<div class="rmLine"><span class="rmCoins">${r.medalla.map(x=>`<i class="${x.m}"></i>`).join("")}</span><span class="rmC">${esc(c.replace("Euskal Herria","EH"))}${n[c]>1?" · "+fmtMarca(r):""}</span></div>`;}).join("");
 }
 function medDet(name,p){
   const M=medRecs(name,p);if(!M.length)return"";
-  return `<div class="pSecH rmDet"><div class="rmDetT">Medallas oficiales</div>`+M.map(r=>`<div class="rmDetR"><div class="rmC">${esc(compCorta(r.competi))} · ${fmtDate(r.fecha,r.competi)} · <span class="mono">${esc(r.tiempo)}</span></div><div class="rmPs">${rmPills(r.medalla)}</div></div>`).join("")+`</div>`;
+  return `<div class="pSecH rmDet"><div class="rmDetT">Medallas oficiales</div>`+M.map(r=>`<div class="rmDetR"><div class="rmC">${esc(compCorta(r.competi))} · ${fmtMarca(r)} · <span class="mono">${esc(r.tiempo)}</span></div><div class="rmPs">${rmPills(r.medalla)}</div></div>`).join("")+`</div>`;
 }
 function histBox(name,p){
   const all=histRows(name,p);
@@ -4416,9 +4428,9 @@ function histBox(name,p){
   return `<div class="histBox">`+all.map(r=>{
     if(r.dsq){
       const c=[esc(r.competi||""),r.motivo?esc(r.motivo.toLowerCase()):""].filter(Boolean).join(" · ");
-      return `<div class="histRow hdsq"><span class="hd">${fmtDate(r.fecha,r.competi)}</span><span class="hc">${c}</span><span class="ht">DSQ</span></div>`;
+      return `<div class="histRow hdsq"><span class="hd">${fmtMarca(r)}</span><span class="hc">${c}</span><span class="ht">DSQ</span></div>`;
     }
-    return `<div class="histRow${r.cs===best?" hbest":""}"><span class="hd">${fmtDate(r.fecha,r.competi)}</span><span class="hc">${esc(r.competi||"")}</span>${r.medalla&&r.medalla.length?rmPill(["oro","plata","bronce"][medBest(r.medalla)],true)+(r.medalla.length>1?`<span class="rmMas">+${r.medalla.length-1}</span>`:""):""}<span class="ht mono">${esc(r.tiempo)}</span>${r.cs===best?'<span class="hmmp">MMP</span>':""}</div>`;
+    return `<div class="histRow${r.cs===best?" hbest":""}"><span class="hd">${fmtMarca(r)}</span><span class="hc">${esc(r.competi||"")}</span>${r.medalla&&r.medalla.length?rmPill(["oro","plata","bronce"][medBest(r.medalla)],true)+(r.medalla.length>1?`<span class="rmMas">+${r.medalla.length-1}</span>`:""):""}<span class="ht mono">${esc(r.tiempo)}</span>${r.cs===best?'<span class="hmmp">MMP</span>':""}</div>`;
   }).join("")+`</div>`;
 }
 function renderCompare(vw){
@@ -4441,7 +4453,7 @@ function renderCompareInner(vw){
   const recB=RECORDS.find(r=>r.nadadora===cmpB);
   if(!recB){vw.innerHTML=`<div class="empty">No hay datos de <b>${esc(cmpB)}</b> en esta categoría. <button class="cmpClose" style="position:static;width:auto;border-radius:9px;padding:2px 10px;background:var(--chip);color:var(--brand-deep);border:1px solid var(--line)">Cerrar</button></div>`;return;}
   let wA=0,wB=0,fA=0,fB=0;const rowsB=[],rowsO=[];
-  const cell=(x,rk)=>x?`<span class="mono">${esc(x.tiempo)}</span>${rk?`<span class="cpos">Nº ${rk}</span>`:""}${!/^Ranking /.test(x.competi||"")?`<span class="cd">${fmtDate(x.fecha,x.competi)}</span>`:""}`:"—";
+  const cell=(x,rk)=>x?`<span class="mono">${esc(x.tiempo)}</span>${rk?`<span class="cpos">Nº ${rk}</span>`:""}${!/^Ranking /.test(x.competi||"")?`<span class="cd">${fmtMarca(x)}</span>`:""}`:"—";
   PRUEBA_ORDER.forEach(p=>{
     const a=bestOf(RECORDS,cmpA,p),b=bestOf(RECORDS,cmpB,p);
     if(!a&&!b)return;
@@ -5007,7 +5019,7 @@ function render(){
   const rk=NO?noofRank(poolRecs(noofScope()),activePrueba):rankTime(RECORDS,activePrueba);
   const prev=NO?{}:rankMap(rankTime(BEFORE,activePrueba));
   const rows=rk.map(r=>{
-    if(NO){const m=medal(r.rank);const dstr=`<span class="tdate">${fmtDate(r.fecha,r.competi)}</span>`;
+    if(NO){const m=medal(r.rank);const dstr=`<span class="tdate">${fmtMarca(r)}</span>`;
       const nm=`<div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div>`;
       const minV=view==="minimas";
       return `<div class="row${mioCls(r.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div></div><div class="mid">${nm}<div class="club">${CLUB_PROV[r.club]?`<span class="ptag">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)} · ${esc(r.anio)}</div>${minV?noofMinLines(r):""}</div><div class="right"><div class="time mono">${dstr}${esc(r.tiempo)}</div>${minV?"":`<div>${noofBadge(r)}</div>`}</div></div>`;}
@@ -5021,7 +5033,7 @@ function render(){
       const pm=isHist()?null:prevSeasonBest(r.name,r.prueba,season);
       if(pm&&pm.cs<r.cs)sub=`<div class="mmpPrev"><span class="lb">MMP</span><span class="mono">${esc(pm.t)}</span> · ${fmtDate(pm.f)}</div>`;
       const f=fina(r.prueba,r.cs,r.fecha,es50(r.competi));const ev=evolution(r.name,r.prueba);const dt=deltaTag(ev,1);
-      const dstr=!/^Ranking /.test(r.competi||"")?`<span class="tdate">${fmtDate(r.fecha,r.competi)}</span>`:"";
+      const dstr=!/^Ranking /.test(r.competi||"")?`<span class="tdate">${fmtMarca(r)}</span>`:"";
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
       right=`<div class="time mono">${dstr}${esc(r.tiempo)}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>${(dt||badges)?("<div>"+badges+dt+"</div>"):""}`;
@@ -5330,7 +5342,7 @@ function renderProfile(vw){
           try{const Lp=noofRank(poolRecs(noofScope()),p);if(Lp.some(x=>x.name===name))L=Lp;}finally{provFilter=o;}}
         const me=L.find(x=>x.name===name);if(!me)return"";
         const fN=finaNoof(me);const anim3=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
-        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no oficial</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${fN?` · ${fN} pts`:""}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtDate(me.fecha,me.competi)}</span>${esc(me.tiempo)}</div></div></div>`;}
+        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no oficial</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${fN?` · ${fN} pts`:""}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtMarca(me)}</span>${esc(me.tiempo)}</div></div></div>`;}
       const b=bestOf(RECORDS,name,p);
       /* (22-nov-2026, §4.89) EN MÍNIMAS, TAMBIÉN LAS PRUEBAS SIN TIEMPO EN LA TEMPORADA (Fran): sale su
          mínima EH y ESP de 25 m como referencia y «Sin tiempo esta temporada». Solo si alguna de las dos
@@ -5364,7 +5376,7 @@ function renderProfile(vw){
          piscina y no el del total. Es correcto —allí nada se compara entre piscinas— y ahora se
          ve, que es justo lo que el percentil escondía. */
       const puestoTxt=rk?`Nº ${rk.rank} de ${rkList.length}`:"Nº -";
-      const dt=deltaTag(ev,0,1);const dstr=!/^Ranking /.test(b.competi||"")?`<span class="tdate">${fmtDate(b.fecha,b.competi)}</span>`:"";
+      const dt=deltaTag(ev,0,1);const dstr=!/^Ranking /.test(b.competi||"")?`<span class="tdate">${fmtMarca(b)}</span>`:"";
       const f=fina(p,cs,b.fecha,es50(b.competi));
       let detail,recs="",stamp="";
       if(view==="topfina"){
@@ -5422,7 +5434,7 @@ function renderProfile(vw){
            incluidos. `Nº` no: ese es su puesto en el ranking y no depende de esta fila. */
         const mf=marcaFila(name,p)||b;
         const fMF=finaR(mf);
-        const dMF=!/^Ranking /.test(mf.competi||"")?`<span class="tdate">${fmtDate(mf.fecha,mf.competi)}</span>`:"";
+        const dMF=!/^Ranking /.test(mf.competi||"")?`<span class="tdate">${fmtMarca(mf)}</span>`:"";
         /* ⚠️ SIN PASTILLA NI DESPLEGABLE (Fran, 22-ago-2026). El historial se pidió SOLO para
            MMP/progreso; se había extendido por mi cuenta a Mínimas y a Récords Álava «por
            coherencia» y no se había pedido. Al quitar la pastilla desaparece también el `histBox`
@@ -5491,9 +5503,9 @@ function renderProfile(vw){
   animateBars(vw);
 }
 
-async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-store"});if(res.ok){const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);DATA_MAP=mapaCSV(t);}}}catch(e){}if(txt===null)txt=SAMPLE_CSV;
+async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDiaM=fetch("dia_marca.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-store"});if(res.ok){const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);DATA_MAP=mapaCSV(t);}}}catch(e){}if(txt===null)txt=SAMPLE_CSV;
   const tIns=await pIns;INSCRITOS=parseIns(tIns);INS_MAP=mapaCSV(tIns);
-  JOR_DIAS=parseDias(await pDias);
+  JOR_DIAS=parseDias(await pDias);DIA_MARCA=parseDiaMarca(await pDiaM);
   ALLRECS=parseCSV(txt);_B50=null;_TPL=null;_T1=null;_PREVB=null;_PMMP=null;_ANIO=null;
   applySex();
   try{vistoAlArrancar();}catch(e){}
