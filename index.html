@@ -3626,7 +3626,7 @@ function renderFichSummary(box){
   /* Quien solo tiene marcas no oficiales (§4.69) no tiene comparativa, insignias ni competiciones
      (todo eso sale de ALLRECS): sin esos botones, que abrirían pantallas vacías. */
   const pills=soloNoof(name)?`<div class="fPills"><span class="soloNoofNote">Solo marcas en pruebas no oficiales</span></div>`
-    :`<div class="fPills"><button class="cmpBtn" data-n="${esc(name)}">Comparar</button><button class="badgeBtn" data-n="${esc(name)}">🏅 Insignias</button><button class="compBtn" data-n="${esc(name)}">Competiciones</button></div>`;
+    :`<div class="fPills"><button class="cmpBtn" data-n="${esc(name)}">⚔️ Duelo</button><button class="badgeBtn" data-n="${esc(name)}">🏅 Insignias</button><button class="compBtn" data-n="${esc(name)}">Competiciones</button></div>`;
   box.innerHTML=`<div class="profile fTitleCard"><div class="pTop fTop"><div class="pHead fHead">${logoImg(rec0.club)}<div class="fNameWrap"><div class="pName fName">${esc(name)}</div><div class="pClub">${esc(rec0.club||"")} · ${esc(rec0.anio||"")}</div></div>${soloNoof(name)?"":`<button class="stBtn${MIOS.has(name)?" on":""}" data-n="${esc(name)}" aria-label="Marcar nadador">${MIOS.has(name)?"★":"☆"}</button>`}</div>${pills}</div></div>`+insFicha(name);
   ajustaFName(box);
 }
