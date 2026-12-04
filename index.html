@@ -182,7 +182,7 @@ select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12
 .row{display:flex;align-items:flex-start;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;border-left:4px solid transparent;box-shadow:0 1px 3px rgba(11,42,58,.06),0 1px 2px rgba(11,42,58,.04)}
 .rkwrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:32px}
 .rk{min-width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:var(--chip);color:var(--muted)}
-.pos{font-size:14px;font-weight:800;line-height:1;margin-top:1px}
+.pos{font-size:12px;font-weight:800;line-height:1;margin-top:2px}
 .pos.new{font-size:9px;font-weight:700}
 .pos.up{color:var(--good)} .pos.down{color:var(--warn)} .pos.eq{color:#b9c9d0} .pos.new{color:var(--brand)}
 .mid{flex:1;min-width:0}
@@ -1142,20 +1142,23 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .ios-blur-fix{display:none}
 html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:11px;z-index:999999;pointer-events:none;background-color:#ffffff;-webkit-background-clip:text;background-clip:text}
 @media (display-mode: standalone){.ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:11px;z-index:999999;pointer-events:none;background-color:#ffffff;-webkit-background-clip:text;background-clip:text}}
-/* Fila de Marcas, muestra J1 (Fran, 4-dic-2026, DIARIO §45): fecha, MMP y puntos juntos en un
+/* Fila de Marcas, muestra J1 + K1b (Fran, 4-dic-2026, DIARIO §45): fecha, MMP y puntos juntos en un
    recuadro, y abajo la franja de la última competición, a todo lo ancho y en segundo plano. */
-.row.rM{flex-wrap:wrap}.ucY{white-space:nowrap}
-.row.rM>.right{background:rgba(14,124,147,.07);border-radius:10px;padding:4px 9px;text-align:center}
-.row.rM>.right .time{line-height:20px}
-.row.rM>.right .time .tdate{display:block;margin:0;line-height:13px;font-size:11px}
-.row.rM>.right .tag.fina{background:none;padding:0;margin-top:0;line-height:13px}
-.ucRow{flex-basis:auto;width:calc(100% + 24px);margin:6px -12px -10px;padding:5px 12px 6px;display:flex;align-items:stretch;background:rgba(11,42,58,.03);border-top:1px solid rgba(11,42,58,.06);border-radius:0 0 12px 12px}
+.row.rM{flex-wrap:wrap;row-gap:0;align-items:center}   /* MB: puesto, nombre y recuadro centrados entre sí */.ucY{white-space:nowrap}
+/* MB (Fran, 4-dic-2026): recuadro blanco; la fecha es su cabecera, en el color del podio (oro, plata,
+   bronce, como la raya y el número) o en azul suave del 4º para abajo; tiempo y FINA, juntos debajo. */
+.row.rM>.right{background:#fff;border:1px solid var(--rc,rgba(14,124,147,.25));border-radius:10px;padding:0 10px 5px;text-align:center;overflow:hidden}
+.row.rM>.right .time{line-height:19px}
+.row.rM>.right .time .tdate{display:block;margin:0 -10px 3px;padding:2px 10px;line-height:13px;font-size:11px;font-weight:700;background:var(--rc,rgba(14,124,147,.12));color:var(--rt,var(--brand-deep))}
+.row.rM>.right .tag.fina{display:block;background:none;padding:0;margin-top:1px;line-height:13px}
+.ucRow{flex-basis:auto;width:calc(100% + 24px);margin:10px -12px -10px;padding:5px 12px 6px;display:flex;align-items:stretch;background:rgba(11,42,58,.03);border-top:1px solid rgba(11,42,58,.06);border-radius:0 0 12px 12px}
 .ucC{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 4px;border-left:1px solid rgba(11,42,58,.07)}
 .ucC:first-child{flex:1.3 1 0;border-left:none;align-items:flex-start;padding-left:0}
-.ucC:nth-child(3){flex:1.35 1 0}.ucC:last-child{flex:.7 1 0;align-items:flex-end;padding-right:0}
+.ucC:nth-child(3){flex:1.35 1 0}.ucC:last-child{flex:.7 1 0;padding-right:0}
 .ucK{font-size:9px;font-weight:800;letter-spacing:.03em;color:var(--muted);opacity:.7;white-space:nowrap}
 .ucV{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:15px}
 .ucV b,.ucV .mono{font-weight:700}.ucC.up .ucV{color:var(--good)}.ucNo{opacity:.6;font-weight:500}
+.ucV .u{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;margin-left:2px}
 .ucB{display:inline-flex;gap:4px;align-items:center}.ucB .mb{margin:0!important;vertical-align:0}
 .ucRow .tag.ucT{background:none;padding:0;margin:0;font-size:inherit;font-weight:700;line-height:inherit}
 </style>
@@ -4575,7 +4578,7 @@ function ucLine(ev,bd,r){const rc=ev&&ev.rec?ev.rec:r,fe=fmtMarca(rc),pu=puestoD
   const c=(k,v,x)=>`<div class="ucC${x||""}"><span class="ucK">${k}</span><span class="ucV">${v}</span></div>`,no='<span class="ucNo">—</span>';
   const d=ev?(ev.dir==="up"?" up":" dn"):"";
   return`<div class="ucRow">${c("ÚLT. COMP.",fe)}${c("PUESTO",pu?`<b>${pu}º</b>`:no)}${c("MÍNIMA",bd?`<span class="ucB">${bd}</span>`:no)}`
-   +c("VS. MMP",ev?(ev.dir==="up"?`<span class="tag up ultc ucT mono">−${fmtClock(ev.d)} s</span>`:`<span class="mono">+${fmtClock(ev.d)} s</span>`):'<span class="ucNo">1ª marca</span>',d)
+   +c("VS. MMP",ev?(ev.dir==="up"?`<span class="tag up ultc ucT mono">−${fmtClock(ev.d)}<span class="u">s</span></span>`:`<span class="mono">+${fmtClock(ev.d)}<span class="u">s</span></span>`):'<span class="ucNo">1ª marca</span>',d)
    +c("FINA",(ev&&ev.fp)?`<span class="mono">${ev.fp>0?"+":"−"}${Math.abs(ev.fp)}</span>`:no,d)+`</div>`;}
 function deltaTag(ev,pop,corto){if(!ev)return"";
   const c=ev.dir==="up"?"up":"down",sg=ev.dir==="up"?"−":"+";
@@ -5129,7 +5132,7 @@ function render(){
       }
       right=`<div class="time mono">${preT}${esc(r.tiempo)}</div><div>${gapTag(r,PAR_EH,"EH")}</div><div>${gapTag(r,PAR_ESP,"ESP")}</div>`;
     }
-    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(r.anio)}</span>`:` · ${esc(r.anio)}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
+    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}" style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(r.anio)}</span>`:` · ${esc(r.anio)}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
   }).join("");
   const body=rk.length?`<div class="list">${rows}</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`;
   /* PASTILLAS QUE DESAPARECÍAN (Fran, 24-nov-2026, iPhone; DIARIO §13). Al tocar pruebas seguidas,
