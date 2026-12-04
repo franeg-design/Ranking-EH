@@ -4573,12 +4573,16 @@ function goProfile(n){if(!n)return;mode="fichas";query=n;badgesFor=null;cmpA=nul
    el acta, clasificaciones.csv; «—» si no está), MÍNIMA (EH/ESP nuevas), VS. MMP (verde si baja,
    gris si sube; «1ª marca» si no tenía) y FINA (puntos ganados o perdidos contra su MMP anterior,
    cada marca con la base de su piscina). La pastilla ÚLT. COMP. de antes sigue solo en la ficha. */
+/* ⚠️ La franja sale a TODO el que nadó la prueba en la última competición de su provincia
+   (ultDesdeDe), no solo a quien tiene `evolution()`: esa devuelve null si es su 1ª marca o si
+   iguala su MMP, y así se quedaban sin franja (fallo visto por Fran el 4-dic, DIARIO §45). */
+function ultRec(n,pr){const D0=ultDesdeDe(n);let b=null,bc=Infinity;for(const s of RECORDS){if(s.nadadora!==n||s.prueba!==pr||s.fecha<D0)continue;const c=toCs(s.tiempo);if(isFinite(c)&&c>0&&c<bc){bc=c;b=s;}}return b;}
 function puestoDe(n,rc){if(!CLAS||!rc)return"";const x=CLAS.find(q=>q.nadadora===n&&q.prueba===rc.prueba&&q.fecha===rc.fecha&&q.tiempo===rc.tiempo&&calNorm(q.competi)===calNorm(rc.competi));return x&&/^\d+$/.test(x.pos)?x.pos:"";}
-function ucLine(ev,bd,r){const rc=ev&&ev.rec?ev.rec:r,fe=fmtMarca(rc),pu=puestoDe(r.name,rc);
+function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),fe=fmtMarca(rc),pu=puestoDe(r.name,rc);
   const c=(k,v,x)=>`<div class="ucC${x||""}"><span class="ucK">${k}</span><span class="ucV">${v}</span></div>`,no='<span class="ucNo">—</span>';
   const d=ev?(ev.dir==="up"?" up":" dn"):"";
   return`<div class="ucRow">${c("ÚLT. COMP.",fe)}${c("PUESTO",pu?`<b>${pu}º</b>`:no)}${c("MÍNIMA",bd?`<span class="ucB">${bd}</span>`:no)}`
-   +c("VS. MMP",ev?(ev.dir==="up"?`<span class="tag up ultc ucT mono">−${fmtClock(ev.d)}<span class="u">s</span></span>`:`<span class="mono">+${fmtClock(ev.d)}<span class="u">s</span></span>`):'<span class="ucNo">1ª marca</span>',d)
+   +c("VS. MMP",ev?(ev.dir==="up"?`<span class="tag up ultc ucT mono">−${fmtClock(ev.d)}<span class="u">s</span></span>`:`<span class="mono">+${fmtClock(ev.d)}<span class="u">s</span></span>`):(bestBefore(r.name,r.prueba,ultDesdeDe(r.name))===null?'<span class="ucNo">1ª marca</span>':'<span class="ucNo">= MMP</span>'),d)
    +c("FINA",(ev&&ev.fp)?`<span class="mono">${ev.fp>0?"+":"−"}${Math.abs(ev.fp)}</span>`:no,d)+`</div>`;}
 function deltaTag(ev,pop,corto){if(!ev)return"";
   const c=ev.dir==="up"?"up":"down",sg=ev.dir==="up"?"−":"+";
@@ -5104,7 +5108,7 @@ function render(){
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
       right=`<div class="time mono">${dstr}${esc(r.tiempo)}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>`;
-      ucL=(ev||badges)?ucLine(ev,badges,r):"";badges="";
+      const ur=ultRec(r.name,r.prueba);ucL=(ur||badges)?ucLine(ev,badges,r,ur):"";badges="";
     }else{
       /* La pastilla va UNA VEZ, bajo el club, en el mismo sitio donde la vista de Marcas pone la
          línea de MMP anterior. Se enciende con la marca que eligió `marcaFila()`, que es contra la
