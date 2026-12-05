@@ -4450,14 +4450,17 @@ function animateTags(vw){
   if(ROW_IO){try{ROW_IO.disconnect();}catch(e){}ROW_IO=null;}
   if(!vw||!vw.querySelectorAll)return;
   const tags=vw.querySelectorAll(".tag.up.ultc");
-  /* franjas con mínima nueva o MMP mejorada: MÍNIMA y luego el tiempo grande, 0,3 s después */
+  /* franjas con mínima nueva o MMP mejorada: el tiempo grande y luego la MÍNIMA (Fran, 5-dic) */
   const rows=Array.prototype.filter.call(vw.querySelectorAll(".ucRow")||[],r=>r.querySelector(".ucP")||(r.closest&&r.closest(".row")&&r.closest(".row").querySelector(".tBig")));
   if(!(tags&&tags.length)&&!rows.length)return;
   const reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if(reduce)return;
   /* las que ya están en pantalla al entrar en la prueba esperan 1 s desde que se pinta la lista (Fran, 5-dic) */
   const t0=Date.now();
-  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;[el.querySelector(".ucP"),fila&&fila.querySelector(".tBig")].filter(Boolean).forEach((p,i)=>{const dl=w+i*.3,tp=p.classList.contains("tBig")&&fila.querySelector(".tPrev");if(tp){boomPrev(p,tp,dl);return;}p.style.animationDelay=dl.toFixed(2)+"s";p.classList.add("go");});}else el.classList.add("go");};
+  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;/* primero el tiempo grande y luego la MÍNIMA (Fran, 5-dic): tras el destello, 1,4 s; si no, 0,3 s */
+const tb=fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=el.querySelector(".ucP");
+if(tb){if(tp)boomPrev(tb,tp,w);else{tb.style.animationDelay=w.toFixed(2)+"s";tb.classList.add("go");}}
+if(mn){mn.style.animationDelay=(w+(tb?(tp?1.4:.3):0)).toFixed(2)+"s";mn.classList.add("go");}}else el.classList.add("go");};
   if(!window.IntersectionObserver){Array.prototype.forEach.call(tags||[],fire);rows.forEach(fire);return;}
   TAG_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(TAG_IO)TAG_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -33% 0px",threshold:0});
   Array.prototype.forEach.call(tags||[],el=>TAG_IO.observe(el));
