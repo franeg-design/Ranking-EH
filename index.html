@@ -1163,9 +1163,12 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 @media (max-width:340px){.ucV .ptD{display:none}.ucV .ptS{display:inline}}   /* 320 px: «19º/20» */
 .ucB{display:inline-flex;gap:4px;align-items:center}.ucB .mb{margin:0!important;vertical-align:0}
 .ucRow .tag.ucT{background:none;padding:0;margin:0;font-size:inherit;font-weight:700;line-height:inherit}
-/* «PUM» DE LA FRANJA (Fran, 5-dic-2026, DIARIO §47): al entrar la fila en pantalla, lo que mejoró se agranda y
-   vuelve a su tamaño, en orden y escalonado: MÍNIMA → TIEMPO → FINA (retardo en animateTags). */
+/* «PUM» (Fran, 5-dic-2026, DIARIO §47): al llegar la franja un poco por debajo de la mitad de la pantalla, se
+   agranda y vuelve a su tamaño la MÍNIMA (si la sacó) y luego el tiempo grande (si bajó su MMP). Ni la casilla
+   TIEMPO ni FINA (Fran: serían demasiados efectos). Retardos en animateTags. */
 .ucP{display:inline-block}.ucP.go{animation:popTag .5s cubic-bezier(.2,1.7,.35,1) both}
+.ucB.ucP{position:relative;z-index:1}.ucB.ucP.go{animation:popMin .6s cubic-bezier(.2,1.7,.35,1) both}   /* la mínima, más grande (Fran) */
+@keyframes popMin{0%{transform:scale(1)}50%{transform:scale(2)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -4415,19 +4418,19 @@ function animateTags(vw){
   if(ROW_IO){try{ROW_IO.disconnect();}catch(e){}ROW_IO=null;}
   if(!vw||!vw.querySelectorAll)return;
   const tags=vw.querySelectorAll(".tag.up.ultc");
-  /* franjas con algo que mejoró: se dispara la fila entera, cada casilla 0,3 s después de la anterior */
-  const rows=Array.prototype.filter.call(vw.querySelectorAll(".ucRow")||[],r=>r.querySelector(".ucP"));
+  /* franjas con mínima nueva o MMP mejorada: MÍNIMA y luego el tiempo grande, 0,3 s después */
+  const rows=Array.prototype.filter.call(vw.querySelectorAll(".ucRow")||[],r=>r.querySelector(".ucP")||(r.closest&&r.closest(".row")&&r.closest(".row").querySelector(".tBig")));
   if(!(tags&&tags.length)&&!rows.length)return;
   const reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if(reduce)return;
   /* las que ya están en pantalla al entrar en la prueba esperan 1 s desde que se pinta la lista (Fran, 5-dic) */
   const t0=Date.now();
-  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000;Array.prototype.forEach.call(el.querySelectorAll(".ucP"),(p,i)=>{p.style.animationDelay=(w+i*.3).toFixed(2)+"s";p.classList.add("go");});}else el.classList.add("go");};
+  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;[el.querySelector(".ucP"),fila&&fila.querySelector(".tBig")].filter(Boolean).forEach((p,i)=>{p.style.animationDelay=(w+i*.3).toFixed(2)+"s";p.classList.add("go");});}else el.classList.add("go");};
   if(!window.IntersectionObserver){Array.prototype.forEach.call(tags||[],fire);rows.forEach(fire);return;}
   TAG_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(TAG_IO)TAG_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -33% 0px",threshold:0});
   Array.prototype.forEach.call(tags||[],el=>TAG_IO.observe(el));
-  /* la franja salta al llegar a la MITAD de la pantalla (Fran, 5-dic), no al asomar por abajo */
-  ROW_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(ROW_IO)ROW_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -50% 0px",threshold:0});
+  /* la franja salta un poco por debajo de la mitad de la pantalla (62 %; Fran, 5-dic), no al asomar por abajo */
+  ROW_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(ROW_IO)ROW_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -38% 0px",threshold:0});
   rows.forEach(el=>ROW_IO.observe(el));
 }
 /* ⚠️ El `histBox` ya NO es hermano de la fila: desde §4.50 vive DENTRO del panel plegable, así
@@ -4598,8 +4601,8 @@ function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),fe=fmtMarca(rc),p
   const c=(k,v,x)=>`<div class="ucC${x||""}"><span class="ucK">${k}</span><span class="ucV">${v}</span></div>`,no='<span class="ucNo">—</span>';
   const d=ev?(ev.dir==="up"?" up":" dn"):"";
   return`<div class="ucRow">${c("ÚLT. COMP.",fe)}${c("PUESTO",pu?`<b>${pu.p}º</b><span class="pt"><span class="ptD"> de </span><span class="ptS">/</span>${pu.t}</span>`:no)}${c("MÍNIMA",bd?`<span class="ucB ucP">${bd}</span>`:no)}`
-   +c("TIEMPO",ev?(ev.dir==="up"?`<span class="tag up ucT ucP mono">−${fmtClock(ev.d)}<span class="u">s</span></span>`:`<span class="mono">+${fmtClock(ev.d)}<span class="u">s</span></span>`):(bestBefore(r.name,r.prueba,ultDesdeDe(r.name))===null?'<span class="ucNo">1ª marca</span>':'<span class="ucNo">= MMP</span>'),d)
-   +c("FINA",(ev&&ev.fp)?`<span class="mono${ev.fp>0?" ucP":""}">${ev.fp>0?"+":"−"}${Math.abs(ev.fp)}</span>`:no,d)+`</div>`;}
+   +c("TIEMPO",ev?(ev.dir==="up"?`<span class="tag up ucT mono">−${fmtClock(ev.d)}<span class="u">s</span></span>`:`<span class="mono">+${fmtClock(ev.d)}<span class="u">s</span></span>`):(bestBefore(r.name,r.prueba,ultDesdeDe(r.name))===null?'<span class="ucNo">1ª marca</span>':'<span class="ucNo">= MMP</span>'),d)
+   +c("FINA",(ev&&ev.fp)?`<span class="mono">${ev.fp>0?"+":"−"}${Math.abs(ev.fp)}</span>`:no,d)+`</div>`;}
 function deltaTag(ev,pop,corto){if(!ev)return"";
   const c=ev.dir==="up"?"up":"down",sg=ev.dir==="up"?"−":"+";
   if(corto)return`<span class="tagO ${c}">ÚLT. COMP.</span><span class="tag ${c} mono">${sg}${fmtClock(ev.d)}</span>`;
@@ -5123,7 +5126,7 @@ function render(){
       const dstr=!/^Ranking /.test(r.competi||"")?`<span class="tdate">${fmtMarca(r)}</span>`:"";
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
-      right=`<div class="time mono">${dstr}${esc(r.tiempo)}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>`;
+      right=`<div class="time mono">${dstr}${ev&&ev.dir==="up"?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>`;
       const ur=ultRec(r.name,r.prueba);ucL=(ur||badges)?ucLine(ev,badges,r,ur):"";badges="";
     }else{
       /* La pastilla va UNA VEZ, bajo el club, en el mismo sitio donde la vista de Marcas pone la
