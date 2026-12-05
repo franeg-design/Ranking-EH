@@ -4649,7 +4649,7 @@ function toggleMio(n){if(MIOS.has(n))MIOS.delete(n);else MIOS.add(n);try{localSt
 function goProfile(n){if(!n)return;mode="fichas";query=n;badgesFor=null;cmpA=null;cmpB=null;compsFor=null;compFecha=null;const s=el("search");if(s){s.value=n;}const sg=el("searchSug");if(sg){sg.style.display="none";sg.innerHTML="";}render();scrollSec();}
 /* FRANJA DE LA ÚLTIMA COMPETICIÓN (Fran, 4-dic-2026, DIARIO §45, muestra J1). En Marcas, la fila que
    nadó la última competición de su provincia (o sacó mínima en ella) lleva abajo una franja con
-   casillas fijas, mejore o empeore: ÚLT. COMP. (en la cabecera el día, sin año; debajo el tiempo de ese día y su
+   casillas fijas, mejore o empeore: ÚLT. COMP. (en la cabecera el día, con año; debajo el tiempo de ese día y su
    diferencia con la MMP anterior, verde si baja, gris si sube, «1ª marca» si no tenía; Fran, 5-dic, antes casilla TIEMPO), PUESTO (el de su clasificación en
    el acta, clasificaciones.csv; «—» si no está), MÍNIMA (EH/ESP nuevas) y FINA (puntos ganados o perdidos contra su MMP anterior,
    cada marca con la base de su piscina). La pastilla ÚLT. COMP. de antes sigue solo en la ficha. */
@@ -4659,7 +4659,7 @@ function goProfile(n){if(!n)return;mode="fichas";query=n;badgesFor=null;cmpA=nul
 function ultRec(n,pr){const D0=ultDesdeDe(n);let b=null,bc=Infinity;for(const s of RECORDS){if(s.nadadora!==n||s.prueba!==pr||s.fecha<D0)continue;const c=toCs(s.tiempo);if(isFinite(c)&&c>0&&c<bc){bc=c;b=s;}}return b;}
 /* Puesto y de cuántos: los clasificados (puesto numérico) de su misma clasificación del acta. */
 function puestoDe(n,rc){if(!CLAS||!rc)return null;const x=CLAS.find(q=>q.nadadora===n&&q.prueba===rc.prueba&&q.fecha===rc.fecha&&q.tiempo===rc.tiempo&&calNorm(q.competi)===calNorm(rc.competi));if(!(x&&/^\d+$/.test(x.pos)))return null;const t=CLAS.filter(q=>q.num===x.num&&q.sec===x.sec&&q.fecha===x.fecha&&q.prueba===x.prueba&&q.competi===x.competi&&/^\d+$/.test(q.pos)).length;return{p:x.pos,t:t};}
-function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),fe=fmtMarca(rc).replace(/ \d\d$/,""),pu=puestoDe(r.name,rc);
+function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),fe=fmtMarca(rc),pu=puestoDe(r.name,rc);
   const c=(k,v,x)=>`<div class="ucC${x||""}"><span class="ucK">${k}</span><span class="ucV">${v}</span></div>`,no='<span class="ucNo">—</span>';
   const d=ev?(ev.dir==="up"?" up":" dn"):"";
   const df=ev?`<span class="ucDf${d} mono">${ev.dir==="up"?"−":"+"}${fmtClock(ev.d)}</span>`:(bestBefore(r.name,r.prueba,ultDesdeDe(r.name))===null?'<span class="ucDf ucNo">1ª marca</span>':'<span class="ucDf ucNo">= MMP</span>');
