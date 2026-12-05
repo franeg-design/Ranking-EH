@@ -1169,6 +1169,12 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .ucP{display:inline-block}.ucP.go{animation:popTag .5s cubic-bezier(.2,1.7,.35,1) both}
 .ucB.ucP{position:relative;z-index:1}.ucB.ucP.go{animation:popMin .6s cubic-bezier(.2,1.7,.35,1) both}   /* la mínima, más grande (Fran) */
 @keyframes popMin{0%{transform:scale(1)}50%{transform:scale(2)}100%{transform:scale(1)}}
+/* marca anterior bajo el tiempo grande; explota con boomPrev (DIARIO §49) */
+.row.rM>.right .time .tPrev{display:block;font-size:11px;line-height:13px;height:13px;overflow:visible;color:var(--muted);white-space:nowrap}
+.boomL{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:50}
+.boomB{position:absolute;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;line-height:13px;color:var(--muted);white-space:pre}
+.boomD{position:absolute;width:5px;height:5px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.row.rM>.right .time .tPrev{display:none}}
 </style>
 </head>
 <body>
@@ -4415,6 +4421,27 @@ function animateBars(vw){
   Array.prototype.forEach.call(fills,el=>{BAR_PEND.push(el);BAR_IO.observe(el);});
   if(!BAR_HOOK&&window.addEventListener){BAR_HOOK=true;window.addEventListener("scroll",flushBars,{passive:true});window.addEventListener("resize",flushBars,{passive:true});}
 }
+/* Explosión de la marca anterior (Fran, 5-dic, DIARIO §49): tiembla, salta en trocitos con confeti y su línea
+   se cierra. Los trocitos van en una capa sobre la página porque el recuadro corta lo que se sale. */
+function boomPrev(tp,delay){
+  try{
+    if(!tp||!tp.animate||!tp.getBoundingClientRect)return;
+    const d=delay*1000,r=tp.getBoundingClientRect(),txt=tp.textContent||"";if(!r.width||!txt)return;
+    let L=document.querySelector(".boomL");if(!L){L=document.createElement("div");L.className="boomL";document.body.appendChild(L);}
+    const x0=r.left+window.scrollX,y0=r.top+window.scrollY,cw=r.width/txt.length;
+    tp.animate([{transform:"translateX(0)"},{transform:"translateX(-2px)"},{transform:"translateX(2px)"},{transform:"translateX(0)"}],{duration:250,delay:d});
+    tp.animate([{opacity:1},{opacity:1,offset:.99},{opacity:0}],{duration:250,delay:d,fill:"forwards"});
+    tp.animate([{height:"13px"},{height:"0px"}],{duration:260,delay:d+1000,easing:"ease-in-out",fill:"forwards"});
+    const fly=(el,kf,dur,ease)=>{L.appendChild(el);const a=el.animate(kf,{duration:dur,delay:d+250,easing:ease,fill:"both"});a.onfinish=()=>el.remove();};
+    Array.prototype.forEach.call(txt,(c,i)=>{const b=document.createElement("span");b.className="boomB";b.textContent=c;b.style.left=(x0+i*cw)+"px";b.style.top=y0+"px";
+      const an=(Math.random()*2-1)*Math.PI,ds=28+Math.random()*34,dx=Math.cos(an)*ds+(i-txt.length/2)*6,dy=Math.sin(an)*ds+12,rt=(Math.random()*2-1)*260;
+      fly(b,[{opacity:0,transform:"none"},{opacity:1,transform:"none",offset:.01},{opacity:0,transform:`translate(${dx}px,${dy}px) rotate(${rt}deg) scale(.6)`}],650,"cubic-bezier(.15,.6,.4,1)");});
+    const cols=["#0e7c93","#f2b400","#d32f2f","#1aa36f"];
+    for(let i=0;i<14;i++){const s=document.createElement("span");s.className="boomD";s.style.background=cols[i%4];s.style.left=(x0+r.width/2)+"px";s.style.top=(y0+r.height/2)+"px";
+      const an=Math.random()*Math.PI*2,ds=30+Math.random()*30;
+      fly(s,[{opacity:0,transform:"none"},{opacity:1,transform:"none",offset:.01},{opacity:0,transform:`translate(${Math.cos(an)*ds}px,${Math.sin(an)*ds}px) rotate(${Math.random()*360}deg)`}],600,"cubic-bezier(.1,.7,.3,1)");}
+  }catch(e){}
+}
 let TAG_IO=null,ROW_IO=null;
 function animateTags(vw){
   if(TAG_IO){try{TAG_IO.disconnect();}catch(e){}TAG_IO=null;}
@@ -4428,7 +4455,7 @@ function animateTags(vw){
   if(reduce)return;
   /* las que ya están en pantalla al entrar en la prueba esperan 1 s desde que se pinta la lista (Fran, 5-dic) */
   const t0=Date.now();
-  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;[el.querySelector(".ucP"),fila&&fila.querySelector(".tBig")].filter(Boolean).forEach((p,i)=>{p.style.animationDelay=(w+i*.3).toFixed(2)+"s";p.classList.add("go");});}else el.classList.add("go");};
+  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;[el.querySelector(".ucP"),fila&&fila.querySelector(".tBig")].filter(Boolean).forEach((p,i)=>{let dl=w+i*.3;if(p.classList.contains("tBig")){const tp=fila.querySelector(".tPrev");if(tp){boomPrev(tp,dl);dl+=.42;}}p.style.animationDelay=dl.toFixed(2)+"s";p.classList.add("go");});}else el.classList.add("go");};
   if(!window.IntersectionObserver){Array.prototype.forEach.call(tags||[],fire);rows.forEach(fire);return;}
   TAG_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(TAG_IO)TAG_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -33% 0px",threshold:0});
   Array.prototype.forEach.call(tags||[],el=>TAG_IO.observe(el));
@@ -5129,8 +5156,12 @@ function render(){
       const dstr=!/^Ranking /.test(r.competi||"")?`<span class="tdate">${fmtMarca(r)}</span>`:"";
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
-      right=`<div class="time mono">${dstr}${ev&&ev.dir==="up"?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>`;
-      const ur=ultRec(r.name,r.prueba);ucL=(ur||badges)?ucLine(ev,badges,r,ur):"";badges="";
+      /* Si bajó su marca anterior, debajo va esa marca, pequeña y sin tachar; al llegarle el turno explota
+         (`boomPrev`) y el tiempo grande hace su «pum» (Fran, 5-dic, DIARIO §49). Solo si hay franja, que es
+         la que dispara el efecto. */
+      const ur=ultRec(r.name,r.prueba),hayUc=!!(ur||badges),sube=!!(ev&&ev.dir==="up");
+      right=`<div class="time mono">${dstr}${sube?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}${sube&&hayUc?`<span class="tPrev">${esc(fmtClock(ev.lat+ev.d))}</span>`:""}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>`;
+      ucL=hayUc?ucLine(ev,badges,r,ur):"";badges="";
     }else{
       /* La pastilla va UNA VEZ, bajo el club, en el mismo sitio donde la vista de Marcas pone la
          línea de MMP anterior. Se enciende con la marca que eligió `marcaFila()`, que es contra la
