@@ -4112,7 +4112,8 @@ function bestOfPool(recs,name,prueba,l50){let b=null,bc=Infinity;for(const r of 
 let MR_N=0;
 /* Círculo de AGUA (Q1, Fran 5-dic-2026, DIARIO §50): el agua sube con la ola desde el 60 % (mínima/tiempo
    de 60 % → vacío, 100 % → lleno; por debajo, un fondo de agua) y el % real va dentro. Lleno: misma agua
-   y «EH»/«ESP» en letras verdes con halo blanco (sin ✓, sin aros, sin verde de fondo). */
+   y «EH»/«ESP» en letras verdes con halo blanco (sin ✓, sin aros, sin verde de fondo); entonces fuera
+   ya no se repite el rótulo negro, solo la diferencia (Fran, 5-dic). */
 function minRing(par,lab,mf){
   const rt=minRow(par,mf);
   const ok=!!(rt&&rt.got),pc=rt?rt.mc/rt.cs:0;
@@ -4123,7 +4124,7 @@ function minRing(par,lab,mf){
     let pth=`M-12 ${top}`;for(let x=-12;x<58;x+=12)pth+=" q3 -2.6 6 0 q3 2.6 6 0";pth+=" L58 50 L-12 50 Z";
     w=`<defs><clipPath id="mrc${n}"><circle cx="23" cy="23" r="21"/></clipPath><linearGradient id="mrg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6e3"/><stop offset="1" stop-color="#7ea4b8"/></linearGradient></defs>`
      +`<g clip-path="url(#mrc${n})"><path d="${pth}" fill="url(#mrg${n})"/><path d="${pth}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1" transform="translate(4 3)" opacity=".6"/></g>`;}
-  return `<div class="mcI"><div class="mcC${ok?" ok":""}"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#f2f8fa"/>${w}<circle cx="23" cy="23" r="21.5" fill="none" stroke="#9fb6c2" stroke-width="1.5"/></svg><span>${inn}</span></div><div class="mcX"><b>${lab}</b>${d}</div></div>`;}
+  return `<div class="mcI"><div class="mcC${ok?" ok":""}"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#f2f8fa"/>${w}<circle cx="23" cy="23" r="21.5" fill="none" stroke="#9fb6c2" stroke-width="1.5"/></svg><span>${inn}</span></div><div class="mcX">${ok?"":`<b>${lab}</b>`}${d}</div></div>`;}
 /* ===== MINIMAS POR PISCINA =====================================================
    `par` es SIEMPRE [tabla25, tabla50]. minTbl() elige por la competicion de la marca.
    Si la celda larga no existe, cae a la de 25 m: preferimos comportarnos como antes
