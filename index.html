@@ -1128,12 +1128,12 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 /* Cabecera de mínimas del ranking (§4.90). Borde discontinuo: es una referencia, no una nadadora. */
 .mRef{background:var(--surface);border:1px dashed #a3cdd6;border-radius:16px;padding:10px 12px;margin-bottom:8px}
 .mRefT{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
-.mRefG{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;column-gap:6px;row-gap:3px;align-items:baseline;text-align:right}
+.mRefG{display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;column-gap:4px;row-gap:3px;align-items:baseline;text-align:right}
 .mRefG .hd2{font-size:12px;font-weight:700;color:var(--ink);text-align:center;border-bottom:1px solid var(--line);padding-bottom:2px}
-.mRefG .hd{font-size:9px;font-weight:700;letter-spacing:.03em;color:var(--muted)}
+.mRefG .hd{font-size:9px;font-weight:700;letter-spacing:.03em;color:var(--muted);white-space:nowrap}
 .mRefG .mono{font-size:13px;color:var(--ink-soft)}
 .mRefG .mono.na{color:var(--muted)}
-.mRefG .sep{padding-left:6px;border-left:1px solid var(--line)}
+.mRefG .sep{padding-left:4px;border-left:1px solid var(--line)}
 .mRefG .hd2.sep{border-left:0;padding-left:0}
 .mRefG .ry{font-size:12px;font-weight:700;color:var(--ink);text-align:left}
 /* Truco contra el difuminado de la barra de estado en modo app (Fran, 28-nov-2026, DIARIO §25): div fijo invisible
@@ -4173,7 +4173,7 @@ function minRefCard(p){
     const c=(x,sep)=>`<div class="mono${sep?" sep":""}${x?"":" na"}">${x?esc(x):"—"}</div>`;
     return `<div class="ry">${k==="abs"?"Abs.":esc(k)}</div>${c(v[0])}${c(v[1])}${c(v[2],1)}${c(v[3])}`;}).join("");
   if(!filas)return"";
-  return `<div class="mRef"><div class="mRefT">Mínimas · ${esc(p)}</div><div class="mRefG"><div></div><div class="hd2" style="grid-column:2/4">EH</div><div class="hd2 sep" style="grid-column:4/6">ESP</div><div></div><div class="hd">25 m</div><div class="hd">50 m</div><div class="hd sep">25 m</div><div class="hd">50 m</div>${filas}</div></div>`;}
+  return `<div class="mRef"><div class="mRefT">Mínimas · ${esc(p)}</div><div class="mRefG"><div></div><div class="hd2" style="grid-column:2/4">EH</div><div class="hd2 sep" style="grid-column:4/6">ESP</div><div></div><div class="hd">Piscina 25 m</div><div class="hd">Piscina 50 m</div><div class="hd sep">Piscina 25 m</div><div class="hd">Piscina 50 m</div>${filas}</div></div>`;}
 function p50Pill(){return '<span class="mb mb50">50m</span>';}
 function pisPill(){return '<span class="pis50">Piscina 50m</span>';}
 function hasMinCs(cs,prueba,anio,tbl,fecha){const tb=tbl[sexFilter]||{};const m=tb[prueba]&&tb[prueba][keyAnio(anio,fecha)];if(!m)return false;return cs-toCs(m)<=0;}
