@@ -267,8 +267,9 @@ select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12
 .mcI{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .mcC{position:relative;width:46px;height:46px;flex:0 0 auto}
 .mcC svg{position:absolute;inset:0;width:46px;height:46px}
-.mcC span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted)}
-.mcC.ok span{color:var(--good)}
+.mcC span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--ink)}
+.mcC.ok span{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--good-deep);letter-spacing:.02em;
+  text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px rgba(255,255,255,.9)}
 .mcX{display:flex;flex-direction:column;font-size:11px;font-weight:700;line-height:1.25}
 .mcX b{color:var(--ink);font-weight:800}
 .mcD.ok{color:var(--good)}.mcD.no{color:#c0392b}.mcD.na{color:var(--muted);font-weight:600}
@@ -4106,16 +4107,23 @@ function newMin(rec,par){if(!minsOn()||!hasMin(rec,par))return false;
 function hasMin(rec,par){const nm=rec.name||rec.nadadora;
   const rt=minRow(par,marcaFila(nm,rec.prueba));return !!(rt&&rt.got);}
 /* Mínimas del ranking, M1 (Fran, 5-dic-2026, DIARIO §50). Mejor marca de UNA piscina y círculo de una
-   mínima: se llena con mínima/tiempo (lo que lleva hecho), verde con ✓ si la tiene; sin mínima, «—». */
+   mínima: ver `minRing` (agua, Q1). */
 function bestOfPool(recs,name,prueba,l50){let b=null,bc=Infinity;for(const r of recs){if(r.nadadora===name&&r.prueba===prueba&&es50(r.competi)===l50){const c=toCs(r.tiempo);if(c<bc){bc=c;b=r;}}}return b;}
+let MR_N=0;
+/* Círculo de AGUA (Q1, Fran 5-dic-2026, DIARIO §50): el agua sube con la ola desde el 60 % (mínima/tiempo
+   de 60 % → vacío, 100 % → lleno; por debajo, un fondo de agua) y el % real va dentro. Lleno: misma agua
+   y «EH»/«ESP» en letras verdes con halo blanco (sin ✓, sin aros, sin verde de fondo). */
 function minRing(par,lab,mf){
-  const rt=minRow(par,mf),R=20.5,C=2*Math.PI*R;
-  const ok=!!(rt&&rt.got),pc=rt?Math.min(1,rt.mc/rt.cs):0;
-  const inn=!rt?"—":ok?"✓":Math.floor(rt.mc/rt.cs*100)+"%";
+  const rt=minRow(par,mf);
+  const ok=!!(rt&&rt.got),pc=rt?rt.mc/rt.cs:0;
+  const inn=!rt?"—":ok?lab:Math.floor(pc*100)+"%";
   const d=rt?(ok?`<span class="mcD ok">−${fmtClock(rt.mc-rt.cs)}</span>`:`<span class="mcD no">+${fmtClock(rt.cs-rt.mc)}</span>`):`<span class="mcD na">sin mínima</span>`;
-  return `<div class="mcI"><div class="mcC${ok?" ok":""}"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="${R}" fill="none" stroke="#e7f1f4" stroke-width="5"/>`
-    +(rt?`<circle cx="23" cy="23" r="${R}" fill="none" stroke="${ok?"#0c7c55":"#b9c9d0"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*pc).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 23 23)"/>`:"")
-    +`</svg><span>${inn}</span></div><div class="mcX"><b>${lab}</b>${d}</div></div>`;}
+  let w="";
+  if(rt){const n=++MR_N,lv=ok?1.08:Math.max(0.08,Math.min(1,(pc-0.6)/0.4)),top=(44-lv*42).toFixed(2);
+    let pth=`M-12 ${top}`;for(let x=-12;x<58;x+=12)pth+=" q3 -2.6 6 0 q3 2.6 6 0";pth+=" L58 50 L-12 50 Z";
+    w=`<defs><clipPath id="mrc${n}"><circle cx="23" cy="23" r="21"/></clipPath><linearGradient id="mrg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6e3"/><stop offset="1" stop-color="#7ea4b8"/></linearGradient></defs>`
+     +`<g clip-path="url(#mrc${n})"><path d="${pth}" fill="url(#mrg${n})"/><path d="${pth}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1" transform="translate(4 3)" opacity=".6"/></g>`;}
+  return `<div class="mcI"><div class="mcC${ok?" ok":""}"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#f2f8fa"/>${w}<circle cx="23" cy="23" r="21.5" fill="none" stroke="#9fb6c2" stroke-width="1.5"/></svg><span>${inn}</span></div><div class="mcX"><b>${lab}</b>${d}</div></div>`;}
 /* ===== MINIMAS POR PISCINA =====================================================
    `par` es SIEMPRE [tabla25, tabla50]. minTbl() elige por la competicion de la marca.
    Si la celda larga no existe, cae a la de 25 m: preferimos comportarnos como antes
@@ -5070,8 +5078,8 @@ function render(){
        sitio, este texto sobra por la mitad. */
     minimas:"La <b>mínima</b> es el tiempo que hay que hacer para poder nadar el campeonato de "
      +"<b style='color:var(--brand)'>Euskal Herria</b> (EH) o el de <b style='color:var(--brand)'>España</b> (ESP) de su edad. "
-     +"Cada nadador/a lleva un <b>círculo</b> por mínima: se llena con lo que lleva hecho (mínima ÷ su tiempo, en %) y se pone "
-     +"<b style='color:#0c7c55'>verde con ✓</b> cuando la consigue. Al lado, la diferencia: <b style='color:#0c7c55'>−</b> en verde, ya conseguida · "
+     +"Cada nadador/a lleva un <b>círculo</b> por mínima, con el % que lleva hecho (mínima ÷ su tiempo): el agua sube a partir del 60 % y "
+     +"lo llena al 100 %. Cuando la consigue, dentro pone <b style='color:#0b5c40'>EH</b> o <b style='color:#0b5c40'>ESP</b> en verde. Al lado, la diferencia: <b style='color:#0c7c55'>−</b> en verde, ya conseguida · "
      +"<b style='color:#c0392b'>+</b> en rojo, lo que le falta."
      +"<div style='margin-top:9px;padding-top:9px;border-top:1px solid var(--line)'><span style='font-weight:700'>Piscina de 25 m y de 50 m.</span><br>"
      +"A la derecha va su mejor marca en <b>piscina de 25</b> y en <b>piscina de 50</b> («—» si no ha nadado en ella). "
