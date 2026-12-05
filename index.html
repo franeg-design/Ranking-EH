@@ -4427,7 +4427,7 @@ function animateBars(vw){
 function boomPrev(tn,tp,delay){
   try{
     if(!tp||!tn||!tp.animate||!tp.getBoundingClientRect)return;
-    const d=delay*1000,M="var(--muted)",G="#e0a800",T=1150,o=ms=>ms/T;
+    const d=delay*1000+2000,M="var(--muted)",G="#e0a800",T=1150,o=ms=>ms/T;   /* 2 s quieto antes de hincharse (Fran, 5-dic) */
     tp.animate([{opacity:1,color:M,filter:"blur(0)",transform:"scale(1)"},
       {opacity:1,color:M,filter:"blur(0)",transform:"scale(1)",offset:o(150)},
       {opacity:1,color:G,filter:"blur(0)",transform:"scale(1.6)",offset:o(950),easing:"ease-in"},
@@ -4457,10 +4457,10 @@ function animateTags(vw){
   if(reduce)return;
   /* las que ya están en pantalla al entrar en la prueba esperan 1 s desde que se pinta la lista (Fran, 5-dic) */
   const t0=Date.now();
-  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;/* primero el tiempo grande y luego la MÍNIMA (Fran, 5-dic): tras el destello, 1,4 s; si no, 0,3 s */
+  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;/* primero el tiempo grande y luego la MÍNIMA (Fran, 5-dic): tras el destello, 3,4 s; si no, 0,3 s */
 const tb=fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=el.querySelector(".ucP");
 if(tb){if(tp)boomPrev(tb,tp,w);else{tb.style.animationDelay=w.toFixed(2)+"s";tb.classList.add("go");}}
-if(mn){mn.style.animationDelay=(w+(tb?(tp?1.4:.3):0)).toFixed(2)+"s";mn.classList.add("go");}}else el.classList.add("go");};
+if(mn){mn.style.animationDelay=(w+(tb?(tp?3.4:.3):0)).toFixed(2)+"s";mn.classList.add("go");}}else el.classList.add("go");};
   if(!window.IntersectionObserver){Array.prototype.forEach.call(tags||[],fire);rows.forEach(fire);return;}
   TAG_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(TAG_IO)TAG_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -33% 0px",threshold:0});
   Array.prototype.forEach.call(tags||[],el=>TAG_IO.observe(el));
