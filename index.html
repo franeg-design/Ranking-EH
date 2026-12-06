@@ -2047,6 +2047,8 @@ function fmtDate(f,c){const p=f.split("-");if(p.length<3)return f;const D=c!=nul
   if(G.length===1)return lista(G[0].d)+" "+m(G[0].k)+" "+y(G[0].k);
   return lista(G.map(g=>g.d.join(", ")+" "+m(g.k)+(unAnio?"":" "+y(g.k))))+(unAnio?" "+y(G[0].k):"");}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function nameWords(s){return normName(s).split(/[\s\-'’.]+/).filter(Boolean);}
+function nameMatch(n,qw){const ws=nameWords(n);return qw.every(w=>ws.some(x=>x.startsWith(w)));}
 function normName(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/,/g," ").replace(/\s+/g," ").trim();}
 function titleCase(s){return s.toLowerCase().split(" ").map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(" ");}
 const PARTIC=/^(de|del|la|las|los|el|al|da|das|dos|di|van|von|mc|san|santa|ben)$/i;
@@ -4590,7 +4592,7 @@ function renderCompareInner(vw){
     const names=[...new Set(RECORDS.map(r=>r.nadadora))].filter(n=>n!==cmpA).sort();
     vw.innerHTML=`<div class="cmpCard tall"><div class="cmpHead">Comparar a <b>${esc(shortName(cmpA))}</b> con…</div><div style="padding:10px 13px 4px"><input id="cmpSearch" class="search" style="padding-left:14px" placeholder="Escribe el nombre del rival…" autocomplete="off"/></div><div class="cmpList">${names.map(n=>`<div class="cmpPick" data-n="${esc(n)}">${esc(n)}</div>`).join("")}</div></div>`;
     const inp=el("cmpSearch");
-    if(inp)inp.addEventListener("input",()=>{const q2=normName(inp.value),qw2=q2.split(" ");vw.querySelectorAll(".cmpPick").forEach(d=>{const hn=normName(d.dataset.n);d.style.display=!q2||qw2.every(w=>hn.includes(w))?"":"none";});});
+    if(inp)inp.addEventListener("input",()=>{const q2=normName(inp.value),qw2=q2.split(" ");vw.querySelectorAll(".cmpPick").forEach(d=>{d.style.display=!q2||nameMatch(d.dataset.n,qw2)?"":"none";});});
     return;
   }
   const recB=RECORDS.find(r=>r.nadadora===cmpB);
@@ -5704,9 +5706,10 @@ function renderSug(q){
   if(!qn){box.style.display="none";box.innerHTML="";return;}
   const SREC=scopeRecs();
   const seen={},list=[];
-  const qw=qn.split(" "); /* por palabras, en cualquier orden (DIARIO §53) */
-  [...SREC,...noofScopeAll()].forEach(r=>{if(seen[r.nadadora])return;const hn=normName(r.nadadora+" "+r.club);if(qw.every(w=>hn.includes(w))){seen[r.nadadora]=1;list.push(r);}});
-  list.sort((a,b)=>(a.sexo===sexFilter?0:1)-(b.sexo===sexFilter?0:1)||a.nadadora.localeCompare(b.nadadora));
+  const qw=qn.split(" "); /* cada palabra = principio de una palabra del nombre o apellidos, en cualquier orden (DIARIO §53) */
+  const pri={};
+  [...SREC,...noofScopeAll()].forEach(r=>{if(seen[r.nadadora])return;if(nameMatch(r.nadadora,qw)){seen[r.nadadora]=1;list.push(r);const nb=nameWords(String(r.nadadora).split(",").slice(1).join(" "));pri[r.nadadora]=nb.some(x=>x.startsWith(qw[0]))?0:1;}});
+  list.sort((a,b)=>(a.sexo===sexFilter?0:1)-(b.sexo===sexFilter?0:1)||pri[a.nadadora]-pri[b.nadadora]||shortName(a.nadadora).localeCompare(shortName(b.nadadora)));
   if(!list.length){box.innerHTML=`<div class="sugEmpty">Sin resultados</div>`;box.style.display="block";return;}
   box.innerHTML=list.slice(0,40).map(r=>`<div class="sugPick" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="sgN">${esc(shortName(r.nadadora))}</span><span class="sgM">${esc(r.club)} · ${esc(r.anio)}</span></div>`).join("");
   box.style.display="block";
