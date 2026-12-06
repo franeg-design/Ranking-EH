@@ -4449,7 +4449,7 @@ let TAG_IO=null,ROW_IO=null;
 /* PODIO GRANDE (Fran, 6-dic-2026, DIARIO §59, muestra I). Cuando una fila de Marcas sube al podio (o dentro de él), un
    panel de piscina tapa la fila ~2,3 s: suben los cajones 2-1-3, su número entra por el suelo (o sale de su cajón de
    antes), salta a SU cajón y salta de alegría; al lado «¡AL PODIO!» / «¡SUBE AL 2º!» / «¡CAMPEÓN!»/«¡CAMPEONA!» y
-   «del Xº al Nº». Luego el panel se va, el número vuela a su puesto, y la cinta y la MÍNIMA salen PD_MS más tarde.
+   «del Xº al Nº» (o «1ª marca · Nº» si es «nuevo»). Luego el panel se va, el número vuela a su puesto, y la cinta y la MÍNIMA salen PD_MS más tarde.
    Se ve UNA VEZ por marca y ámbito en cada móvil (localStorage `rehPodio`, clave data-pk de la fila). */
 const PD_MS=2300;
 function podVisto(k){try{return (JSON.parse(localStorage.getItem("rehPodio")||"[]")).indexOf(k)>=0;}catch(e){return false;}}
@@ -4457,7 +4457,7 @@ function podApunta(k){try{const a=JSON.parse(localStorage.getItem("rehPodio")||"
 function podGrande(row,ms){
   try{
     const rk=row.querySelector(".rk"),ps=row.querySelector(".pos");if(!rk||!rk.animate||!row.getBoundingClientRect)return false;
-    const n=+rk.textContent,old=+row.getAttribute("data-pod");if(!(n>=1&&n<=3&&old>n))return false;
+    const n=+rk.textContent,old=+row.getAttribute("data-pod"),nuevo=old===0;if(!(n>=1&&n<=3&&(nuevo||old>n)))return false;
     let L=document.querySelector(".boomL");if(!L){L=document.createElement("div");L.className="boomL";document.body.appendChild(L);}
     const cs=getComputedStyle(rk),bg=cs.backgroundColor,ink=cs.color,ur=row.getBoundingClientRect(),r=rk.getBoundingClientRect(),m=ms;
     const bx=(x,y,w,h,css)=>{const e=document.createElement("div");e.style.cssText="position:absolute;pointer-events:none;z-index:62;"+(css||"");e.style.left=(x+scrollX)+"px";e.style.top=(y+scrollY)+"px";e.style.width=w+"px";e.style.height=h+"px";L.appendChild(e);return e;};
@@ -4466,16 +4466,16 @@ function podGrande(row,ms){
     const W=ur.width<330?40:46,H={1:62,2:46,3:32},X={2:0,1:W+3,3:2*W+6},pw=3*W+6,base=ur.height,px0=ur.width<330?14:26,COL={1:"var(--gold)",2:"var(--silver)",3:"var(--bronze)"};
     [2,1,3].forEach((q,i)=>{const b=document.createElement("div");b.style.cssText=`position:absolute;left:${px0+X[q]}px;top:${base-H[q]}px;width:${W}px;height:${H[q]}px;background:${COL[q]};border-radius:5px 5px 0 0;display:flex;justify-content:center;padding-top:6px;box-sizing:border-box;font:800 16px Inter,sans-serif;color:rgba(0,0,0,.4);transform-origin:50% 100%${q===n?";box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)":""}`;b.textContent=q;P.appendChild(b);
       b.animate([{transform:"scaleY(0)"},{transform:"scaleY(1.08)",offset:.7},{transform:"scaleY(1)"}],{duration:380,delay:m+150+i*90,easing:"ease-out",fill:"both"});});
-    const tit=n===1?(sexFilter==="M"?"¡CAMPEÓN!":"¡CAMPEONA!"):(old>3?"¡AL PODIO!":"¡SUBE AL "+n+"º!");
+    const tit=n===1?(sexFilter==="M"?"¡CAMPEÓN!":"¡CAMPEONA!"):(nuevo||old>3?"¡AL PODIO!":"¡SUBE AL "+n+"º!");
     const tl=px0+pw+16,tw=ur.width-tl-8,fs=Math.max(15,Math.min(23,Math.floor(tw/(tit.length*.66))));
     const tx=document.createElement("div");tx.style.cssText=`position:absolute;left:${tl}px;width:${tw}px;top:28%;font-family:Inter,sans-serif;color:#0b2a3a;white-space:nowrap`;
-    tx.innerHTML=`<div style="font:800 ${fs}px Inter,sans-serif;letter-spacing:.01em">${tit}</div><div style="font:600 13px Inter,sans-serif;color:#3d5a6a;margin-top:3px">del ${old}º al <b style="color:#0b2a3a">${n}º</b></div>`;P.appendChild(tx);
+    tx.innerHTML=`<div style="font:800 ${fs}px Inter,sans-serif;letter-spacing:.01em">${tit}</div><div style="font:600 13px Inter,sans-serif;color:#3d5a6a;margin-top:3px">${nuevo?"1ª marca · ":"del "+old+"º al "}<b style="color:#0b2a3a">${n}º</b></div>`;P.appendChild(tx);
     tx.animate([{opacity:0,transform:"translateX(18px) scale(.8)"},{opacity:1,transform:"translateX(0) scale(1.12)",offset:.6},{opacity:1,transform:"translateX(0) scale(1)"}],{duration:420,delay:m+1050,easing:"ease-out",fill:"both"});
     const S=36,mdCss=`border-radius:10px;background:${bg};color:${ink};display:flex;align-items:center;justify-content:center;font:700 18px Inter,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.25)`;
     const md=document.createElement("div");md.style.cssText=`position:absolute;left:0;top:0;width:${S}px;height:${S}px;`+mdCss;md.textContent=n;P.appendChild(md);
     const T=(x,y,k)=>`translate(${x}px,${y}px) scale(${k})`,sx=px0+X[n]+(W-S)/2,sy=base-H[n]-S;
     /* de fuera del podio entra por el suelo (el 3º por la derecha); de dentro, sale de su cajón de antes */
-    const dentro=old<=3,fx0=dentro?px0+X[old]+(W-S)/2:(n===3?px0+pw+6:px0-S-4),fy=dentro?base-H[old]-S:base-S,st=dentro?0:(n===3?-6:6);
+    const dentro=!nuevo&&old<=3,fx0=dentro?px0+X[old]+(W-S)/2:(n===3?px0+pw+6:px0-S-4),fy=dentro?base-H[old]-S:base-S,st=dentro?0:(n===3?-6:6);
     md.animate([{transform:T(fx0,fy,1),opacity:0},{transform:T(fx0,fy,1),opacity:1,offset:.05},
       {transform:T(fx0+st,fy,1),offset:.25},{transform:T(fx0+st,fy+3,"1.12,.85"),offset:.3},
       {transform:T((fx0+sx)/2,Math.min(fy,sy)-26,1),offset:.45,easing:"ease-in"},{transform:T(sx,sy+3,"1.15,.82"),offset:.56},{transform:T(sx,sy,1),offset:.62},
@@ -5260,9 +5260,11 @@ function render(){
       right=`<div class="mpT"><span class="mpK">PISCINA 25 m</span>${pv(b25,!c50)}<span class="mpK">PISCINA 50 m</span>${pv(b50,c50)}</div>`;
     }
     /* PODIO (Fran, 6-dic, DIARIO §59): sube al podio desde el 4º o más abajo, o sube dentro de él (3º→2º/1º, 2º→1º),
-       con la flecha de puesto (BEFORE). Solo en la temporada, sin filtro de club ni de año. «nuevo» no cuenta. */
-    const pvR=prev[r.name],podA=(view==="marcas"&&!isHist()&&r.rank<=3&&pvR!==undefined&&pvR>r.rank&&clubFilter==="all"&&yearAll())
-      ?` data-pod="${pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
+       con la flecha de puesto (BEFORE), o entra con «nuevo». Solo en la temporada, sin filtro de club ni de año. */
+    /* También los «nuevo» (primera marca en la prueba directa al podio; Fran, 6-dic): data-pod="0". */
+    const pvR=prev[r.name],esNuevo=view==="marcas"&&r.rank<=3&&pvR===undefined&&bestBefore(r.name,r.prueba,r.fecha)===null;
+    const podA=(view==="marcas"&&!isHist()&&r.rank<=3&&(esNuevo||(pvR!==undefined&&pvR>r.rank))&&clubFilter==="all"&&yearAll())
+      ?` data-pod="${esNuevo?0:pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
     return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(r.anio)}</span>`:` · ${esc(r.anio)}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
   }).join("");
   const body=rk.length?`<div class="list">${rows}</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`;
