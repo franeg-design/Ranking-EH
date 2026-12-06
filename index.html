@@ -5704,7 +5704,8 @@ function renderSug(q){
   if(!qn){box.style.display="none";box.innerHTML="";return;}
   const SREC=scopeRecs();
   const seen={},list=[];
-  [...SREC,...noofScopeAll()].forEach(r=>{if(seen[r.nadadora])return;if(normName(r.nadadora+" "+r.club).includes(qn)){seen[r.nadadora]=1;list.push(r);}});
+  const qw=qn.split(" "); /* por palabras, en cualquier orden (DIARIO §53) */
+  [...SREC,...noofScopeAll()].forEach(r=>{if(seen[r.nadadora])return;const hn=normName(r.nadadora+" "+r.club);if(qw.every(w=>hn.includes(w))){seen[r.nadadora]=1;list.push(r);}});
   list.sort((a,b)=>(a.sexo===sexFilter?0:1)-(b.sexo===sexFilter?0:1)||a.nadadora.localeCompare(b.nadadora));
   if(!list.length){box.innerHTML=`<div class="sugEmpty">Sin resultados</div>`;box.style.display="block";return;}
   box.innerHTML=list.slice(0,40).map(r=>`<div class="sugPick" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="sgN">${esc(shortName(r.nadadora))}</span><span class="sgM">${esc(r.club)} · ${esc(r.anio)}</span></div>`).join("");
