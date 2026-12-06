@@ -1204,11 +1204,10 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .ucP{display:inline-block}.ucP.go{animation:popTag .5s cubic-bezier(.2,1.7,.35,1) both}
 .ucB.ucP{position:relative;z-index:1}.ucB.ucP.go{animation:popMin .6s cubic-bezier(.2,1.7,.35,1) both}   /* la mínima, más grande (Fran) */
 @keyframes popMin{0%{transform:scale(1)}50%{transform:scale(2)}100%{transform:scale(1)}}
-/* marca anterior, pequeña bajo el tiempo nuevo; estalla en destello con boomPrev (DIARIO §49) */
+/* marca anterior, pequeña bajo el tiempo nuevo; el nuevo la parte como una cinta de meta con breakPrev (DIARIO §58) */
 .row.rM>.right .time .tPrev{display:block;font-size:11px;line-height:13px;height:13px;overflow:visible;color:var(--muted);white-space:nowrap}
 .boomL{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:50}
-.boomG{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.95) 0%,rgba(255,200,40,.55) 38%,rgba(255,200,40,0) 70%)}
-.boomS{position:absolute;color:#f2b400;font-size:12px;line-height:12px;text-shadow:0 0 4px rgba(255,210,60,.9)}
+.tapeP{position:absolute;height:15px;display:flex;align-items:center;justify-content:center;background:#ffd34d;color:#0b2a3a;font-size:11px;font-weight:700;border-radius:2px;white-space:nowrap}
 
 /* Pantallas estrechas: el título no cabía en ≤374 px (Android de 360) y «Ranking de la temporada» se salía en
    ≤380 px (360 y iPhone SE/mini de 375; en 360 la página se movía de lado). Repaso global, DIARIO §55. */
@@ -4422,29 +4421,29 @@ function animateBars(vw){
   Array.prototype.forEach.call(fills,el=>{BAR_PEND.push(el);BAR_IO.observe(el);});
   if(!BAR_HOOK&&window.addEventListener){BAR_HOOK=true;window.addEventListener("scroll",flushBars,{passive:true});window.addEventListener("resize",flushBars,{passive:true});}
 }
-/* Destello de la marca anterior (Fran, 5-dic, DIARIO §49): la marca anterior, pequeña bajo el tiempo nuevo, se
-   hincha despacio poniéndose dorada, estalla en un flash con chispitas (fuegos artificiales), el tiempo nuevo da su
-   «pum» en dorado y la línea se cierra. Flash y chispas van en una capa sobre la página porque el recuadro corta lo
-   que se sale. */
-function boomPrev(tn,tp,delay){
+/* Cinta rota (Fran, 6-dic, DIARIO §58; sustituye al destello del §49): la marca anterior, pequeña bajo el tiempo nuevo,
+   1 s quieta; se vuelve una cinta amarilla de meta con esa marca, el tiempo nuevo coge impulso, baja de golpe, la
+   parte en dos (las mitades caen girando) y se pone dorado un momento; la línea se cierra. La cinta va en una capa
+   sobre la página porque el recuadro corta lo que se sale. Devuelve los ms hasta que acaba (para la MÍNIMA). */
+function breakPrev(tn,tp,delay){
   try{
-    if(!tp||!tn||!tp.animate||!tp.getBoundingClientRect)return;
-    const d=delay*1000+1000,M="var(--muted)",G="#e0a800",T=1150,o=ms=>ms/T;   /* 1 s quieto antes de hincharse (Fran, 5-dic; antes 2 s) */
-    tp.animate([{opacity:1,color:M,filter:"blur(0)",transform:"scale(1)"},
-      {opacity:1,color:M,filter:"blur(0)",transform:"scale(1)",offset:o(150)},
-      {opacity:1,color:G,filter:"blur(0)",transform:"scale(1.6)",offset:o(950),easing:"ease-in"},
-      {opacity:0,color:"#ffd34d",filter:"blur(3px)",transform:"scale(2)"}],{duration:T,delay:d,easing:"ease-in-out",fill:"forwards"});
-    tp.animate([{height:"13px"},{height:"0px"}],{duration:280,delay:d+1900,easing:"ease-in-out",fill:"forwards"});
-    tn.animate([{transform:"scale(1)",color:"inherit"},{transform:"scale(1.35)",color:G,offset:.45},{transform:"scale(1)",color:"inherit"}],{duration:700,delay:d+1050,easing:"ease-out"});
-    const r=tp.getBoundingClientRect();if(!r.width)return;
+    if(!tp||!tn||!tp.animate||!tp.getBoundingClientRect)return 0;
+    const m=delay*1000+1000,G="#e0a800",pr=tp.getBoundingClientRect(),bx=(tn.parentElement||tn).getBoundingClientRect(),tr=tn.getBoundingClientRect();
+    if(!pr.width)return 0;
     let L=document.querySelector(".boomL");if(!L){L=document.createElement("div");L.className="boomL";document.body.appendChild(L);}
-    const cx=r.left+window.scrollX+r.width/2,cy=r.top+window.scrollY+r.height/2,R=40;
-    const g=document.createElement("span");g.className="boomG";g.style.left=(cx-R)+"px";g.style.top=(cy-R)+"px";g.style.width=g.style.height=(2*R)+"px";L.appendChild(g);
-    g.animate([{opacity:0,transform:"scale(.2)"},{opacity:1,transform:"scale(1)",offset:.4},{opacity:0,transform:"scale(1.3)"}],{duration:700,delay:d+950,easing:"ease-out",fill:"both"}).onfinish=()=>g.remove();
-    for(let i=0;i<10;i++){const k=document.createElement("span");k.className="boomS";k.textContent=i%2?"✦":"✧";k.style.left=(cx-6)+"px";k.style.top=(cy-6)+"px";L.appendChild(k);
-      const an=i/10*Math.PI*2+Math.random()*.4,ds=26+Math.random()*16;
-      k.animate([{opacity:0,transform:"scale(.3)"},{opacity:1,transform:`translate(${Math.cos(an)*ds*.6}px,${Math.sin(an)*ds*.6}px) scale(1.1)`,offset:.4},{opacity:0,transform:`translate(${Math.cos(an)*ds}px,${Math.sin(an)*ds}px) scale(.4) rotate(90deg)`}],{duration:800,delay:d+1000,easing:"ease-out",fill:"both"}).onfinish=()=>k.remove();}
-  }catch(e){}
+    const txt=tp.textContent.trim();
+    const mk=clip=>{const e=document.createElement("div");e.className="tapeP mono";e.textContent=txt;e.style.left=(bx.left+window.scrollX+3)+"px";e.style.top=(pr.top+window.scrollY-1)+"px";e.style.width=(bx.width-6)+"px";e.style.clipPath=clip;L.appendChild(e);return e;};
+    const a=mk("inset(0 50% 0 0)"),b=mk("inset(0 0 0 50%)");
+    tp.animate([{opacity:1},{opacity:0}],{duration:200,delay:m,fill:"forwards"});
+    [a,b].forEach(e=>e.animate([{opacity:0,transform:"scaleX(.2)"},{opacity:1,transform:"scaleX(1)"}],{duration:250,delay:m,fill:"both",easing:"ease-out"}));
+    const dy=pr.top-tr.top-4,brk=m+600+540;
+    tn.animate([{transform:"translateY(0)"},{transform:"translateY(-5px)",offset:.35},{transform:`translateY(${dy}px) scale(1.1)`,offset:.6,easing:"ease-in"},{transform:"translateY(0) scale(1)"}],{duration:900,delay:m+600,easing:"ease-in-out"});
+    a.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate(-22px,18px) rotate(-35deg)",opacity:0}],{duration:650,delay:brk,easing:"ease-in",fill:"forwards"}).onfinish=()=>a.remove();
+    b.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:"translate(22px,18px) rotate(35deg)",opacity:0}],{duration:650,delay:brk,easing:"ease-in",fill:"forwards"}).onfinish=()=>b.remove();
+    tn.animate([{color:"inherit"},{color:G,offset:.3},{color:"inherit"}],{duration:900,delay:brk});
+    tp.animate([{height:"13px"},{height:"0px"}],{duration:280,delay:brk+300,easing:"ease-in-out",fill:"forwards"});
+    return brk+900-delay*1000;
+  }catch(e){return 0;}
 }
 let TAG_IO=null,ROW_IO=null;
 function animateTags(vw){
@@ -4459,10 +4458,10 @@ function animateTags(vw){
   if(reduce)return;
   /* las que ya están en pantalla al entrar en la prueba esperan 1 s desde que se pinta la lista (Fran, 5-dic) */
   const t0=Date.now();
-  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;/* primero el tiempo grande y luego la MÍNIMA (Fran, 5-dic): tras el destello, 2,4 s; si no, 0,3 s */
-const tb=fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=el.querySelector(".ucP");
-if(tb){if(tp)boomPrev(tb,tp,w);else{tb.style.animationDelay=w.toFixed(2)+"s";tb.classList.add("go");}}
-if(mn){mn.style.animationDelay=(w+(tb?(tp?2.4:.3):0)).toFixed(2)+"s";mn.classList.add("go");}}else el.classList.add("go");};
+  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;/* primero el tiempo grande y luego la MÍNIMA (Fran): tras la cinta rota, cuando acaba (+0,2 s); si no, 0,3 s */
+const tb=fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=el.querySelector(".ucP");let ex=0;
+if(tb){if(tp)ex=breakPrev(tb,tp,w);if(ex)ex=ex/1000+.2;else{tb.style.animationDelay=w.toFixed(2)+"s";tb.classList.add("go");ex=.3;}}
+if(mn){mn.style.animationDelay=(w+ex).toFixed(2)+"s";mn.classList.add("go");}}else el.classList.add("go");};
   if(!window.IntersectionObserver){Array.prototype.forEach.call(tags||[],fire);rows.forEach(fire);return;}
   TAG_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(TAG_IO)TAG_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -33% 0px",threshold:0});
   Array.prototype.forEach.call(tags||[],el=>TAG_IO.observe(el));
@@ -5175,7 +5174,7 @@ function render(){
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
       /* Si bajó su marca anterior, debajo del tiempo nuevo va esa marca, pequeña y sin tachar; al llegarle el
-         turno se hincha despacio, estalla en un destello dorado (`boomPrev`) y vuelve el nuevo con su «pum» (Fran, 5-dic, DIARIO §49).
+         turno se vuelve una cinta de meta que el nuevo parte de un golpe (`breakPrev`; Fran, 6-dic, DIARIO §58).
          Solo si hay franja, que es la que dispara el efecto. */
       const ur=ultRec(r.name,r.prueba),hayUc=!!(ur||badges),sube=!!(ev&&ev.dir==="up");
       right=`<div class="time mono">${dstr}${sube?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}${sube&&hayUc?`<span class="tPrev">${esc(fmtClock(ev.lat+ev.d))}</span>`:""}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>`;
