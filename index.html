@@ -197,7 +197,7 @@ select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12
 .row .name::after{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}
 .row .name:active{color:var(--brand)}
 /* ⚠️ `vertical-align:1px` y `line-height:12.5px` son DOS NÚMEROS MEDIDOS, no redondeos feos (§4.34).
-   La subida coloca las LETRAS: 1 px es el mismo desplazamiento que `.tagL` y `.tagO`, así que `ESP`
+   La subida coloca las LETRAS: 1 px es el mismo desplazamiento que `.tagO`, así que `ESP`
    queda a la misma altura que `ÚLT. COMP.`, que era el descuadre visible. El interlineado coloca el
    RECUADRO alrededor de esas letras: a 12,5 px la pastilla mide 14,5 px de alto y asoma por debajo
    de la línea base exactamente lo mismo que antes, así que la fila NO crece ni un píxel.
@@ -245,16 +245,13 @@ select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12
 .time{font-size:16px;font-weight:700;letter-spacing:-.01em}
 .tdate{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;color:var(--muted);margin-right:5px;letter-spacing:0}
 .tag{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px}
-.tagL{font-size:9px;font-weight:800;letter-spacing:.03em;opacity:.75;margin-right:4px;vertical-align:1px}
 .tag.fina{color:var(--brand);background:none;padding:2px 0}
 .tag.up{color:var(--good);background:rgba(12,124,85,.1)}
 /* La cifra de ÚLT. COMP. va en Space Mono, que es una fuente ALTA (~1,48 de altura de línea
    natural frente a ~1,21 de Inter). Sin fijarla, cada línea crecía ~3 px y con ella la fila
    entera del ranking. Fijada al 1,21 de Inter, la altura queda exactamente como antes. */
 .tag.up .mono,.tag.down .mono,.tag.up.mono,.tag.down.mono{line-height:1.21}
-.tag.up.ultc.go{animation:popTag .5s cubic-bezier(.2,1.7,.35,1)}
 .tag.down{color:var(--warn);background:none;padding:2px 0}
-.tag.down .tagL{opacity:1}
 .tagO{font-size:9px;font-weight:800;letter-spacing:.03em;margin-right:5px;vertical-align:1px}
 .tagO.up{color:var(--good)}
 .tagO.down{color:var(--warn)}
@@ -4450,7 +4447,7 @@ function breakPrev(tn,tp,delay){
     return brk+900-delay*1000;
   }catch(e){return 0;}
 }
-let TAG_IO=null,ROW_IO=null;
+let ROW_IO=null;
 /* PODIO GRANDE (Fran, 6-dic-2026, DIARIO §59, muestra J «espectacular»). Cuando una fila de Marcas de un FAVORITO ★
    sube al podio (o dentro de él), un estadio de noche tapa la fila ~4 s: focos que barren hasta su cajón, cajones que
    suben uno a uno, su número entra por el suelo (o sale de su cajón de antes), salta a SU cajón y crece con rayos
@@ -4518,29 +4515,26 @@ function podGrande(row,ms){
   }catch(e){return false;}
 }
 function animateTags(vw){
-  if(TAG_IO){try{TAG_IO.disconnect();}catch(e){}TAG_IO=null;}
   if(ROW_IO){try{ROW_IO.disconnect();}catch(e){}ROW_IO=null;}
+  /* al repintar, fuera lo que quedara de la lista anterior (podio, cinta): si no, el podio seguía tapando la
+     prueba nueva unos segundos (revisión 6-dic) */
+  try{const L=document.querySelector(".boomL");if(L)L.textContent="";}catch(e){}
   if(!vw||!vw.querySelectorAll)return;
-  const tags=vw.querySelectorAll(".tag.up.ultc");
-  /* franjas con mínima nueva o MMP mejorada: el tiempo grande y luego la MÍNIMA (Fran, 5-dic) */
-  const rows=Array.prototype.filter.call(vw.querySelectorAll(".ucRow")||[],r=>r.querySelector(".ucP")||(r.closest&&r.closest(".row")&&(r.closest(".row").querySelector(".tBig")||(r.closest(".row").getAttribute&&r.closest(".row").getAttribute("data-pk")))));
-  if(!(tags&&tags.length)&&!rows.length)return;
+  /* franjas con mínima nueva, MMP mejorada o podio grande: el podio, el tiempo grande y luego la MÍNIMA (Fran, 5/6-dic) */
+  const rows=Array.prototype.filter.call(vw.querySelectorAll(".ucRow")||[],r=>{if(r.querySelector(".ucP"))return true;const f=r.closest&&r.closest(".row");return !!(f&&(f.querySelector(".tBig")||(f.getAttribute&&f.getAttribute("data-pk"))));});
+  if(!rows.length)return;
   const reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if(reduce)return;
   /* las que ya están en pantalla al entrar en la prueba esperan 1 s desde que se pinta la lista (Fran, 5-dic) */
   const t0=Date.now();
-  const fire=el=>{if(el.classList.contains("ucRow")){const w0=Math.max(0,1000-(Date.now()-t0)),fila=el.closest?el.closest(".row"):null;
-/* podio grande primero (DIARIO §59): si sale, la cinta y la MÍNIMA esperan PD_MS */
-/* solo a los favoritos ★; sin estrellas no sale a nadie (Fran, 6-dic) */
-const nmP=fila&&fila.querySelector&&fila.querySelector(".name"),nP=nmP&&nmP.getAttribute?nmP.getAttribute("data-n"):"",okP=typeof MIOS!=="undefined"&&MIOS.has(nP);
-const pk=fila&&fila.getAttribute&&fila.getAttribute("data-pk"),pod=!!(pk&&okP&&!podVisto(pk)&&podGrande(fila,w0));if(pod)podApunta(pk);
+  const fire=el=>{const w0=Math.max(0,1000-(Date.now()-t0)),fila=el.closest?el.closest(".row"):null;
+/* podio grande primero (DIARIO §59; data-pk solo lo llevan favoritos ★): si sale, la cinta y la MÍNIMA esperan PD_MS */
+const pk=fila&&fila.getAttribute&&fila.getAttribute("data-pk"),pod=!!(pk&&!podVisto(pk)&&podGrande(fila,w0));if(pod)podApunta(pk);
 const w=(w0+(pod?PD_MS:0))/1000;/* primero el tiempo grande y luego la MÍNIMA (Fran): tras la cinta rota, cuando acaba (+0,2 s); si no, 0,3 s */
 const tb=fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=el.querySelector(".ucP");let ex=0;
 if(tb){if(tp)ex=breakPrev(tb,tp,w);if(ex)ex=ex/1000+.2;else{tb.style.animationDelay=w.toFixed(2)+"s";tb.classList.add("go");ex=.3;}}
-if(mn){mn.style.animationDelay=(w+ex).toFixed(2)+"s";mn.classList.add("go");}}else el.classList.add("go");};
-  if(!window.IntersectionObserver){Array.prototype.forEach.call(tags||[],fire);rows.forEach(fire);return;}
-  TAG_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(TAG_IO)TAG_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -33% 0px",threshold:0});
-  Array.prototype.forEach.call(tags||[],el=>TAG_IO.observe(el));
+if(mn){mn.style.animationDelay=(w+ex).toFixed(2)+"s";mn.classList.add("go");}};
+  if(!window.IntersectionObserver){rows.forEach(fire);return;}
   /* la franja salta un poco por debajo de la mitad de la pantalla (62 %; Fran, 5-dic), no al asomar por abajo */
   ROW_IO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){fire(e.target);if(ROW_IO)ROW_IO.unobserve(e.target);}});},{rootMargin:"0px 0px -38% 0px",threshold:0});
   rows.forEach(el=>ROW_IO.observe(el));
@@ -4728,12 +4722,10 @@ function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),fe=fmtMarca(rc),p
   const df=ev?`<span class="ucDf${d} mono">${ev.dir==="up"?"−":"+"}${fmtClock(ev.d)}</span>`:(bestBefore(r.name,r.prueba,ultDesdeDe(r.name))===null?'<span class="ucDf ucNo">1ª marca</span>':'<span class="ucDf ucNo">= MMP</span>');
   return`<div class="ucRow">${c(`ÚLT. COMP.<span class="ucFe">${fe}</span>`,`<span class="mono ucTd">${esc(rc.tiempo)}</span>${df}`)}${c("PUESTO",pu?`<b>${pu.p}º</b><span class="pt"><span class="ptD"> de </span><span class="ptS">/</span>${pu.t}</span>`:no)}${c("MÍNIMA",bd?`<span class="ucB ucP">${bd}</span>`:no)}`
    +c("FINA",(ev&&ev.fp)?`<span class="mono">${ev.fp>0?"+":"−"}${Math.abs(ev.fp)}</span>`:no,d)+`</div>`;}
-function deltaTag(ev,pop,corto){if(!ev)return"";
+/* Pastilla ÚLT. COMP. de la ficha (en las listas la sustituyó la franja, DIARIO §45). */
+function deltaTag(ev){if(!ev)return"";
   const c=ev.dir==="up"?"up":"down",sg=ev.dir==="up"?"−":"+";
-  if(corto)return`<span class="tagO ${c}">ÚLT. COMP.</span><span class="tag ${c} mono">${sg}${fmtClock(ev.d)}</span>`;
-  const L='<span class="tagL">ÚLT. COMP.</span>';
-  if(ev.dir==="up")return`<span class="tag up${pop?" ultc":""}">${L}<span class="mono">−${fmtClock(ev.d)}</span></span>`;
-  return`<span class="tag down">${L}<span class="mono">+${fmtClock(ev.d)}</span></span>`;}
+  return`<span class="tagO ${c}">ÚLT. COMP.</span><span class="tag ${c} mono">${sg}${fmtClock(ev.d)}</span>`;}
 
 /* ===== LOS DOS GRÁFICOS DE MMP/PROGRESO (18-ago-2026, §4.38) =====
    Sustituyen a las pastillas `DISTANCIA AL LÍDER` y `PROGRESO`. Ver §4.38 para el porqué: la
@@ -5245,7 +5237,7 @@ function render(){
          FINA: el ranking sigue siendo íntegramente de la temporada. */
       const pm=isHist()?null:prevSeasonBest(r.name,r.prueba,season);
       if(pm&&pm.cs<r.cs)sub=`<div class="mmpPrev"><span class="lb">MMP</span><span class="mono">${esc(pm.t)}</span> · ${fmtDate(pm.f)}</div>`;
-      const f=fina(r.prueba,r.cs,r.fecha,es50(r.competi));const ev=evolution(r.name,r.prueba);const dt=deltaTag(ev,1);
+      const f=fina(r.prueba,r.cs,r.fecha,es50(r.competi));const ev=evolution(r.name,r.prueba);
       const dstr=!/^Ranking /.test(r.competi||"")?`<span class="tdate">${fmtMarca(r)}</span>`:"";
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
@@ -5285,12 +5277,10 @@ function render(){
       sub=`<div class="mcR">${minRing(PAR_EH,"EH",mfR)}${minRing(PAR_ESP,"ESP",mfR)}</div>`;
       right=`<div class="mpT"><span class="mpK">PISCINA 25 m</span>${pv(b25,!c50)}<span class="mpK">PISCINA 50 m</span>${pv(b50,c50)}</div>`;
     }
-    /* PODIO (Fran, 6-dic, DIARIO §59): sube al podio desde el 4º o más abajo, o sube dentro de él (3º→2º/1º, 2º→1º),
-       con la flecha de puesto (BEFORE), o entra con «nuevo». Solo en la temporada, sin filtro de club ni de año. */
-    /* También los «nuevo» (primera marca en la prueba directa al podio; Fran, 6-dic): data-pod="0". */
-    /* Se mide con la última competición de SU PROVINCIA (ultDesdeDe, como la franja; Fran, 6-dic): si en Álava la
-       última fue el 21-nov, cuenta el 21-nov aunque otras provincias nadaran el 29. Las flechas siguen con el ámbito. */
-    const podOn=view==="marcas"&&!isHist()&&r.rank<=3&&clubFilter==="all"&&yearAll(),pdC=podOn?ultDesdeDe(r.name):"";
+    /* PODIO GRANDE (Fran, 6-dic, DIARIO §59): solo favoritos ★, en Marcas, temporada, sin filtro de club ni de año.
+       Sube al podio desde el 4º o más abajo, sube dentro de él (3º→2º/1º, 2º→1º) o entra con «nuevo» (data-pod="0").
+       Se mide con la última competición de SU PROVINCIA (ultDesdeDe, como la franja); las flechas siguen con el ámbito. */
+    const podOn=view==="marcas"&&r.rank<=3&&MIOS.has(r.name)&&!isHist()&&clubFilter==="all"&&yearAll(),pdC=podOn?ultDesdeDe(r.name):"";
     const pvR=podOn&&r.fecha>=pdC?podPrevMap(pdC,r.prueba)[r.name]:undefined,esNuevo=podOn&&r.fecha>=pdC&&pvR===undefined&&bestBefore(r.name,r.prueba,r.fecha)===null;
     const podA=(podOn&&(esNuevo||(pvR!==undefined&&pvR>r.rank)))
       ?` data-pod="${esNuevo?0:pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
@@ -5605,7 +5595,7 @@ function renderProfile(vw){
          piscina y no el del total. Es correcto —allí nada se compara entre piscinas— y ahora se
          ve, que es justo lo que el percentil escondía. */
       const puestoTxt=rk?`Nº ${rk.rank} de ${rkList.length}`:"Nº -";
-      const dt=deltaTag(ev,0,1);const dstr=!/^Ranking /.test(b.competi||"")?`<span class="tdate">${fmtMarca(b)}</span>`:"";
+      const dt=deltaTag(ev);const dstr=!/^Ranking /.test(b.competi||"")?`<span class="tdate">${fmtMarca(b)}</span>`:"";
       const f=fina(p,cs,b.fecha,es50(b.competi));
       let detail,recs="",stamp="";
       if(view==="topfina"){
