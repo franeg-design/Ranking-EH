@@ -4446,19 +4446,69 @@ function breakPrev(tn,tp,delay){
   }catch(e){return 0;}
 }
 let TAG_IO=null,ROW_IO=null;
+/* PODIO GRANDE (Fran, 6-dic-2026, DIARIO §59, muestra I). Cuando una fila de Marcas sube al podio (o dentro de él), un
+   panel de piscina tapa la fila ~2,3 s: suben los cajones 2-1-3, su número entra por el suelo (o sale de su cajón de
+   antes), salta a SU cajón y salta de alegría; al lado «¡AL PODIO!» / «¡SUBE AL 2º!» / «¡CAMPEÓN!»/«¡CAMPEONA!» y
+   «del Xº al Nº». Luego el panel se va, el número vuela a su puesto, y la cinta y la MÍNIMA salen PD_MS más tarde.
+   Se ve UNA VEZ por marca y ámbito en cada móvil (localStorage `rehPodio`, clave data-pk de la fila). */
+const PD_MS=2300;
+function podVisto(k){try{return (JSON.parse(localStorage.getItem("rehPodio")||"[]")).indexOf(k)>=0;}catch(e){return false;}}
+function podApunta(k){try{const a=JSON.parse(localStorage.getItem("rehPodio")||"[]");if(a.indexOf(k)<0){a.push(k);while(a.length>400)a.shift();localStorage.setItem("rehPodio",JSON.stringify(a));}}catch(e){}}
+function podGrande(row,ms){
+  try{
+    const rk=row.querySelector(".rk"),ps=row.querySelector(".pos");if(!rk||!rk.animate||!row.getBoundingClientRect)return false;
+    const n=+rk.textContent,old=+row.getAttribute("data-pod");if(!(n>=1&&n<=3&&old>n))return false;
+    let L=document.querySelector(".boomL");if(!L){L=document.createElement("div");L.className="boomL";document.body.appendChild(L);}
+    const cs=getComputedStyle(rk),bg=cs.backgroundColor,ink=cs.color,ur=row.getBoundingClientRect(),r=rk.getBoundingClientRect(),m=ms;
+    const bx=(x,y,w,h,css)=>{const e=document.createElement("div");e.style.cssText="position:absolute;pointer-events:none;z-index:62;"+(css||"");e.style.left=(x+scrollX)+"px";e.style.top=(y+scrollY)+"px";e.style.width=w+"px";e.style.height=h+"px";L.appendChild(e);return e;};
+    const P=bx(ur.left,ur.top,ur.width,ur.height,"border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#eaf6fc 0%,#cfe9f7 100%);box-shadow:0 4px 14px rgba(11,42,58,.18)");
+    P.innerHTML='<div style="position:absolute;left:0;right:0;top:14%;height:3px;background:repeating-linear-gradient(90deg,#e04848 0 8px,#fff 8px 16px,#2a73c9 16px 24px,#fff 24px 32px);opacity:.35"></div>';
+    const W=ur.width<330?40:46,H={1:62,2:46,3:32},X={2:0,1:W+3,3:2*W+6},pw=3*W+6,base=ur.height,px0=ur.width<330?14:26,COL={1:"var(--gold)",2:"var(--silver)",3:"var(--bronze)"};
+    [2,1,3].forEach((q,i)=>{const b=document.createElement("div");b.style.cssText=`position:absolute;left:${px0+X[q]}px;top:${base-H[q]}px;width:${W}px;height:${H[q]}px;background:${COL[q]};border-radius:5px 5px 0 0;display:flex;justify-content:center;padding-top:6px;box-sizing:border-box;font:800 16px Inter,sans-serif;color:rgba(0,0,0,.4);transform-origin:50% 100%${q===n?";box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)":""}`;b.textContent=q;P.appendChild(b);
+      b.animate([{transform:"scaleY(0)"},{transform:"scaleY(1.08)",offset:.7},{transform:"scaleY(1)"}],{duration:380,delay:m+150+i*90,easing:"ease-out",fill:"both"});});
+    const tit=n===1?(sexFilter==="M"?"¡CAMPEÓN!":"¡CAMPEONA!"):(old>3?"¡AL PODIO!":"¡SUBE AL "+n+"º!");
+    const tl=px0+pw+16,tw=ur.width-tl-8,fs=Math.max(15,Math.min(23,Math.floor(tw/(tit.length*.66))));
+    const tx=document.createElement("div");tx.style.cssText=`position:absolute;left:${tl}px;width:${tw}px;top:28%;font-family:Inter,sans-serif;color:#0b2a3a;white-space:nowrap`;
+    tx.innerHTML=`<div style="font:800 ${fs}px Inter,sans-serif;letter-spacing:.01em">${tit}</div><div style="font:600 13px Inter,sans-serif;color:#3d5a6a;margin-top:3px">del ${old}º al <b style="color:#0b2a3a">${n}º</b></div>`;P.appendChild(tx);
+    tx.animate([{opacity:0,transform:"translateX(18px) scale(.8)"},{opacity:1,transform:"translateX(0) scale(1.12)",offset:.6},{opacity:1,transform:"translateX(0) scale(1)"}],{duration:420,delay:m+1050,easing:"ease-out",fill:"both"});
+    const S=36,mdCss=`border-radius:10px;background:${bg};color:${ink};display:flex;align-items:center;justify-content:center;font:700 18px Inter,sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.25)`;
+    const md=document.createElement("div");md.style.cssText=`position:absolute;left:0;top:0;width:${S}px;height:${S}px;`+mdCss;md.textContent=n;P.appendChild(md);
+    const T=(x,y,k)=>`translate(${x}px,${y}px) scale(${k})`,sx=px0+X[n]+(W-S)/2,sy=base-H[n]-S;
+    /* de fuera del podio entra por el suelo (el 3º por la derecha); de dentro, sale de su cajón de antes */
+    const dentro=old<=3,fx0=dentro?px0+X[old]+(W-S)/2:(n===3?px0+pw+6:px0-S-4),fy=dentro?base-H[old]-S:base-S,st=dentro?0:(n===3?-6:6);
+    md.animate([{transform:T(fx0,fy,1),opacity:0},{transform:T(fx0,fy,1),opacity:1,offset:.05},
+      {transform:T(fx0+st,fy,1),offset:.25},{transform:T(fx0+st,fy+3,"1.12,.85"),offset:.3},
+      {transform:T((fx0+sx)/2,Math.min(fy,sy)-26,1),offset:.45,easing:"ease-in"},{transform:T(sx,sy+3,"1.15,.82"),offset:.56},{transform:T(sx,sy,1),offset:.62},
+      {transform:T(sx,sy-14,1.05),offset:.74,easing:"ease-out"},{transform:T(sx,sy,1),offset:.84,easing:"ease-in"},{transform:T(sx,sy-6,1),offset:.92},{transform:T(sx,sy,1)}],{duration:1500,delay:m+200,fill:"both"});
+    for(let i=0;i<8;i++){const e=document.createElement("div");e.textContent=i%2?"✦":"✧";e.style.cssText=`position:absolute;left:${sx+S/2-5}px;top:${sy+S/2-8}px;font-size:${11+i%3*3}px;color:${i%3?"#e0a800":"#fff"};text-shadow:0 0 3px rgba(224,168,0,.8)`;P.appendChild(e);
+      const a=i/8*Math.PI*2,d=34+i%3*8;e.animate([{opacity:0,transform:"translate(0,0) scale(.3)"},{opacity:1,transform:`translate(${Math.cos(a)*d*.6}px,${Math.sin(a)*d*.6}px) scale(1.1)`,offset:.4},{opacity:0,transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.6)`}],{duration:700,delay:m+1250,easing:"ease-out",fill:"both"});}
+    const tEnd=m+1850,fx1=ur.left+sx,fy1=ur.top+sy,tx1=r.left+(r.width-S)/2,ty1=r.top+(r.height-S)/2;
+    const fly=bx(fx1,fy1,S,S,mdCss+";opacity:0");fly.textContent=n;
+    P.animate([{opacity:0,transform:"scale(.96)"},{opacity:1,transform:"scale(1)"}],{duration:200,delay:m,fill:"backwards"});
+    P.animate([{opacity:1},{opacity:0}],{duration:350,delay:tEnd,fill:"forwards"}).onfinish=()=>P.remove();
+    fly.animate([{opacity:1,transform:"translate(0,0) scale(1)"},{opacity:1,transform:`translate(${tx1-fx1}px,${ty1-fy1}px) scale(${r.width/S})`}],{duration:400,delay:tEnd,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>fly.remove();
+    rk.animate([{opacity:0},{opacity:0}],{duration:tEnd+400-m,delay:m,fill:"backwards"});
+    rk.animate([{transform:"scale(1)"},{transform:"scale(1.3)",offset:.4},{transform:"scale(1)"}],{duration:450,delay:tEnd+400,easing:"cubic-bezier(.2,1.5,.35,1)"});
+    if(ps&&ps.animate)ps.animate([{transform:"scale(1)"},{transform:"scale(1.6)",offset:.4},{transform:"scale(1)"}],{duration:500,delay:tEnd+500,easing:"cubic-bezier(.2,1.5,.35,1)"});
+    return true;
+  }catch(e){return false;}
+}
 function animateTags(vw){
   if(TAG_IO){try{TAG_IO.disconnect();}catch(e){}TAG_IO=null;}
   if(ROW_IO){try{ROW_IO.disconnect();}catch(e){}ROW_IO=null;}
   if(!vw||!vw.querySelectorAll)return;
   const tags=vw.querySelectorAll(".tag.up.ultc");
   /* franjas con mínima nueva o MMP mejorada: el tiempo grande y luego la MÍNIMA (Fran, 5-dic) */
-  const rows=Array.prototype.filter.call(vw.querySelectorAll(".ucRow")||[],r=>r.querySelector(".ucP")||(r.closest&&r.closest(".row")&&r.closest(".row").querySelector(".tBig")));
+  const rows=Array.prototype.filter.call(vw.querySelectorAll(".ucRow")||[],r=>r.querySelector(".ucP")||(r.closest&&r.closest(".row")&&(r.closest(".row").querySelector(".tBig")||(r.closest(".row").getAttribute&&r.closest(".row").getAttribute("data-pk")))));
   if(!(tags&&tags.length)&&!rows.length)return;
   const reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if(reduce)return;
   /* las que ya están en pantalla al entrar en la prueba esperan 1 s desde que se pinta la lista (Fran, 5-dic) */
   const t0=Date.now();
-  const fire=el=>{if(el.classList.contains("ucRow")){const w=Math.max(0,1000-(Date.now()-t0))/1000,fila=el.closest?el.closest(".row"):null;/* primero el tiempo grande y luego la MÍNIMA (Fran): tras la cinta rota, cuando acaba (+0,2 s); si no, 0,3 s */
+  const fire=el=>{if(el.classList.contains("ucRow")){const w0=Math.max(0,1000-(Date.now()-t0)),fila=el.closest?el.closest(".row"):null;
+/* podio grande primero (DIARIO §59): si sale, la cinta y la MÍNIMA esperan PD_MS */
+const pk=fila&&fila.getAttribute&&fila.getAttribute("data-pk"),pod=!!(pk&&!podVisto(pk)&&podGrande(fila,w0));if(pod)podApunta(pk);
+const w=(w0+(pod?PD_MS:0))/1000;/* primero el tiempo grande y luego la MÍNIMA (Fran): tras la cinta rota, cuando acaba (+0,2 s); si no, 0,3 s */
 const tb=fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=el.querySelector(".ucP");let ex=0;
 if(tb){if(tp)ex=breakPrev(tb,tp,w);if(ex)ex=ex/1000+.2;else{tb.style.animationDelay=w.toFixed(2)+"s";tb.classList.add("go");ex=.3;}}
 if(mn){mn.style.animationDelay=(w+ex).toFixed(2)+"s";mn.classList.add("go");}}else el.classList.add("go");};
@@ -5209,7 +5259,11 @@ function render(){
       sub=`<div class="mcR">${minRing(PAR_EH,"EH",mfR)}${minRing(PAR_ESP,"ESP",mfR)}</div>`;
       right=`<div class="mpT"><span class="mpK">PISCINA 25 m</span>${pv(b25,!c50)}<span class="mpK">PISCINA 50 m</span>${pv(b50,c50)}</div>`;
     }
-    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}" style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(r.anio)}</span>`:` · ${esc(r.anio)}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
+    /* PODIO (Fran, 6-dic, DIARIO §59): sube al podio desde el 4º o más abajo, o sube dentro de él (3º→2º/1º, 2º→1º),
+       con la flecha de puesto (BEFORE). Solo en la temporada, sin filtro de club ni de año. «nuevo» no cuenta. */
+    const pvR=prev[r.name],podA=(view==="marcas"&&!isHist()&&r.rank<=3&&pvR!==undefined&&pvR>r.rank&&clubFilter==="all"&&yearAll())
+      ?` data-pod="${pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
+    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(r.anio)}</span>`:` · ${esc(r.anio)}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
   }).join("");
   const body=rk.length?`<div class="list">${rows}</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`;
   /* PASTILLAS QUE DESAPARECÍAN (Fran, 24-nov-2026, iPhone; DIARIO §13). Al tocar pruebas seguidas,
