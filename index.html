@@ -228,15 +228,6 @@ select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12
     .pis50{display:inline-block;margin-left:4px;padding:1px 5px;border:1px solid var(--line);border-radius:6px;
       font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
       color:var(--muted);vertical-align:2px;line-height:1.6;white-space:nowrap}
-    /* En el RANKING la pastilla no acompaña a un nombre de prueba: va en su propia línea bajo el
-       club, así que no lleva ni sangría ni el desplazamiento vertical que la alinea con un texto
-       de 16 px. Misma pastilla, sin las correcciones que solo valen al lado de otro texto.
-       `.pisT` es el tiempo de la vía larga, y solo aparece cuando NO es el que se ve arriba.
-       Tamaño y peso calcados de `.mmpPrev`, que es la otra línea discreta de este mismo hueco. */
-    .pisLine{margin-top:4px;font-size:11px;line-height:1.45;white-space:nowrap}
-    .pisLine .pis50{margin-left:0;vertical-align:0}
-    .pisLine .pisT{margin-left:6px;font-weight:700;color:var(--ink);letter-spacing:0}
-    .mmin i.mp50{margin-left:2px;color:var(--muted)}
 .club{font-size:12px;color:var(--muted);margin-top:2px}
 .mmpPrev{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3;white-space:nowrap}
 .mmpPrev .lb{font-weight:600;letter-spacing:.02em;margin-right:5px}
@@ -615,65 +606,11 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
    ⚠️ SUBEN LOS DOS TÍTULOS A LA VEZ. Subir solo el de la barra dejaba la jerarquía coja: el
    segundo gráfico parecería un pie del primero.
    ⚠️ Space Grotesk NO tiene 800 en este sistema: el tope es 700 (§F3). */
-.gtRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
 .gt{min-width:0;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* La meta comparte renglón con el título, arriba y despegada de la barra: encargo literal de Fran.
-   `flex:0 0 auto` para que sea el TÍTULO el que se recorte si no cabe, nunca la cifra. */
-.gtMeta{flex:0 0 auto;display:flex;align-items:baseline;gap:5px}
-.gtMetaL{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.gtMetaV{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
-/* --- barra de progreso de la temporada --- */
-.pg{margin-top:11px}
-/* ⚠️ AFINADO EL 22-ago-2026 tras verlo Fran en el móvil: el título sube de 13 a 14px —un escalón
-   de la escala, y sigue por debajo de los 16px del nombre de la prueba, que es lo que sostiene la
-   jerarquía— y la barra baja de 11 a 9px. Venía de 8px: se subió a 11 al meter las metas y se pasó.
-   El renglón de la meta se queda, así que la caja sigue ganando aire respecto al original. */
-.pgBar{position:relative;height:9px;background:var(--chip);border-radius:6px;box-shadow:inset 0 1px 2px rgba(11,42,58,.09);overflow:hidden}
-/* Rayitas donde cae cada meta dentro del eje. Con eje 5 no hay ninguna: la barra entera ES la
-   primera meta.
-   ⚠️ VAN POR ENCIMA DEL RELLENO (`z-index:2`). Estaban debajo, y el comentario que había aquí decía
-   —al revés de la realidad— que así se seguían viendo al pasarlas: el relleno es opaco, así que en
-   cuanto la barra alcanzaba una meta, su rayita desaparecía. Justo en las barras donde más falta
-   hace verla, que son las que ya han conseguido algo. Lo vio Fran, 22-ago-2026.
-   ⚠️ El color es un OSCURO TRANSLÚCIDO, no blanco ni sólido: tiene que leerse sobre el hueco claro
-   (`--chip`) y también sobre el bronce, la plata y el oro del relleno. */
-.pgBar i{position:absolute;top:0;bottom:0;width:1px;background:rgba(11,42,58,.32);z-index:2}
-.pgFill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#3ba7bd 0%,#0e7c93 100%);z-index:1}
-/* LOS TRES METALES. Mientras va a por la primera meta, el turquesa de la app; después, el metal
-   que le corresponda. Es lo que da sentido visual a «objetivo completado». */
-/* ⚠️ Los metales salen de los tokens `--bronze/--silver/--gold`, que YA EXISTÍAN en `:root`. La
-   primera versión los llevaba en hexadecimal a mano, que es saltarse el sistema de color.
-   El TEXTO usa tonos más oscuros que el token porque el token está pensado para rellenos: la plata
-   (#a9b6bf) y el oro (#e0ad3f) sobre blanco no darían contraste suficiente para leer. */
-.pg.m1 .pgFill{background:linear-gradient(90deg,#d9a06d 0%,var(--bronze) 100%)}
-.pg.m2 .pgFill{background:linear-gradient(90deg,#c6d0d8 0%,var(--silver) 100%)}
-.pg.m3 .pgFill{background:linear-gradient(90deg,#f0cf72 0%,var(--gold) 100%)}
-/* ⚠️ EL COLOR LO LLEVA CADA PIEZA POR SU NÚMERO DE META, NO LA CAJA (22-ago-2026, Fran).
-   Dos motivos, y el segundo lo cazó Fran mirándolo:
-     · los conseguidos se APILAN —el primero no desaparece al lograr el segundo— y cada uno luce su
-       propio metal, así que colgarlo de `.pg.mN` los habría pintado a todos igual;
-     · y el TIEMPO DEL OBJETIVO tiene que ir del color del metal que PERSIGUE, no del que ya tiene:
-       sin ninguno conseguido va en bronce (va a por el bronce), con uno en plata y con dos en oro.
-       Antes salía azul primero y luego repetía el metal ya logrado, que es decir lo contrario.
-   Por eso las clases `o1/o2/o3` las comparten el renglón conseguido y la cifra del objetivo: una
-   sola regla de color por metal, y no puede volver a divergir. */
-.objDone.o1,.gtMetaV.o1{color:var(--bronze)}
-.objDone.o2,.gtMetaV.o2{color:#78848f}
-.objDone.o3,.gtMetaV.o3{color:#a97b12}
-.objDone+.objDone{margin-top:2px}
-.objDone .mono{font-weight:700}
-/* Los objetivos CONSEGUIDOS se quedan debajo de la barra, donde ya estaban: encargo de Fran. */
-.objDone{margin-top:4px;font-size:11px;line-height:1.35;font-weight:800;letter-spacing:.01em}
-.pgTxt{display:flex;justify-content:space-between;gap:10px;margin-top:5px;font-size:11px;line-height:1.35;color:var(--ink-soft)}
-.pgTxt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pgTxt .v{font-weight:800;color:var(--brand-deep)}
-.pgTxt .b{flex:0 0 auto;text-align:right;font-weight:700}
-.pgTxt.solo{color:var(--muted)}
 /* --- la curva: el reparto del campo por TIEMPO, con el líder a la DERECHA ---
    Donde hay más nadadoras la montaña sube. La línea negra con bolita es la marca de la ficha y la
    azul es la del líder. NO se dibuja la de quien va justo delante: ya va escrita debajo con su
    nombre, y una tercera línea en un dibujo de 34 px solo ensuciaba (Fran, 18-ago-2026). */
-.pa{margin-top:11px}
 .cur{position:relative;height:34px;margin:0 2px;touch-action:pan-y}
 .cur svg{display:block;width:100%;height:34px;overflow:visible}
 /* Un solo punto, posado SOBRE la línea, a la altura que le toque. Antes eran dos barritas
@@ -710,13 +647,6 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
    y ensuciaba. Es el gesto de «el eje sigue por aquí» y nada más. */
 .curFade{position:absolute;left:0;top:0;bottom:0;width:26px;z-index:1;pointer-events:none;
   background:linear-gradient(90deg,#fff 10%,rgba(255,255,255,0) 100%)}
-.paTxt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;font-size:11px;line-height:1.35;color:var(--muted)}
-.paTxt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.paTxt .v{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.paTxt .sig{color:var(--good-deep)}
-.paTxt .sig .v{color:var(--good-deep)}
-.paTxt .b{flex:0 0 auto;text-align:right}
-.paUna{margin-top:6px;font-size:11px;color:var(--muted);text-align:right}
 /* La insignia TOP se muda al lado del nombre de la prueba. Solo el 4,0% de las filas juntan
    nombre + `Piscina 50m` + insignia, y en ese caso se deja partir el renglón: la insignia va
    `nowrap` para caer entera a la línea de abajo y no romperse por dentro. */
@@ -837,7 +767,6 @@ body.mfich .body{padding-top:calc(10px + env(safe-area-inset-top))}
 .pcRt{font-size:12px;color:#335362;min-width:46px}
 .pcRn{font-weight:700;color:#456;letter-spacing:.01em}
 .pcRl{margin-left:auto;font-weight:800;letter-spacing:.01em}
-.pcRs{font-weight:800;font-variant-numeric:tabular-nums;min-width:20px;text-align:right}
 .pcL-na{color:#7b8b93}
 .pcL-opt{color:#0f7d53}
 .pcL-gd{color:#41802a}
@@ -1582,21 +1511,6 @@ function catOf(anio,fecha){const c=tablesAt(fecha).CAT;if(!c||!anio)return "";
    por `r.anio`, los absolutos se quedan sin mínima y no lo avisa nadie. */
 function keyAnio(anio,fecha){const c=tablesAt(fecha).CAT||{};const k=catOf(anio,fecha);
   return (k&&!(c[k]||[]).length)?"abs":String(anio||"");}
-/* RÉCORD DE ÁLAVA de una marca, con su rótulo. La federación solo lleva mejor marca POR EDAD de
-   los 12 a los 17 años; de 18 en adelante lo único que existe es el RÉCORD ABSOLUTO, uno por
-   prueba y sexo, guardado bajo la clave `ra`.
-   ⚠️ Solo se cae al absoluto cuando la edad está POR ENCIMA de lo que la tabla registra. Si es una
-   edad cubierta y la celda está vacía —el 1500 femenino de 15 años, por ejemplo— sigue sin haber
-   récord, igual que hasta hoy: no se le enseña uno más rápido que nunca fue suyo. Gracias a eso
-   este cambio no mueve ni una ficha de las que ya existían. */
-function recDe(tab,prueba,anio,fecha){
-  const t=(tab||{})[prueba];if(!t)return null;
-  const y=String(anio||"");
-  if(t[y])return{t:t[y],lab:"Álava "+edadDe(anio,fecha)+" años"};
-  let min=Infinity;
-  for(const p in tab) for(const k in tab[p]) if(/^\d{4}$/.test(k)&&+k<min)min=+k;
-  if(t.ra&&+y&&min<Infinity&&+y<min)return{t:t.ra,lab:"Récord de Álava"};
-  return null;}
 /* RÉCORD DE LA FICHA de una marca (DIARIO §22). Edad = año natural de la marca − año de nacimiento, como
    cuentan las federaciones. Si la tabla tiene esa edad, ese récord; si la edad está POR ENCIMA de las que
    registra, el absoluto; si está por debajo o la celda está vacía, nada (Fran, 27-nov-2026: a un alevín no se
@@ -3087,7 +3001,6 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
   if(dist===50||vals.length<2)return null;
   const cs=vals.map(toCs);if(cs.some(x=>!isFinite(x)))return null;
   const per50=slots.length===dist/50&&slots.every(Boolean);
-  const fmt=n=>(n>=0?"+":"")+dec(n)+"%";
   const fmtp=n=>dec(Math.abs(n))+"%";
   const rows=[],notes=[];
   const fast=Math.min.apply(null,cs);
@@ -4184,7 +4097,6 @@ function minRefCard(p){
   return `<div class="mRef"><div class="mRefT">Mínimas · ${esc(p)}</div><div class="mRefG"><div></div><div class="hd2" style="grid-column:2/4">EH</div><div class="hd2 sep" style="grid-column:4/6">ESP</div><div></div><div class="hd">Piscina 25 m</div><div class="hd">Piscina 50 m</div><div class="hd sep">Piscina 25 m</div><div class="hd">Piscina 50 m</div>${filas}</div></div>`;}
 function p50Pill(){return '<span class="mb mb50">50m</span>';}
 function pisPill(){return '<span class="pis50">Piscina 50m</span>';}
-function hasMinCs(cs,prueba,anio,tbl,fecha){const tb=tbl[sexFilter]||{};const m=tb[prueba]&&tb[prueba][keyAnio(anio,fecha)];if(!m)return false;return cs-toCs(m)<=0;}
 function minsList(name){const esp=[],eh=[];if(!minsOn())return{esp:esp,eh:eh};
   PRUEBA_ORDER.forEach(p=>{if(!bestOf(RECORDS,name,p))return;
     const mf=marcaFila(name,p);
