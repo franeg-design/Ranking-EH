@@ -4512,7 +4512,9 @@ function animateTags(vw){
   const t0=Date.now();
   const fire=el=>{if(el.classList.contains("ucRow")){const w0=Math.max(0,1000-(Date.now()-t0)),fila=el.closest?el.closest(".row"):null;
 /* podio grande primero (DIARIO §59): si sale, la cinta y la MÍNIMA esperan PD_MS */
-const pk=fila&&fila.getAttribute&&fila.getAttribute("data-pk"),pod=!!(pk&&!podVisto(pk)&&podGrande(fila,w0));if(pod)podApunta(pk);
+/* solo a los favoritos ★ si hay alguno; sin ninguna estrella, a todos (Fran, 6-dic) */
+const nmP=fila&&fila.querySelector&&fila.querySelector(".name"),nP=nmP&&nmP.getAttribute?nmP.getAttribute("data-n"):"",okP=!(typeof MIOS!=="undefined"&&MIOS.size)||MIOS.has(nP);
+const pk=fila&&fila.getAttribute&&fila.getAttribute("data-pk"),pod=!!(pk&&okP&&!podVisto(pk)&&podGrande(fila,w0));if(pod)podApunta(pk);
 const w=(w0+(pod?PD_MS:0))/1000;/* primero el tiempo grande y luego la MÍNIMA (Fran): tras la cinta rota, cuando acaba (+0,2 s); si no, 0,3 s */
 const tb=fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=el.querySelector(".ucP");let ex=0;
 if(tb){if(tp)ex=breakPrev(tb,tp,w);if(ex)ex=ex/1000+.2;else{tb.style.animationDelay=w.toFixed(2)+"s";tb.classList.add("go");ex=.3;}}
