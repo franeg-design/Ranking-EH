@@ -451,6 +451,8 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .sumhead{font-size:16px;color:var(--brand-deep);display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.25}
 .sumhead b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em}
 .sumdate{font-size:16px;color:var(--ink);font-weight:400}
+/* Fecha en su propia línea, bajo el nombre, sin «·» suelto (Fran, repaso §56) */
+.sumhead .sumdate{flex-basis:100%;font-size:13px;font-weight:600;color:var(--muted);margin:-4px 0 0 25px}
 .sumstats{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
 .sst{flex:1;min-width:54px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 4px;text-align:center;font-size:9px;color:var(--muted);line-height:1.25}
 .sst .n{display:block;font-size:14px;font-weight:700;color:var(--brand-deep);font-family:'Space Grotesk',sans-serif}
@@ -1214,6 +1216,9 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 @media (max-width:380px){.secdiv span{font-size:19px}}
 /* Con «← Volver» flotando, el pie (contacto) quedaba tapado: hueco debajo solo mientras está el botón. */
 body:has(.backFloat) .foot{padding-bottom:64px}
+/* Aviso «Sin conexión» arriba del todo (DIARIO §56) */
+.offBar{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a0;color:#6b4e00;font-size:13px;line-height:1.35;text-align:center}
+.offBar b{font-weight:700}
 </style>
 </head>
 <body>
@@ -1882,73 +1887,9 @@ function noofMinLines(r){const cs=toCs(r.tiempo),es=accesoRef(r),eh=eqEH(r);let 
   if(es)o+=`<span class="accK">ESP orientativa</span><span><span class="mono">${fmtClock(es)}</span> · <span class="mono">${gapTxt(cs,es)}</span></span>`;
   return o?`<div class="accLns">${o}</div>`:"";}
 // Tiempos base FINA — World Aquatics SCM 2025 (25 m), femenino (segundos)
-const SAMPLE_CSV=`Prueba,Nadadora,Año,Club,Tiempo,Fecha,Competicion,Sexo
-50 Libre,"ARAICO QUINTANA, Sara",2013,CN Judizmendi,31.54,2026-06-14,Cto Álava Verano,F
-50 Libre,"EGUIDON VARGAS, Maren",2013,CN Menditxo,31.56,2026-06-14,Cto Álava Verano,F
-50 Libre,"DAQUANNO, Gaia",2014,CN Menditxo,32.13,2026-06-14,Cto Álava Verano,F
-50 Libre,"FREIRE MARTIN, Haizea",2013,CN Menditxo,32.90,2026-06-14,Cto Álava Verano,F
-50 Libre,"ALVAREZ SERRANO, Iraia",2014,CN Judizmendi,33.17,2026-06-14,Cto Álava Verano,F
-50 Libre,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,33.95,2026-06-14,Cto Álava Verano,F
-50 Libre,"HIJONA SANCHEZ, June",2014,CN Judizmendi,34.45,2026-06-14,Cto Álava Verano,F
-50 Libre,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,34.61,2026-06-14,Cto Álava Verano,F
-50 Libre,"PRIETO BOTO, Olatz",2014,CN Menditxo,36.10,2026-06-14,Cto Álava Verano,F
-50 Libre,"RODRIGUEZ ZUBIAURRE, Ayla",2014,CN Judizmendi,36.11,2026-06-14,Cto Álava Verano,F
-50 Libre,"GOMEZ ARTOLA, Ilargi",2013,CN Urgain,36.12,2026-06-14,Cto Álava Verano,F
-50 Libre,"CARPIO RODRIGUEZ, Ane",2014,CN Judizmendi,36.90,2026-06-14,Cto Álava Verano,F
-50 Libre,"DIEZ ORTIZ DE ORRUÑO, Olaia",2014,CN Urgain,37.91,2026-06-14,Cto Álava Verano,F
-50 Libre,"MUGICA DOLK, Greta",2014,CN Judizmendi,38.14,2026-06-14,Cto Álava Verano,F
-50 Libre,"ARAUJO CAMPO, Iraide",2014,CI Laudio,39.19,2026-06-14,Cto Álava Verano,F
-50 Libre,"IBARRONDO ARRONIZ, Jone",2013,CN Judizmendi,39.60,2026-06-14,Cto Álava Verano,F
-50 Libre,"GASTON SOUTO, Nekane",2014,CI Laudio,41.09,2026-06-14,Cto Álava Verano,F
-50 Libre,"SANZ BASAGUREN, June",2014,CN Judizmendi,41.28,2026-06-14,Cto Álava Verano,F
-50 Libre,"ALONSO VAZ, Himilce",2013,CI Laudio,43.60,2026-06-14,Cto Álava Verano,F
-50 Libre,"FERNANDEZ MOREIRA, Haizea",2014,CN Menditxo,48.40,2026-06-14,Cto Álava Verano,F
-50 Libre,"GONZALEZ SAENZ DE OLAZAGOITIA, Candela",2013,CN Judizmendi,31.96,2026-06-21,Cto Euskal Herria,F
-50 Libre,"FREIRE MARTIN, Haizea",2013,CN Menditxo,33.38,2026-06-21,Cto Euskal Herria,F
-50 Libre,"ALVAREZ SERRANO, Iraia",2014,CN Judizmendi,34.14,2026-06-21,Cto Euskal Herria,F
-50 Libre,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,34.59,2026-06-21,Cto Euskal Herria,F
-50 Libre,"HIJONA SANCHEZ, June",2014,CN Judizmendi,36.40,2026-06-21,Cto Euskal Herria,F
-100 Braza,"ARAICO QUINTANA, Sara",2013,CN Judizmendi,1:24.59,2026-06-14,Cto Álava Verano,F
-100 Braza,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,1:38.09,2026-06-14,Cto Álava Verano,F
-100 Braza,"RODRIGUEZ ZUBIAURRE, Ayla",2014,CN Judizmendi,1:39.11,2026-06-14,Cto Álava Verano,F
-100 Braza,"DAQUANNO, Gaia",2014,CN Menditxo,1:40.03,2026-06-14,Cto Álava Verano,F
-100 Braza,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,1:40.40,2026-06-14,Cto Álava Verano,F
-100 Braza,"PRIETO BOTO, Olatz",2014,CN Menditxo,1:41.53,2026-06-14,Cto Álava Verano,F
-100 Braza,"IBARRONDO ARRONIZ, Jone",2013,CN Judizmendi,1:45.77,2026-06-14,Cto Álava Verano,F
-100 Braza,"DIAZ CEBALLOS, Laida",2013,CN Urgain,1:47.24,2026-06-14,Cto Álava Verano,F
-100 Braza,"BASTON VARELA, Carla",2014,CN Menditxo,1:47.46,2026-06-14,Cto Álava Verano,F
-100 Braza,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,1:48.12,2026-06-14,Cto Álava Verano,F
-100 Braza,"BALSATEGUI SANCHEZ, Maialen",2013,CN Menditxo,1:51.46,2026-06-14,Cto Álava Verano,F
-100 Braza,"SANZ BASAGUREN, June",2014,CN Judizmendi,1:53.23,2026-06-14,Cto Álava Verano,F
-100 Braza,"ARAICO QUINTANA, Sara",2013,CN Judizmendi,1:22.61,2026-06-21,Cto Euskal Herria,F
-100 Braza,"HIJONA SANCHEZ, June",2014,CN Judizmendi,1:32.43,2026-06-21,Cto Euskal Herria,F
-100 Braza,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,1:36.78,2026-06-21,Cto Euskal Herria,F
-100 Braza,"RODRIGUEZ ZUBIAURRE, Ayla",2014,CN Judizmendi,1:40.17,2026-06-21,Cto Euskal Herria,F
-100 Braza,"DAQUANNO, Gaia",2014,CN Menditxo,1:40.43,2026-06-21,Cto Euskal Herria,F
-100 Braza,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,1:41.95,2026-06-21,Cto Euskal Herria,F
-50 Libre,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,30.82,2026-06-14,Cto Álava Verano,M
-50 Libre,"MORAL MIELGO, Nikko",2013,CN Judizmendi,31.66,2026-06-14,Cto Álava Verano,M
-50 Libre,"CASADO BAZAN, Alain",2013,CN Menditxo,33.37,2026-06-14,Cto Álava Verano,M
-50 Libre,"IBARRARAN RAMIREZ DE OCARIZ, Xabier",2014,CN Judizmendi,33.51,2026-06-14,Cto Álava Verano,M
-50 Libre,"GONZALEZ BERNARDO, Aritz",2013,CN Menditxo,33.77,2026-06-14,Cto Álava Verano,M
-50 Libre,"DEL CANTO APELLANIZ, Martin",2013,CN Judizmendi,33.91,2026-06-14,Cto Álava Verano,M
-50 Libre,"MARTINEZ ROJO, Diego",2013,CN Judizmendi,34.78,2026-06-14,Cto Álava Verano,M
-50 Libre,"ALAVA DIAZ DE OTAZU, Oier",2014,CN Judizmendi,36.09,2026-06-14,Cto Álava Verano,M
-50 Libre,"DIAZ DE CERIO ABASOLO, Eneko",2013,CN Judizmendi,36.17,2026-06-14,Cto Álava Verano,M
-50 Libre,"GALARRETA SERRANO, Ibai",2013,CN Zadorra,36.47,2026-06-14,Cto Álava Verano,M
-50 Libre,"GUTIERREZ ARTOLA, Hegoi",2013,CN Zadorra,37.60,2026-06-14,Cto Álava Verano,M
-50 Libre,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,38.34,2026-06-14,Cto Álava Verano,M
-50 Libre,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,30.59,2026-06-21,Cto Euskal Herria,M
-50 Libre,"RIOS ANSOTEGUI, Iker",2014,CN Judizmendi,30.93,2026-06-21,Cto Euskal Herria,M
-100 Braza,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,1:25.95,2026-06-14,Cto Álava Verano,M
-100 Braza,"MORAL MIELGO, Nikko",2013,CN Judizmendi,1:31.71,2026-06-14,Cto Álava Verano,M
-100 Braza,"DIAZ DE CERIO ABASOLO, Eneko",2013,CN Judizmendi,1:35.19,2026-06-14,Cto Álava Verano,M
-100 Braza,"IBARRARAN RAMIREZ DE OCARIZ, Xabier",2014,CN Judizmendi,1:36.56,2026-06-14,Cto Álava Verano,M
-100 Braza,"DEL CANTO APELLANIZ, Martin",2013,CN Judizmendi,1:41.31,2026-06-14,Cto Álava Verano,M
-100 Braza,"GABILONDO IBÁÑEZ DE GAUNA, Ekai",2014,CN Judizmendi,1:42.36,2026-06-14,Cto Álava Verano,M
-100 Braza,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,1:28.09,2026-06-21,Cto Euskal Herria,M
-100 Braza,"IBARRARAN RAMIREZ DE OCARIZ, Xabier",2014,CN Judizmendi,1:33.37,2026-06-21,Cto Euskal Herria,M
-`;
+/* Sin data.csv (sin cobertura y sin copia guardada en el móvil) la app arranca VACÍA y lo dice (offBar).
+   Antes aquí había un ejemplo de Álava 2025/26 que se enseñaba como si fueran datos reales (repaso, DIARIO §56). */
+const SAMPLE_CSV="Prueba,Nadadora,Año,Club,Tiempo,Fecha,Competicion,Sexo\n";
 
 let ALLDSQ=[];
 /* ⚠️ `yearFilter` es una LISTA de claves, no una cadena. Lista vacía = "todas" (antes era el
@@ -2281,7 +2222,7 @@ function noofCard(FE){const FD=jorD(FE),L=poolRecs(noofScope()).filter(r=>jorK(r
   const comp=L[0].competi||"Competición",sw=new Set(L.map(r=>r.nadadora));
   const ps=[...new Set(L.map(r=>r.prueba))].sort((a,b)=>(PRUEBA_ORDER.indexOf(a)-PRUEBA_ORDER.indexOf(b))||a.localeCompare(b));
   const md=["🥇","🥈","🥉"],GK=r=>claveMed(r.anio,FD);
-  let h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">· ${fmtDate(FD,comp)}</span></div>`
+  let h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">${fmtDate(FD,comp)}</span></div>`
    +`<div class="sumstats"><div class="sst"><span class="n">${sw.size}</span>${sexFilter==="M"?"nadadores":"nadadoras"}</div><div class="sst"><span class="n">${L.length}</span>marcas</div><div class="sst"><span class="n">${ps.length}</span>prueba${ps.length===1?"":"s"}</div></div>`
    +`<div class="sumNote" style="margin:0 2px 8px">Solo se nadaron pruebas no oficiales: no dan puntos FINA, mínimas ni insignias.</div>`;
   ps.forEach(p=>{const rk=noofRank(L,p);const gs=grupoAnios([...new Set(rk.map(GK))],FD);
@@ -3959,7 +3900,7 @@ function renderSummary(fecha){
     minNuevas(r,FD,TBS).forEach(t=>newmin.push({n:shortName(r.nadadora),p:r.prueba,t:t}));
   });
   bests.sort((a,b)=>b.f-a.f);gains.sort((a,b)=>b.g-a.g);
-  h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">· ${fmtDate(FD,comp)}</span></div>`;
+  h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">${fmtDate(FD,comp)}</span></div>`;
   /* (§4.86) Pestañas Resumen / Resultados, solo si hay clasificación de esta competición en el ámbito. */
   const CLV=claVista(comp,FD);
   if(CLV.length)h+=resTabs();
@@ -5706,7 +5647,19 @@ function renderProfile(vw){
   animateBars(vw);
 }
 
-async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDiaM=fetch("dia_marca.csv",{cache:"no-store"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-store"});if(res.ok){const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);DATA_MAP=mapaCSV(t);}}}catch(e){}if(txt===null)txt=SAMPLE_CSV;
+/* Aviso «Sin conexión» (DIARIO §56): OFF_DESDE = cuándo se guardó la copia que sirve sw.js (0 = datos de la red);
+   OFF_SIN = no hay ni red ni copia. */
+let OFF_DESDE=0,OFF_SIN=false;
+function pintaOff(){try{
+  const b=document.querySelector("main.body");if(!b||(!OFF_DESDE&&!OFF_SIN))return;
+  let d=document.getElementById("offBar");if(!d){d=document.createElement("div");d.id="offBar";d.className="offBar";b.insertBefore(d,b.firstChild);}
+  let t;
+  if(OFF_SIN)t="<b>Sin conexión</b> · abre la app con internet para ver los datos";
+  else{const f=new Date(OFF_DESDE),M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+    t=`<b>Sin conexión</b> · datos guardados el ${f.getDate()} ${M[f.getMonth()]}, ${String(f.getHours()).padStart(2,"0")}:${String(f.getMinutes()).padStart(2,"0")}`;}
+  d.innerHTML="📵 "+t;
+}catch(e){}}
+async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDiaM=fetch("dia_marca.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-cache"});if(res.ok){try{OFF_DESDE=+(res.headers.get("X-Reh-Guardado")||0)||0;}catch(e){}const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);DATA_MAP=mapaCSV(t);}}}catch(e){}if(txt===null){txt=SAMPLE_CSV;OFF_SIN=true;}pintaOff();
   const tIns=await pIns;INSCRITOS=parseIns(tIns);INS_MAP=mapaCSV(tIns);
   JOR_DIAS=parseDias(await pDias);DIA_MARCA=parseDiaMarca(await pDiaM);
   ALLRECS=parseCSV(txt);_B50=null;_TPL=null;_T1=null;_PREVB=null;_PMMP=null;_ANIO=null;
@@ -6029,7 +5982,7 @@ function tempMinTxt(t){const i=t.indexOf("const TABLES=");if(i<0)return[];let j=
   return out;}
 function tempMinApp(){try{return Object.keys(TABLES).filter(s=>TABLES[s]&&TABLES[s].MIN_EH);}catch(e){return[];}}
 function urlApp(){return location.href.split("#")[0].split("?")[0];}
-function pedirTxt(u){return fetch(u,{cache:"no-store"}).then(r=>r&&r.ok?r.text():null).catch(()=>null);}
+function pedirTxt(u){return fetch(u,{cache:"no-cache"}).then(r=>r&&r.ok?r.text():null).catch(()=>null);}
 function updProv(p){return p&&p!=="all"&&PROV_COL[p]?p:null;}
 function updLinea(tipo,nombre,p){const c=p?PROV_COL[p][0]:"var(--gold)";
   return `<div class="updI"><i class="updT"><em style="background:${c}"></em>${tipo}${p?" · "+esc(p).toUpperCase():""}</i><div class="updN">${esc(nombre)}</div></div>`;}
