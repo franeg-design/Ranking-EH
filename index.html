@@ -4019,6 +4019,11 @@ function rankTime(recs,prueba){
   const val=(function(){const rr=poolRecs(recs).filter(r=>r.prueba===prueba);const names=[...new Set(rr.map(r=>r.nadadora))];const arr=names.map(n=>{const b=bestOf(rr,n,prueba);return{name:n,prueba:prueba,club:b.club,anio:b.anio,cs:toCs(b.tiempo),tiempo:b.tiempo,fecha:b.fecha,competi:b.competi,dia:b.dia};});arr.sort((a,b)=>a.cs-b.cs||a.name.localeCompare(b.name));arr.forEach((x,i)=>{x.rank=(i>0&&x.cs===arr[i-1].cs)?arr[i-1].rank:i+1;});return arr;})();
   m.set(k,val);return val;
 }
+/* Puesto de cada nadador antes de un corte de fecha (la última competición de su provincia), para el podio grande
+   (DIARIO §59). Caché por identidad de RECORDS y corte; rankTime ya cachea por filtros y prueba. */
+let _PDK=null,_PDA={};
+function podPrevMap(cut,prueba){if(_PDK!==RECORDS){_PDK=RECORDS;_PDA={};}
+  if(!_PDA[cut])_PDA[cut]=RECORDS.filter(r=>r.fecha<cut);return rankMap(rankTime(_PDA[cut],prueba));}
 function rankMap(arr){const m={};arr.forEach(x=>m[x.name]=x.rank);return m;}
 
 function evolution(name,prueba){const sw=RECORDS.filter(r=>r.nadadora===name&&r.prueba===prueba);if(!sw.length)return null;const D0=ultDesdeDe(name);const ult=sw.filter(s=>s.fecha>=D0);if(!ult.length)return null;const latest=ult.reduce((m,s)=>s.fecha>m?s.fecha:m,ult[0].fecha);const prev=bestBefore(name,prueba,D0);if(prev===null)return null;const lat=Math.min(...ult.map(s=>toCs(s.tiempo)));const lr=ult.find(s=>toCs(s.tiempo)===lat),pb=prevBest(name,prueba,D0);const fp=pb?fina(prueba,lat,lr.fecha,es50(lr.competi))-fina(prueba,pb.cs,lr.fecha,pb.largo):0;if(lat<prev)return{dir:"up",d:prev-lat,date:latest,fp:fp,lat:lat,rec:lr};if(lat>prev)return{dir:"down",d:lat-prev,date:latest,fp:fp,lat:lat,rec:lr};return null;}
@@ -5262,8 +5267,11 @@ function render(){
     /* PODIO (Fran, 6-dic, DIARIO §59): sube al podio desde el 4º o más abajo, o sube dentro de él (3º→2º/1º, 2º→1º),
        con la flecha de puesto (BEFORE), o entra con «nuevo». Solo en la temporada, sin filtro de club ni de año. */
     /* También los «nuevo» (primera marca en la prueba directa al podio; Fran, 6-dic): data-pod="0". */
-    const pvR=prev[r.name],esNuevo=view==="marcas"&&r.rank<=3&&pvR===undefined&&bestBefore(r.name,r.prueba,r.fecha)===null;
-    const podA=(view==="marcas"&&!isHist()&&r.rank<=3&&(esNuevo||(pvR!==undefined&&pvR>r.rank))&&clubFilter==="all"&&yearAll())
+    /* Se mide con la última competición de SU PROVINCIA (ultDesdeDe, como la franja; Fran, 6-dic): si en Álava la
+       última fue el 21-nov, cuenta el 21-nov aunque otras provincias nadaran el 29. Las flechas siguen con el ámbito. */
+    const podOn=view==="marcas"&&!isHist()&&r.rank<=3&&clubFilter==="all"&&yearAll(),pdC=podOn?ultDesdeDe(r.name):"";
+    const pvR=podOn&&r.fecha>=pdC?podPrevMap(pdC,r.prueba)[r.name]:undefined,esNuevo=podOn&&r.fecha>=pdC&&pvR===undefined&&bestBefore(r.name,r.prueba,r.fecha)===null;
+    const podA=(podOn&&(esNuevo||(pvR!==undefined&&pvR>r.rank)))
       ?` data-pod="${esNuevo?0:pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
     return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(r.anio)}</span>`:` · ${esc(r.anio)}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
   }).join("");
