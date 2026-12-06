@@ -1207,6 +1207,13 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .boomL{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:50}
 .boomG{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.95) 0%,rgba(255,200,40,.55) 38%,rgba(255,200,40,0) 70%)}
 .boomS{position:absolute;color:#f2b400;font-size:12px;line-height:12px;text-shadow:0 0 4px rgba(255,210,60,.9)}
+
+/* Pantallas estrechas: el título no cabía en ≤374 px (Android de 360) y «Ranking de la temporada» se salía en
+   ≤380 px (360 y iPhone SE/mini de 375; en 360 la página se movía de lado). Repaso global, DIARIO §55. */
+@media (max-width:374px){.title{font-size:19px}}
+@media (max-width:380px){.secdiv span{font-size:19px}}
+/* Con «← Volver» flotando, el pie (contacto) quedaba tapado: hueco debajo solo mientras está el botón. */
+body:has(.backFloat) .foot{padding-bottom:64px}
 </style>
 </head>
 <body>
