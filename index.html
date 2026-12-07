@@ -896,16 +896,13 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .psK{font-size:9px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.75)}
 .psN{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;line-height:1.2;color:#fff}
 .psP{font-size:12px;color:rgba(255,255,255,.82);margin-top:3px}
-.psP .nw{white-space:nowrap}
 .psR2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:3px}
 .psR2 .psP{margin-top:0}
-.psR2 .psU{margin:0 0 0 auto}
+.psF{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.02em;color:rgba(255,255,255,.9);white-space:nowrap}
 .psRt{text-align:right;flex:0 0 auto}
 .psT{white-space:nowrap}
 .psT .mono{font-family:'Space Mono',monospace;font-size:23px;font-weight:700;color:#fff}
 .psD{font-size:12px;color:rgba(255,255,255,.82);margin-right:6px}
-.psU{margin-top:4px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.95);border-radius:999px;padding:2px 8px}
-.psU .tagO,.psU .tag{margin:0!important}
 .psTabsW .pTabs{margin:14px 0 0;background:rgba(255,255,255,.16);padding:3px}
 .psTabsW .pTab{display:flex;align-items:center;justify-content:center;gap:4px;color:rgba(255,255,255,.9);padding:7px 2px;font-size:11.5px}
 .psTabsW .pTab svg{width:12px;height:12px;flex:0 0 auto}
@@ -4613,7 +4610,7 @@ function medDet(name,p){
    suave, «frente a la mitad de la tabla» y mejor/media/peor. */
 const PS_COL={l:["#1d7286","#2a8597"],e:["#1b7a56","#23946a"],b:["#a5651a","#b8792a"],m:["#5e3fae","#7452c4"],x:["#4a5f70","#5a7183"]};
 function psCol(p){const k=(stKlass(p)||"").replace("st-","");return PS_COL[k]||PS_COL.x;}
-function psHead(name,p,b,puestoTxt,f,dt){
+function psHead(name,p,b,puestoTxt,f){
   const c=psCol(p);
   return `<div class="psH" style="--sdk:${c[0]};--sac:${c[1]}"><div class="psR1"><div class="psL">`+
     `<div class="psK">PRUEBA · PISCINA ${es50(b.competi)?"50":"25"} M</div><div class="psN">${esc(p)}</div>`+
@@ -4622,7 +4619,9 @@ function psHead(name,p,b,puestoTxt,f,dt){
     `</div></div>`+
     /* ⚠️ El puesto va en su propia línea, a TODO el ancho: al decir «en Euskal Herria» (§66) ya no cabía al lado de
        la fecha y la marca y los «pts» bajaban solos a otra línea (Fran, 7-dic). */
-    `<div class="psR2"><div class="psP">${puestoTxt} <span class="nw">· ${f} pts</span></div>${dt?`<div class="psU">${dt}</div>`:""}</div><div class="psTabsW"></div></div>`;
+    /* Fran (7-dic, §66): sin ÚLT. COMP. en la cabecera (ya está en la fila de la ficha) y los puntos como en la
+       clasificación, «383 FINA» en texto blanco, sin pastilla (elegida la 3 de 4), bajo el tiempo, a la derecha del puesto. */
+    `<div class="psR2"><div class="psP">${puestoTxt}</div>${f?`<span class="psF">${f} FINA</span>`:""}</div><div class="psTabsW"></div></div>`;
 }
 const ICO_DATOS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';
 function pTabs(name,p,cs,rk,rkList,b){
@@ -5841,7 +5840,7 @@ function renderProfile(vw){
         return `<div class="pRow tog pmRow" style="${anim}">${stamp}<div class="pCols"><div class="mid">`+
           `<div class="prueba ${stKlass(p)}">${esc(p)}<span class="pchev">›</span></div>`+
           `<div class="puesto">${puestoTxt} · ${f} pts</div>${medLine(name,p)}</div>${der}</div>`+
-          `<div class="pBody">${psHead(name,p,b,puestoTxt,f,dt)}<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,rk,rkList,b)}</div></div></div>`;
+          `<div class="pBody">${psHead(name,p,b,puestoTxt,f)}<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,rk,rkList,b)}</div></div></div>`;
       }
       return `<div class="pRow" style="${anim}">${stamp}<div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoTxt} · ${f} pts</div>${detail}</div>${der}</div>`;
     }).join("");
