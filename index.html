@@ -547,6 +547,14 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .pPoolH{padding:9px 13px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--brand-deep);background:#e3f1f5}
 .pPoolH.p50{color:#fff;background:var(--brand-deep)}
 .pSinH{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;padding:14px 13px 6px;border-top:1px solid var(--line)}
+.dTab{width:100%;border-collapse:collapse;table-layout:fixed;margin:2px 0 4px;font-size:13px}
+.dTab th{text-align:left;font-weight:500;color:var(--ink);width:30%;padding:7px 4px 7px 0;vertical-align:top}
+.dTab thead td{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sac,var(--brand));padding:0 2px 4px;text-align:center}
+.dTab tbody td{text-align:center;padding:7px 2px;vertical-align:top}
+.dTab tbody tr+tr th,.dTab tbody tr+tr td{border-top:1px dashed var(--line)}
+.dTab b{display:block;font-weight:700;color:var(--ink)}
+.dTab i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.2;margin-top:1px}
+.psDq{font-size:17px;font-weight:800;letter-spacing:.01em}
 .pRowDsq .dsqT{font-weight:700;font-size:12px;letter-spacing:.03em;color:#a25510}
 .histRow.hdsq .ht{font-weight:700;font-size:11px;letter-spacing:.03em;color:#a25510}
 .histRow.hdsq .hc,.histRow.hdsq .hd{color:var(--muted)}
@@ -4612,8 +4620,7 @@ function pTabs(name,p,cs,rk,rkList,b){
     ["hist","Historial",ICONO.reloj,hb?`<div class="pSec pHist"><div class="secH">${ICONO.reloj}<span class="gt">Historial de tiempos</span></div>${hb}</div>`:""],
     ["datos","Datos",ICO_DATOS,b?datosPrueba(name,p,cs,b):""]].filter(t=>t[3]);
   return `<div class="pTabs">`+T.map((t,i)=>`<button type="button" class="pTab${i?"":" on"}" data-t="${t[0]}">${t[2]}<span>${t[1]}</span></button>`).join("")+`</div>`+
-    T.map((t,i)=>`<div class="pTabC${i?"":" on"}" data-t="${t[0]}">${t[3]}</div>`).join("")+
-    `<div class="pCloseW"><button type="button" class="pClose">Cerrar<span class="chev">▴</span></button></div>`;
+    T.map((t,i)=>`<div class="pTabC${i?"":" on"}" data-t="${t[0]}">${t[3]}</div>`).join("");
 }
 /* SELECTOR «Todas · su provincia» EN SU SITIO (Fran, 7-dic-2026, DIARIO §64). Se pintan las dos montañas y el
    selector enseña una u otra, sin volver a montar nada. Al abrir, manda el selector de la cabecera (§36): si
@@ -4643,15 +4650,20 @@ function datosPrueba(name,p,cs,b){
   const tile=(lab,LL)=>{const x=LL?psRank(LL,name):null;return x?`<div class="dC"><div class="l2">${esc(lab)}</div><div class="v"><small>Nº</small>${x.r}</div><div class="l">de ${x.n}</div></div>`:"";};
   const row=(a,v)=>`<div class="dR"><span class="a">${a}</span><span class="b">${v}</span></div>`;
   const N=L.length,iY=L.findIndex(q=>q.name===name),ant=iY>0?L[iY-1]:null,sig=L[iY+1]||null;
-  const pct=N>=5?Math.round(L.filter(q=>q.cs>cs).length/(N-1)*100):null;
   const yr=psRank(LY,name);
   let h=`<div class="pSec psDatos"><div class="dTop">${tile("Euskal Herria",L)}${tile(prov||"",LP)}${tile("Su club",LC)}</div>`;
-  h+=`<div class="dG"><div class="dT">Su sitio en la tabla</div>`+
-    (yr?row(`${M?"Nacidos":"Nacidas"} en ${esc(b.anio)}`,`Nº ${yr.r}<i>de ${yr.n}</i>`):"")+
-    (pct!=null?row(`Más ${M?"rápido":"rápida"} que el`,`${pct}%<i>de ${M?"los nadadores":"las nadadoras"}</i>`):"")+
-    (ant?row(`Por delante, ${esc(shortName(ant.name))}`,cs-ant.cs>0?fm(cs-ant.cs):"empate"):"")+
-    (sig?row(`Por detrás, ${esc(shortName(sig.name))}`,sig.cs-cs>0?fm(sig.cs-cs):"empate"):"")+
-    row(`${M?"Al":"A la"} Nº 1`,yo.rank===1?`${M?"es el":"es la"} Nº 1`:fm(cs-L[0].cs))+`</div>`;
+  /* SU SITIO EN LA TABLA POR ÁMBITOS (Fran, 7-dic-2026, DIARIO §65): cada dato en tres columnas, Euskal Herria ·
+     su provincia · su club, para que se vea con respecto a qué es cada puesto. Columna sin dato: «—». */
+  const SC=[["Euskal Herria",L],[prov||"",LP],["Su club",LC]].filter(c=>c[1]&&c[1].some(q=>q.name===name));
+  const cel=(LL,k)=>{const i=LL.findIndex(q=>q.name===name);if(i<0)return "—";
+    if(k==="y"){const Y=LL.filter(q=>q.anio===b.anio),x=psRank(Y,name);return x?`<b>Nº ${x.r}</b><i>de ${x.n}</i>`:"—";}
+    if(k==="a"){const o=LL[i-1];return o?`<b>${cs-o.cs>0?fm(cs-o.cs):"empate"}</b><i>${esc(shortName(o.name))}</i>`:"—";}
+    if(k==="d"){const o=LL[i+1];return o?`<b>${o.cs-cs>0?fm(o.cs-cs):"empate"}</b><i>${esc(shortName(o.name))}</i>`:"—";}
+    if(k==="p"){if(LL===LC||LL.length<5)return "—";return `<b>${Math.round(LL.filter(q=>q.cs>cs).length/(LL.length-1)*100)}%</b><i>de ${LL.length}</i>`;}
+    return cs<=LL[0].cs?`<b>${M?"es el":"es la"} Nº 1</b>`:`<b>${fm(cs-LL[0].cs)}</b><i>${esc(shortName(LL[0].name))}</i>`;};
+  const tr=(lab,k)=>`<tr><th>${lab}</th>${SC.map(c=>`<td>${cel(c[1],k)}</td>`).join("")}</tr>`;
+  h+=`<div class="dG"><div class="dT">Su sitio en la tabla</div><table class="dTab"><thead><tr><th></th>${SC.map(c=>`<td>${esc(c[0])}</td>`).join("")}</tr></thead><tbody>`+
+    tr(`${M?"Nacidos":"Nacidas"} en ${esc(b.anio)}`,"y")+tr("Por delante","a")+tr("Por detrás","d")+tr(`${M?"Al":"A la"} Nº 1`,"l")+tr(`Más ${M?"rápido":"rápida"} que el`,"p")+`</tbody></table></div>`;
   if(minsOn()){const mT=m=>{if(!m)return `<span class="na">sin mínima</span>`;const d=cs-toCs(m);return (d<=0?`<span class="ok">conseguida</span>`:`le faltan ${fm(d)}`)+`<i>${esc(m)}</i>`;};
     const eh=minDe(PAR_EH,b),es=minDe(PAR_ESP,b);
     if(eh||es)h+=`<div class="dG"><div class="dT">Mínimas</div>${row("Euskal Herria",mT(eh))}${row("España",mT(es))}</div>`;}
@@ -4662,9 +4674,15 @@ function datosPrueba(name,p,cs,b){
     row("Cuándo",`${fmtMarca(b)}`+(dias>=0?`<i>${dias===0?"hoy":dias===1?"hace 1 día":"hace "+dias+" días"}</i>`:""))+`</div>`;
   const pa=(b.parciales||"").split(";").map(x=>x.trim()).filter(Boolean).map(toCs).filter(x=>isFinite(x)&&x>0);
   if(pa.length>=2){const mn=Math.min(...pa);
-    const f1=[];L.forEach(q=>{const r=RECORDS.find(x=>x.nadadora===q.name&&x.prueba===p&&x.tiempo===q.tiempo&&x.parciales);const v=r?toCs(r.parciales.split(";")[0]):NaN;if(isFinite(v)&&v>0)f1.push(v);});
+    /* SALIDA Y FINAL (Fran, 7-dic-2026, §65): su primer y su último 50 contra los de las demás (mejores marcas de EH con
+       el mismo número de parciales). Si un extremo queda 15 puntos de percentil mejor que el otro, ese es su fuerte. */
+    const f1=[],fl=[];L.forEach(q=>{const r=RECORDS.find(x=>x.nadadora===q.name&&x.prueba===p&&x.tiempo===q.tiempo&&x.parciales);if(!r)return;
+      const v=r.parciales.split(";").map(x=>x.trim()).filter(Boolean).map(toCs);if(v.length!==pa.length||!v.every(x=>isFinite(x)&&x>0))return;f1.push(v[0]);fl.push(v[v.length-1]);});
+    const r1=1+f1.filter(v=>v<pa[0]).length,rl=1+fl.filter(v=>v<pa[pa.length-1]).length,n5=f1.length>=5;
+    const fu=n5?((rl-r1)/f1.length>=0.15?"la salida":(r1-rl)/f1.length>=0.15?"el final":""):"";
     h+=`<div class="dG"><div class="dT">Parciales de su mejor marca</div>`+pa.map((x,i)=>`<div class="sp"><span class="a">${i+1}º 50</span><div class="pBar"><i style="width:${Math.round(mn/x*100)}%"></i></div><span class="m mono">${fm(x)}</span></div>`).join("")+
-      (f1.length>=5?row(`Su primer 50, entre ${M?"todos":"todas"}`,`Nº ${1+f1.filter(v=>v<pa[0]).length}<i>de ${f1.length}</i>`):"")+`</div>`;}
+      (n5?row(`Su primer 50, entre ${M?"todos":"todas"}`,`Nº ${r1}<i>de ${f1.length}</i>`)+row(`Su último 50, entre ${M?"todos":"todas"}`,`Nº ${rl}<i>de ${f1.length}</i>`)+
+        row("Su punto fuerte",fu?`<span class="ok">${fu}</span>`:`<span>salida y final parecidos</span>`):"")+`</div>`;}
   const R=RECORDS.filter(r=>r.nadadora===name&&r.prueba===p).sort((x,y)=>(x.dia||x.fecha)<(y.dia||y.fecha)?-1:1);
   const nd=dsqOf(name,p).length,c0=R.length?toCs(R[0].tiempo):NaN;
   h+=`<div class="dG"><div class="dT">${isHist()?"Sus marcas en la prueba":"Su temporada en la prueba"}</div>`+
@@ -5688,7 +5706,19 @@ function renderProfile(vw){
         const nd=dsqOf(name,p).length;
         if(!nd)return"";
         const anim2=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
-        return `<div class="pRow tog pRowDsq" style="${anim2}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">Sin marca · ${nd} ${nd===1?"descalificación":"descalificaciones"}</div></div><div class="right"><div class="time dsqT">DSQ</div>${histPill(name,p)}</div></div>`+histBox(name,p);
+        /* SOLO DSQ (Fran, 7-dic-2026, DIARIO §65): también se abre en su pantalla, como las demás (› junto al
+           nombre, cabecera del color del estilo), con la única pestaña que tiene sentido: Historial. Fuera de
+           MMP/progreso sigue la pastilla de antes. */
+        const sinM=`Sin marca · ${nd} ${nd===1?"descalificación":"descalificaciones"}`,hb=histBox(name,p);
+        if(view==="marcas"&&hb){const dsqW=sexFilter==="M"?"Descalificado":"Descalificada",c=psCol(p),d0=dsqOf(name,p).slice().sort((x,y)=>x.fecha<y.fecha?1:-1)[0];
+          const head=`<div class="psH" style="--sdk:${c[0]};--sac:${c[1]}"><div class="psR1"><div class="psL">`+
+            `<div class="psK">PRUEBA · PISCINA ${d0&&es50(d0.competi)?"50":"25"} M</div><div class="psN">${esc(p)}</div>`+
+            `<div class="psP">Sin marca</div></div><div class="psRt"><div class="psT">${d0?`<span class="psD">${fmtMarca(d0)}</span>`:""}<span class="psDq">${dsqW}</span></div></div></div><div class="psTabsW"></div></div>`;
+          const tabs=`<div class="pTabs"><button type="button" class="pTab on" data-t="hist">${ICONO.reloj}<span>Historial</span></button></div>`+
+            `<div class="pTabC on" data-t="hist"><div class="pSec pHist"><div class="secH">${ICONO.reloj}<span class="gt">Historial de tiempos</span></div>${hb}</div></div>`;
+          return `<div class="pRow tog pmRow pRowDsq" style="${anim2}"><div class="pCols"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="pchev">›</span></div><div class="puesto">${sinM}</div></div><div class="right"><div class="time dsqT">${d0?`<span class="tdate">${fmtMarca(d0)}</span>`:""}${dsqW}</div></div></div>`+
+            `<div class="pBody">${head}<div class="psBody">${tabs}</div></div></div>`;}
+        return `<div class="pRow tog pRowDsq" style="${anim2}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${sinM}</div></div><div class="right"><div class="time dsqT">DSQ</div>${histPill(name,p)}</div></div>`+hb;
       }
       const cs=toCs(b.tiempo);
       /* PUESTO Y CURVA POR PROVINCIA (Fran, 2-dic-2026, DIARIO §36). El «Nº 4 de 16» y la montaña de
