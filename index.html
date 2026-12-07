@@ -898,6 +898,7 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .psP{font-size:12px;color:rgba(255,255,255,.82);margin-top:3px}
 .psR2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:3px}
 .psR2 .psP{margin-top:0}
+.fiTx{font-size:11px;font-weight:700;color:var(--muted);margin-top:1px;white-space:nowrap}
 .psF{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.02em;color:rgba(255,255,255,.9);white-space:nowrap}
 .psRt{text-align:right;flex:0 0 auto}
 .psT{white-space:nowrap}
@@ -1319,6 +1320,7 @@ const PROV_AB={"Álava":"ARA","Bizkaia":"BIZ","Gipuzkoa":"GIP","Navarra":"NAV"};
 /* ÁMBITO DEL PUESTO (Fran, 7-dic-2026, DIARIO §66): «Nº 4 de 16» dice DE DÓNDE, con el nombre entero: «en Euskal
    Herria» (las cuatro) o «en Bizkaia» (la provincia del selector de arriba, si el nadador es de ella). Medido: en
    5.636 filas, a 390 y 360 px de ancho, ninguna pasa a dos líneas. ⛔ Descartadas las abreviaturas EH/BIZ y la etiqueta. */
+function finaTx(f){return `<div class="fiTx mono">${f} FINA</div>`;}
 function ambDe(pv){return ` en ${pv||"Euskal Herria"}`;}
 let provFilter="all";
 function provOk(c){return provFilter==="all"||CLUB_PROV[c]===provFilter;}
@@ -5701,7 +5703,7 @@ function renderProfile(vw){
           try{const Lp=noofRank(poolRecs(noofScope()),p);if(Lp.some(x=>x.name===name)){L=Lp;enPv=true;}}finally{provFilter=o;}}
         const me=L.find(x=>x.name===name);if(!me)return"";
         const fN=finaNoof(me);const anim3=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
-        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no oficial</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${ambDe(enPv?savedProv:"")}${fN?` · ${fN} pts`:""}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtMarca(me)}</span>${esc(me.tiempo)}</div></div></div>`;}
+        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no oficial</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${ambDe(enPv?savedProv:"")}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtMarca(me)}</span>${esc(me.tiempo)}</div>${fN?finaTx(fN):""}</div></div>`;}
       const b=bestOf(RECORDS,name,p);
       /* (22-nov-2026, §4.89) EN MÍNIMAS, TAMBIÉN LAS PRUEBAS SIN TIEMPO EN LA TEMPORADA (Fran): sale su
          mínima EH y ESP de 25 m como referencia y «Sin tiempo esta temporada». Solo si alguna de las dos
@@ -5813,7 +5815,7 @@ function renderProfile(vw){
            —era su única puerta— y la clase `tog`, que ya no significa nada aquí.
            Con ella se fue la envoltura `.right` que se había metido en esta fila solo para colgarla:
            el tiempo vuelve a ser hijo directo de `.mHead`, como siempre lo fue. */
-        return `<div class="pRow mmRow" style="${anim}">${stamp}<div class="mHead"><div><div class="prueba ${stKlass(p)}">${esc(p)}${(!MPOOL&&es50(mf.competi))?pisPill():""}</div><div class="puesto">${puestoTxt} · ${fMF} pts</div></div><div class="time mono">${dMF}${esc(mf.tiempo)}</div></div>${detail}</div>`;}
+        return `<div class="pRow mmRow" style="${anim}">${stamp}<div class="mHead"><div><div class="prueba ${stKlass(p)}">${esc(p)}${(!MPOOL&&es50(mf.competi))?pisPill():""}</div><div class="puesto">${puestoTxt}</div></div><div class="right"><div class="time mono">${dMF}${esc(mf.tiempo)}</div>${fMF?finaTx(fMF):""}</div></div>${detail}</div>`;}
       /* Rótulo de piscina larga en MARCAS (MMP/progreso). Se pregunta por `b`, la marca que
          ESTA fila enseña (la mejor), NO por marcaFila(): mínimas puede estar enseñando otra.
          Caso real: quien tiene su mejor 100 en 25 m pero consigue la mínima por la vía larga ve
@@ -5830,7 +5832,9 @@ function renderProfile(vw){
          filas. En Mínimas y en Récords Álava la pastilla larga se queda donde estaba.
          ⚠️ La pastilla de historial se fue de aquí al panel plegable. */
       const p50=(view==="marcas"&&es50(b.competi))?`<span class="mb mb50">50m</span>`:"";
-      const der=`<div class="right"><div class="time mono">${p50}${dstr}${esc(b.tiempo)}</div>${recs}${(!tf&&dt)?("<div>"+dt+"</div>"):""}</div>`;
+      /* PUNTOS BAJO EL TIEMPO (Fran, 7-dic-2026, DIARIO §66): «336 FINA» en texto, sin pastilla, debajo del tiempo;
+         a la izquierda queda solo el puesto «Nº 4 de 115 en Euskal Herria». */
+      const der=`<div class="right"><div class="time mono">${p50}${dstr}${esc(b.tiempo)}</div>${f?finaTx(f):""}${recs}${(!tf&&dt)?("<div>"+dt+"</div>"):""}</div>`;
       if(view==="marcas"){
         /* La insignia TOP se muda al lado del nombre de la prueba y los dos gráficos van a lo ancho
            de la fila entera, fuera de .pCols. `pmRow` devuelve la fila a display:block: .pRow es
@@ -5839,10 +5843,10 @@ function renderProfile(vw){
            medio: descoloca la columna derecha. Los gráficos y el historial se van al panel. */
         return `<div class="pRow tog pmRow" style="${anim}">${stamp}<div class="pCols"><div class="mid">`+
           `<div class="prueba ${stKlass(p)}">${esc(p)}<span class="pchev">›</span></div>`+
-          `<div class="puesto">${puestoTxt} · ${f} pts</div>${medLine(name,p)}</div>${der}</div>`+
+          `<div class="puesto">${puestoTxt}</div>${medLine(name,p)}</div>${der}</div>`+
           `<div class="pBody">${psHead(name,p,b,puestoTxt,f)}<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,rk,rkList,b)}</div></div></div>`;
       }
-      return `<div class="pRow" style="${anim}">${stamp}<div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoTxt} · ${f} pts</div>${detail}</div>${der}</div>`;
+      return `<div class="pRow" style="${anim}">${stamp}<div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoTxt}</div>${detail}</div>${der}</div>`;
     }).join("");
     /* (§4.89) Las pruebas sin tiempo, al final y bajo su rótulo; con `_MINSTRICT` aún puesto (piscina). */
     const sinH=sinRows.map(p=>sinTiempoRow(p,c.anio,`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`,MPOOL?selloPool(name,p,RALL,1):"")).join("");
