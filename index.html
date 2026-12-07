@@ -4674,15 +4674,17 @@ function datosPrueba(name,p,cs,b){
     row("Cuándo",`${fmtMarca(b)}`+(dias>=0?`<i>${dias===0?"hoy":dias===1?"hace 1 día":"hace "+dias+" días"}</i>`:""))+`</div>`;
   const pa=(b.parciales||"").split(";").map(x=>x.trim()).filter(Boolean).map(toCs).filter(x=>isFinite(x)&&x>0);
   if(pa.length>=2){const mn=Math.min(...pa);
-    /* SALIDA Y FINAL (Fran, 7-dic-2026, §65): su primer y su último 50 contra los de las demás (mejores marcas de EH con
-       el mismo número de parciales). Si un extremo queda 15 puntos de percentil mejor que el otro, ese es su fuerte. */
-    const f1=[],fl=[];L.forEach(q=>{const r=RECORDS.find(x=>x.nadadora===q.name&&x.prueba===p&&x.tiempo===q.tiempo&&x.parciales);if(!r)return;
-      const v=r.parciales.split(";").map(x=>x.trim()).filter(Boolean).map(toCs);if(v.length!==pa.length||!v.every(x=>isFinite(x)&&x>0))return;f1.push(v[0]);fl.push(v[v.length-1]);});
-    const r1=1+f1.filter(v=>v<pa[0]).length,rl=1+fl.filter(v=>v<pa[pa.length-1]).length,n5=f1.length>=5;
-    const fu=n5?((rl-r1)/f1.length>=0.15?"la salida":(r1-rl)/f1.length>=0.15?"el final":""):"";
+    /* LO QUE PIERDE DEL 1º AL ÚLTIMO 50 (Fran, 7-dic-2026, §65): su caída frente a la media de las demás (mejores marcas
+       de EH con el mismo número de parciales). Si queda dentro de ±10 % de la media, «igual que la media».
+       ⛔ Descartado: un veredicto «su punto fuerte: la salida / el final / carrera pareja» (Fran: «queda un poco raro»). */
+    const f1=[],cae=[];L.forEach(q=>{const r=RECORDS.find(x=>x.nadadora===q.name&&x.prueba===p&&x.tiempo===q.tiempo&&x.parciales);if(!r)return;
+      const v=r.parciales.split(";").map(x=>x.trim()).filter(Boolean).map(toCs);if(v.length!==pa.length||!v.every(x=>isFinite(x)&&x>0))return;f1.push(v[0]);if(q.name!==name)cae.push(v[v.length-1]-v[0]);});
+    const r1=1+f1.filter(v=>v<pa[0]).length,n5=f1.length>=5,yoC=pa[pa.length-1]-pa[0];
+    const med=cae.length>=4?Math.round(cae.reduce((x,y)=>x+y,0)/cae.length):null;
+    const ver=med==null?"":yoC<=0?`<span class="ok">acaba más ${M?"rápido":"rápida"}</span>`:Math.abs(yoC-med)<=Math.abs(med)*0.1?"igual que la media":yoC<med?`<span class="ok">aguanta mejor</span>`:"se le cae más";
     h+=`<div class="dG"><div class="dT">Parciales de su mejor marca</div>`+pa.map((x,i)=>`<div class="sp"><span class="a">${i+1}º 50</span><div class="pBar"><i style="width:${Math.round(mn/x*100)}%"></i></div><span class="m mono">${fm(x)}</span></div>`).join("")+
-      (n5?row(`Su primer 50, entre ${M?"todos":"todas"}`,`Nº ${r1}<i>de ${f1.length}</i>`)+row(`Su último 50, entre ${M?"todos":"todas"}`,`Nº ${rl}<i>de ${f1.length}</i>`)+
-        row("Su punto fuerte",fu?`<span class="ok">${fu}</span>`:`<span>salida y final parecidos</span>`):"")+`</div>`;}
+      (n5?row(`Su primer 50, entre ${M?"todos":"todas"}`,`Nº ${r1}<i>de ${f1.length}</i>`):"")+
+      (med!=null?row(`Del 1º al último 50 ${yoC<0?"gana":"pierde"}`,`${fm(Math.abs(yoC))}<i>la media, ${med<0?"−":""}${fm(Math.abs(med))}</i>`)+row("Frente a la media",ver):"")+`</div>`;}
   const R=RECORDS.filter(r=>r.nadadora===name&&r.prueba===p).sort((x,y)=>(x.dia||x.fecha)<(y.dia||y.fecha)?-1:1);
   const nd=dsqOf(name,p).length,c0=R.length?toCs(R[0].tiempo):NaN;
   h+=`<div class="dG"><div class="dT">${isHist()?"Sus marcas en la prueba":"Su temporada en la prueba"}</div>`+
