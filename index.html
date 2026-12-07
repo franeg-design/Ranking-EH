@@ -896,6 +896,10 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .psK{font-size:9px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.75)}
 .psN{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;line-height:1.2;color:#fff}
 .psP{font-size:12px;color:rgba(255,255,255,.82);margin-top:3px}
+.psP .nw{white-space:nowrap}
+.psR2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:3px}
+.psR2 .psP{margin-top:0}
+.psR2 .psU{margin:0 0 0 auto}
 .psRt{text-align:right;flex:0 0 auto}
 .psT{white-space:nowrap}
 .psT .mono{font-family:'Space Mono',monospace;font-size:23px;font-weight:700;color:#fff}
@@ -4613,9 +4617,12 @@ function psHead(name,p,b,puestoTxt,f,dt){
   const c=psCol(p);
   return `<div class="psH" style="--sdk:${c[0]};--sac:${c[1]}"><div class="psR1"><div class="psL">`+
     `<div class="psK">PRUEBA · PISCINA ${es50(b.competi)?"50":"25"} M</div><div class="psN">${esc(p)}</div>`+
-    `<div class="psP">${puestoTxt} · ${f} pts</div></div><div class="psRt">`+
+    `</div><div class="psRt">`+
     `<div class="psT"><span class="psD">${fmtMarca(b)}</span><span class="mono">${esc(b.tiempo)}</span></div>`+
-    (dt?`<div class="psU">${dt}</div>`:"")+`</div></div><div class="psTabsW"></div></div>`;
+    `</div></div>`+
+    /* ⚠️ El puesto va en su propia línea, a TODO el ancho: al decir «en Euskal Herria» (§66) ya no cabía al lado de
+       la fecha y la marca y los «pts» bajaban solos a otra línea (Fran, 7-dic). */
+    `<div class="psR2"><div class="psP">${puestoTxt} <span class="nw">· ${f} pts</span></div>${dt?`<div class="psU">${dt}</div>`:""}</div><div class="psTabsW"></div></div>`;
 }
 const ICO_DATOS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';
 function pTabs(name,p,cs,rk,rkList,b){
@@ -5719,7 +5726,7 @@ function renderProfile(vw){
         if(view==="marcas"&&hb){const dsqW=sexFilter==="M"?"Descalificado":"Descalificada",c=psCol(p),d0=dsqOf(name,p).slice().sort((x,y)=>x.fecha<y.fecha?1:-1)[0];
           const head=`<div class="psH" style="--sdk:${c[0]};--sac:${c[1]}"><div class="psR1"><div class="psL">`+
             `<div class="psK">PRUEBA · PISCINA ${d0&&es50(d0.competi)?"50":"25"} M</div><div class="psN">${esc(p)}</div>`+
-            `<div class="psP">Sin marca</div></div><div class="psRt"><div class="psT">${d0?`<span class="psD">${fmtMarca(d0)}</span>`:""}<span class="psDq">${dsqW}</span></div></div></div><div class="psTabsW"></div></div>`;
+            `</div><div class="psRt"><div class="psT">${d0?`<span class="psD">${fmtMarca(d0)}</span>`:""}<span class="psDq">${dsqW}</span></div></div></div><div class="psP">Sin marca</div><div class="psTabsW"></div></div>`;
           const tabs=`<div class="pTabs"><button type="button" class="pTab on" data-t="hist">${ICONO.reloj}<span>Historial</span></button></div>`+
             `<div class="pTabC on" data-t="hist"><div class="pSec pHist"><div class="secH">${ICONO.reloj}<span class="gt">Historial de tiempos</span></div>${hb}</div></div>`;
           return `<div class="pRow tog pmRow pRowDsq" style="${anim2}"><div class="pCols"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="pchev">›</span></div><div class="puesto">${sinM}</div></div><div class="right"><div class="time dsqT">${d0?`<span class="tdate">${fmtMarca(d0)}</span>`:""}${dsqW}</div></div></div>`+
