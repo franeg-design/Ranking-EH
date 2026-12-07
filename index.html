@@ -1480,6 +1480,7 @@ const CALENDARIO={"2026/27":[
  {id:"gcvi",n:"Cto Gipuzkoa Verano Infantil",d:"2027-06-12",f:"2027-06-13",cat:["infantil"],prov:"Gipuzkoa",lugar:"Tolosa"},
  {id:"gcvj",n:"Cto Gipuzkoa Verano Jun/Abs",d:"2027-06-19",f:"2027-06-20",cat:["junior","absoluta"],prov:"Gipuzkoa",lugar:"Bergara"},
  /* ---- Navarra (calendario FNN-NIF 26/27 «DEFINITIVO»; sede A y sede B) ---- */
+ {id:"acamp",n:"Campeonato Navarro de Invierno Máster",f:"2026-11-22",cat:["master"],prov:"Navarra",lugar:"",nota:"V CAMPEONATO NAVARRO DE INVIERNO MÁSTER (22.11.2026). Añadida sola al cargar el acta."},
  {id:"ncop",n:"Copa Navarra de Clubes",d:"2026-11-28",f:"2026-11-29",cat:["infantil","junior","absoluta"],prov:"Navarra",lugar:"Club Tenis Pamplona",pis:25,h:"10:00 y 17:00",
   nota:"Una sola categoría absoluta; dos nadadores por club y prueba.",
   dias:[{f:"2026-11-28",pr:["200 Libre","400 Estilos","50 Espalda","200 Mariposa","100 Braza","1500 Libre","50 Mariposa","200 Braza","100 Espalda"]},
@@ -1553,7 +1554,19 @@ const CALENDARIO={"2026/27":[
   dias:[{f:"2027-07-22",pr:[{p:"200 Libre",s:"M"},{p:"100 Libre",s:"F"},{p:"200 Estilos",s:"M"},{p:"400 Estilos",s:"F"},"50 Mariposa","200 Espalda",{p:"800 Libre",s:"M"}]},
         {f:"2027-07-23",pr:[{p:"200 Libre",s:"F"},{p:"100 Libre",s:"M"},{p:"200 Estilos",s:"F"},{p:"400 Estilos",s:"M"},"100 Espalda","50 Braza",{p:"800 Libre",s:"F"}]},
         {f:"2027-07-24",pr:["200 Mariposa","50 Libre","100 Braza",{p:"400 Libre",s:"F"},{p:"1500 Libre",s:"M"}]},
-        {f:"2027-07-25",pr:["50 Espalda","200 Braza","100 Mariposa",{p:"400 Libre",s:"M"},{p:"1500 Libre",s:"F"}]}]}
+        {f:"2027-07-25",pr:["50 Espalda","200 Braza","100 Mariposa",{p:"400 Libre",s:"M"},{p:"1500 Libre",s:"F"}]}]},
+ /* ---- MÁSTER (DIARIO §67, 7-dic-2026). El nombre tiene que llevar «Máster»: es lo que hace máster a sus marcas.
+    Fuentes: calendario FBN (calendario.php?id=1), hoja de la GIF (circular nº 4), calendario máster FNN-NIF 26-27
+    (provisional), calendario FAN 26/27 v0.1 y normativa máster RFEN 26-27. ---- */
+ {id:"mbgp",n:"Gran Premio Máster de Bizkaia",d:"2026-12-18",f:"2026-12-19",cat:["master"],prov:"Bizkaia",lugar:"Getxo"},
+ {id:"mgop",n:"Open Máster de Gipuzkoa",f:"2026-12-19",cat:["master"],prov:"Gipuzkoa",lugar:"Azkoitia",pis:25,h:"10:00",nota:"IX Campeonato Open de Gipuzkoa de categoría máster. Cronometraje manual."},
+ {id:"mnan",n:"Jornada Máster Anaitasuna",f:"2027-01-16",cat:["master"],prov:"Navarra",lugar:"Anaitasuna, Pamplona"},
+ {id:"mesi",n:"Cto. de España Máster de Invierno",d:"2027-02-04",f:"2027-02-07",cat:["master"],prov:"all",lugar:""},
+ {id:"mnam",n:"Trofeo Amaya Máster",f:"2027-02-27",cat:["master"],prov:"Navarra",lugar:"Amaya, Pamplona"},
+ {id:"mala",n:"Campeonato Máster de Álava",f:"2027-04-10",cat:["master"],lugar:"CD Mendizorroza, Vitoria-Gasteiz",pis:25,h:"17:00",cal:"15:45",nota:"Open. Fecha aún por confirmar en el calendario de la FAN."},
+ {id:"mnar",n:"Jornada Máster Ardoi",f:"2027-04-18",cat:["master"],prov:"Navarra",lugar:"Ardoi, Zizur Mayor"},
+ {id:"mnet",n:"Trofeo Etxabakoitz Máster",d:"2027-05-08",f:"2027-05-09",cat:["master"],prov:"Navarra",lugar:"Etxabakoitz, Pamplona"},
+ {id:"mngu",n:"Jornada Máster Guelbenzu",f:"2027-05-30",cat:["master"],prov:"Navarra",lugar:"C.R. Guelbenzu, Pamplona"}
 ]};
 function es50(c){return /\(50 m\)/.test(c||"");}
 /* Herencia acumulativa: una temporada solo declara lo que cambia y arrastra el resto de las
@@ -1576,17 +1589,36 @@ PAR_EH=[MIN_EH,MIN_EH_50];PAR_ESP=[MIN_ESP,MIN_ESP_50];RUTA_CACHE=null;applySeas
 const HIST="hist";
 /* Categoría de UNA MARCA: depende del año de nacimiento y de la temporada en que se nadó. */
 let _ANIO=null;
-function anioDe(nad){if(!_ANIO){_ANIO={};ALLRECS.forEach(r=>{if(_ANIO[r.nadadora]===undefined)_ANIO[r.nadadora]=r.anio;});}return _ANIO[nad];}
+function anioDe(nad){if(!_ANIO){_ANIO={};ALLRECS.forEach(r=>{if(_ANIO[r.nadadora]===undefined||(/^M\d/.test(_ANIO[r.nadadora])&&!/^M\d/.test(r.anio)))_ANIO[r.nadadora]=r.anio;});}return _ANIO[nad];}
+/* ===== MÁSTER (Fran, 7-dic-2026, DIARIO §67) ================================================
+   Una marca es MÁSTER si su competición lo es: el nombre lleva «Máster» (en data.csv no hay columna de
+   categoría). Sus nadadores pueden nadar también ligas normales: esas marcas siguen en su categoría por año.
+   Para no tocar las decenas de sitios que llaman a catOf(anio, fecha), el año de una marca máster se guarda
+   en memoria como «M1997» (el CSV no cambia): catOf lo reconoce y lo manda a «master». Lo que se ENSEÑA pasa
+   por anioTxt (sin la M). Grupos de edad de la RFEN (normativa máster 2026-27): edad cumplida a 31 de
+   diciembre del año en que ACABA la temporada (2027 para 2026/27), de 5 en 5 desde 20+ (pre-máster).
+   Claves de grupo «M020», «M025»… (con ceros, para que se ordenen bien), etiqueta «20+», «25+»…
+   Sin mínimas (no las hay por tiempo) ni récords de momento; el ritmo sale sin nota (no hay tabla máster). */
+function esMaster(c){return /m[aá]ster/i.test(String(c||""));}
+function mAnio(a,c){return (a&&esMaster(c))?"M"+a:a;}
+function anioTxt(a){return String(a==null?"":a).replace(/^M(?=\d{4})/,"");}
+function mGrupo(anio,fecha){const y=+anioTxt(anio),s=seasonOf(fecha);if(!y||!s)return "";
+  const e=(+s.slice(0,4)+1)-y,g=Math.max(20,Math.min(100,Math.floor(e/5)*5));return "M"+String(g).padStart(3,"0");}
+function mLab(k){const g=+String(k).slice(1);return g>=100?"100+":g+"+";}
 /* ORDEN CANÓNICO de las categorías: de la cohorte más JOVEN a la más veterana. No es una lista
    escrita a mano —esas ya nos costaron cuatro sitios que divergían— sino que sale de los propios
    años de `CAT`, así que en septiembre rueda sola y añadir una categoría no obliga a tocar el
    orden en ningún lado. La categoría abierta (lista vacía) queda siempre la última. */
 function catKeys(c){c=c||CAT||{};
-  return Object.keys(c).sort((a,b)=>{
+  const ks=Object.keys(c).sort((a,b)=>{
     const my=k=>(c[k]&&c[k].length)?Math.max.apply(null,c[k].map(Number)):-1;
-    return my(b)-my(a);});}
+    return my(b)-my(a);});
+  /* MÁSTER (DIARIO §67): no está en CAT (no va por año de nacimiento), siempre la última. */
+  if(ks.indexOf("master")<0)ks.push("master");
+  return ks;}
 function catAbierta(c){c=c||CAT||{};return Object.keys(c).find(k=>!(c[k]||[]).length)||"";}
 function catOf(anio,fecha){const c=tablesAt(fecha).CAT;if(!c||!anio)return "";
+  if(/^M\d/.test(String(anio)))return "master";   /* DIARIO §67 */
   const ks=catKeys(c);
   for(let i=0;i<ks.length;i++) if((c[ks[i]]||[]).indexOf(String(anio))>=0) return ks[i];
   /* Por descarte: todo lo MÁS VIEJO que el año más viejo declarado cae en la categoría abierta.
@@ -1601,6 +1633,7 @@ function catOf(anio,fecha){const c=tablesAt(fecha).CAT;if(!c||!anio)return "";
    ⚠️ TODA consulta nueva a MIN_* o REC_ALAVA* tiene que pasar por aquí. Si se indexa directamente
    por `r.anio`, los absolutos se quedan sin mínima y no lo avisa nadie. */
 function keyAnio(anio,fecha){const c=tablesAt(fecha).CAT||{};const k=catOf(anio,fecha);
+  if(k==="master")return "M";   /* sin mínimas: ninguna tabla tiene la clave «M» (DIARIO §67) */
   return (k&&!(c[k]||[]).length)?"abs":String(anio||"");}
 /* RÉCORD DE LA FICHA de una marca (DIARIO §22). Edad = año natural de la marca − año de nacimiento, como
    cuentan las federaciones. Si la tabla tiene esa edad, ese récord; si la edad está POR ENCIMA de las que
@@ -1627,6 +1660,7 @@ function claveMed(anio,fecha){const c=tablesAt(fecha).CAT||{};const k=catOf(anio
      así que el podio por año no repartía nada: los cuatro —mejor del día, marcas, progresiones y
      forma— se dan sobre el grupo entero. NO EXTENDER ESTA EXCEPCIÓN A LAS DEMÁS CATEGORÍAS. */
   if(catGrupo(k)==="absoluta")return "absoluta";
+  if(k==="master")return mGrupo(anio,fecha);   /* podio por grupo de edad (DIARIO §67) */
   return (k&&!(c[k]||[]).length)?k:String(anio||"");}
 /* ÁMBITO EN LOS TEXTOS (10-ago-2026). En Histórico, `scopeRecs()` filtra las marcas por categoría
    con `catOf(anio, fecha)`, así que la MMP de la fila, la pastilla Progreso y el recuento de
@@ -1637,14 +1671,14 @@ function claveMed(anio,fecha){const c=tablesAt(fecha).CAT||{};const k=catOf(anio
    ⚠️ Es la misma familia de fallos del §4.7 punto 5 del manual. Al añadir cualquier texto que hable
    de "todas las temporadas", pasarlo por aquí. */
 function scopeTxt(){return (isHist()&&catFilter&&catFilter!=="all"&&CAT_LAB[catFilter])?" como "+CAT_LAB[catFilter].toLowerCase():"";}
-const CAT_LAB={alevin:"Alevín",infantil:"Infantil",junior:"Júnior",absjov:"Abs Jov",absoluto:"Absoluto",absoluta:"Absoluta"};
+const CAT_LAB={alevin:"Alevín",infantil:"Infantil",junior:"Júnior",absjov:"Abs Jov",absoluto:"Absoluto",absoluta:"Absoluta",master:"Máster"};
 /* EDAD de una marca, con la MISMA convención que la ficha usa para los récords de Álava: la que se
    cumple en el año en que ACABA esa temporada. Alevín → 12 y 13 · Infantil → 14 y 15.
    ⚠️ En Histórico el año de nacimiento no sirve para filtrar: es una cohorte, y la lista crecería
    una entrada por temporada hasta ser ilegible. La edad, en cambio, es fija y comparable entre
    promociones: "12 años" son todos los que pasaron por su primer año alevín, nacieran cuando
    nacieran. Por eso en Histórico el segmentado es por EDAD y en modo temporada sigue por AÑO. */
-function edadDe(anio,fecha){const s2=seasonOf(fecha);if(!s2||!anio)return "";return String((+s2.slice(0,4)+1)-(+anio));}
+function edadDe(anio,fecha){const s2=seasonOf(fecha);if(!s2||!anio)return "";return String((+s2.slice(0,4)+1)-(+anioTxt(anio)));}
 /* ORDEN dentro de la categoría. ⚠️ El PRIMER año son los MÁS PEQUEÑOS: dentro de una categoría, el
    año de nacimiento MAYOR es el de 1.º. Confirmado por Fran (8-ago-2026):
      Alevín 1.º = 11→12 años · Alevín 2.º = 12→13 · Infantil 1.º = 13→14 · Infantil 2.º = 14→15.
@@ -1670,6 +1704,7 @@ const ORD_LAB={"1":"1.º año","2":"2.º año","3":"3.º año"};
    idéntico a "Alevín + 1.º año", porque los 12 años solo existen en alevín. No ofrecía nada que no
    estuviera ya. NO REINTRODUCIR. */
 function claveEdad(r){
+  if(/^M\d/.test(String(r.anio)))return mGrupo(r.anio,r.fecha);   /* MÁSTER: su grupo de edad (DIARIO §67) */
   /* Dentro de Absoluta la cohorte no es el año de nacimiento —serían doce botones, del 1983 al
      2005— sino: «abs» para los absolutos y el año para los dos de abs joven. También en Histórico:
      el «1.º año» de una cohorte abierta no significa nada. */
@@ -1679,6 +1714,7 @@ function claveEdad(r){
   return r.anio;}   /* sin orden (absoluto) se vuelve al año, o los botones saldrían vacíos */
 const ABS_LAB={all:"Abs + Abs joven",abs:"Absoluto","2006":"Joven 06","2007":"Joven 07","0607":"Abs joven"};
 function claveLab(v){if(catFilter==="absoluta")return ABS_LAB[v]||v;
+  if(catFilter==="master")return /^M\d/.test(v)?mLab(v):v;
   return (isHist()&&catFilter!=="all")?(ORD_LAB[v]||v):v;}
 function isHist(){return season===HIST;}
 function seasonOf(f){const y=+String(f).slice(0,4),m=+String(f).slice(5,7);if(!y)return"";const st=m>=9?y:y-1;return st+"/"+String((st+1)%100).padStart(2,"0");}
@@ -1941,11 +1977,13 @@ function verYearActivo(){
 }
 /* La multiselección es SOLO del Histórico. En modo temporada hay dos años y marcarlos los dos
    sería idéntico al botón "Alevín 13/14": no aporta nada y se comporta como siempre (uno u otro). */
-function multiYear(){return isHist();}
+/* MÁSTER (Fran, 7-dic-2026, DIARIO §67): con catorce grupos de edad sí tiene sentido marcar varios a la vez
+   (40+ y 45+, o los que quiera), también en modo temporada. */
+function multiYear(){return isHist()||catFilter==="master";}
 const el=id=>document.getElementById(id);
 
 function splitLine(line){const o=[];let c="",q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else{if(ch==='"')q=true;else if(ch===","){o.push(c);c="";}else c+=ch;}}o.push(c);return o;}
-function parseCSV(t){const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim());if(!L.length)return[];const H=splitLine(L[0]).map(h=>h.trim());const out=[];ALLDSQ=[];ALLNOOF=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};H.forEach((h,k)=>o[h]=(c[k]??"").trim());const r={prueba:o.Prueba||"",nadadora:o.Nadadora||"",anio:o["Año"]||o.Anio||"",club:o.Club||"",tiempo:o.Tiempo||"",fecha:o.Fecha||"",competi:o.Competicion||o["Competición"]||"",sexo:(String(o.Sexo||o.SEXO||"F").trim().toUpperCase()==="M"?"M":"F"),parciales:o.Parciales||o.parciales||"",medalla:normMed(o.Medalla)};
+function parseCSV(t){const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim());if(!L.length)return[];const H=splitLine(L[0]).map(h=>h.trim());const out=[];ALLDSQ=[];ALLNOOF=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};H.forEach((h,k)=>o[h]=(c[k]??"").trim());const r={prueba:o.Prueba||"",nadadora:o.Nadadora||"",anio:mAnio(o["Año"]||o.Anio||"",o.Competicion||o["Competición"]||""),club:o.Club||"",tiempo:o.Tiempo||"",fecha:o.Fecha||"",competi:o.Competicion||o["Competición"]||"",sexo:(String(o.Sexo||o.SEXO||"F").trim().toUpperCase()==="M"?"M":"F"),parciales:o.Parciales||o.parciales||"",medalla:normMed(o.Medalla)};
     {const dm=DIA_MARCA[[r.fecha,r.competi,r.prueba,r.nadadora,r.tiempo].join("|")];if(dm)r.dia=dm;}
     /* DESCALIFICACIONES (jul-2026): filas con Estado=DSQ y Tiempo vacío. Van a ALLDSQ, nunca a la
        lista de marcas: no puntúan, no cuentan como MMP, no entran en ranking ni en insignias.
@@ -2139,7 +2177,7 @@ function grupoAnios(anios,fecha){
   const out=[];
   (multi?orden:[null]).forEach(c=>{
     const ys=anios.filter(a=>!c||catDe(a)===c).sort();
-    ys.forEach((y,i)=>out.push({anio:y,lab:(esClaveCat(y,C)?"":y),cab:(multi&&i===0)?CAT_LAB[c]:null}));
+    ys.forEach((y,i)=>out.push({anio:y,lab:(esClaveCat(y,C)?"":(/^M\d/.test(y)?mLab(y):y)),cab:(multi&&i===0)?CAT_LAB[c]:null}));
   });
   return out;
 }
@@ -3058,7 +3096,7 @@ function pcAnalyse(prueba,parc,nadadora,fecha,competi){
      índice por piscina desde §4.27. Sin eso, el primer largo de un 200 largo se mediría contra un
      mejor 50 de piscina corta y el margen saldría inflado. */
   const L=es50(competi);
-  const cat=catOf(anioDe(nadadora),fecha);
+  const cat=esMaster(competi)?"master":catOf(anioDe(nadadora),fecha);
   if(L&&!PC_L50[cat])return pcSoloParciales(prueba,parc,"p50");
   applySeasonPace(seasonOf(fecha),cat,L);
   try{
@@ -3626,7 +3664,7 @@ function renderFichSummary(box){
      (todo eso sale de ALLRECS): sin esos botones, que abrirían pantallas vacías. */
   const pills=soloNoof(name)?`<div class="fPills"><span class="soloNoofNote">Solo marcas en pruebas no oficiales</span></div>`
     :`<div class="fPills"><button class="cmpBtn" data-n="${esc(name)}">⚔️ Duelo</button><button class="badgeBtn" data-n="${esc(name)}">🏅 Insignias</button><button class="compBtn" data-n="${esc(name)}">Competiciones</button></div>`;
-  box.innerHTML=`<div class="profile fTitleCard"><div class="pTop fTop"><div class="pHead fHead">${logoImg(rec0.club)}<div class="fNameWrap"><div class="pName fName">${esc(name)}</div><div class="pClub">${esc(rec0.club||"")} · ${esc(rec0.anio||"")}</div></div>${soloNoof(name)?"":`<button class="stBtn${MIOS.has(name)?" on":""}" data-n="${esc(name)}" aria-label="Marcar nadador">${MIOS.has(name)?"★":"☆"}</button>`}</div>${pills}</div></div>`+insFicha(name);
+  box.innerHTML=`<div class="profile fTitleCard"><div class="pTop fTop"><div class="pHead fHead">${logoImg(rec0.club)}<div class="fNameWrap"><div class="pName fName">${esc(name)}</div><div class="pClub">${esc(rec0.club||"")} · ${esc(anioTxt(rec0.anio))}</div></div>${soloNoof(name)?"":`<button class="stBtn${MIOS.has(name)?" on":""}" data-n="${esc(name)}" aria-label="Marcar nadador">${MIOS.has(name)?"★":"☆"}</button>`}</div>${pills}</div></div>`+insFicha(name);
   ajustaFName(box);
 }
 /* ===== PRÓXIMAS COMPETICIONES EN LA BANDA (2-nov-2026, DIARIO §4.72) ==========================
@@ -3731,7 +3769,7 @@ function parseCla(t){const L=String(t||"").replace(/\r/g,"").split("\n").filter(
   const out=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};H.forEach((h,k)=>o[h]=(c[k]??"").trim());
     if(!o.Nadadora||!o.Prueba||!o.Fecha)continue;
     out.push({competi:o.Competicion||"",fecha:o.Fecha,num:+o.NumPrueba||0,prueba:o.Prueba,sexo:String(o.Sexo).trim().toUpperCase()==="M"?"M":"F",
-      sec:o.Clasificacion||"",pos:o.Puesto||"",nadadora:o.Nadadora,anio:o["Año"]||"",club:o.Club||"",tiempo:o.Tiempo||"",dsq:o.Estado==="DSQ",motivo:o.Motivo||""});}
+      sec:o.Clasificacion||"",pos:o.Puesto||"",nadadora:o.Nadadora,anio:mAnio(o["Año"]||"",o.Competicion),club:o.Club||"",tiempo:o.Tiempo||"",dsq:o.Estado==="DSQ",motivo:o.Motivo||""});}
   return out;}
 /* Lo que se ve: la competición, el sexo del ámbito y SOLO las clasificaciones en las que nada alguien
    del grupo de categoría del ámbito (la de Infantil sale en Infantil; una mixta, en todas las suyas). */
@@ -3762,7 +3800,7 @@ function resPanel(CL,comp,FD,latest,pb,TBS){
           else if(cs<prev.cs)ex+=`<span class="rsMej">⭐ −${fmtClock(prev.cs-cs)}</span>`;
           minNuevas(rec,FD,TBS).forEach(t=>{ex+=`<span class="mb ${t==="ESP"?"mbESP":"mbEH"}">${t}</span>`;});}}
       const link=ala&&fichas.has(r.nadadora);
-      h+=`<div class="rB${ala?"":" ext"}${mioCls(r.nadadora)}"><span class="ps">${r.dsq?"—":esc(r.pos)}</span><span class="nm2${link?" rsN":""}"${link?` data-n="${esc(r.nadadora)}"`:""}>${mioSt(r.nadadora)}${esc(shortName(r.nadadora))}</span><span class="an">${esc(String(r.anio).slice(2))}</span><span class="cl">${esc(clubCorto(r.club))}</span><span class="tm mono">${r.dsq?'<span class="dsq">DSQ</span>':esc(r.tiempo)}</span>${ex?`<span class="ex">${ex}</span>`:""}</div>`;});
+      h+=`<div class="rB${ala?"":" ext"}${mioCls(r.nadadora)}"><span class="ps">${r.dsq?"—":esc(r.pos)}</span><span class="nm2${link?" rsN":""}"${link?` data-n="${esc(r.nadadora)}"`:""}>${mioSt(r.nadadora)}${esc(shortName(r.nadadora))}</span><span class="an">${esc(String(anioTxt(r.anio)).slice(2))}</span><span class="cl">${esc(clubCorto(r.club))}</span><span class="tm mono">${r.dsq?'<span class="dsq">DSQ</span>':esc(r.tiempo)}</span>${ex?`<span class="ex">${ex}</span>`:""}</div>`;});
     h+=`</div>`;});
   h+=`<div class="sumNote">Clasificación del acta oficial. En gris, ${sexFilter==="M"?"nadadores":"nadadoras"} de clubes de fuera de Euskal Herria. Toca un nombre para ver su ficha.${esCtoEsp(comp)||/^cto (eh|euskal)/i.test(comp)?" Solo las clasificaciones en las que nada alguien de Euskal Herria.":""}</div>`;
   return h;}
@@ -3782,7 +3820,7 @@ function parseIns(t){const L=String(t||"").replace(/\r/g,"").split("\n").filter(
   const H=splitLine(L[0]).map(h=>h.trim());if(["Serie","Calle","Hora","Nadadora","Prueba","Fecha"].some(c=>H.indexOf(c)<0))return[];
   const out=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};H.forEach((h,k)=>o[h]=(c[k]??"").trim());
     if(!o.Nadadora||!o.Prueba||!o.Fecha)continue;
-    out.push({competi:o.Competicion||"",fecha:o.Fecha,num:o.NumPrueba||o.Prueba,prueba:o.Prueba,nadadora:o.Nadadora,anio:o["Año"]||"",club:o.Club||"",
+    out.push({competi:o.Competicion||"",fecha:o.Fecha,num:o.NumPrueba||o.Prueba,prueba:o.Prueba,nadadora:o.Nadadora,anio:mAnio(o["Año"]||"",o.Competicion),club:o.Club||"",
       sexo:String(o.Sexo).trim().toUpperCase()==="M"?"M":"F",serie:+o.Serie||0,series:+o.Series||0,calle:+o.Calle||0,hora:o.Hora||"",dia:o.Dia||"",sede:o.Sede||""});}
   return out;}
 function insDe(e){return INSCRITOS.filter(r=>r.fecha===e.f&&calNorm(r.competi)===calNorm(e.n));}
@@ -3824,7 +3862,7 @@ function insBloque(e,sx){
         +S.map(r=>insNad(r,!enCat(r))).join("");});});
   return h+`<div class="insNota">Todas las pruebas y series de chicas y chicos, en el orden del programa; en gris, quien no es del sexo o la categoría elegidos. ~ = hora estimada de la serie; es orientativa, conviene estar con margen.</div></div>`;}
 /* Un renglón de serie: calle, nombre, año y club. `otra` = de otra edad (gris); `yo` = la de la ficha. */
-function insNad(r,otra,yo){return `<div class="insNad${otra?" otra":""}${yo?" yo":""}${yo?"":mioCls(r.nadadora)}"><span class="insCa">Calle ${r.calle}</span><span class="insNm">${yo?"":mioSt(r.nadadora)}${esc(shortName(r.nadadora))} <span class="insAn">${esc(String(r.anio).slice(-2))}</span></span><span class="insClub">${esc(String(r.club).replace(/^C[NI] /,""))}</span></div>`;}
+function insNad(r,otra,yo){return `<div class="insNad${otra?" otra":""}${yo?" yo":""}${yo?"":mioCls(r.nadadora)}"><span class="insCa">Calle ${r.calle}</span><span class="insNm">${yo?"":mioSt(r.nadadora)}${esc(shortName(r.nadadora))} <span class="insAn">${esc(String(anioTxt(r.anio)).slice(-2))}</span></span><span class="insClub">${esc(String(r.club).replace(/^C[NI] /,""))}</span></div>`;}
 /* Ficha: arriba de las pestañas, solo si esa persona está en la lista de una próxima. */
 function insFicha(name){const hoy=hoyISO();let h="";
   insVivas().forEach(e=>{const L=insDe(e).filter(r=>r.nadadora===name);if(!L.length)return;
@@ -4675,7 +4713,7 @@ function datosPrueba(name,p,cs,b){
     return cs<=LL[0].cs?`<b>${M?"es el":"es la"} Nº 1</b>`:`<b>${fm(cs-LL[0].cs)}</b><i>${esc(shortName(LL[0].name))}</i>`;};
   const tr=(lab,k)=>`<tr><th>${lab}</th>${SC.map(c=>`<td>${cel(c[1],k)}</td>`).join("")}</tr>`;
   h+=`<div class="dG"><div class="dT">Su sitio en la tabla</div><table class="dTab"><thead><tr><th></th>${SC.map(c=>`<td>${esc(c[0])}</td>`).join("")}</tr></thead><tbody>`+
-    tr(`${M?"Nacidos":"Nacidas"} en ${esc(b.anio)}`,"y")+tr("Por delante","a")+tr("Por detrás","d")+tr(`${M?"Al":"A la"} Nº 1`,"l")+tr(`Más ${M?"rápido":"rápida"} que el`,"p")+`</tbody></table></div>`;
+    tr(`${M?"Nacidos":"Nacidas"} en ${esc(anioTxt(b.anio))}`,"y")+tr("Por delante","a")+tr("Por detrás","d")+tr(`${M?"Al":"A la"} Nº 1`,"l")+tr(`Más ${M?"rápido":"rápida"} que el`,"p")+`</tbody></table></div>`;
   if(minsOn()){const mT=m=>{if(!m)return `<span class="na">sin mínima</span>`;const d=cs-toCs(m);return (d<=0?`<span class="ok">conseguida</span>`:`le faltan ${fm(d)}`)+`<i>${esc(m)}</i>`;};
     const eh=minDe(PAR_EH,b),es=minDe(PAR_ESP,b);
     if(eh||es)h+=`<div class="dG"><div class="dT">Mínimas</div>${row("Euskal Herria",mT(eh))}${row("España",mT(es))}</div>`;}
@@ -4788,7 +4826,7 @@ function renderCompareInner(vw){
      (a&&b?nb:no).push(`<div class="cmpRow noof${cls}"><span class="cA">${cell(a,rkA)}</span><span class="cP"><span class="cPn">${esc(p)}</span></span><span class="cB">${cell(b,rkB)}</span></div>`);
    });
    if(ps.length)secNo=`<div class="cmpSec"><span>No convencionales</span><span class="cmpSecSc">${nA} – ${nB}</span></div>`+nb.concat(no).join("");}
-  vw.innerHTML=`<div class="cmpCard"><div class="cmpTop"><div class="cmpNames"><div class="cn">${logoImg(recA.club,"sm")}<b>${esc(shortName(cmpA))}</b><span>${esc(recA.club)} · ${esc(recA.anio)}</span></div><div class="cmpScore">${wA} – ${wB}</div><div class="cn">${logoImg(recB.club,"sm")}<b>${esc(shortName(cmpB))}</b><span>${esc(recB.club)} · ${esc(recB.anio)}</span></div></div><div class="cmpFina">FINA en pruebas comunes: <b>${fA}</b> · <b>${fB}</b></div></div><div class="cmpBody">${rows.join("")||(secNo?"":'<div class="empty">Sin pruebas que comparar.</div>')}${secNo}</div><div class="cmpNote">El marcador cuenta solo las pruebas nadadas por ambos. — = prueba no nadada.${secNo?" Las no convencionales llevan su propio marcador y no suman FINA.":""}</div></div>`;
+  vw.innerHTML=`<div class="cmpCard"><div class="cmpTop"><div class="cmpNames"><div class="cn">${logoImg(recA.club,"sm")}<b>${esc(shortName(cmpA))}</b><span>${esc(recA.club)} · ${esc(anioTxt(recA.anio))}</span></div><div class="cmpScore">${wA} – ${wB}</div><div class="cn">${logoImg(recB.club,"sm")}<b>${esc(shortName(cmpB))}</b><span>${esc(recB.club)} · ${esc(anioTxt(recB.anio))}</span></div></div><div class="cmpFina">FINA en pruebas comunes: <b>${fA}</b> · <b>${fB}</b></div></div><div class="cmpBody">${rows.join("")||(secNo?"":'<div class="empty">Sin pruebas que comparar.</div>')}${secNo}</div><div class="cmpNote">El marcador cuenta solo las pruebas nadadas por ambos. — = prueba no nadada.${secNo?" Las no convencionales llevan su propio marcador y no suman FINA.":""}</div></div>`;
 }
 /* (21-nov-2026, §4.88) AL ABRIR UNA COMPETICIÓN DE LA LISTA, QUE SE VEA. La lista se cierra y la tarjeta
    aparece en su sitio, pero la pantalla no se movía: si se había tocado una de las de abajo (p. ej. el
@@ -5215,7 +5253,7 @@ function render(){
   try{document.body.classList.toggle("mfich",fo);}catch(e){}
   {const fn=fo?((query.trim()&&foundSwimmers()[0]||{}).name||""):"";const bk=fo?("f|"+fn):"r";if(bk!==BAND_KEY){BAND_KEY=bk;if(fo){sumOpen=false;sumShown=false;}renderSummary(sumFecha);}}
   el("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
-  if(isHist()&&view==="minimas")view="marcas";
+  if((isHist()||catFilter==="master")&&view==="minimas")view="marcas";
   const perPrueba=(view==="marcas"||view==="minimas");
   /* ⚠️ En ABSOLUTO no hay selector de años: la fila entera se oculta (decisión de Fran,
      20-ago-2026). La categoría es abierta —«2005 y anterior»— y su cohorte es tan corta y tan
@@ -5347,7 +5385,7 @@ function render(){
   const st=el("secTitle");if(st)st.textContent=fo?"Fichas individuales":(isHist()?"Ranking histórico":"Ranking de la temporada");
   const sc=el("secdiv");if(sc&&sc.classList)sc.classList.toggle("fmode",fo);
   const tbs=el("tabs");
-  if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=isHist()?"none":"";const fo2=fo;const lbl=fo2?{marcas:"MMP/progreso",minimas:"Mínimas",topfina:"Récords"}:{marcas:"Marcas (MMP)",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});}
+  if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=(isHist()||catFilter==="master")?"none":"";const fo2=fo;const lbl=fo2?{marcas:"MMP/progreso",minimas:"Mínimas",topfina:"Récords"}:{marcas:"Marcas (MMP)",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});}
   const bf=el("backFloat");if(bf)bf.style.display=(fo||cmpA||badgesFor||compsFor)?"inline-flex":"none";
   const sIn=el("search");if(sIn)sIn.placeholder=(sexFilter==="M"?"Busca un nadador…":"Busca una nadadora…");
   const vw=el("view");
@@ -5369,7 +5407,7 @@ function render(){
     if(NO){const m=medal(r.rank);const dstr=`<span class="tdate">${fmtMarca(r)}</span>`;
       const nm=`<div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div>`;
       const minV=view==="minimas";
-      return `<div class="row${mioCls(r.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div></div><div class="mid">${nm}<div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)} · ${esc(r.anio)}</div>${minV?noofMinLines(r):""}</div><div class="right"><div class="time mono">${dstr}${esc(r.tiempo)}</div>${minV?"":`<div>${noofBadge(r)}</div>`}</div></div>`;}
+      return `<div class="row${mioCls(r.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div></div><div class="mid">${nm}<div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)} · ${esc(anioTxt(r.anio))}</div>${minV?noofMinLines(r):""}</div><div class="right"><div class="time mono">${dstr}${esc(r.tiempo)}</div>${minV?"":`<div>${noofBadge(r)}</div>`}</div></div>`;}
     const m=medal(r.rank);
     let right,badges="",sub="",ucL="";
     if(view==="marcas"){
@@ -5426,7 +5464,7 @@ function render(){
     const pvR=podOn&&r.fecha>=pdC?podPrevMap(pdC,r.prueba)[r.name]:undefined,esNuevo=podOn&&r.fecha>=pdC&&pvR===undefined&&bestBefore(r.name,r.prueba,r.fecha)===null;
     const podA=(podOn&&(esNuevo||(pvR!==undefined&&pvR>r.rank)))
       ?` data-pod="${esNuevo?0:pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
-    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(r.anio)}</span>`:` · ${esc(r.anio)}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
+    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(anioTxt(r.anio))}</span>`:` · ${esc(anioTxt(r.anio))}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
   }).join("");
   const body=rk.length?`<div class="list">${rows}</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`;
   /* PASTILLAS QUE DESAPARECÍAN (Fran, 24-nov-2026, iPhone; DIARIO §13). Al tocar pruebas seguidas,
@@ -5553,7 +5591,7 @@ function renderClass(vw,N){
     if(!yearAll()||clubFilter!=="all"||provFilter!=="all"){t=t.map(a=>Object.assign({},a));let rk=0,pg=null,ps=null,pb2=null;t.forEach((a,i)=>{if(a.g!==pg||a.s!==ps||a.b!==pb2){rk=i+1;pg=a.g;ps=a.s;pb2=a.b;}a.rank=rk;});}
     body=!t.length?`<div class="empty">Aún no hay insignias${isHist()?"":" esta temporada"}${!yearAll()?" con este filtro":""}.</div>`:
       `<div class="list">`+t.map(a=>{const m=medal(a.rank);
-        return `<div class="row medrow${mioCls(a.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${a.rank}</div></div><div class="mid"><div class="name" data-n="${esc(a.name)}">${mioSt(a.name)}${esc(a.name)}</div><div class="club">${CLUB_PROV[a.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[a.club]]}">${PROV_AB[CLUB_PROV[a.club]]}</span>`:""}${esc(a.club)} · ${esc(a.anio)}</div><div class="medcats">${[["Mejor del día","mejor"],["Marcas","marcas"],["Progresión","prog"],["Forma 🔥","forma"]].map(cc=>{const c=a.cats[cc[1]];if(!(c[0]+c[1]+c[2]))return "";return `<span class="mcn">${cc[0]}</span><span class="mcv">${c[0]?`<b><span class="me">🥇</span>${c[0]}</b>`:""}${c[1]?`<b><span class="me">🥈</span>${c[1]}</b>`:""}${c[2]?`<b><span class="me">🥉</span>${c[2]}</b>`:""}</span>`;}).join("")}</div></div><div class="right"><div class="medline">${a.g?`<span class="mdc"><span class="me">🥇</span>${a.g}</span>`:""}${a.s?`<span class="mdc"><span class="me">🥈</span>${a.s}</span>`:""}${a.b?`<span class="mdc"><span class="me">🥉</span>${a.b}</span>`:""}</div><div class="medtot">${a.total} insignia${a.total===1?"":"s"}</div></div></div>`;
+        return `<div class="row medrow${mioCls(a.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${a.rank}</div></div><div class="mid"><div class="name" data-n="${esc(a.name)}">${mioSt(a.name)}${esc(a.name)}</div><div class="club">${CLUB_PROV[a.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[a.club]]}">${PROV_AB[CLUB_PROV[a.club]]}</span>`:""}${esc(a.club)} · ${esc(anioTxt(a.anio))}</div><div class="medcats">${[["Mejor del día","mejor"],["Marcas","marcas"],["Progresión","prog"],["Forma 🔥","forma"]].map(cc=>{const c=a.cats[cc[1]];if(!(c[0]+c[1]+c[2]))return "";return `<span class="mcn">${cc[0]}</span><span class="mcv">${c[0]?`<b><span class="me">🥇</span>${c[0]}</b>`:""}${c[1]?`<b><span class="me">🥈</span>${c[1]}</b>`:""}${c[2]?`<b><span class="me">🥉</span>${c[2]}</b>`:""}</span>`;}).join("")}</div></div><div class="right"><div class="medline">${a.g?`<span class="mdc"><span class="me">🥇</span>${a.g}</span>`:""}${a.s?`<span class="mdc"><span class="me">🥈</span>${a.s}</span>`:""}${a.b?`<span class="mdc"><span class="me">🥉</span>${a.b}</span>`:""}</div><div class="medtot">${a.total} insignia${a.total===1?"":"s"}</div></div></div>`;
       }).join("")+`</div>`;
   }
   else if(!cur.length){
@@ -5562,7 +5600,7 @@ function renderClass(vw,N){
     const rows=cur.map(r=>{const m=medal(r.rank);
       const abKl={L:"st-l",E:"st-e",B:"st-b",M:"st-m",Est:"st-x"};
       const chips=`<div class="pchips">${r.pruebas.map(p=>`<span class="pc ${abKl[p.split(" ")[1]]||"st-x"}">${esc(p)}</span>`).join("")}</div>`;
-      return `<div class="row${mioCls(r.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)} · ${esc(r.anio)}</div>${chips}</div><div class="right"><div class="big">${r.sum}<span class="pts">pts</span></div></div></div>`;
+      return `<div class="row${mioCls(r.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)} · ${esc(anioTxt(r.anio))}</div>${chips}</div><div class="right"><div class="big">${r.sum}<span class="pts">pts</span></div></div></div>`;
     }).join("");
     body=`<div class="list">${rows}</div>`;
   }
@@ -5930,7 +5968,7 @@ function renderSug(q){
   [...SREC,...noofScopeAll()].forEach(r=>{if(seen[r.nadadora])return;if(nameMatch(r.nadadora,qw)){seen[r.nadadora]=1;list.push(r);const nb=nameWords(String(r.nadadora).split(",").slice(1).join(" "));pri[r.nadadora]=nb.some(x=>x.startsWith(qw[0]))?0:1;}});
   list.sort((a,b)=>(a.sexo===sexFilter?0:1)-(b.sexo===sexFilter?0:1)||pri[a.nadadora]-pri[b.nadadora]||shortName(a.nadadora).localeCompare(shortName(b.nadadora)));
   if(!list.length){box.innerHTML=`<div class="sugEmpty">Sin resultados</div>`;box.style.display="block";return;}
-  box.innerHTML=list.slice(0,40).map(r=>`<div class="sugPick" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="sgN">${esc(shortName(r.nadadora))}</span><span class="sgM">${esc(r.club)} · ${esc(r.anio)}</span></div>`).join("");
+  box.innerHTML=list.slice(0,40).map(r=>`<div class="sugPick" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="sgN">${esc(shortName(r.nadadora))}</span><span class="sgM">${esc(r.club)} · ${esc(anioTxt(r.anio))}</span></div>`).join("");
   box.style.display="block";
 }
 function hideSug(){const b=el("searchSug");if(b){b.style.display="none";b.innerHTML="";}}
