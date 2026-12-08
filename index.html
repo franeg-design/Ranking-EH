@@ -2432,6 +2432,15 @@ function pcMes(f,ref){
   const m=PC_MESES[(+p[1])-1];if(!m)return "";
   return m+(p[0]!==String(ref).slice(0,4)?" de "+p[0]:"");
 }
+/* «Tu mejor marca en la prueba de 50 libre (26.48, de octubre)» (Fran, 8-dic-2026, DIARIO §72): «tu mejor 50»
+   a secas se leía como el primer 50 de su mejor 100. Se nombra la prueba y se da su tiempo. */
+function pcRefP(sal,fecha){
+  if(!sal||!sal.b50)return "";
+  const t=fmtClock(sal.b50);
+  if(sal.b50f===fecha)return " ("+t+", de esta misma competición)";
+  const m=sal.b50f?pcMes(sal.b50f,fecha):"";
+  return " ("+t+(m?", de "+m:"")+")";
+}
 function pcRefF(sal,fecha){
   if(!sal||!sal.b50f)return "";
   /* 134 de 503 referencias son del MISMO día: nadó ese 50 en la misma competición. Escribir "de
@@ -3337,9 +3346,9 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
         const dv=(c-m)/m*100,sc=pcScore1(dv,B[0],B[1],B[2]);
         rows.push(pcRow(((i+1)*step)+"m",vals[i],pcNom(i,cs.length,true),pcNivel(sc),bw(c)));
       });
-      if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:step+" m · Salida",t:`Has pasado el primer ${step} ${pcSalCmp(sal.d,sal.B)} tu mejor 50${pcRefF(sal,fecha)} (en esta distancia lo normal es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
+      if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:step+" m · Salida",t:`Has pasado el primer ${step} ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)} (en esta distancia lo normal es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
         pcSalToque(evSal,dist,null)});
-      else if(inval)notes.push({k:"na",m:step+" m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor 50 de ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota. La regularidad y el escalón hasta el ritmo de crucero sí se valoran igual.`});
+      else if(inval)notes.push({k:"na",m:step+" m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota. La regularidad y el escalón hasta el ritmo de crucero sí se valoran igual.`});
       // 65% regularidad + 20% Salida + 15% Transición, normalizado a lo disponible
       const parts=[[gcv,.65]];
       if(sSal!=null)parts.push([sSal,.20]);
@@ -3452,9 +3461,9 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
            de "tu caída habitual" ya lo cuenta, con su propio umbral calibrado y mejor dicho.
          Queda solo la cifra, que sí es un dato que no está en ningún otro sitio. */
       +".");
-    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(s1).key:"na",m:"50 m · Salida",t:`Has pasado el primer 50 ${pcSalCmp(sal.d,sal.B)} tu mejor 50 de ${est.toLowerCase()}${pcRefF(sal,fecha)} (lo normal es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
+    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(s1).key:"na",m:"50 m · Salida",t:`Has pasado el primer 50 ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)} (lo normal es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
       esTxt+pcSalToque(evSal,100,ES?ES.p:null)});
-    else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor 50 de ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota.`+
+    else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota.`+
       esTxt+pcSalSinRef(s2,caidaFuera,d,B,est,ES?ES.p>0:false)});
     else notes.push({k:"na",m:"50 m · Salida",t:`La salida no se puede valorar: aún no tienes ninguna marca de 50 ${est.toLowerCase()} con la que compararla.`+esTxt+(ES?pcSalSinRef(s2,caidaFuera,d,B,est,ES.p>0):"")});
     /* ⚠️ Aquí había una aclaración larga que compaginaba la caída con la VUELTA cuando se
@@ -3586,9 +3595,9 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
     rows.push(pcRow("100m",vals[1],"Crucero",pcNivel(s2),bw(cs[1])));
     rows.push(pcRow("150m",vals[2],"Crucero",pcNivel(s3),bw(cs[2])));
     rows.push(pcRow("200m",vals[3],"Final",pcNivel(sFin),bw(cs[3])));
-    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:"50 m · Salida",t:`Has pasado el primer 50 ${pcSalCmp(sal.d,sal.B)} tu mejor 50 de ${est.toLowerCase()}${pcRefF(sal,fecha)} (lo normal en un 200 es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
+    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:"50 m · Salida",t:`Has pasado el primer 50 ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)} (lo normal en un 200 es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
       pcSalToque(evSal,200,null)});
-    else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor 50 de ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota. El escalón hasta el ritmo de crucero, el crucero y el final sí se valoran igual.`});
+    else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota. El escalón hasta el ritmo de crucero, el crucero y el final sí se valoran igual.`});
     else notes.push({k:"na",m:"50 m · Salida",t:`La salida no se puede valorar: aún no tienes ninguna marca de 50 ${est.toLowerCase()} con la que compararla.`});
     const tnota=pcTraNota(tr,sSal!=null);if(tnota)notes.push(tnota);
     const dv2=Math.abs((cs[1]-cru)/cru*100), dv3=Math.abs((cs[2]-cru)/cru*100), dvm=Math.max(dv2,dv3);
