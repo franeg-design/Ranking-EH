@@ -912,8 +912,11 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .psTabsW .pTab.on{background:#fff;color:var(--sdk);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .pSheet .psBody{padding-top:4px}
 .pSheet .psBody>.rmDet{margin:10px 12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
-.pSheet .pTabC>.pSec{margin:12px 12px 0;padding:14px 14px 15px;border:1px solid var(--line)!important;border-radius:14px;background:#fbfdfe}
-.pSheet .pTabC>.psDatos{border:0!important;background:none;margin:0;padding:12px 12px 2px}
+/* Sin recuadro (Fran, 8-dic-2026, DIARIO §74): Progreso, Historial y Datos van a todo el ancho, como Su sitio,
+   sin raya arriba (Fran: «no pinta nada»). En Datos cada bloque (.dG) se separa con una raya en vez de ir en su recuadro. */
+.pSheet .pTabC>.pSec,.pSheet .pTabC>.sitV>.pSec{border-top:0}
+.pSheet .pTabC>.psDatos{padding:12px 13px 2px}
+.pSheet .psDatos .dG{background:none;border:0;border-radius:0;border-top:1px solid var(--line);margin:0;padding:12px 0 4px}
 .pSheet .pCloseW{padding:16px 16px 18px}
 .pSheet .pTabC .paBox,.pSheet .pTabC .pgBox{background:var(--surface)}
 /* Datos */
