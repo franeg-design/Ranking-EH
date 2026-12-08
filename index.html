@@ -926,6 +926,19 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .dG{background:#fbfdfe;border:1px solid var(--line);border-radius:14px;padding:11px 14px 4px;margin-bottom:10px}
 .dT{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sac,var(--brand));margin-bottom:2px}
 .dR{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:12px}
+/* Evolución de sus puestos (DIARIO §74, variante C) */
+.evS{padding:8px 0;border-top:1px dashed var(--line)}
+.evSl{font-size:11px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.evCh{display:flex;flex-wrap:wrap;align-items:center;gap:3px 2px}
+.evP{display:inline-flex;flex-direction:column;align-items:center;min-width:38px;padding:3px 5px;border-radius:10px;background:var(--chip);border:1px solid var(--line)}
+.evP b{font-size:13px;font-weight:700;color:var(--ink);line-height:1.1}
+.evP small{font-size:9.5px;color:var(--muted)}
+.evP.sw{background:#fff;border-color:var(--sdk,var(--brand))}
+.evP.best{background:#fdf3d6;border-color:#d8b24a}
+.evP.best.sw{box-shadow:inset 0 0 0 1px var(--sdk,var(--brand))}
+.evP.mini{min-width:0;width:12px;height:12px;padding:0;vertical-align:-2px;border-radius:4px}
+.evAr{color:var(--muted);font-size:12px}
+.evLeg{font-size:10.5px;color:var(--muted);padding:6px 0 8px;border-top:1px dashed var(--line)}
 .dT+.dR{border-top:0}
 .dR .a{color:var(--muted);min-width:0}
 .dR .b{font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
@@ -4798,8 +4811,38 @@ function datosPrueba(name,p,cs,b){
   h+=`<div class="dG"><div class="dT">${isHist()?"Sus marcas en la prueba":"Su temporada en la prueba"}</div>`+
     row("Veces nadada",`${R.length}${nd?`<i>+ ${nd} DSQ</i>`:""}`)+
     (R.length>1?row("Primera marca",`${esc(R[0].tiempo)}<i>${fmtMarca(R[0])}</i>`):"")+
-    (R.length>1&&c0>cs?row("Ha bajado",`<span class="ok">−${fm(c0-cs)}</span><i>${((c0-cs)/c0*100).toFixed(1).replace(".",",")}%</i>`):"")+`</div></div>`;
+    (R.length>1&&c0>cs?row("Ha bajado",`<span class="ok">−${fm(c0-cs)}</span><i>${((c0-cs)/c0*100).toFixed(1).replace(".",",")}%</i>`):"")+`</div>`+evoBox(name,p,b)+`</div>`;
   return h;
+}
+/* EVOLUCIÓN DE SUS PUESTOS (Fran, 8-dic-2026, DIARIO §74, variante C; descartadas A tres líneas y B línea de
+   tiempo). Recuadro propio al final de Datos (Fran: no dentro de «Su sitio en la tabla», que ya va cargada). Por
+   cada escala (Euskal Herria, su provincia, su club) una cadena «10ª 17 oct › 12ª 1 nov › …»: su puesto en el
+   ranking de la prueba tras cada fin de semana (lunes-domingo) desde el de su primera marca. Sale un fin de semana
+   si nadó la prueba o si le cambió algún puesto (otras la pasan sin que ella nade); con borde si nadó, en dorado su
+   mejor puesto. Mismo ámbito que el resto de Datos (temporada, categoría, piscina). Menos de dos fines, nada. */
+function evoPuestos(name,p,b){
+  const prov=CLUB_PROV[b.club];
+  const wk=f=>{const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+(7-d.getUTCDay())%7);return d.toISOString().slice(0,10);};
+  const RP=RECORDS.filter(r=>r.prueba===p),mine=RP.filter(r=>r.nadadora===name);if(!mine.length)return [];
+  const w0=wk(mine.reduce((m,r)=>r.fecha<m?r.fecha:m,mine[0].fecha));
+  const W=[...new Set(RP.map(r=>wk(r.fecha)))].filter(w=>w>=w0).sort();
+  const out=[];let prev=null;
+  W.forEach(w=>{const RR=RP.filter(r=>r.fecha<=w),L=rankTime(RR,p),eh=psRank(L,name);
+    let pv=null;if(prov){const o=provFilter;provFilter=prov;try{pv=psRank(rankTime(RR,p),name);}finally{provFilter=o;}}
+    const cl=psRank(L.filter(q=>q.club===b.club),name),sw=mine.some(r=>wk(r.fecha)===w);
+    const fe=(sw?mine:RR).filter(r=>wk(r.fecha)===w).map(r=>r.dia||r.fecha).sort().pop();
+    const key=[eh&&eh.r,pv&&pv.r,cl&&cl.r].join("|");
+    if(sw||key!==prev)out.push({fe,sw,eh,pv,cl});prev=key;});
+  return out;
+}
+function evoBox(name,p,b){
+  const E=evoPuestos(name,p,b);if(E.length<2)return "";
+  const o=sexFilter==="M"?"º":"ª",fd=f=>{const q=f.split("-");return (+q[2])+" "+MES_C[(+q[1])-1];};
+  const S=[["Euskal Herria","eh"],[CLUB_PROV[b.club]||"","pv"],["Su club","cl"]].filter(s=>s[0]&&E.some(x=>x[s[1]]));
+  return `<div class="dG"><div class="dT">Su puesto, fin de semana a fin de semana</div>`+S.map(([lab,k])=>{const F=E.filter(x=>x[k]),best=Math.min(...F.map(x=>x[k].r));
+    return `<div class="evS"><div class="evSl">${esc(lab)}</div><div class="evCh">`+F.map((x,i)=>(i?`<span class="evAr">›</span>`:"")+
+      `<span class="evP${x.sw?" sw":""}${x[k].r===best?" best":""}"><b>${x[k].r}${o}</b><small>${fd(x.fe)}</small></span>`).join("")+`</div></div>`;}).join("")+
+    `<div class="evLeg"><span class="evP sw mini"></span> nadó ese fin de semana · <span class="evP best mini"></span> su mejor puesto</div></div>`;
 }
 /* Abrir y cerrar la hoja. El contenido se mueve (no se copia): así los degradados SVG y el dedo de la
    curva siguen siendo los mismos nodos. */
