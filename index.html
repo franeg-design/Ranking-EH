@@ -2266,7 +2266,7 @@ function noofCard(FE){const FD=jorD(FE),L=poolRecs(noofScope()).filter(r=>jorK(r
   const md=["🥇","🥈","🥉"],GK=r=>claveMed(r.anio,FD);
   let h=`<div class="sumcard"><div class="sumhead">🏆 <b>${esc(comp)}</b><span class="sumdate">${fmtDate(FD,comp)}</span></div>`
    +`<div class="sumstats"><div class="sst"><span class="n">${sw.size}</span>${sexFilter==="M"?"nadadores":"nadadoras"}</div><div class="sst"><span class="n">${L.length}</span>marcas</div><div class="sst"><span class="n">${ps.length}</span>prueba${ps.length===1?"":"s"}</div></div>`
-   +`<div class="sumNote" style="margin:0 2px 8px">Solo se nadaron pruebas no oficiales: no dan puntos FINA, mínimas ni insignias.</div>`;
+   +`<div class="sumNote" style="margin:0 2px 8px">Solo se nadaron pruebas no convencionales: no dan puntos FINA, mínimas ni insignias.</div>`;
   ps.forEach(p=>{const rk=noofRank(L,p);const gs=grupoAnios([...new Set(rk.map(GK))],FD);
     h+=`<div class="sumline"><span class="lbl"><span class="pr ${stKlass(p)} noofLbl">${esc(p)}</span></span>`+gs.map(gg=>{const top=rk.filter(r=>GK(r)===gg.anio).slice(0,3);
       return (gg.cab?`<div class="scat">${esc(gg.cab)}</div>`:"")+((gs.length>1&&gg.lab)?`<div class="syear">${esc(gg.lab)}</div>`:"")+top.map((r,i)=>{const j=top.findIndex(x=>x.cs===r.cs);return `<div class="sitem">${md[j]} ${esc(shortName(r.name))} · <span class="mono">${esc(r.tiempo)}</span></div>`;}).join("");}).join("")+`</div>`;});
@@ -3665,7 +3665,7 @@ function renderFichSummary(box){
   const rec0=ALLRECS.find(r=>r.nadadora===name)||ALLNOOF.find(r=>r.nadadora===name)||{};
   /* Quien solo tiene marcas no oficiales (§4.69) no tiene comparativa, insignias ni competiciones
      (todo eso sale de ALLRECS): sin esos botones, que abrirían pantallas vacías. */
-  const pills=soloNoof(name)?`<div class="fPills"><span class="soloNoofNote">Solo marcas en pruebas no oficiales</span></div>`
+  const pills=soloNoof(name)?`<div class="fPills"><span class="soloNoofNote">Solo marcas en pruebas no convencionales</span></div>`
     :`<div class="fPills"><button class="cmpBtn" data-n="${esc(name)}">⚔️ Duelo</button><button class="badgeBtn" data-n="${esc(name)}">🏅 Insignias</button><button class="compBtn" data-n="${esc(name)}">Competiciones</button></div>`;
   box.innerHTML=`<div class="profile fTitleCard"><div class="pTop fTop"><div class="pHead fHead">${logoImg(rec0.club)}<div class="fNameWrap"><div class="pName fName">${esc(name)}</div><div class="pClub">${esc(rec0.club||"")} · ${esc(anioTxt(rec0.anio))}</div></div>${soloNoof(name)?"":`<button class="stBtn${MIOS.has(name)?" on":""}" data-n="${esc(name)}" aria-label="Marcar nadador">${MIOS.has(name)?"★":"☆"}</button>`}</div>${pills}</div></div>`+insFicha(name);
   ajustaFName(box);
@@ -5371,13 +5371,13 @@ function render(){
   else if(view==="topfina"){LEG_HTML=fo?legs.topfinaFicha:(finaSel==="med"?legs.topfinaMed:/^\d+$/.test(finaSel)?legs.topfina:(["spr","mid","fon","gfo"].indexOf(finaSel)>=0?legs.topfinaSpec:legs.topfinaRey));}
   else if(view==="minimas"){LEG_HTML=fo?legs.minimasFicha:legs.minimas;}
   else{LEG_HTML=legs[view];}
-  if(!fo&&view==="marcas"&&esNoof(activePrueba))LEG_HTML="<span style='font-weight:700'>Prueba no oficial (Liga Alevín).</span> "
+  if(!fo&&view==="marcas"&&esNoof(activePrueba))LEG_HTML="<span style='font-weight:700'>Prueba no convencional (Liga Alevín).</span> "
     +"Ranking por mejor marca. Los <b>puntos FINA</b> son <b>orientativos</b>: base de la distancia oficial ajustada por regla de tres "
     +"(25 m con 50 m, × 1/2; 75, 150, 300 y 600 con 100, 200, 400 y 800, × 3/4). No cuentan para Top FINA. "
     +"Su equivalencia orientativa con las mínimas está en la pestaña <b>Mínimas</b>.";
-  if(!fo&&view==="minimas"&&esNoof(activePrueba))LEG_HTML="<span style='font-weight:700'>Prueba no oficial (Liga Alevín).</span> "+NOOF_MIN_LEG;
+  if(!fo&&view==="minimas"&&esNoof(activePrueba))LEG_HTML="<span style='font-weight:700'>Prueba no convencional (Liga Alevín).</span> "+NOOF_MIN_LEG;
   if(fo&&view==="minimas"&&!badgesFor&&!compsFor&&noofScopeAll().some(r=>r.nadadora===query))
-    LEG_HTML+="<div style='margin-top:9px;padding-top:9px;border-top:1px solid var(--line)'><span style='font-weight:700'>Pruebas no oficiales.</span> "+NOOF_MIN_LEG+"</div>";
+    LEG_HTML+="<div style='margin-top:9px;padding-top:9px;border-top:1px solid var(--line)'><span style='font-weight:700'>Pruebas no convencionales.</span> "+NOOF_MIN_LEG+"</div>";
   if(isHist()&&!fo&&!badgesFor)LEG_HTML=HIST_LEG+"<div style='margin-top:9px;padding-top:9px;border-top:1px solid var(--line)'></div>"+LEG_HTML;
   if(badgesFor){const bsx=((ALLRECS.find(r=>r.nadadora===badgesFor)||{}).sexo)||sexFilter;const nb=bsx==="M"?"nadador":"nadadora";LEG_HTML="🏅 <span style='font-weight:700'>Recuento de insignias.</span> Todas las insignias que ha conseguido en los resúmenes de las competiciones "+legAmbito()+". Se gana una por cada podio (🥇🥈🥉) en estos cuatro apartados del resumen:<br>"+legPodios(nb,false)+"<br>"+legOlimpico();}
   if(compsFor)LEG_HTML=legComps();
@@ -5744,7 +5744,7 @@ function renderProfile(vw){
           try{const Lp=noofRank(poolRecs(noofScope()),p);if(Lp.some(x=>x.name===name)){L=Lp;enPv=true;}}finally{provFilter=o;}}
         const me=L.find(x=>x.name===name);if(!me)return"";
         const fN=finaNoof(me);const anim3=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
-        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no oficial</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${ambDe(enPv?savedProv:"")}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtMarca(me)}</span>${esc(me.tiempo)}</div>${fN?finaTx(fN):""}</div></div>`;}
+        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no convencional</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${ambDe(enPv?savedProv:"")}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtMarca(me)}</span>${esc(me.tiempo)}</div>${fN?finaTx(fN):""}</div></div>`;}
       const b=bestOf(RECORDS,name,p);
       /* (22-nov-2026, §4.89) EN MÍNIMAS, TAMBIÉN LAS PRUEBAS SIN TIEMPO EN LA TEMPORADA (Fran): sale su
          mínima EH y ESP de 25 m como referencia y «Sin tiempo esta temporada». Solo si alguna de las dos
@@ -5906,7 +5906,7 @@ function renderProfile(vw){
     _MINSTRICT=false;_RALL=null;RECORDS=RALL;
     /* Sin esto, quien no haya nadado nunca en largo veria un panel en blanco sin explicacion. */
     if(_P50&&!rows&&!sinH)return `<div class="profile"><div class="pRow"><div class="mid"><div class="puesto">Sin marcas en piscina de 50 m.</div></div></div></div>`;
-    if(!rows.trim()&&!sinH&&soloNoof(name))return `<div class="profile"><div class="pRow"><div class="mid"><div class="puesto">Solo tiene marcas en pruebas no oficiales: están en <b>Marcas</b> y <b>Mínimas</b>.</div></div></div></div>`;
+    if(!rows.trim()&&!sinH&&soloNoof(name))return `<div class="profile"><div class="pRow"><div class="mid"><div class="puesto">Solo tiene marcas en pruebas no convencionales: están en <b>Marcas</b> y <b>Mínimas</b>.</div></div></div></div>`;
     /* `pList` deja ver lo que se sale de la tarjeta: la prueba desplegada necesita pintar su
        marco JUSTO ENCIMA del borde de `.profile`, y con `overflow:hidden` quedaba recortado. */
     const sinB=sinH?`<div class="pSinH">Sin tiempo ${MPOOL?(_P50?"en piscina de 50 m ":"en piscina de 25 m "):""}esta temporada</div>`+sinH:"";
