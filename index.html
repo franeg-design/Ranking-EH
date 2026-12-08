@@ -979,6 +979,32 @@ html.psOpen .backFloat,html.psOpen .infoFab{visibility:hidden}
 .sitSel{margin-left:auto;display:inline-flex;background:#eef3f6;border-radius:999px;padding:2px;flex:0 0 auto}
 .sitSel button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
 .sitSel button.on{background:#fff;color:var(--sdk,var(--ink));box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* SU PUESTO EN PROGRESO (Fran, 8-dic-2026, DIARIO §74, «piscina»): una calle por fin de semana con corcheras, pared
+   de meta = Nº 1 a la derecha; la burbuja sale de la izquierda y nada hasta su puesto, calle a calle. */
+.pzTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 2px}
+.pzNow{display:flex;align-items:center;gap:8px}
+.pzBig{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;color:var(--sdk,var(--ink));line-height:1}
+.pzBig sup{font-size:19px;vertical-align:19px}
+.pzOf{font-size:11px;color:var(--muted);line-height:1.3}
+.pzMeta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;text-align:right}
+.pzBest{font-size:11px;color:#a97b12;font-weight:700}
+.pzU{color:#11804a;font-weight:700}.pzD{color:#b4412f;font-weight:700}.pzE{color:var(--muted);font-weight:600}
+.pzPool{position:relative;margin:10px 0 4px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#1689a6,#0c6580);padding:4px 0 6px}
+.pzPool:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 14px,transparent 14px 34px);pointer-events:none}
+.pzOld{display:none}.pzPool.all .pzOld{display:block}
+.pzLane{position:relative;height:58px}
+.pzLl{position:absolute;left:10px;top:5px;font-size:11px;color:rgba(255,255,255,.8);white-space:nowrap}.pzLl b{color:#fff;font-weight:700}
+.pzLl .mono{font-family:'Space Mono',monospace}
+.pzTrack{position:absolute;left:0;right:26px;top:18px;bottom:0}
+.pzTrack:after{content:"";position:absolute;left:3%;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.18)}
+.pzMe{position:absolute;top:50%;transform:translate(-50%,-50%);z-index:2;animation:pzSwim 1s cubic-bezier(.3,.7,.3,1) both}
+.pzMe b{min-width:28px;height:28px;padding:0 3px;border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pzMe.gh b{background:rgba(255,255,255,.3);color:#fff;border:1.5px solid rgba(255,255,255,.8);box-shadow:none}
+.pzMe.now b{min-width:36px;height:36px;font-family:'Space Grotesk',sans-serif;font-size:16px;box-shadow:0 0 0 3px #f3c74a,0 4px 12px rgba(0,0,0,.3)}
+@keyframes pzSwim{0%{left:2%;opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{left:var(--x)}}
+.pzCork{height:5px;margin:0 26px 0 6px;border-radius:5px;background:repeating-linear-gradient(90deg,#e04a4a 0 7px,#fff 7px 14px);opacity:.9}
+.pzWall{position:absolute;right:0;top:0;bottom:0;width:24px;background:repeating-linear-gradient(180deg,#f3c74a 0 10px,#fff 10px 20px);writing-mode:vertical-rl;font-size:9px;font-weight:800;letter-spacing:.12em;color:#5a4206;display:flex;align-items:center;justify-content:center}
+.pzMore{display:block;width:100%;margin:6px 0 0;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--sdk,var(--brand));font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .secSub{margin:-8px 0 11px;font-size:11px;color:var(--muted)}
 
 /* ---- PROGRESO ----
@@ -4727,7 +4753,8 @@ function psHead(name,p,b,puestoTxt,f){
 const ICO_DATOS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';
 function pTabs(name,p,cs,rk,rkList,b){
   const hb=histBox(name,p);
-  const T=[["prog","Progreso",ICONO.barras,mmpProg(name,p,cs)],["sitio","Su sitio",ICONO.gente,sitioSel(name,p,cs,rk,rkList,b)],
+  const enP=b&&rkList.length<rankTime(RECORDS,p).length,pz=b?puestoEvo(name,p,b,enP):"";
+  const T=[["prog","Progreso",ICONO.barras,mmpProg(name,p,cs)+(pz?`<div class="pSec pzSec">${pz}</div>`:"")],["sitio","Su sitio",ICONO.gente,sitioSel(name,p,cs,rk,rkList,b)],
     ["hist","Historial",ICONO.reloj,hb?`<div class="pSec pHist"><div class="secH">${ICONO.reloj}<span class="gt">Historial de tiempos</span></div>${hb}</div>`:""],
     ["datos","Datos",ICO_DATOS,b?datosPrueba(name,p,cs,b):""]].filter(t=>t[3]);
   return `<div class="pTabs">`+T.map((t,i)=>`<button type="button" class="pTab${i?"":" on"}" data-t="${t[0]}">${t[2]}<span>${t[1]}</span></button>`).join("")+`</div>`+
@@ -4803,6 +4830,51 @@ function datosPrueba(name,p,cs,b){
     (R.length>1?row("Primera marca",`${esc(R[0].tiempo)}<i>${fmtMarca(R[0])}</i>`):"")+
     (R.length>1&&c0>cs?row("Ha bajado",`<span class="ok">−${fm(c0-cs)}</span><i>${((c0-cs)/c0*100).toFixed(1).replace(".",",")}%</i>`):"")+`</div></div>`;
   return h;
+}
+/* SU PUESTO, FIN DE SEMANA A FIN DE SEMANA (Fran, 8-dic-2026, DIARIO §74). Puesto en el ranking de la prueba (mismo
+   ámbito que la ficha) tras cada fin de semana (lunes-domingo) desde el de su primera marca, en Euskal Herria, su
+   provincia y su club. Sale un fin de semana si nadó la prueba o si le cambió algún puesto (otras la pasan sin que ella
+   nade). Empates comparten puesto (psRank). */
+function evoPuestos(name,p,b){
+  const prov=CLUB_PROV[b.club];
+  const wk=f=>{const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+(7-d.getUTCDay())%7);return d.toISOString().slice(0,10);};
+  const RP=RECORDS.filter(r=>r.prueba===p),mine=RP.filter(r=>r.nadadora===name);if(!mine.length)return [];
+  const w0=wk(mine.reduce((m,r)=>r.fecha<m?r.fecha:m,mine[0].fecha));
+  const W=[...new Set(RP.map(r=>wk(r.fecha)))].filter(w=>w>=w0).sort();
+  const out=[];let prev=null;
+  W.forEach(w=>{const RR=RP.filter(r=>r.fecha<=w),L=rankTime(RR,p),eh=psRank(L,name);
+    let pv=null;if(prov){const o=provFilter;provFilter=prov;try{pv=psRank(rankTime(RR,p),name);}finally{provFilter=o;}}
+    const cl=psRank(L.filter(q=>q.club===b.club),name),sw=mine.filter(r=>wk(r.fecha)===w);
+    const fe=(sw.length?sw:RR.filter(r=>wk(r.fecha)===w)).map(r=>r.dia||r.fecha).sort().pop();
+    const t=sw.length?sw.reduce((a,c)=>toCs(c.tiempo)<toCs(a.tiempo)?c:a).tiempo:"";
+    const key=[eh&&eh.r,pv&&pv.r,cl&&cl.r].join("|");
+    if(sw.length||key!==prev)out.push({fe,sw:!!sw.length,t,eh,pv,cl});prev=key;});
+  return out;
+}
+/* En PROGRESO, debajo de «Progreso de la temporada» (Fran eligió la «piscina» entre gráfico con burbujas, piscina y
+   marcador; antes había elegido una cadena de puestos en Datos y luego la quiso aquí, más vistosa). Selector
+   EH · provincia · club (al abrir manda el de arriba, como en Su sitio, §64). Arriba el puesto de ahora en grande y
+   cuánto ha subido o bajado desde el primero; debajo una calle por fin de semana: la burbuja sale de la izquierda y
+   nada hasta su puesto (pared de la derecha = Nº 1), una calle tras otra; la de ahora con aro dorado. Se ven las 5
+   calles más recientes y «Ver los N fines de semana anteriores» abre el resto. La escala va del Nº 1 a 1,2 veces su
+   peor puesto (mínimo 8), para que se vea moverse. Con «reducir movimiento», quieta. */
+function puestoEvo(name,p,b,enProv){
+  const E=evoPuestos(name,p,b);if(!E.length)return "";
+  const o=sexFilter==="M"?"º":"ª",prov=CLUB_PROV[b.club]||"";
+  const fd=f=>{const q=f.split("-");return (+q[2])+" "+MES_C[(+q[1])-1];};
+  const S=[["eh","EH","en Euskal Herria"],["pv",prov,"en "+prov],["cl","Club","en su club"]].filter(s=>s[1]&&E.some(x=>x[s[0]]));
+  const k0=enProv&&S.some(s=>s[0]==="pv")?"pv":S[0][0];
+  const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>';
+  return S.map(([k,,en])=>{const F=E.filter(x=>x[k]),last=F[F.length-1][k],first=F[0][k],best=Math.min(...F.map(x=>x[k].r)),d=first.r-last.r;
+    const sel=S.length>1?`<span class="sitSel pzSel">${S.map(s=>`<button type="button" data-v="${s[0]}"${s[0]===k?' class="on"':""}>${esc(s[1])}</button>`).join("")}</span>`:"";
+    const dif=F.length<2?`<span class="pzE">estreno el ${fd(F[0].fe)}</span>`:d>0?`<span class="pzU">↑${d} desde el ${fd(F[0].fe)}</span>`:d<0?`<span class="pzD">↓${-d} desde el ${fd(F[0].fe)}</span>`:`<span class="pzE">igual que el ${fd(F[0].fe)}</span>`;
+    const mx=Math.max(8,Math.ceil(Math.max(...F.map(x=>x[k].r))*1.2)),X=r=>8+(1-(r-1)/(mx-1))*84,VIS=5,oc=Math.max(0,F.length-VIS);
+    let h=`<div class="pzV" data-v="${k}"${k===k0?"":" hidden"}><div class="secH">${ico}<span class="gt">Su puesto</span>${sel}</div>`+
+      `<div class="pzTop"><div class="pzNow"><span class="pzBig">${last.r}<sup>${o}</sup></span><span class="pzOf">de ${last.n}<br>${esc(en)}</span></div><div class="pzMeta">${dif}${best<last.r?`<span class="pzBest">su mejor: ${best}${o}</span>`:""}</div></div><div class="pzPool">`;
+    F.forEach((x,i)=>{const r=x[k].r,j=i-oc;
+      h+=`<div class="pzLW${j<0?" pzOld":""}">${i&&j!==0?`<div class="pzCork"></div>`:""}<div class="pzLane"><div class="pzLl"><b>${fd(x.fe)}</b>${x.sw?` · nadó <span class="mono">${esc(x.t)}</span>`:" · no nadó"}</div>`+
+        `<div class="pzTrack"><span class="pzMe${i===F.length-1?" now":""}${x.sw?"":" gh"}" style="left:${X(r).toFixed(1)}%;--x:${X(r).toFixed(1)}%;animation-delay:${(Math.max(j,0)*0.5).toFixed(1)}s"><b>${r}${o}</b></span></div></div></div>`;});
+    return h+`<div class="pzWall">Nº 1</div></div>${oc?`<button type="button" class="pzMore">Ver ${oc===1?"el fin de semana anterior":"los "+oc+" fines de semana anteriores"}</button>`:""}</div>`;}).join("");
 }
 /* Abrir y cerrar la hoja. El contenido se mueve (no se copia): así los degradados SVG y el dedo de la
    curva siguen siendo los mismos nodos. */
@@ -6087,6 +6159,8 @@ el("view").addEventListener("click",e=>{
      deja de hacer falta y se retira: la fila entera vuelve a ser inerte y cada gesto tiene dueño.
      ⚠️ Si algún día se vuelve al "toca donde sea", hay que reponer el guardarraíl de `.cur`. */
   /* Pestañas y «Cerrar» de la prueba abierta (DIARIO §54). */
+  const zs=cl(".pzSel button");if(zs){const c=zs.closest(".pzSec");if(c)c.querySelectorAll(".pzV").forEach(v=>v.hidden=v.dataset.v!==zs.dataset.v);return;}
+  const zm=cl(".pzMore");if(zm){const v=zm.closest(".pzV");if(v){v.querySelector(".pzPool").classList.add("all");zm.remove();}return;}
   const ss=cl(".sitSel button");if(ss){const c=ss.closest(".pTabC");if(c)c.querySelectorAll(".sitV").forEach(v=>v.hidden=v.dataset.v!==ss.dataset.v);return;}
   const pt=cl(".pTab");if(pt){const bd=pt.closest(".pSheet");if(bd){bd.querySelectorAll(".pTab").forEach(x=>x.classList.toggle("on",x===pt));bd.querySelectorAll(".pTabC").forEach(x=>x.classList.toggle("on",x.dataset.t===pt.dataset.t));}return;}
   if(cl(".pClose")||cl(".psBack")){cerrarPrueba();return;}
