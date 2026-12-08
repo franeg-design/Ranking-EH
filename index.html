@@ -910,7 +910,7 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .psTabsW .pTab{display:flex;align-items:center;justify-content:center;gap:4px;color:rgba(255,255,255,.9);padding:7px 2px;font-size:11.5px}
 .psTabsW .pTab svg{width:12px;height:12px;flex:0 0 auto}
 .psTabsW .pTab.on{background:#fff;color:var(--sdk);box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.pSheet .psBody{padding-top:4px}
+.pSheet .psBody{padding-top:0;border-top:8px solid var(--bg)}
 .pSheet .psBody>.rmDet{margin:10px 12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px}
 /* Sin recuadro (Fran, 8-dic-2026, DIARIO §74): Progreso, Historial y Datos van a todo el ancho, como Su sitio,
    sin raya arriba (Fran: «no pinta nada»). En Datos cada bloque (.dG) se separa con una raya en vez de ir en su recuadro. */
@@ -919,6 +919,22 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .pSheet .psDatos .dG{background:none;border:0;border-radius:0;border-top:1px solid var(--line);margin:0;padding:12px 0 4px}
 .pSheet .pCloseW{padding:16px 16px 18px}
 .pSheet .pTabC .paBox,.pSheet .pTabC .pgBox{background:var(--surface)}
+/* MÁS AIRE (Fran, 8-dic-2026, DIARIO §75, variante A + franja bajo la cabecera): la misma franja gris de 8 px separa
+   la cabecera del contenido y cada bloque del siguiente (también en Datos); todos los títulos de bloque iguales, 16 px
+   (en Datos dejan de ser rótulos pequeños en mayúsculas); filas de Datos a 13 px (Historial sigue a 12 para que quepa el nombre); más margen. */
+.pSheet .pSec .secH{margin-bottom:14px}
+.pSheet .pSec .secH .gt{font-size:16px}
+.pSheet .pSec .secH svg{color:var(--sac,var(--brand))}
+.pSheet .pTabC>.pSec,.pSheet .pTabC>.sitV>.pSec{padding:18px 16px}
+.pSheet .pTabC>.pSec+.pSec{border-top:8px solid var(--bg)}
+.pSheet .pTabC>.psDatos{padding:0 0 4px}
+.pSheet .psDatos .dTop{margin:16px}
+.pSheet .psDatos .dG{border-top:8px solid var(--bg);padding:18px 16px 8px}
+.pSheet .psDatos .dT{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin-bottom:8px}
+.pSheet .psDatos .dR{font-size:13px;padding:10px 0}
+.pSheet .psDatos .dR .b i{font-size:12px}
+.pSheet .dTab td{font-size:13px}
+.pSheet .dTab thead td{font-size:9px}
 /* Datos */
 .dTop{display:flex;gap:6px;margin-bottom:12px}
 .dTop .dC{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 6px 8px;text-align:center}
@@ -989,7 +1005,9 @@ html.psOpen .backFloat,html.psOpen .infoFab{visibility:hidden}
 .pzMeta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;text-align:right}
 .pzBest{font-size:11px;color:#a97b12;font-weight:700}
 .pzU{color:#11804a;font-weight:700}.pzD{color:#b4412f;font-weight:700}.pzE{color:var(--muted);font-weight:600}
-.pzPool{position:relative;margin:10px 0 4px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#1689a6,#0c6580);padding:4px 0 6px}
+.pzPool{position:relative;margin:10px 0 4px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#1689a6,#0c6580);padding:0}
+/* Corchera arriba y abajo de cada calle, también si solo hay una (Fran, 8-dic-2026, DIARIO §75). La de arriba de las
+   calles anteriores ocultas no se ve; al desplegarlas, cada calle queda entre dos corcheras. */
 .pzPool:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 14px,transparent 14px 34px);pointer-events:none}
 .pzOld{display:none}.pzPool.all .pzOld{display:block}
 .pzLane{position:relative;height:58px}
@@ -4872,9 +4890,9 @@ function puestoEvo(name,p,b,enProv){
     let h=`<div class="pzV" data-v="${k}"${k===k0?"":" hidden"}><div class="secH">${ico}<span class="gt">Su puesto</span>${sel}</div>`+
       `<div class="pzTop"><div class="pzNow"><span class="pzBig">${last.r}<sup>${o}</sup></span><span class="pzOf">de ${last.n}<br>${esc(en)}</span></div><div class="pzMeta">${dif}${best<last.r?`<span class="pzBest">su mejor: ${best}${o}</span>`:""}</div></div><div class="pzPool">`;
     F.forEach((x,i)=>{const r=x[k].r,j=i-oc;
-      h+=`<div class="pzLW${j<0?" pzOld":""}">${i&&j!==0?`<div class="pzCork"></div>`:""}<div class="pzLane"><div class="pzLl"><b>${fd(x.fe)}</b>${x.sw?` · nadó <span class="mono">${esc(x.t)}</span>`:" · no nadó"}</div>`+
+      h+=`<div class="pzLW${j<0?" pzOld":""}"><div class="pzCork"></div><div class="pzLane"><div class="pzLl"><b>${fd(x.fe)}</b>${x.sw?` · nadó <span class="mono">${esc(x.t)}</span>`:" · no nadó"}</div>`+
         `<div class="pzTrack"><span class="pzMe${i===F.length-1?" now":""}${x.sw?"":" gh"}" style="left:${X(r).toFixed(1)}%;--x:${X(r).toFixed(1)}%;animation-delay:${(Math.max(j,0)*0.5).toFixed(1)}s"><b>${r}${o}</b></span></div></div></div>`;});
-    return h+`<div class="pzWall">Nº 1</div></div>${oc?`<button type="button" class="pzMore">Ver ${oc===1?"el fin de semana anterior":"los "+oc+" fines de semana anteriores"}</button>`:""}</div>`;}).join("");
+    return h+`<div class="pzCork"></div><div class="pzWall">Nº 1</div></div>${oc?`<button type="button" class="pzMore">Ver ${oc===1?"el fin de semana anterior":"los "+oc+" fines de semana anteriores"}</button>`:""}</div>`;}).join("");
 }
 /* Abrir y cerrar la hoja. El contenido se mueve (no se copia): así los degradados SVG y el dedo de la
    curva siguen siendo los mismos nodos. */
