@@ -982,6 +982,7 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .curUno.sF{width:auto;height:auto;background:none;border:0;box-shadow:none}
 .curFav span{position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:#9a6b07;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .curFav.ad span{left:auto;right:0;transform:none} .curFav.ai span{left:0;transform:none}
+.curLeg .swP{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
 .curLeg .swF{color:#d39a1c;font-size:13px;font-weight:400}
 .curLeg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:11px;color:var(--muted)}
 .curLeg span{display:inline-flex;align-items:center;gap:5px}
@@ -5278,23 +5279,22 @@ function mmpCurva(name,p,cs,rk,rkList,b,sel=""){
   const mIn=minV.filter(q=>q[0]>=lid&&q[0]<=corte),pisa=mIn.length===2&&Math.abs(X(mIn[0][0])-X(mIn[1][0]))<18;
   mIn.forEach(([v,m,lab,k])=>{const L=X(v);mins.push(`<div class="curMin ${k}${L>88?" ad":L<12?" ai":""}${pisa&&k==="eh"?" up":""}" style="left:${L.toFixed(2)}%"><span>${lab}</span></div>`);});
   const ptTop=(P[Math.round(xy/100*(NB-1))][1]/34*100);
-  const globo=`<div class="curCall" style="left:${Math.max(14,Math.min(86,xy)).toFixed(2)}%;top:${ptTop.toFixed(2)}%">Nº ${rk.rank} · ${esc(fmtClock(cs))}</div>`;
+  /* Fran (8-dic, §79): SIN globo fijo con su puesto y tiempo (ya están en la cabecera); el tiempo solo sale al pulsar (scrub). */
+  const globo="";
   /* PUNTO DE LA Nº 1 (Fran, 8-dic-2026, DIARIO §76, variante B): punto dorado sobre la montaña donde está la
-     Nº 1 del ámbito del selector, con «Nº 1» encima, como referencia. Si la Nº 1 es ella (o empata), no sale:
-     ya lo dice su globo. Si su globo cae a menos de un cuarto de ancho, el rótulo no sale (se pisarían) y queda
-     solo el punto, por DEBAJO del suyo. */
-  const lx=X(lidR.cs),lTop=P[Math.round(lx/100*(NB-1))][1]/34*100,cerca=Math.abs(Math.max(14,Math.min(86,xy))-lx)<24;
+     Nº 1 del ámbito del selector, con «Nº 1» encima, como referencia. Si la Nº 1 es ella (o empata), no sale.
+     El punto va por DEBAJO del suyo. (Desde §79 ya no hay globo fijo: el rótulo «Nº 1» sale siempre.) */
+  const lx=X(lidR.cs),lTop=P[Math.round(lx/100*(NB-1))][1]/34*100,cerca=false;
   let uno=lidR.cs<cs?`<div class="curUno${lx>88?" ad":""}" style="left:${lx.toFixed(2)}%;top:${lTop.toFixed(2)}%">`+
     (cerca?"":"<span>Nº 1</span>")+`</div>`:"";
   /* ★ DE TUS FAVORITAS (Fran, 8-dic-2026, DIARIO §77, variante B): cada nadadora marcada con la estrella (`MIOS`) sale
      como ★ dorada sobre la montaña, con su nombre de pila encima (si en los datos solo hay inicial, «A. Beitia»). El
-     nombre no sale si pisaría su globo, el «Nº 1» u otro nombre (queda solo la ★). Ella misma no (ya está su punto);
+     nombre no sale si pisaría su punto, el «Nº 1» u otro nombre (queda solo la ★). Ella misma no (ya está su punto);
      las que quedan fuera del dibujo (5 % más lento), tampoco. Si la Nº 1 es favorita, su punto pasa a ★ con «Nº 1». */
   /* ⚠️ Choques medidos como cajas (x en % del ancho, ~310 px en el móvil; y en px de los 150 del dibujo; 9 px de letra
-     ≈ 5,5 px por carácter): su globo, el «Nº 1» y los nombres ya puestos. Un nombre que pisaría una caja no sale. */
+     ≈ 5,5 px por carácter): su punto, el «Nº 1» y los nombres ya puestos. Un nombre que pisaría una caja no sale. */
   const W=310,Hc=150,cx=c=>c/W*100,cajas=[],choca=q=>cajas.some(k=>q[0]<k[1]&&k[0]<q[1]&&q[2]<k[3]&&k[2]<q[3]);
   const caja=(xc,an,yb,al,al2)=>{const w=cx(an);let x0=al2==="ad"?xc-w:al2==="ai"?xc:xc-w/2;return [x0,x0+w,yb-al,yb];};
-  {const gx=Math.max(14,Math.min(86,xy)),gw=(`Nº ${rk.rank} · ${fmtClock(cs)}`).length*5.8+4,gy=ptTop/100*Hc-6;cajas.push(caja(gx,gw,gy,13));}
   if(uno&&!cerca)cajas.push(caja(lx,30,lTop/100*Hc-7,12,lx>88?"ad":""));
   mIn.forEach(([v,m,lab,k])=>{const L=X(v);cajas.push(caja(L,24,(pisa&&k==="eh"?-16:-4),14,L>88?"ad":L<12?"ai":""));});
   const favs=[],FV=rkList.filter(x=>x.name!==name&&x!==lidR&&MIOS.has(x.name)&&x.cs<=corte);
@@ -5308,9 +5308,10 @@ function mmpCurva(name,p,cs,rk,rkList,b,sel=""){
     for(const t of [favNom(x.name),favIni(x.name)]){const q=caja(fx,t.length*5.8+2,ft/100*Hc-8,12,al);if(!choca(q)){lab=t;cajas.push(q);break;}}
     favs.push(`<div class="curFav${fx>88?" ad":fx<12?" ai":""}" style="left:${fx.toFixed(2)}%;top:${ft.toFixed(2)}%">★${lab?`<span>${esc(lab)}</span>`:""}</div>`);});
   if(uno&&MIOS.has(lidR.name))uno=uno.replace('class="curUno','class="curUno sF').replace(/>(<span>|<\/div>)/,'>★$1');
-  const detras=rkList.filter(x=>x.cs>cs).length;
-  const ley=`<div class="curLeg"><span><b class="sw"></b>${sexFilter==="M"?"los":"las"} que tiene por detrás (${detras})</span>`+
-    (favs.length||(uno&&MIOS.has(lidR.name))?`<span><b class="swF">★</b>${sexFilter==="M"?"tus favoritos":"tus favoritas"}</span>`:"")+(mins.some(x=>x.includes(" eh"))?`<span><i class="eh"></i>mínima EH</span>`:"")+(mins.some(x=>x.includes(" es"))?`<span><i class="es"></i>mínima ESP</span>`:"")+`</div>`;
+  /* LEYENDA (Fran, 8-dic, §79): solo ● su nombre y ★ tus favoritas. Fuera «las que tiene por detrás» y las
+     mínimas (ya llevan su rótulo EH/ESP arriba). */
+  const ley=`<div class="curLeg"><span><b class="swP"></b>${esc(shortName(name))}</span>`+
+    (favs.length||(uno&&MIOS.has(lidR.name))?`<span><b class="swF">★</b>${sexFilter==="M"?"tus favoritos":"tus favoritas"}</span>`:"")+`</div>`;
   /* Relleno partido en su posición, con el tono fuerte a la IZQUIERDA: las que ya tiene detrás.
      Así el relleno deja de ser adorno y dice qué porción del campo ha dejado atrás. */
   /* El gesto necesita dos cosas que solo se saben aquí: la escala del eje (lid/corte, en
