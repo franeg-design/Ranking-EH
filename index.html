@@ -970,19 +970,16 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .curMin.up{top:-16px} .pSheet .curBox.up2{padding-top:30px}
 .curMin.ad span{transform:translateX(-100%);left:1px} .curMin.ai span{transform:none;left:-1px}
 .curMin.eh span{color:var(--brand)} .curMin.es span{color:#b3263a}
-.curCall{position:absolute;transform:translate(-50%,calc(-100% - 9px));z-index:3;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .2s}
+/* Fran (8-dic, §78): su puesto y tiempo en letra pequeña, SIN pastilla (antes 11 px blanco sobre pastilla oscura). */
+.curCall{position:absolute;transform:translate(-50%,calc(-100% - 6px));z-index:3;color:var(--ink);font-size:10px;font-weight:700;white-space:nowrap;pointer-events:none;transition:opacity .2s;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff}
 .cur:has(.scrub.on) .curCall{opacity:0}
 /* Punto de la Nº 1 (DIARIO §76): dorado, por debajo del punto negro de la ficha (z-index 1). */
 .curUno{position:absolute;width:9px;height:9px;box-sizing:border-box;border-radius:50%;background:var(--gold);border:1.5px solid var(--surface);box-shadow:0 0 0 1px rgba(150,105,10,.45);transform:translate(-50%,-50%);z-index:1;pointer-events:none}
 .curUno span{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:#9a6b07;white-space:nowrap}
 .curUno.ad span{left:auto;right:-2px;transform:none}
 /* ★ de las favoritas (§77); si la Nº 1 es favorita, su punto pasa a ★ (.curUno.sF). */
-.curFav,.curUno.sF{position:absolute;transform:translate(-50%,-55%);z-index:1;pointer-events:none;font-size:14px;line-height:1;color:#d39a1c;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
+.curFav,.curUno.sF{position:absolute;transform:translate(-50%,-55%);z-index:1;pointer-events:none;font-size:12px;line-height:1;color:#d39a1c;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
 .curUno.sF{width:auto;height:auto;background:none;border:0;box-shadow:none}
-/* Fran (8-dic, §77): en la ficha de una favorita, su propio punto negro pasa a ser una ★ (algo mayor, en el mismo
-   color oscuro del punto, para no confundirla con las ★ doradas de las demás). */
-.curPt.sF{width:auto;height:auto;background:none;border:0;box-shadow:none;transform:translate(-50%,-55%);font-size:17px;line-height:1;color:var(--ink);text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}
-.curPt.sF::before{content:"★"}
 .curFav span{position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:#9a6b07;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .curFav.ad span{left:auto;right:0;transform:none} .curFav.ai span{left:0;transform:none}
 .curLeg .swF{color:#d39a1c;font-size:13px;font-weight:400}
@@ -5297,18 +5294,18 @@ function mmpCurva(name,p,cs,rk,rkList,b,sel=""){
      ≈ 5,5 px por carácter): su globo, el «Nº 1» y los nombres ya puestos. Un nombre que pisaría una caja no sale. */
   const W=310,Hc=150,cx=c=>c/W*100,cajas=[],choca=q=>cajas.some(k=>q[0]<k[1]&&k[0]<q[1]&&q[2]<k[3]&&k[2]<q[3]);
   const caja=(xc,an,yb,al,al2)=>{const w=cx(an);let x0=al2==="ad"?xc-w:al2==="ai"?xc:xc-w/2;return [x0,x0+w,yb-al,yb];};
-  {const gx=Math.max(14,Math.min(86,xy)),gw=(`Nº ${rk.rank} · ${fmtClock(cs)}`).length*6.6+16,gy=ptTop/100*Hc-9;cajas.push(caja(gx,gw,gy,19));}
+  {const gx=Math.max(14,Math.min(86,xy)),gw=(`Nº ${rk.rank} · ${fmtClock(cs)}`).length*5.8+4,gy=ptTop/100*Hc-6;cajas.push(caja(gx,gw,gy,13));}
   if(uno&&!cerca)cajas.push(caja(lx,30,lTop/100*Hc-7,12,lx>88?"ad":""));
   mIn.forEach(([v,m,lab,k])=>{const L=X(v);cajas.push(caja(L,24,(pisa&&k==="eh"?-16:-4),14,L>88?"ad":L<12?"ai":""));});
   const favs=[],FV=rkList.filter(x=>x.name!==name&&x!==lidR&&MIOS.has(x.name)&&x.cs<=corte);
   /* Las propias estrellas (y su punto) también son cajas: un nombre no puede tapar otra ★. */
   cajas.push(caja(xy,12,ptTop/100*Hc+6,12));
-  FV.forEach(x=>{const fx=X(x.cs);cajas.push(caja(fx,13,P[Math.round(fx/100*(NB-1))][1]/34*Hc+6,13));});
+  FV.forEach(x=>{const fx=X(x.cs);cajas.push(caja(fx,11,P[Math.round(fx/100*(NB-1))][1]/34*Hc+5,11));});
   FV.forEach(x=>{
     const fx=X(x.cs),ft=P[Math.round(fx/100*(NB-1))][1]/34*100;
     /* Fran (8-dic): si el nombre no cabe, sus dos iniciales (nombre y primer apellido, «L.M.»); si tampoco, solo la ★. */
     let lab="";const al=fx>88?"ad":fx<12?"ai":"";
-    for(const t of [favNom(x.name),favIni(x.name)]){const q=caja(fx,t.length*5.8+2,ft/100*Hc-9,12,al);if(!choca(q)){lab=t;cajas.push(q);break;}}
+    for(const t of [favNom(x.name),favIni(x.name)]){const q=caja(fx,t.length*5.8+2,ft/100*Hc-8,12,al);if(!choca(q)){lab=t;cajas.push(q);break;}}
     favs.push(`<div class="curFav${fx>88?" ad":fx<12?" ai":""}" style="left:${fx.toFixed(2)}%;top:${ft.toFixed(2)}%">★${lab?`<span>${esc(lab)}</span>`:""}</div>`);});
   if(uno&&MIOS.has(lidR.name))uno=uno.replace('class="curUno','class="curUno sF').replace(/>(<span>|<\/div>)/,'>★$1');
   const detras=rkList.filter(x=>x.cs>cs).length;
@@ -5331,7 +5328,7 @@ function mmpCurva(name,p,cs,rk,rkList,b,sel=""){
     (fuera?`<div class="curFade"></div>`:"")+
     /* ⚠️ El `top` va en % del alto, no en px: `P` está medido sobre las 34 unidades del viewBox,
        así que en píxeles se despegaría de la línea en cuanto cambie el alto del dibujo. */
-    `<div class="curPt${MIOS.has(name)?" sF":""}" style="left:${xy.toFixed(2)}%;top:${(P[Math.round(xy/100*(NB-1))][1]/34*100).toFixed(2)}%"></div>`+
+    `<div class="curPt" style="left:${xy.toFixed(2)}%;top:${(P[Math.round(xy/100*(NB-1))][1]/34*100).toFixed(2)}%"></div>`+
     mins.join("")+uno+favs.join("")+globo+`<div class="scrub"><div class="sPt"></div><div class="sLab mono"></div></div>`+
     `</div>${eje}</div></div></div>${ley}${pie}</div>`;
 }
