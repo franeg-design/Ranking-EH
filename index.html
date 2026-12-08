@@ -982,7 +982,8 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .curUno.sF{width:auto;height:auto;background:none;border:0;box-shadow:none}
 .curFav span{position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:#9a6b07;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .curFav.ad span{left:auto;right:0;transform:none} .curFav.ai span{left:0;transform:none}
-.curLeg .swP{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+/* Igual que su punto del gráfico (.curPt): anillo blanco y halo fino (Fran, 9-dic). */
+.curLeg .swP{display:inline-block;width:8px;height:8px;box-sizing:border-box;border-radius:50%;background:var(--ink);border:1.5px solid var(--surface);box-shadow:0 0 0 1px rgba(11,42,58,.20)}
 .curLeg .swF{color:#d39a1c;font-size:13px;font-weight:400}
 .curLeg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:11px;color:var(--muted)}
 .curLeg span{display:inline-flex;align-items:center;gap:5px}
