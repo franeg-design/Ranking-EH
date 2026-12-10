@@ -1320,23 +1320,495 @@ Trofeo Irun Hiria,2026-12-12,24,100 Libre,"AMUNARRIZ RUBIO, Lucia",2014,CDN Bida
 Trofeo Irun Hiria,2026-12-12,24,100 Libre,"TXAPARTEGI GALZACORTA, Margot",2014,CDN Bidasoa XXI,F,7,7,6,18:20,,
 Trofeo Irun Hiria,2026-12-12,24,100 Libre,"YARZABAL MARTIN, Nahia",2014,CDN Bidasoa XXI,F,7,7,7,18:20,,
 Trofeo Irun Hiria,2026-12-12,24,100 Libre,"LIZARAZU CRESPO, Jone",2015,CDN Bidasoa XXI,F,7,7,8,18:20,,
-2ª Jornada Alevín Navarra,2026-12-12,1,1500 Libre,"SIERRA LOPEZ, Theo",2012,SDR Arenas,M,1,1,2,,,
-2ª Jornada Alevín Navarra,2026-12-12,1,1500 Libre,"ORTEGA ENRIQUE, Yeray",2012,CN Judizmendi,M,1,1,3,,,
-2ª Jornada Alevín Navarra,2026-12-12,1,1500 Libre,"ORTIZ PEREZ, David",2012,CD Amaya,M,1,1,4,,,
-2ª Jornada Alevín Navarra,2026-12-12,2,1500 Libre,"ARTOLA ELSO, Naia",2013,CN Pamplona,F,1,1,1,,,
-2ª Jornada Alevín Navarra,2026-12-12,2,1500 Libre,"GOYARROLA ARTOLA, Ayala",2012,CN Judizmendi,F,1,1,2,,,
-2ª Jornada Alevín Navarra,2026-12-12,2,1500 Libre,"CABESTRERO MOYA, Lidia",2012,CD Amaya,F,1,1,3,,,
-2ª Jornada Alevín Navarra,2026-12-12,2,1500 Libre,"LEACHE ORORBIA, Nora",2012,CD Amaya,F,1,1,4,,,
-2ª Jornada Alevín Navarra,2026-12-12,2,1500 Libre,"RODRÍGUEZ LÓPEZ DE VICUÑA, Nora",2012,CN Judizmendi,F,1,1,5,,,
-2ª Jornada Alevín Navarra,2026-12-12,2,1500 Libre,"GALDOS RODRIGUEZ, Nora",2012,CN Easwim Artistica Anoeta 21,F,1,1,6,,,
-2ª Jornada Alevín Navarra,2026-12-12,3,3000 Libre,"BACAICOA GARCIA, Benat",2011,CN Pamplona,M,1,1,1,,,
-2ª Jornada Alevín Navarra,2026-12-12,3,3000 Libre,"RODRIGUEZ LÓPEZ DE VICUÑA, Jokin",2010,CN Judizmendi,M,1,1,2,,,
-2ª Jornada Alevín Navarra,2026-12-12,3,3000 Libre,"SOBRIDO MOSCOSO, Alain",2010,CD Amaya,M,1,1,3,,,
-2ª Jornada Alevín Navarra,2026-12-12,3,3000 Libre,"ARRUABARRENA MAYOR, Jon",2010,CDN Bidasoa XXI,M,1,1,4,,,
-2ª Jornada Alevín Navarra,2026-12-12,3,3000 Libre,"MARTIN RUBIO, Mikel",2005,CD Amaya,M,1,1,5,,,
-2ª Jornada Alevín Navarra,2026-12-12,3,3000 Libre,"HORCADA IRIARTE, Pablo",1989,CN Pamplona,M,1,1,6,,,
-2ª Jornada Alevín Navarra,2026-12-12,4,3000 Libre,"ORTIZ PEREZ, Rut",2010,CD Amaya,F,1,1,3,,,
-2ª Jornada Alevín Navarra,2026-12-12,4,3000 Libre,"LACOMA LACALLE, Claudia",2010,SDR Arenas,F,1,1,4,,,
+Cto EH Larga Distancia,2026-12-12,1,1500 Libre,"SIERRA LOPEZ, Theo",2012,SDR Arenas,M,1,1,2,,,
+Cto EH Larga Distancia,2026-12-12,1,1500 Libre,"ORTEGA ENRIQUE, Yeray",2012,CN Judizmendi,M,1,1,3,,,
+Cto EH Larga Distancia,2026-12-12,1,1500 Libre,"ORTIZ PEREZ, David",2012,CD Amaya,M,1,1,4,,,
+Cto EH Larga Distancia,2026-12-12,2,1500 Libre,"ARTOLA ELSO, Naia",2013,CN Pamplona,F,1,1,1,,,
+Cto EH Larga Distancia,2026-12-12,2,1500 Libre,"GOYARROLA ARTOLA, Ayala",2012,CN Judizmendi,F,1,1,2,,,
+Cto EH Larga Distancia,2026-12-12,2,1500 Libre,"CABESTRERO MOYA, Lidia",2012,CD Amaya,F,1,1,3,,,
+Cto EH Larga Distancia,2026-12-12,2,1500 Libre,"LEACHE ORORBIA, Nora",2012,CD Amaya,F,1,1,4,,,
+Cto EH Larga Distancia,2026-12-12,2,1500 Libre,"RODRÍGUEZ LÓPEZ DE VICUÑA, Nora",2012,CN Judizmendi,F,1,1,5,,,
+Cto EH Larga Distancia,2026-12-12,2,1500 Libre,"GALDOS RODRIGUEZ, Nora",2012,CN Easwim Artistica Anoeta 21,F,1,1,6,,,
+Cto EH Larga Distancia,2026-12-12,3,3000 Libre,"BACAICOA GARCIA, Benat",2011,CN Pamplona,M,1,1,1,,,
+Cto EH Larga Distancia,2026-12-12,3,3000 Libre,"RODRIGUEZ LÓPEZ DE VICUÑA, Jokin",2010,CN Judizmendi,M,1,1,2,,,
+Cto EH Larga Distancia,2026-12-12,3,3000 Libre,"SOBRIDO MOSCOSO, Alain",2010,CD Amaya,M,1,1,3,,,
+Cto EH Larga Distancia,2026-12-12,3,3000 Libre,"ARRUABARRENA MAYOR, Jon",2010,CDN Bidasoa XXI,M,1,1,4,,,
+Cto EH Larga Distancia,2026-12-12,3,3000 Libre,"MARTIN RUBIO, Mikel",2005,CD Amaya,M,1,1,5,,,
+Cto EH Larga Distancia,2026-12-12,3,3000 Libre,"HORCADA IRIARTE, Pablo",1989,CN Pamplona,M,1,1,6,,,
+Cto EH Larga Distancia,2026-12-12,4,3000 Libre,"ORTIZ PEREZ, Rut",2010,CD Amaya,F,1,1,3,,,
+Cto EH Larga Distancia,2026-12-12,4,3000 Libre,"LACOMA LACALLE, Claudia",2010,SDR Arenas,F,1,1,4,,,
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"ALLI TAPIA, Erik",2014,Club Tenis Pamplona,M,1,4,1,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"NOGUERA NICOLAO, Hegoi",2014,Oberena,M,1,4,2,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"BURGER GURPEGI, Julen",2015,Oberena,M,1,4,3,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"RUIPEREZ SOLAS, Iosu",2015,SCDR Anaitasuna,M,1,4,4,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"LOPEZ DE GOIKOETXEA MORCILLO, Aner",2015,CDIT Sakana,M,1,4,5,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"ARRUABARRENA MAQUIRRIAIN, Mikel",2015,SCDR Anaitasuna,M,1,4,6,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"NUÑEZ FERREL, Andy Carlos",2014,Oberena,M,2,4,1,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"ALDASORO NUÑEZ, Vicente",2014,SDC Echavacoiz,M,2,4,2,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"TABAR TABERNA, Nicolas",2014,Club Tenis Pamplona,M,2,4,3,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"KRASIMIROV SHOTAROV, Vladi",2014,Oberena,M,2,4,4,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"GARCIA GALDEANO, Aitor",2015,SCDR Anaitasuna,M,2,4,5,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"REMON RUBIO, Javier",2015,Club Tenis Pamplona,M,2,4,6,15:30,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"LAZAR MOSQUERA, Miguel Angel",2014,Oberena,M,3,4,1,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"ILUNDAIN BERDUQUE, Mikel",2014,Club Tenis Pamplona,M,3,4,2,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"ACHAERANDIO HUGUET, Juan",2015,Club Tenis Pamplona,M,3,4,3,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"ARMENDARIZ APESTEGUI, Jon",2014,Oberena,M,3,4,4,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"FUSTE ADAN, Odei",2015,CDIT Sakana,M,3,4,5,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"LENSKYI, Vladyslav",2014,CN Pamplona,M,3,4,6,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"FRIAS CUARTERO, Pablo",2014,SCDR Anaitasuna,M,4,4,1,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"LARREA DORRONSORO, Oier",2014,Oberena,M,4,4,2,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"PARDO ZAPATA, Pablo",2015,SDC Echavacoiz,M,4,4,3,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"BERTELLETTI JUANGO, Luca",2015,Oberena,M,4,4,4,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"MESEGUER LOU, Hector",2015,SCDR Anaitasuna,M,4,4,5,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1,150 Estilos,"ILARRAZ LAQUIDAIN, Mikel",2015,Club Tenis Pamplona,M,4,4,6,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"MARTINEZ FARIÑAS, Leyre",2014,Oberena,F,1,5,2,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"GARCIA -HERREROS AYECHU, Maria",2015,Oberena,F,1,5,3,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"YABAR URBIOLA, Enar",2014,Club Tenis Pamplona,F,1,5,4,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"FOUZI GARNICA, Ritaj",2014,SCDR Anaitasuna,F,2,5,2,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"VELASCO REY, Nerea",2015,CN Pamplona,F,2,5,3,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"DEL RIO ZANDUETA, Alejandra",2015,Oberena,F,2,5,4,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"ALEGRIA AYARRA, Itsaso",2015,SCDR Anaitasuna,F,2,5,5,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"ELIO JAUREGUI, Ane",2015,Oberena,F,3,5,1,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"RODRIGUEZ MENDIVIL, Maddi",2015,CN Pamplona,F,3,5,2,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"CAMBA CARDENAS, Uxia",2015,Club Tenis Pamplona,F,3,5,3,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"LABAT OCHOTORENA, Mikaela",2015,CN Pamplona,F,3,5,4,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"ARMENDARIZ BEGUE, Leyre",2015,Oberena,F,3,5,5,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"TANTOS VILLANUEVA, Joane",2014,Oberena,F,3,5,6,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"IRISARRI IÑIGO, Edurne",2014,SDC Echavacoiz,F,4,5,1,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"LEACHE VILLAMAYOR, June",2014,CN Pamplona,F,4,5,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"JACA ARIZCORRETA, Milenka",2014,CDIT Sakana,F,4,5,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"MIGUEL LIMA, Zaira",2015,Oberena,F,4,5,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"CALZADA ORZAEZ, Nahia",2015,Club Tenis Pamplona,F,4,5,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"ALVIRA OTEL, Izadi",2015,SCDR Anaitasuna,F,4,5,6,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"URDANIZ GOÑI, Lur",2015,CN Pamplona,F,5,5,1,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"SERRANO NIETO, Jule",2015,Oberena,F,5,5,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"POSE LARRIPA, Carlota",2015,Oberena,F,5,5,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"RODRIGUEZ BEUNZA, Olivia",2014,Club Tenis Pamplona,F,5,5,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"MARTINEZ RAZQUIN, Maia",2015,SDC Echavacoiz,F,5,5,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,2,150 Estilos,"JIMENEZ SUTSKO, Ariadna",2014,Club Tenis Pamplona,F,5,5,6,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"LLANDER JIMENEZ, Victor",2017,Oberena,M,1,3,2,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"CHITAICA, Chirill",2016,SCDR Anaitasuna,M,1,3,3,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"GARCIA ANDUEZA, Hector",2016,SCDR Anaitasuna,M,1,3,4,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"JIMENEZ SUTSKO, Carlos",2017,Club Tenis Pamplona,M,2,3,1,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"DE LA CRUZ CAMARASA, Jese",2016,CN Pamplona,M,2,3,2,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"IRAIZOZ LERIN, Unai",2016,CN Pamplona,M,2,3,3,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"REYES GONZALEZ, Isaac",2017,Oberena,M,2,3,4,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"ORTONEDA ARZOZ, Oinatz",2016,CN Pamplona,M,2,3,5,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"GARCIA PUERTA, Diego",2016,Oberena,M,3,3,1,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"OYARZUN ZUBIAUR, Javier",2017,Club Tenis Pamplona,M,3,3,2,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"LORENTE BAUTISTA, Yeray",2017,Oberena,M,3,3,3,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"DE CARLOS MARTINEZ, Xabier",2016,SCDR Anaitasuna,M,3,3,4,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"COLAS SIERRA, Unax",2017,Oberena,M,3,3,5,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,3,75 Espalda,"ARCHANCO ADAN, Roque",2016,Club Tenis Pamplona,M,3,3,6,15:35,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"RAZKIN GALARZA, Malen",2017,CDIT Sakana,F,1,4,1,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"MOMPIN RAMIREZ, Jimena",2017,CN Valle de Aranguren,F,1,4,2,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"BLAZQUEZ ETXEBE, Haizea",2016,CDIT Sakana,F,1,4,3,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"LEGARREA DOMINGUES, Ane Maria",2017,CN Pamplona,F,1,4,4,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"LISICHKOVA CANEVA, Elisabeth",2017,Mendialdea KE,F,1,4,5,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"SANZ ERROBA, Sofia",2017,Club Tenis Pamplona,F,2,4,1,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"ROJAS MORILLAS, Alba",2016,Oberena,F,2,4,2,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"ZYURET GAVAZOVA, Aylin",2016,Mendialdea KE,F,2,4,3,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"SYPULA, Matylda",2016,Oberena,F,2,4,4,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"RODRIGUEZ MENDIVIL, Ane",2017,CN Pamplona,F,2,4,5,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"ALFONSO EIZMENDI, Ilargi",2016,SCDR Anaitasuna,F,2,4,6,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"GOMEZ FERRER, Irati",2017,Oberena,F,3,4,1,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"SARASA MELINTE, Keira",2016,CN Pamplona,F,3,4,2,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"FERNANDEZ ARANA, Irati",2016,SCDR Anaitasuna,F,3,4,3,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"GOIZUETA UCAR, Ane",2016,CN Pamplona,F,3,4,4,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"RAZKIN EZKER, Laida",2016,CDIT Sakana,F,3,4,5,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"ELIZALDE FERNANDEZ, Naiade",2017,Oberena,F,3,4,6,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"PINEDO MARTINEZ, Julia",2017,Oberena,F,4,4,1,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"GOÑI ALDAVE, June",2017,Oberena,F,4,4,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"DE ANDRES NAVARRO, Ane",2016,CN Pamplona,F,4,4,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"ALVES SANCHEZ, Haizea",2017,Mendialdea KE,F,4,4,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"GRANDE SALINAS, Noa",2017,Club Tenis Pamplona,F,4,4,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,4,75 Espalda,"ARTIEDA FERNANDEZ, Elsa",2017,Oberena,F,4,4,6,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,5,25 Libre,"MANRIQUE FERNANDEZ DE LASCOITI, P.",2018,Club Tenis Pamplona,M,1,1,2,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,5,25 Libre,"MARTIN ERASO, Oihan",2018,Oberena,M,1,1,3,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,5,25 Libre,"IBAÑEZ DINNAL-ALLEN, Ibai",2018,Oberena,M,1,1,4,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,5,25 Libre,"ELICES RAMOS, Luka",2018,Oberena,M,1,1,5,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,6,25 Libre,"GONZALEZ TEJEDOR, Begoña",2018,Club Tenis Pamplona,F,1,2,2,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,6,25 Libre,"IRURETA LASA, Sofia",2018,CN Pamplona,F,1,2,3,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,6,25 Libre,"LEROUX GARCIA, Micaela",2018,Oberena,F,1,2,4,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,6,25 Libre,"SERRANO NIETO, Laia",2018,Oberena,F,2,2,1,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,6,25 Libre,"JIMENEZ SUTSKO, Veronica",2018,Club Tenis Pamplona,F,2,2,2,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,6,25 Libre,"ALONSO ALEXANDROVA, Naroa",2018,Oberena,F,2,2,3,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,6,25 Libre,"GARCIA ANDUEZA, Irene",2018,SCDR Anaitasuna,F,2,2,4,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,6,25 Libre,"IRAURGUI UNANUA, Irune",2019,Oberena,F,2,2,5,15:40,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"ACHAERANDIO HUGUET, Juan",2015,Club Tenis Pamplona,M,1,2,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"ALLI TAPIA, Erik",2014,Club Tenis Pamplona,M,1,2,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"LENSKYI, Vladyslav",2014,CN Pamplona,M,1,2,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"ALDASORO NUÑEZ, Vicente",2014,SDC Echavacoiz,M,1,2,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"FUSTE ADAN, Odei",2015,CDIT Sakana,M,2,2,1,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"GARCIA GALDEANO, Aitor",2015,SCDR Anaitasuna,M,2,2,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"ARRUABARRENA MAQUIRRIAIN, Mikel",2015,SCDR Anaitasuna,M,2,2,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"LOPEZ DE GOIKOETXEA MORCILLO, Aner",2015,CDIT Sakana,M,2,2,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"RUIPEREZ SOLAS, Iosu",2015,SCDR Anaitasuna,M,2,2,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,7,25 Braza,"PARDO ZAPATA, Pablo",2015,SDC Echavacoiz,M,2,2,6,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"MARTINEZ RAZQUIN, Maia",2015,SDC Echavacoiz,F,1,3,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"JACA ARIZCORRETA, Milenka",2014,CDIT Sakana,F,1,3,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"URDANIZ GOÑI, Lur",2015,CN Pamplona,F,1,3,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"SAINZ DE AJA OROZ, Nagore",2014,SCDR Anaitasuna,F,2,3,1,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"FOUZI GARNICA, Ritaj",2014,SCDR Anaitasuna,F,2,3,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"GARAYOA IRAIZOZ, Jaione",2015,Mendialdea KE,F,2,3,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"CALERO HURTADO, Lucia",2014,Mendialdea KE,F,2,3,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"YABAR URBIOLA, Enar",2014,Club Tenis Pamplona,F,2,3,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"LEACHE VILLAMAYOR, June",2014,CN Pamplona,F,2,3,6,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"LABAT OCHOTORENA, Mikaela",2015,CN Pamplona,F,3,3,1,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"AYALA DE LAS HERAS, Kira",2015,SCDR Anaitasuna,F,3,3,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"ALVIRA OTEL, Izadi",2015,SCDR Anaitasuna,F,3,3,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"ALEGRIA AYARRA, Itsaso",2015,SCDR Anaitasuna,F,3,3,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"RODRIGUEZ MENDIVIL, Maddi",2015,CN Pamplona,F,3,3,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,8,25 Braza,"CAMBA CARDENAS, Uxia",2015,Club Tenis Pamplona,F,3,3,6,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"GARCIA ANDUEZA, Hector",2016,SCDR Anaitasuna,M,1,3,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"LLANDER JIMENEZ, Victor",2017,Oberena,M,1,3,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"ARCHANCO ADAN, Roque",2016,Club Tenis Pamplona,M,1,3,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"LORENTE BAUTISTA, Yeray",2017,Oberena,M,2,3,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"COLAS SIERRA, Unax",2017,Oberena,M,2,3,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"OYARZUN ZUBIAUR, Javier",2017,Club Tenis Pamplona,M,2,3,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"REYES GONZALEZ, Isaac",2017,Oberena,M,2,3,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"MUGA ZABALETA, Antonio",2016,SDC Echavacoiz,M,3,3,1,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"JIMENEZ SUTSKO, Carlos",2017,Club Tenis Pamplona,M,3,3,2,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"DE LA CRUZ CAMARASA, Jese",2016,CN Pamplona,M,3,3,3,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"IRAIZOZ LERIN, Unai",2016,CN Pamplona,M,3,3,4,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"ORTONEDA ARZOZ, Oinatz",2016,CN Pamplona,M,3,3,5,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,9,25 Mariposa,"GARCIA PUERTA, Diego",2016,Oberena,M,3,3,6,15:45,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"SYPULA, Matylda",2016,Oberena,F,1,4,2,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"ROJAS MORILLAS, Alba",2016,Oberena,F,1,4,3,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"RAZKIN EZKER, Laida",2016,CDIT Sakana,F,1,4,4,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"ELIZALDE FERNANDEZ, Naiade",2017,Oberena,F,2,4,1,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"RODRIGUEZ MENDIVIL, Ane",2017,CN Pamplona,F,2,4,2,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"GRANDE SALINAS, Noa",2017,Club Tenis Pamplona,F,2,4,3,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"LEGARREA DOMINGUES, Ane Maria",2017,CN Pamplona,F,2,4,4,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"ARTIEDA FERNANDEZ, Elsa",2017,Oberena,F,2,4,5,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"SARASA MELINTE, Keira",2016,CN Pamplona,F,3,4,1,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"BLAZQUEZ ETXEBE, Haizea",2016,CDIT Sakana,F,3,4,2,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"RAZKIN GALARZA, Malen",2017,CDIT Sakana,F,3,4,3,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"GOMEZ FERRER, Irati",2017,Oberena,F,3,4,4,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"GOÑI ALDAVE, June",2017,Oberena,F,3,4,5,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"PINEDO MARTINEZ, Julia",2017,Oberena,F,3,4,6,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"ALFONSO EIZMENDI, Ilargi",2016,SCDR Anaitasuna,F,4,4,1,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"FERNANDEZ ARANA, Irati",2016,SCDR Anaitasuna,F,4,4,2,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"SANZ ERROBA, Sofia",2017,Club Tenis Pamplona,F,4,4,3,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"DE ANDRES NAVARRO, Ane",2016,CN Pamplona,F,4,4,4,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"GOIZUETA UCAR, Ane",2016,CN Pamplona,F,4,4,5,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,10,25 Mariposa,"MOMPIN RAMIREZ, Jimena",2017,CN Valle de Aranguren,F,4,4,6,15:50,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,11,25 Mariposa,"MARTIN ERASO, Oihan",2018,Oberena,M,1,1,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,11,25 Mariposa,"MANRIQUE FERNANDEZ DE LASCOITI, P.",2018,Club Tenis Pamplona,M,1,1,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,11,25 Mariposa,"IBAÑEZ DINNAL-ALLEN, Ibai",2018,Oberena,M,1,1,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,11,25 Mariposa,"ELICES RAMOS, Luka",2018,Oberena,M,1,1,5,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,12,25 Mariposa,"SERRANO NIETO, Laia",2018,Oberena,F,1,2,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,12,25 Mariposa,"LEROUX GARCIA, Micaela",2018,Oberena,F,1,2,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,12,25 Mariposa,"GONZALEZ TEJEDOR, Begoña",2018,Club Tenis Pamplona,F,1,2,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,12,25 Mariposa,"IRAURGUI UNANUA, Irune",2019,Oberena,F,2,2,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,12,25 Mariposa,"ALONSO ALEXANDROVA, Naroa",2018,Oberena,F,2,2,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,12,25 Mariposa,"JIMENEZ SUTSKO, Veronica",2018,Club Tenis Pamplona,F,2,2,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,12,25 Mariposa,"IRURETA LASA, Sofia",2018,CN Pamplona,F,2,2,5,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"ILARRAZ LAQUIDAIN, Mikel",2015,Club Tenis Pamplona,M,1,3,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"FRIAS CUARTERO, Pablo",2014,SCDR Anaitasuna,M,1,3,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"LARREA DORRONSORO, Oier",2014,Oberena,M,1,3,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"MESEGUER LOU, Hector",2015,SCDR Anaitasuna,M,2,3,1,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"REMON RUBIO, Javier",2015,Club Tenis Pamplona,M,2,3,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"NOGUERA NICOLAO, Hegoi",2014,Oberena,M,2,3,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"TABAR TABERNA, Nicolas",2014,Club Tenis Pamplona,M,2,3,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"LAZAR MOSQUERA, Miguel Angel",2014,Oberena,M,2,3,5,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"NUÑEZ FERREL, Andy Carlos",2014,Oberena,M,3,3,1,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"ILUNDAIN BERDUQUE, Mikel",2014,Club Tenis Pamplona,M,3,3,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"KRASIMIROV SHOTAROV, Vladi",2014,Oberena,M,3,3,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"BURGER GURPEGI, Julen",2015,Oberena,M,3,3,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"ARMENDARIZ APESTEGUI, Jon",2014,Oberena,M,3,3,5,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,13,75 Mariposa,"BERTELLETTI JUANGO, Luca",2015,Oberena,M,3,3,6,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"POSE LARRIPA, Carlota",2015,Oberena,F,1,3,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"DEL RIO ZANDUETA, Alejandra",2015,Oberena,F,1,3,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"MIGUEL LIMA, Zaira",2015,Oberena,F,1,3,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"RODRIGUEZ BEUNZA, Olivia",2014,Club Tenis Pamplona,F,1,3,5,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"MARTINEZ FARIÑAS, Leyre",2014,Oberena,F,2,3,1,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"SAINZ DE AJA OROZ, Nagore",2014,SCDR Anaitasuna,F,2,3,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"ARMENDARIZ BEGUE, Leyre",2015,Oberena,F,2,3,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"JIMENEZ SUTSKO, Ariadna",2014,Club Tenis Pamplona,F,2,3,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"SERRANO NIETO, Jule",2015,Oberena,F,2,3,5,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"GARCIA -HERREROS AYECHU, Maria",2015,Oberena,F,2,3,6,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"ELIO JAUREGUI, Ane",2015,Oberena,F,3,3,1,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"CALZADA ORZAEZ, Nahia",2015,Club Tenis Pamplona,F,3,3,2,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"VELASCO REY, Nerea",2015,CN Pamplona,F,3,3,3,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"AYALA DE LAS HERAS, Kira",2015,SCDR Anaitasuna,F,3,3,4,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"TANTOS VILLANUEVA, Joane",2014,Oberena,F,3,3,5,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,14,75 Mariposa,"IRISARRI IÑIGO, Edurne",2014,SDC Echavacoiz,F,3,3,6,15:55,,Sede B
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"GALLEGO ALAYO, Matheo",2015,CN Burlada,M,1,5,1,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"GIBERT BUENO, Xavier",2014,SDR Arenas,M,1,5,2,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"MAULEON TAMAYO, Marc",2014,SM Lagunak,M,1,5,3,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"SAN MARTIN SILANES, Adrian",2015,SM Lagunak,M,1,5,4,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"VITALLER GULLIVER, Aaiun",2015,CN Burlada,M,1,5,5,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"BRAGARD MIGUEL, Nicolas",2014,CNIK Ardoi,M,1,5,6,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"TIRAPU ZABAL, Aitor",2014,CN Burlada,M,2,5,1,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"FLORIANO ORTIN, Miguel",2014,CN Campoamor,M,2,5,2,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"ENCINA MORENO, Xabier",2014,CD Amaya,M,2,5,3,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"SANCHEZ ALVARADO, Alejandro",2015,CD Amaya,M,2,5,4,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"HURTADO TELLETXEA, Oihan",2014,CD Amaya,M,2,5,5,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"BOADA AMAT, Aimar",2014,CNIK Ardoi,M,2,5,6,15:30,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"VERA BELZUNCE, Adrian",2015,CN Campoamor,M,3,5,1,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"OSORIO MARTINEZ, Jeronimo",2014,CN Campoamor,M,3,5,2,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"CANO TIJERA, Manuel",2015,SDR Arenas,M,3,5,3,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"RINCON LES, Hugo",2014,CN Campoamor,M,3,5,4,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"MORALES OROZ, Aran",2014,CN Burlada,M,3,5,5,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"MILAGRO MATEO, Alvaro",2015,CN Campoamor,M,3,5,6,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"BARBERENA IRIBARREN, Ander",2014,CD Amaya,M,4,5,1,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"SIERRA MEDINA, Ian Alessandro",2014,SM Lagunak,M,4,5,2,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"MIHAILOV PLUGIN, Anton",2014,CNIK Ardoi,M,4,5,3,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"ELIZARI CONTE, Mikel",2014,CD Amaya,M,4,5,4,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"SEÑAS PATERNAIN, Unai",2014,CN Burlada,M,4,5,5,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"MARTINEZ ALBORNOZ MOURIZ, J.",2015,CD Amaya,M,4,5,6,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"LASA CARCAMO, Mael",2015,CD Amaya,M,5,5,1,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"VELEZ GONZALEZ, Alonso",2014,CN Burlada,M,5,5,2,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"MONTAÑÉS HERNÁNDEZ, Joel",2015,SDR Arenas,M,5,5,3,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"ALZORRIZ GARCIA, Pablo",2014,SDR Arenas,M,5,5,4,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"CHIVITE MARTINEZ, Mateo",2015,SDR Arenas,M,5,5,5,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1001,150 Estilos,"DOMINGUEZ RODRIGUEZ-MEJIA, Iago",2015,CN Campoamor,M,5,5,6,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ALONSO MATEO, Ariadna",2015,SDR Arenas,F,1,7,1,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"MIGUELEZ NAVARRO, Mencia",2015,SDR Arenas,F,1,7,2,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ADAME MAISTERRA, Olivia",2014,SDR Arenas,F,1,7,3,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"MONTES ZABALETA, Leyre",2014,CD Amaya,F,1,7,4,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"NAVASCUES OROFINO, Eva",2015,CD Amaya,F,1,7,5,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"LAINEZ RUIZ, Ana",2015,SDR Arenas,F,2,7,1,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"SUBIZAR, Teresa",2014,SM Lagunak,F,2,7,2,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"VAZQUEZ SIERRO, Leire",2015,SM Lagunak,F,2,7,3,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"CANCINO TAPIA, Anyela",2015,CN Burlada,F,2,7,4,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ULLATE SERRANO, Silvia",2015,CN Campoamor,F,2,7,5,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"LOPEZ MONCOSI, Laia",2015,CD Amaya,F,2,7,6,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"BELHAULI HALHOULI, Roqaya",2015,CN Campoamor,F,3,7,1,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"MOLDOVEANU CEBOTARI, Ana",2015,CD Amaya,F,3,7,2,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"CHOCARRO OLAETA, Nahia",2014,CN Burlada,F,3,7,3,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"GOICOECHEA PREBOSTE, Judit Jiya",2014,CNIK Ardoi,F,3,7,4,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"FERNANDEZ PEREZ, Jimena",2014,CN Campoamor,F,3,7,5,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"MONTERO MONTOYA, Ione",2015,CD Amaya,F,3,7,6,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"SANGÜESA CASAJUS, Africa",2015,CN Campoamor,F,4,7,1,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"YEPES SALAZAR, Nicole Milena",2014,CN Campoamor,F,4,7,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"HERRERO TORRES, Angela",2014,CD Amaya,F,4,7,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"GARAYO ARAÑA, Joane",2014,CD Amaya,F,4,7,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ADAME MAISTERRA, Carla",2014,SDR Arenas,F,4,7,5,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"LARRAURI ZUBICARAY, Leyre",2014,CD Amaya,F,4,7,6,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"MARIN CATENA, Mia",2014,CNIK Ardoi,F,5,7,1,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"XIMENEZ BEZUNARTEA, Iraia",2015,CD Amaya,F,5,7,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ALVAREZ RIVERO, Emma",2015,SM Lagunak,F,5,7,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"CAÑADAS IBÁÑEZ, Claudia",2014,SM Lagunak,F,5,7,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"RUIZ PELEGRIN, Naia",2015,CN Campoamor,F,5,7,5,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ARGAIZ HERRERO, Ainhitze",2014,SM Lagunak,F,5,7,6,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"MONTORIO CASTIÑEIRAS, Mireia",2014,CN Campoamor,F,6,7,1,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ETAYO URIZ, Aroa",2014,CD Amaya,F,6,7,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"NAVARRO BELENGUER, Blanca",2014,SDR Arenas,F,6,7,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"CASTRO HUERTA, Magdalena",2015,CD Amaya,F,6,7,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ARISTU BLASCO, Ane",2015,CN Burlada,F,6,7,5,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"BURRINI SAEZ, Olivia",2015,SDR Arenas,F,6,7,6,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"HARTE CORDEU, Olivia",2014,CD Amaya,F,7,7,1,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"ARRIETA ORDUÑA, Adats",2014,CN Burlada,F,7,7,2,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"MARQUEZ HERNANDEZ, Sara",2015,SM Lagunak,F,7,7,3,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"GOÑI ZUAZO, Haizea",2014,SM Lagunak,F,7,7,4,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"LARRION MOYANO, Maialen",2014,SM Lagunak,F,7,7,5,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1002,150 Estilos,"FABO URTIAGA, Daniela",2014,CD Amaya,F,7,7,6,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"BAREA LOPEZ, Alejandro",2017,CD Amaya,M,1,3,2,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"ESPAÑA BURGALETA, Leo",2016,SDR Arenas,M,1,3,3,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"RANZ SAN JUAN, Sergio",2017,SM Lagunak,M,1,3,4,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"LABIANO MARTIN, Iskander",2017,CD Amaya,M,1,3,5,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"BARBERENA IRIBARREN, Ibai",2016,CD Amaya,M,2,3,1,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"NIETO CIAURRIZ, Julen",2017,SM Lagunak,M,2,3,2,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"TEJEL MANERO, Miguel",2017,SDR Arenas,M,2,3,3,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"ABADIA CIURANA, Hodei",2017,CD Amaya,M,2,3,4,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"PEREZ GUEMBE, Unai Joseba",2016,CD Amaya,M,2,3,5,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"RANZ SAN JUAN, Ruben",2016,SM Lagunak,M,2,3,6,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"GARCES REYERO, Lucas",2017,CN Burlada,M,3,3,1,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"SOBRIDO MOSCOSO, Hugo",2016,CD Amaya,M,3,3,2,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"SOTO VILELA, Adrian",2016,CD Amaya,M,3,3,3,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"GARROTE JARAUTA, Martin",2017,CN Campoamor,M,3,3,4,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"CABESTRERO MOYA, Edgar Xavier",2017,CD Amaya,M,3,3,5,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1003,75 Espalda,"BURGALETA REMIREZ DE GANUZA, Pablo",2017,SDR Arenas,M,3,3,6,15:35,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"BUSTINCE MORA, Aitana",2017,CD Amaya,F,1,4,2,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"CALLEJAS JAREÑO, Noa",2017,SDR Arenas,F,1,4,3,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"LARGO REDIN, Irene",2016,CD Amaya,F,1,4,4,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"OCHOA PEREZ, Andrea",2017,SDR Arenas,F,2,4,1,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"BERROGAIN BALBUENA, Ana",2016,CN Campoamor,F,2,4,2,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"DE SAINT PALAIS PALAIS GUTIERREZ, Lola",2017,CD Amaya,F,2,4,3,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"URRUTIA GOROSTIDI, Martina",2016,CD Amaya,F,2,4,4,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"GARRIZ MUÑOZ, Ainhoa",2017,CD Amaya,F,2,4,5,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"TORRES GALAIN, Elisa",2016,CD Amaya,F,3,4,1,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"ARANTZAMENDI OSTIZ, Lea",2016,CD Amaya,F,3,4,2,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"MIGUELEZ BEAUMONT, Ane",2016,CN Burlada,F,3,4,3,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"GARROTE JARAUTA, Nieves",2016,CN Campoamor,F,3,4,4,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"GUINDA LACUNZA, Oskia",2017,SM Lagunak,F,3,4,5,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"VIDONDO CURIEL, Irati",2017,CN Burlada,F,4,4,1,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"ENCINA MORENO, Julia",2016,CD Amaya,F,4,4,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"ZUBIAUR GARATE, Chloe",2016,CN Burlada,F,4,4,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"ROSADO AZKOITI, Eider",2017,CD Amaya,F,4,4,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"HERNANDEZ PEREZ, Amelia",2017,SM Lagunak,F,4,4,5,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1004,75 Espalda,"BOADA AMAT, Irune",2016,CNIK Ardoi,F,4,4,6,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"MENDIVE PATIÑO, Aimar",2018,SM Lagunak,M,1,2,1,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"LABIANO MARTIN, Argider",2019,CD Amaya,M,1,2,2,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"ABADIA CIURANA, Nil",2019,CD Amaya,M,1,2,3,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"LASA CARCAMO, Gabin",2018,CD Amaya,M,1,2,4,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"ILUNDAIN ORRADRE, Aleix",2019,CD Amaya,M,1,2,5,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"GARRIZ MUÑOZ, Aimar",2019,CD Amaya,M,1,2,6,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"MARQUEZ HERNANDEZ, Adrian",2018,SM Lagunak,M,2,2,1,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"PERLAZA OQUIÑENA, Ander",2019,CD Amaya,M,2,2,2,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"CASI OÑATIBIA, Markos",2019,CD Amaya,M,2,2,3,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"ZURBANO PEREZ, Izan",2018,SM Lagunak,M,2,2,4,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"GRONSCHI GRONSCHI, Andres",2019,SDR Arenas,M,2,2,5,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1005,25 Libre,"ORDUNA AZOFRA, Aratz",2019,CD Amaya,M,2,2,6,15:40,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"SANCHEZ AREVALO, Eider",2019,CD Amaya,F,1,3,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"SANTOS LUNA, Aunitz",2019,CD Amaya,F,1,3,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"NISTOR NAVARRO, Ariadna",2018,CN Burlada,F,1,3,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"SAN MARTIN SILANES, Elena",2018,SM Lagunak,F,2,3,1,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"CHUECA RUIZ, Lara",2020,CD Amaya,F,2,3,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"MARTINICORENA ALZUETA, Martina",2018,CD Amaya,F,2,3,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"CAÑADAS IBAÑEZ, Celia",2018,SM Lagunak,F,2,3,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"GRONSCHI GRONSCHI, Agatha",2019,SDR Arenas,F,2,3,5,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"URRUTIA GOROSTIDI, Daniela",2018,CD Amaya,F,3,3,1,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"SANCHEZ ALVARADO, Irene",2018,CD Amaya,F,3,3,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"IRADI LOPEZ, Lena",2019,SDR Arenas,F,3,3,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"INAGA NAVASCUES, Alba",2019,CN Campoamor,F,3,3,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"CANCINO TAPIA, Leire",2018,CN Burlada,F,3,3,5,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1006,25 Libre,"ALZORRIZ, Ana",2018,SDR Arenas,F,3,3,6,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"TIRAPU ZABAL, Aitor",2014,CN Burlada,M,1,4,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"FLORIANO ORTIN, Miguel",2014,CN Campoamor,M,1,4,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"CANO TIJERA, Manuel",2015,SDR Arenas,M,1,4,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"HURTADO TELLETXEA, Oihan",2014,CD Amaya,M,2,4,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"GIBERT BUENO, Xavier",2014,SDR Arenas,M,2,4,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"RINCON LES, Hugo",2014,CN Campoamor,M,2,4,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"ALZORRIZ GARCIA, Pablo",2014,SDR Arenas,M,2,4,5,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"BRAGARD MIGUEL, Nicolas",2014,CNIK Ardoi,M,3,4,1,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"ELIZARI CONTE, Mikel",2014,CD Amaya,M,3,4,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"MONTAÑÉS HERNÁNDEZ, Joel",2015,SDR Arenas,M,3,4,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"TENORIO MILLAN, Manuel",2015,CNIK Ardoi,M,3,4,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"DIAZ ROJAS, Thiago",2015,CNIK Ardoi,M,3,4,5,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"SIERRA MEDINA, Ian Alessandro",2014,SM Lagunak,M,3,4,6,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"MILAGRO MATEO, Alvaro",2015,CN Campoamor,M,4,4,1,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"GAMEN ORTA, Daniel",2015,SDR Arenas,M,4,4,2,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"DOMINGUEZ RODRIGUEZ-MEJIA, Iago",2015,CN Campoamor,M,4,4,3,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"BURGALETA REMIREZ DE GANUZA, Lucas",2015,SDR Arenas,M,4,4,4,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"SANCHEZ ALVARADO, Alejandro",2015,CD Amaya,M,4,4,5,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1007,25 Braza,"CHIVITE MARTINEZ, Mateo",2015,SDR Arenas,M,4,4,6,15:45,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"SERRANO LACALLE, Veronica",2014,SDR Arenas,F,1,5,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"CEBAMANOS RUIZ, Laura",2015,SDR Arenas,F,1,5,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"CHOCARRO OLAETA, Nahia",2014,CN Burlada,F,1,5,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"MONTERO MONTOYA, Ione",2015,CD Amaya,F,2,5,1,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"GOÑI ZUAZO, Haizea",2014,SM Lagunak,F,2,5,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"FABO URTIAGA, Daniela",2014,CD Amaya,F,2,5,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"ULLATE SERRANO, Silvia",2015,CN Campoamor,F,2,5,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"ETAYO URIZ, Aroa",2014,CD Amaya,F,2,5,5,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"GARAYO ARAÑA, Joane",2014,CD Amaya,F,3,5,1,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"ALONSO MATEO, Ariadna",2015,SDR Arenas,F,3,5,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"SUBIZAR, Teresa",2014,SM Lagunak,F,3,5,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"NAVARRO BELENGUER, Blanca",2014,SDR Arenas,F,3,5,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"ADAME MAISTERRA, Olivia",2014,SDR Arenas,F,3,5,5,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"LARRION MOYANO, Maialen",2014,SM Lagunak,F,3,5,6,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"MARQUEZ HERNANDEZ, Sara",2015,SM Lagunak,F,4,5,1,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"XIMENEZ BEZUNARTEA, Iraia",2015,CD Amaya,F,4,5,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"FERNANDEZ PEREZ, Jimena",2014,CN Campoamor,F,4,5,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"ARRIETA ORDUÑA, Adats",2014,CN Burlada,F,4,5,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"HERRERO TORRES, Angela",2014,CD Amaya,F,4,5,5,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"ADAME MAISTERRA, Carla",2014,SDR Arenas,F,4,5,6,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"CANCINO TAPIA, Anyela",2015,CN Burlada,F,5,5,1,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"MIGUELEZ NAVARRO, Mencia",2015,SDR Arenas,F,5,5,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"BURRINI SAEZ, Olivia",2015,SDR Arenas,F,5,5,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"BELHAULI HALHOULI, Roqaya",2015,CN Campoamor,F,5,5,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"LAINEZ RUIZ, Ana",2015,SDR Arenas,F,5,5,5,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1008,25 Braza,"SANGÜESA CASAJUS, Africa",2015,CN Campoamor,F,5,5,6,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"BARBERENA IRIBARREN, Ibai",2016,CD Amaya,M,1,3,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"NIETO CIAURRIZ, Julen",2017,SM Lagunak,M,1,3,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"ABADIA CIURANA, Hodei",2017,CD Amaya,M,1,3,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"ESPAÑA BURGALETA, Leo",2016,SDR Arenas,M,1,3,5,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"TEJEL MANERO, Miguel",2017,SDR Arenas,M,2,3,1,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"CABESTRERO MOYA, Edgar Xavier",2017,CD Amaya,M,2,3,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"GARROTE JARAUTA, Martin",2017,CN Campoamor,M,2,3,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"BAREA LOPEZ, Alejandro",2017,CD Amaya,M,2,3,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"BURGALETA REMIREZ DE GANUZA, Pablo",2017,SDR Arenas,M,2,3,5,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"GARCES REYERO, Lucas",2017,CN Burlada,M,2,3,6,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"SOTO VILELA, Adrian",2016,CD Amaya,M,3,3,1,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"RANZ SAN JUAN, Sergio",2017,SM Lagunak,M,3,3,2,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"SOBRIDO MOSCOSO, Hugo",2016,CD Amaya,M,3,3,3,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"PEREZ GUEMBE, Unai Joseba",2016,CD Amaya,M,3,3,4,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"RANZ SAN JUAN, Ruben",2016,SM Lagunak,M,3,3,5,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1009,25 Mariposa,"LABIANO MARTIN, Iskander",2017,CD Amaya,M,3,3,6,15:50,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"HERNANDEZ PEREZ, Amelia",2017,SM Lagunak,F,1,4,2,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"LARGO REDIN, Irene",2016,CD Amaya,F,1,4,3,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"GUINDA LACUNZA, Oskia",2017,SM Lagunak,F,1,4,4,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"CALLEJAS JAREÑO, Noa",2017,SDR Arenas,F,2,4,2,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"VIDONDO CURIEL, Irati",2017,CN Burlada,F,2,4,3,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"OCHOA PEREZ, Andrea",2017,SDR Arenas,F,2,4,4,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"BOADA AMAT, Irune",2016,CNIK Ardoi,F,2,4,5,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"DE SAINT PALAIS PALAIS GUTIERREZ, Lola",2017,CD Amaya,F,3,4,1,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"GARRIZ MUÑOZ, Ainhoa",2017,CD Amaya,F,3,4,2,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"URRUTIA GOROSTIDI, Martina",2016,CD Amaya,F,3,4,3,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"GARROTE JARAUTA, Nieves",2016,CN Campoamor,F,3,4,4,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"TORRES GALAIN, Elisa",2016,CD Amaya,F,3,4,5,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"ROSADO AZKOITI, Eider",2017,CD Amaya,F,3,4,6,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"BERROGAIN BALBUENA, Ana",2016,CN Campoamor,F,4,4,1,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"ZUBIAUR GARATE, Chloe",2016,CN Burlada,F,4,4,2,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"MIGUELEZ BEAUMONT, Ane",2016,CN Burlada,F,4,4,4,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"ENCINA MORENO, Julia",2016,CD Amaya,F,4,4,5,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1010,25 Mariposa,"ARANTZAMENDI OSTIZ, Lea",2016,CD Amaya,F,4,4,6,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"GARRIZ MUÑOZ, Aimar",2019,CD Amaya,M,1,2,1,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"ORDUNA AZOFRA, Aratz",2019,CD Amaya,M,1,2,2,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"GRONSCHI GRONSCHI, Andres",2019,SDR Arenas,M,1,2,3,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"ILUNDAIN ORRADRE, Aleix",2019,CD Amaya,M,1,2,4,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"MENDIVE PATIÑO, Aimar",2018,SM Lagunak,M,1,2,5,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"PERLAZA OQUIÑENA, Ander",2019,CD Amaya,M,1,2,6,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"ABADIA CIURANA, Nil",2019,CD Amaya,M,2,2,1,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"ZURBANO PEREZ, Izan",2018,SM Lagunak,M,2,2,2,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"CASI OÑATIBIA, Markos",2019,CD Amaya,M,2,2,3,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"LASA CARCAMO, Gabin",2018,CD Amaya,M,2,2,4,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"MARQUEZ HERNANDEZ, Adrian",2018,SM Lagunak,M,2,2,5,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1011,25 Mariposa,"LABIANO MARTIN, Argider",2019,CD Amaya,M,2,2,6,15:55,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"SANCHEZ ALVARADO, Irene",2018,CD Amaya,F,1,3,2,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"IRADI LOPEZ, Lena",2019,SDR Arenas,F,1,3,3,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"GRONSCHI GRONSCHI, Agatha",2019,SDR Arenas,F,1,3,4,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"SANCHEZ AREVALO, Eider",2019,CD Amaya,F,2,3,1,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"NISTOR NAVARRO, Ariadna",2018,CN Burlada,F,2,3,2,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"MARTINICORENA ALZUETA, Martina",2018,CD Amaya,F,2,3,3,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"INAGA NAVASCUES, Alba",2019,CN Campoamor,F,2,3,4,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"CANCINO TAPIA, Leire",2018,CN Burlada,F,2,3,5,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"URRUTIA GOROSTIDI, Daniela",2018,CD Amaya,F,3,3,1,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"SAN MARTIN SILANES, Elena",2018,SM Lagunak,F,3,3,2,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"SANTOS LUNA, Aunitz",2019,CD Amaya,F,3,3,3,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"ALZORRIZ, Ana",2018,SDR Arenas,F,3,3,4,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"CHUECA RUIZ, Lara",2020,CD Amaya,F,3,3,5,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1012,25 Mariposa,"CAÑADAS IBAÑEZ, Celia",2018,SM Lagunak,F,3,3,6,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"ENCINA MORENO, Xabier",2014,CD Amaya,M,1,4,2,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"MAULEON TAMAYO, Marc",2014,SM Lagunak,M,1,4,3,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"VERA BELZUNCE, Adrian",2015,CN Campoamor,M,1,4,4,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"MARTINEZ ALBORNOZ MOURIZ, J.",2015,CD Amaya,M,2,4,2,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"BOADA AMAT, Aimar",2014,CNIK Ardoi,M,2,4,3,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"LASA CARCAMO, Mael",2015,CD Amaya,M,2,4,4,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"GALLEGO ALAYO, Matheo",2015,CN Burlada,M,2,4,5,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"MIHAILOV PLUGIN, Anton",2014,CNIK Ardoi,M,3,4,1,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"BURGALETA REMIREZ DE GANUZA, Lucas",2015,SDR Arenas,M,3,4,2,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"DIAZ ROJAS, Thiago",2015,CNIK Ardoi,M,3,4,3,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"MORALES OROZ, Aran",2014,CN Burlada,M,3,4,4,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"GAMEN ORTA, Daniel",2015,SDR Arenas,M,3,4,5,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"OSORIO MARTINEZ, Jeronimo",2014,CN Campoamor,M,3,4,6,16:00,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"SAN MARTIN SILANES, Adrian",2015,SM Lagunak,M,4,4,1,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"VELEZ GONZALEZ, Alonso",2014,CN Burlada,M,4,4,2,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"TENORIO MILLAN, Manuel",2015,CNIK Ardoi,M,4,4,3,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"VITALLER GULLIVER, Aaiun",2015,CN Burlada,M,4,4,4,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"SEÑAS PATERNAIN, Unai",2014,CN Burlada,M,4,4,5,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1013,75 Mariposa,"BARBERENA IRIBARREN, Ander",2014,CD Amaya,M,4,4,6,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"LARRAURI ZUBICARAY, Leyre",2014,CD Amaya,F,1,4,2,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"CAÑADAS IBÁÑEZ, Claudia",2014,SM Lagunak,F,1,4,3,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"MONTES ZABALETA, Leyre",2014,CD Amaya,F,1,4,4,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"MARIN CATENA, Mia",2014,CNIK Ardoi,F,2,4,2,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"VAZQUEZ SIERRO, Leire",2015,SM Lagunak,F,2,4,3,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"ALVAREZ RIVERO, Emma",2015,SM Lagunak,F,2,4,4,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"SERRANO LACALLE, Veronica",2014,SDR Arenas,F,2,4,5,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"NAVASCUES OROFINO, Eva",2015,CD Amaya,F,3,4,1,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"CASTRO HUERTA, Magdalena",2015,CD Amaya,F,3,4,2,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"LOPEZ MONCOSI, Laia",2015,CD Amaya,F,3,4,3,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"MONTORIO CASTIÑEIRAS, Mireia",2014,CN Campoamor,F,3,4,4,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"MOLDOVEANU CEBOTARI, Ana",2015,CD Amaya,F,3,4,5,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"HARTE CORDEU, Olivia",2014,CD Amaya,F,3,4,6,16:05,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"RUIZ PELEGRIN, Naia",2015,CN Campoamor,F,4,4,1,16:10,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"YEPES SALAZAR, Nicole Milena",2014,CN Campoamor,F,4,4,2,16:10,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"ARISTU BLASCO, Ane",2015,CN Burlada,F,4,4,3,16:10,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"ARGAIZ HERRERO, Ainhitze",2014,SM Lagunak,F,4,4,4,16:10,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"CEBAMANOS RUIZ, Laura",2015,SDR Arenas,F,4,4,5,16:10,,Sede A
+2ª Jornada Alevín Navarra,2026-12-12,1014,75 Mariposa,"GOICOECHEA PREBOSTE, Judit Jiya",2014,CNIK Ardoi,F,4,4,6,16:10,,Sede A
 3ª Jornada Infantil Navarra,2026-12-13,1,1500 Libre,"GAGO SADABA, Mario",2013,Oberena,M,1,3,1,10:00,,Sede B
 3ª Jornada Infantil Navarra,2026-12-13,1,1500 Libre,"MANEVSKI, Kristian",2013,Oberena,M,1,3,2,10:00,,Sede B
 3ª Jornada Infantil Navarra,2026-12-13,1,1500 Libre,"MIQUELEIZ TRANKNER, Carlos",2013,Club Tenis Pamplona,M,1,3,3,10:00,,Sede B
