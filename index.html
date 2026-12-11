@@ -993,7 +993,9 @@ content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:transl
 .curLeg i.eh{color:var(--brand)} .curLeg i.es{color:#b3263a}
 .pSheet .curBox{padding-top:18px}
 .pSheet .paBox{margin-top:12px}
-html.psOpen .backFloat,html.psOpen .infoFab{visibility:hidden}
+html.psOpen .backFloat{visibility:hidden}
+html.psOpen .infoFab{z-index:85}
+html.psOpen .legPop{z-index:90}
 
 /* Títulos de sección */
 .secH{display:flex;align-items:center;gap:8px;margin-bottom:12px}
@@ -2418,7 +2420,7 @@ function pcTrans(prueba,t1cs,cruCs,cad){
      variabilidad). Penalizarlo era castigar justo lo que hacen cuando nadan bien. */
   const sc=d>B[1]?pcOut(d-B[1],B[3]-B[1],B[5]-B[1],30,0):100;
   const ns=!!PC_TRA_NS[prueba];
-  return {sc:ns?null:sc,raw:sc,d:d,B:B,ns:ns};
+  return {sc:ns?null:sc,raw:sc,d:d,B:B,ns:ns,t1:t1cs,cru:cruCs,cad:cad};
 }
 /* Nota de transición lista para pintar (rótulo + texto + color). */
 function pcTraNota(tr,haySal){
@@ -2432,10 +2434,12 @@ function pcTraNota(tr,haySal){
   /* Guardarraíl de arriba: `d>B[1]` es binario, así que basta pasarse una décima del borde para
      disparar el texto de reproche con una nota de 99. Si el tramo apenas se resiente, se dice así. */
   const casi=tr.sc!=null&&tr.sc>=90;
-  const t=(d>B[1]&&casi)?`Del primer 50 al ritmo de crucero subes un <b>${f}</b>, un pelo más de lo habitual (${nc(B[0])}–${nc(B[1])}%), pero tan poco que no cuenta como error.`
-        :d>B[1]?`Del primer 50 al ritmo de crucero subes un <b>${f}</b>, más de lo habitual (${nc(B[0])}–${nc(B[1])}%): hay un escalón grande entre el primer 50 y el ritmo de carrera.`
-        :d<B[0]?`Del primer 50 al ritmo de crucero subes un <b>${f}</b>, menos de lo habitual (${nc(B[0])}–${nc(B[1])}%): tu ritmo de carrera está cerca del de salida, así que has entrado en él sin escalón. No resta: comparando a ${NADADOR()} consigo ${sexFilter==="M"?"mismo":"misma"}, este es el reparto que aparece en sus mejores carreras, no en las peores.`
-               :`Del primer 50 al ritmo de crucero subes un <b>${f}</b>, justo en lo habitual (${nc(B[0])}–${nc(B[1])}%): has enganchado bien el ritmo de carrera.`;
+  const p1=tr.cad===100?"100":"50";
+  const cab=`Tu ritmo de crucero (<b>${fmtClock(Math.round(tr.cru))}</b>, la media de los parciales intermedios) va un <b>${f}</b> más lento que tu primer ${p1} (${fmtClock(tr.t1)}). Lo habitual es entre un ${nc(B[0])} y un ${nc(B[1])}%`;
+  const t=(d>B[1]&&casi)?cab+`: te has pasado un pelo, pero tan poco que no cuenta como error.`
+        :d>B[1]?cab+`: hay un escalón grande entre tu primer ${p1} y el resto de la carrera.`
+        :d<B[0]?cab+`: tu ritmo de carrera está cerca del de salida, así que has entrado en él sin escalón. No resta: comparando a ${NADADOR()} consigo ${sexFilter==="M"?"mismo":"misma"}, este es el reparto que aparece en sus mejores carreras, no en las peores.`
+               :cab+`: has enganchado bien el ritmo de carrera.`;
   return {k:tr.ns?"na":pcNivel(tr.sc).key,m:"50→100 m · Transición",
           t:t+(tr.ns?" <i>En esta prueba aún hay pocas carreras registradas, así que este tramo no puntúa.</i>":"")};
 }
@@ -3111,8 +3115,8 @@ function pc50Txt(prueba,tiempo,nadadora,fecha,competi){if(es50(competi))return "
   /* En natación se habla en segundos y centésimas, no en porcentajes: el % solo decide el tramo. */
   const dif=dc<100?"<b>"+dc+" centésimas</b>":"<b>"+nc((dc/100).toFixed(2))+" s</b>";
   if(t<m)return "¡Mejor marca! Le has quitado "+dif+" a tu "+pr+": de "+fmtClock(m)+" a <b>"+fmtClock(t)+"</b>.";
-  if(d<PC_50_U)return "Casi: a "+dif+" de tu mejor marca ("+fmtClock(m)+"). La tienes al alcance.";
-  return dif+" más lento que tu mejor marca ("+fmtClock(m)+")."+(prueba.indexOf("50 ")===0?" En un 50 la salida y el viraje pesan muchísimo: es donde más rápido se recupera.":"");
+  if(d<PC_50_U)return "Casi: a "+dif+" de tu mejor marca en el "+pr+" ("+fmtClock(m)+"). La tienes al alcance.";
+  return dif+" más lento que tu mejor marca en el "+pr+" ("+fmtClock(m)+")."+(prueba.indexOf("50 ")===0?" En un 50 la salida y el viraje pesan muchísimo: es donde más rápido se recupera.":"");
 }
 function pcPrevTxt(prueba,parciales,nadadora,fecha,competi){const L=es50(competi);
   const tpl=bestShape(nadadora,prueba,fecha,L);
@@ -3300,8 +3304,8 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
       const g=Math.round(pcScore1(maxdev,DV[0],DV[1],DV[2])*0.6+(sum/4)*0.4);
       const legM=l=>((IM_LEGS.indexOf(l)+1)*(dist===200?50:100))+" m · "+l;
       if(worst&&worst.d>DV[1]){const sw=pcScore1(worst.d,DV[0],DV[1],DV[2]);
-        notes.push({k:pcNivel(sw).key,m:legM(worst.leg),t:`<b>${worst.leg}</b> te pesa más de lo normal (${dec(worst.p)}% del total, lo habitual es ${nc(worst.ref)}%).`+pcT(sw,PC_TIM)});}
-      if(best&&-best.d>DV[1])notes.push({k:"opt",m:legM(best.leg),t:`<b>${best.leg}</b> te sale barato (${dec(best.p)}% frente al ${nc(best.ref)}% habitual): ahí ganas tiempo.`});
+        notes.push({k:pcNivel(sw).key,m:legM(worst.leg),t:`${worst.leg==="Libre"?"El":"La"} <b>${worst.leg.toLowerCase()}</b> (${csFmt(legCs[IM_LEGS.indexOf(worst.leg)])}) se ha llevado el ${dec(worst.p)}% del tiempo total de la carrera, y lo habitual es el ${nc(worst.ref)}%.`+pcT(sw,PC_TIM)});}
+      if(best&&-best.d>DV[1])notes.push({k:"opt",m:legM(best.leg),t:`${best.leg==="Libre"?"El":"La"} <b>${best.leg.toLowerCase()}</b> (${csFmt(legCs[IM_LEGS.indexOf(best.leg)])}) solo se ha llevado el ${dec(best.p)}% del tiempo total de la carrera, cuando lo habitual es el ${nc(best.ref)}%: ahí ganas tiempo.`});
       const eq=maxdev<=DV[1]&&!(best&&-best.d>DV[1]);
       const glob=(worst&&worst.d>DV[1])?`Reparto entre estilos ${g>=70?"bastante equilibrado":"desigual"}: donde más tiempo se escapa es en ${worst.leg.toLowerCase()}${(best&&-best.d>DV[1])?`, y donde más ganas es en ${best.leg.toLowerCase()}`:""}.`
                      :eq?"Carrera muy equilibrada entre los cuatro estilos: ninguno se sale de la proporción esperada ni te descuadra la carrera. Así se construye "+ESTILISTA()+"."
@@ -3407,9 +3411,9 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
         const dv=(c-m)/m*100,sc=pcScore1(dv,B[0],B[1],B[2]);
         rows.push(pcRow(((i+1)*step)+"m",vals[i],pcNom(i,cs.length,true),pcNivel(sc),bw(c)));
       });
-      if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:step+" m · Salida",t:`Has pasado el primer ${step} ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)} (en esta distancia lo normal es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
+      if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:step+" m · Salida",t:`Tu primer ${step} de esta carrera (<b>${vals[0]}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
         pcSalToque(evSal,dist,null)});
-      else if(inval)notes.push({k:"na",m:step+" m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota. La regularidad y el escalón hasta el ritmo de crucero sí se valoran igual.`});
+      else if(inval)notes.push({k:"na",m:step+" m · Salida",t:`En algún 100 ${est.toLowerCase()} ya has hecho un primer 50 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}). Esa marca de 50 se ha quedado vieja para compararte, así que la salida no lleva nota. La regularidad y el escalón hasta el ritmo de crucero sí se valoran igual.`});
       // 65% regularidad + 20% Salida + 15% Transición, normalizado a lo disponible
       const parts=[[gcv,.65]];
       if(sSal!=null)parts.push([sSal,.20]);
@@ -3417,20 +3421,20 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
       let g=Math.round(parts.reduce((a,p)=>a+p[0]*p[1],0)/parts.reduce((a,p)=>a+p[1],0));
       if(last<m)g=Math.min(100,g+5);
       const tnota=pcTraNota(tr,!!sal);if(tnota)notes.push(tnota);
-      const cvTxt=`Los parciales de crucero se han movido entre sí un <b>${nc(cv.toFixed(cv>B[1]&&cv.toFixed(1)===B[1].toFixed(1)?2:1))}%</b>: ${cv<=B[0]?"menos del "+nc(B[0])+"% que se considera un crucero impecable":cv<=B[1]?"dentro del "+nc(B[1])+"% que se considera un ritmo regular":"más del "+nc(B[1])+"% que marca el límite de un ritmo regular"}.`;
+      const cvTxt=`Esos parciales se han movido entre sí un <b>${nc(cv.toFixed(cv>B[1]&&cv.toFixed(1)===B[1].toFixed(1)?2:1))}%</b>: ${cv<=B[0]?"menos del "+nc(B[0])+"% que se considera un crucero impecable":cv<=B[1]?"dentro del "+nc(B[1])+"% que se considera un ritmo regular":"más del "+nc(B[1])+"% que marca el límite de un ritmo regular"}.`;
       /* Si la tendencia es la que falla hay que decirlo: "se han movido poco entre sí" es verdad y a
          la vez engañoso cuando cada largo es más lento que el anterior. */
       const derTxt=der>DER[0]
         ? ` Pero el ritmo se ha ido cayendo de forma constante, <b>${dec(der)}%</b> por ${step}: del primer parcial de crucero (${fmtClock(mid[0])}) al último (${fmtClock(mid[nMid-1])}).`
         : (der<-DER[0]?` Y además has ido acelerando <b>${dec(Math.abs(der))}%</b> por ${step}: de ${fmtClock(mid[0])} a ${fmtClock(mid[nMid-1])}.`:"");
       notes.push({k:pcNivel(gcv).key,m:(step*2)+"-"+(dist-step)+" m · Crucero",
-        t:`Tu ritmo de crucero ha sido de <b>${fmtClock(Math.round(m))}</b> por ${step}. `+cvTxt+derTxt});
+        t:`Tu ritmo de crucero (la media de los parciales intermedios, sin el primero ni el último) ha sido de <b>${fmtClock(Math.round(m))}</b> por ${step}. `+cvTxt+derTxt});
       const dLast=dLastE, sLast=sLastE;   // calculados arriba: evSal los necesita antes
       notes.push({k:pcNivel(sLast).key,m:dist+" m · Final",
         t:last<m?(der>DER[0]
-            ?`Has cerrado el último ${step} un <b>${dec(Math.abs(dLast))}%</b> más rápido que tu ritmo medio de crucero, pero ojo: ese ritmo medio va inflado porque los parciales se iban cayendo. Frente al último parcial de crucero (${fmtClock(mid[nMid-1])}) el cierre sí ha sido más rápido.`
-            :`Has cerrado el último ${step} un <b>${dec(Math.abs(dLast))}%</b> más rápido que tu ritmo de crucero: te quedaba depósito. Eso es dosificar bien.`)
-                :`El último ${step} ha sido un <b>${dec(dLast)}%</b> más lento que tu ritmo de crucero.`+pcT(Math.min(sLast,89),PC_TFINF)});
+            ?`Has cerrado el último ${step} (<b>${fmtClock(last)}</b>) un <b>${dec(Math.abs(dLast))}%</b> más rápido que tu ritmo medio de crucero (${fmtClock(Math.round(m))}), pero ojo: ese ritmo medio va inflado porque los parciales se iban cayendo. Frente al último parcial de crucero (${fmtClock(mid[nMid-1])}) el cierre sí ha sido más rápido.`
+            :`Has cerrado el último ${step} (<b>${fmtClock(last)}</b>) un <b>${dec(Math.abs(dLast))}%</b> más rápido que tu ritmo de crucero (${fmtClock(Math.round(m))}): te quedaba depósito. Eso es dosificar bien.`)
+                :`El último ${step} (<b>${fmtClock(last)}</b>) ha ido un <b>${dec(dLast)}%</b> más lento que tu ritmo de crucero (${fmtClock(Math.round(m))}).`+pcT(Math.min(sLast,89),PC_TFINF)});
       const n=pcNivel(g);
       const glob=(der>DER[0]?(g>=70?"El tempo se ha sostenido en lo grueso, pero se va cayendo parcial tras parcial: el último parcial de crucero ya no va como el primero. En fondo el tiempo está justo ahí."
                                       :"El ritmo se ha ido soltando por el camino, cada parcial un poco más lento que el anterior. Salir un punto más suave y sostener el tempo da tiempos mejores.")
@@ -3511,8 +3515,8 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
        mismo 50" queda sin antecedente claro entre "tu mejor 50" y "el primer 50 de hoy", que van
        los dos en la frase anterior. Y "anterior" evita leer "tu mejor 100" como el de hoy cuando
        la carrera que se está viendo ES la mejor. */
-    const esRef=ES?`tu mejor 100 anterior${ES.mes?" ("+ES.mes+")":""}`:"";
-    const esTxt=!ES?"":(` Comparado con ${esRef}, ese primer 50 ha ido un <b>${nc(Math.abs(ES.p).toFixed(1))}%</b> ${ES.p<0?"más rápido":"más lento"}`
+    const esRef=ES?`el primer 50 de tu mejor ${prueba.toLowerCase()} anterior${ES.mes?" ("+ES.mes+")":""}`:"";
+    const esTxt=!ES?"":(` Comparado con ${esRef}, el de hoy ha ido un <b>${nc(Math.abs(ES.p).toFixed(1))}%</b> ${ES.p<0?"más rápido":"más lento"}`
       /* ⚠️ AQUÍ IBA UNA COLETILLA SOBRE EL REPARTO ("y el reparto cargó más en la salida que
          entonces"). Se retira con el rediseño de ago-2026 por tres motivos que se acumulan:
          · es una EVALUACIÓN del reparto, y la Salida ya no evalúa;
@@ -3522,14 +3526,14 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
            de "tu caída habitual" ya lo cuenta, con su propio umbral calibrado y mejor dicho.
          Queda solo la cifra, que sí es un dato que no está en ningún otro sitio. */
       +".");
-    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(s1).key:"na",m:"50 m · Salida",t:`Has pasado el primer 50 ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)} (lo normal es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
+    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(s1).key:"na",m:"50 m · Salida",t:`Tu primer 50 de esta carrera (<b>${vals[0]}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
       esTxt+pcSalToque(evSal,100,ES?ES.p:null)});
-    else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota.`+
+    else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`En algún 100 ${est.toLowerCase()} ya has hecho un primer 50 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}). Esa marca de 50 se ha quedado vieja para compararte, así que la salida no lleva nota.`+
       esTxt+pcSalSinRef(s2,caidaFuera,d,B,est,ES?ES.p>0:false)});
-    else notes.push({k:"na",m:"50 m · Salida",t:`La salida no se puede valorar: aún no tienes ninguna marca de 50 ${est.toLowerCase()} con la que compararla.`+esTxt+(ES?pcSalSinRef(s2,caidaFuera,d,B,est,ES.p>0):"")});
+    else notes.push({k:"na",m:"50 m · Salida",t:`La salida no se puede valorar: tu primer 50 se compara con tu mejor marca en la prueba de 50 ${est.toLowerCase()}, y todavía no la has nadado.`+esTxt+(ES?pcSalSinRef(s2,caidaFuera,d,B,est,ES.p>0):"")});
     /* ⚠️ Aquí había una aclaración larga que compaginaba la caída con la VUELTA cuando se
        contradecían. Se cae con la vuelta (ago-2026): ya no hay dos cifras del mismo largo. */
-    notes.push({k:pcNivel(s2).key,m:"100 m · Final",t:`Caída del 2º 50: <b>${fmtp(d)}</b> (el rango bueno en ${est.toLowerCase()} es ${nc(B[0])}–${nc(B[1])}%).`
+    notes.push({k:pcNivel(s2).key,m:"100 m · Final",t:`Tu 2º 50 (<b>${vals[1]}</b>) ha ido un <b>${fmtp(Math.abs(d))}</b> ${d>=0?"más lento":"más rápido"} que el 1º (${vals[0]}). En ${est.toLowerCase()}, lo bueno es que el 2º 50 vaya entre un ${nc(B[0])} y un ${nc(B[1])}% más lento.`
       /* La caída no depende de ninguna referencia externa: compara los dos largos entre sí. Por eso
          es la ÚNICA lectura del 2º largo desde ago-2026, cuando se retiró la vuelta. Aquí había una
          aclaración que compaginaba las dos cuando discrepaban; sin vuelta ya no hace falta. */
@@ -3656,15 +3660,15 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
     rows.push(pcRow("100m",vals[1],"Crucero",pcNivel(s2),bw(cs[1])));
     rows.push(pcRow("150m",vals[2],"Crucero",pcNivel(s3),bw(cs[2])));
     rows.push(pcRow("200m",vals[3],"Final",pcNivel(sFin),bw(cs[3])));
-    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:"50 m · Salida",t:`Has pasado el primer 50 ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)} (lo normal en un 200 es ${nc(sal.B[0])}–${nc(sal.B[1])}%).`+
+    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:"50 m · Salida",t:`Tu primer 50 de esta carrera (<b>${vals[0]}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
       pcSalToque(evSal,200,null)});
-    else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`Ya has nadado el primer 50 de un 100 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}), así que esa marca se ha quedado corta y la salida no lleva nota. El escalón hasta el ritmo de crucero, el crucero y el final sí se valoran igual.`});
-    else notes.push({k:"na",m:"50 m · Salida",t:`La salida no se puede valorar: aún no tienes ninguna marca de 50 ${est.toLowerCase()} con la que compararla.`});
+    else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`En algún 100 ${est.toLowerCase()} ya has hecho un primer 50 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}). Esa marca de 50 se ha quedado vieja para compararte, así que la salida no lleva nota. El escalón hasta el ritmo de crucero, el crucero y el final sí se valoran igual.`});
+    else notes.push({k:"na",m:"50 m · Salida",t:`La salida no se puede valorar: tu primer 50 se compara con tu mejor marca en la prueba de 50 ${est.toLowerCase()}, y todavía no la has nadado.`});
     const tnota=pcTraNota(tr,sSal!=null);if(tnota)notes.push(tnota);
     const dv2=Math.abs((cs[1]-cru)/cru*100), dv3=Math.abs((cs[2]-cru)/cru*100), dvm=Math.max(dv2,dv3);
     const sCru=(s2+s3)/2;
     notes.push({k:pcNivel(sCru).key,m:"100-150 m · Crucero",
-      t:`Los dos 50 centrales se separan como mucho un <b>${fmtp(dvm)}</b> de tu ritmo medio de crucero.`+pcT(sCru,PC_TCRU200)});
+      t:`Tu ritmo de crucero es la media del 2º y el 3er 50 (${vals[1]} y ${vals[2]}): <b>${fmtClock(Math.round(cru))}</b>. Esos dos 50 se separan de esa media como mucho un <b>${fmtp(dvm)}</b>.`+pcT(sCru,PC_TCRU200)});
     /* Si el Crucero ya ha mandado series largas a ritmo fijo, el Final no lo repite: salían tres
        veces el mismo consejo entre las dos tarjetas y la valoración. */
     /* ⚠️ La coletilla NO puede contradecir la cifra que acaba de escribirse. `sFin` sale de una
@@ -3678,7 +3682,7 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
     const tFin=pcT(df<0?Math.max(sFin,70):Math.min(sFin,89),PC_TFIN200);
     const yaDicho=notes.some(n=>/[Ss]eries largas a ritmo/.test(n.t))&&/[Ss]eries largas a ritmo/.test(tFin);
     notes.push({k:pcNivel(sFin).key,m:"200 m · Final",
-      t:`El último 50 ha sido un <b>${dec(Math.abs(df))}%</b> ${df>=0?"más lento":"más rápido"} que tu ritmo de crucero.`
+      t:`El último 50 (<b>${vals[3]}</b>) ha ido un <b>${dec(Math.abs(df))}%</b> ${df>=0?"más lento":"más rápido"} que tu ritmo de crucero (${fmtClock(Math.round(cru))}, la media del 2º y el 3er 50).`
         +(yaDicho?tFin.replace(/\s*Series largas a ritmo (fijo|constante)[^.]*\./,""):tFin)});
     /* El tramo más flojo, para no mandar pulir "el tramo que flojea" sin decir cuál — y para no
        mandarlo cuando no hay ninguno por debajo de Buen ritmo. */
@@ -3706,10 +3710,10 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
       :(salAgr?"Carrera muy irregular: has salido más fuerte de lo que podías sostener y el final ha quedado muy penalizado."
               :"Carrera muy irregular: el ritmo no se ha sostenido y el final ha quedado muy penalizado."))
       +(d<=B[1]
-        ? ` Por mitades, la segunda cae un <b>${fmtp(d)}</b> respecto a la primera, dentro de lo que se considera buen reparto en ${est.toLowerCase()} (${nc(B[0])}–${nc(B[1])}%).`
+        ? ` Por mitades, los últimos 100 m (${fmtClock(cs[2]+cs[3])}) han ido un <b>${fmtp(Math.abs(d))}</b> ${d>=0?"más lentos":"más rápidos"} que los primeros 100 m (${fmtClock(cs[0]+cs[1])}), dentro de lo que se considera buen reparto en ${est.toLowerCase()} (${nc(B[0])}–${nc(B[1])}%).`
         /* Si ningún tramo flojea pero las mitades se separan de lo normal, el reparto ES el punto:
            antes se soltaba la cifra detrás de "sin ningún tramo que se descuelgue" y chocaba. */
-        : ` ${g>=70&&!hayFlojo?"Y ahí está el detalle":"Se ve por mitades"}: la segunda cae un <b>${fmtp(d)}</b> respecto a la primera, cuando lo habitual en ${est.toLowerCase()} es quedarse en ${nc(B[0])}–${nc(B[1])}%.`);
+        : ` ${g>=70&&!hayFlojo?"Y ahí está el detalle":"Se ve por mitades"}: los últimos 100 m (${fmtClock(cs[2]+cs[3])}) han ido un <b>${fmtp(Math.abs(d))}</b> ${d>=0?"más lentos":"más rápidos"} que los primeros 100 m (${fmtClock(cs[0]+cs[1])}), cuando lo habitual en ${est.toLowerCase()} es entre un ${nc(B[0])} y un ${nc(B[1])}%.`);
     return done(g,glob);
   }
   // ---------- Parciales incompletos ----------
@@ -4506,6 +4510,46 @@ let LEG_HTML="",LEG_OPEN=false;
    ⚠️ `corto` da los rótulos que de verdad se leen en las filas del medallero («Mejor del día»,
    «Marcas», «Progresión», «Forma 🔥»); `largo`, los del resumen. Si se cambian las columnas de
    `medcats`, aquí hay que cambiarlas también: son las mismas palabras. */
+/* LEYENDA DE LA PANTALLA DE LA PRUEBA (Fran, 11-dic-2026, DIARIO §82): cada pestaña explica lo suyo;
+   la ⓘ de MMP/progreso ya no lo cuenta. */
+function legPrueba(t){const M=sexFilter==="M",la=M?"el":"la",nad=M?"nadadores":"nadadoras";
+  const I=x=>"<div class='lgI'>"+x+"</div>",H=x=>"<div class='lgH'"+(x[1]?"":" style='margin-top:0'")+">"+x[0]+"</div>";
+  if(t==="sitio")return H(["Su sitio en la prueba",0])
+    +"El reparto de <b>todas las marcas</b> de esta prueba, ordenadas por tiempo: "+la+" más "+(M?"rápido":"rápida")+" a la <b>derecha</b>. Donde la montaña sube hay más "+nad+" "+(M?"juntos":"juntas")+", y donde baja, más "+(M?"sueltos":"sueltas")+": se ve de un vistazo si va en el pelotón o tiene hueco alrededor."
+    +I("<b>●</b> es su marca, posada sobre la montaña. El <b>punto dorado</b> marca "+(M?"al Nº 1":"a la Nº 1")+" como referencia, y cada <b>★</b> a "+(M?"uno de tus favoritos":"una de tus favoritas")+", con su nombre.")
+    +I("La zona de color <b>a su izquierda</b> son "+(M?"los que ya tiene por detrás":"las que ya tiene por detrás")+": de un vistazo se ve qué parte de la prueba ha dejado atrás.")
+    +I("Debajo, lo que le separa de quien tiene <b>justo delante</b> (el puesto que puede ganar) y "+(M?"del líder":"de la líder")+".")
+    +I("Las <b>rayas</b> EH y ESP son las mínimas. Si una mínima es más rápida que "+(M?"el Nº 1":"la Nº 1")+", el eje se alarga hasta ella: en ese tramo no hay nadie y la montaña va pegada al suelo.")
+    +I("Con el selector de al lado del título eliges <b>Todas</b> las provincias o <b>la suya</b>; al abrir, sale la que tengas elegida arriba.")
+    +I("<b>Arrastra el dedo</b> sobre la montaña: sale el tiempo de ese punto del eje (el del eje, no la marca de nadie). Al levantar el dedo, se va solo a los dos segundos.")
+    +"<div class='lgF'>Si "+(M?"algún nadador va muy rezagado":"alguna nadadora va muy rezagada")+", queda fuera del dibujo para que se vea bien el grueso del grupo, y el borde izquierdo sale desvanecido para avisarlo. Se deja fuera el 5 % más lento, nunca su marca.</div>";
+  if(t==="hist")return H(["Historial de tiempos",0])
+    +"Todos sus tiempos "+(isHist()?"registrados":"de la temporada")+" en esta prueba, con el día y la competición. <span class='mb' style='margin-left:0'>MMP</span> marca su mejor marca."
+    +I("Las descalificaciones también salen. Si ganó medallas oficiales (Cto. de España o de Euskal Herria), sale la mejor, con «+N» si hay más.");
+  if(t==="datos")return H(["Arriba",0])
+    +"Su puesto en la prueba en <b>Euskal Herria</b>, en <b>su provincia</b> y en <b>su club</b>, y de cuántos."
+    +H(["Su sitio en la tabla",1])+"Las mismas tres columnas:"
+    +I("<b>Nacidas/os en su año</b>: su puesto contando solo a los de su año de nacimiento.".replace("Nacidas/os",M?"Nacidos":"Nacidas"))
+    +I("<b>Por delante</b> y <b>por detrás</b>: cuánto le separa de quien va justo delante y justo detrás, con su nombre.")
+    +I("<b>"+(M?"Al":"A la")+" Nº 1</b>: lo que le saca "+(M?"el primero":"la primera")+" de la lista.")
+    +I("<b>Más "+(M?"rápido":"rápida")+" que el</b> X %: la parte de la lista que tiene por detrás.")
+    +H(["Mínimas",1])+"Lo que le falta para la mínima de Euskal Herria y la de España (en pequeño, el tiempo de la mínima), o «conseguida»."
+    +H(["Su mejor marca",1])+"Dónde y cuándo la hizo, y su puesto en la clasificación oficial de esa competición."
+    +H(["Parciales de su mejor marca",1])+"Cada 50 m de esa carrera, con una barra (más larga, más rápido)."
+    +I("<b>Su primer 50, entre "+(M?"todos":"todas")+"</b>: el puesto de su primer 50 frente al primer 50 de las mejores marcas de esta prueba con los mismos parciales.")
+    +I("<b>Del 1º al último 50 pierde</b>: cuánto más lento va su último 50 que el primero. Al lado, la media de "+(M?"los demás":"las demás")+" en sus mejores marcas.")
+    +I("<b>Frente a la media</b>: «aguanta mejor», «igual que la media» (si se queda a menos del 10 %) o «se le cae más».")
+    +H([isHist()?"Sus marcas en la prueba":"Su temporada en la prueba",1])+"Cuántas veces la ha nadado (y las DSQ), su primera marca, cuánto ha bajado desde ella y su <b>ritmo medio</b>: su mejor marca repartida en tramos de 50.";
+  return H(["Progreso "+(isHist()?"registrado":"de la temporada"),0])
+    +"Cuánto ha bajado desde su <b>marca de partida</b> en esta prueba, en segundos y en porcentaje."
+    +I("Arriba: <b>Actual</b>, su mejor marca de ahora; <b>Objetivo</b>, el siguiente tiempo a conseguir, y en medio, lo que le falta.")
+    +I("Hay <b>tres objetivos</b>: bajar un 5, un 10 y un 15&nbsp;% su marca de partida. Al principio solo se ve el primero; cada vez que consigue uno, el carril se alarga hasta el siguiente, y el conseguido queda escrito bajo su punto, con su tiempo y un ✓. La barra cambia de color: <span style='color:var(--bronze);font-weight:800'>bronce</span>, <span style='color:#78848f;font-weight:800'>plata</span> y <span style='color:#a97b12;font-weight:800'>oro</span>.")
+    +I("Cada prueba tiene su propio carril: el largo de las barras de dos pruebas no se compara.")
+    +I("Si solo ha nadado la prueba una vez, lo dice: no es que no haya mejorado, es que aún no hay con qué comparar.")
+    +H(["Su puesto",1])+"Su puesto en el ranking de la prueba después de cada fin de semana en que nadó o le cambió el puesto. Con el selector eliges <b>EH</b>, <b>su provincia</b> o <b>su club</b>."
+    +I("En grande, su puesto de ahora; al lado, cuánto ha cambiado y su mejor puesto.")
+    +I("Cada calle es un fin de semana: la burbuja nada hasta su puesto, y la pared de la derecha es el Nº 1. Se ven los 5 últimos; «Ver los N anteriores» enseña el resto.");
+}
 function legPodios(nad,corto,progExtra){
   const L=corto?["Mejor del día","Marcas","Progresión","Forma 🔥"]
                :["Mejor "+nad+" del día","Mejores marcas del día","Mayores progresiones del día","En forma 🔥"];
@@ -5415,31 +5459,70 @@ function legCompsIn(cat,larga){
   const ims=[];
   if(pcCal("200 Estilos")&&PC_IM)ims.push(["200 IM",PC_IM]);
   if(pcCal("400 Estilos")&&PC_IM4)ims.push(["400 IM",PC_IM4]);
-  let L="🏊 <span style='font-weight:700'>Competiciones: cómo se mide el ritmo.</span> Cada prueba muestra sus <b>parciales</b> con una barra proporcional (cuanto más larga, más rápido fue ese tramo), una <b>nota de 0 a 100</b> por tramo y otra <b>global</b>. Nunca se compara con otras nadadoras: todo se mide contra tu propio ritmo."
-   +"<div class='lgF' style='margin-top:7px'>Los rangos de esta ventana son los de <b>"+CATL+"</b> en piscina de <b>"+PIS+"</b>. Cada categoría y cada piscina tienen los suyos, y solo aparecen las pruebas que ya tienen rango propio calibrado."+(larga?" Las notas de <b>50 m</b> y las de <b>25 m</b> no se pueden comparar entre sí: salen de tablas distintas.":"")+"</div>"
+  const NAD=sexFilter==="M"?"nadador":"nadadora", NADS=sexFilter==="M"?"otros nadadores":"otras nadadoras";
+  const JOV=(cat==="alevin"||cat==="infantil");
+  const T=(t,x)=>"<div style='margin-top:7px'><b>"+t+"</b> "+x+"</div>";
+  let L="🏊 <span style='font-weight:700'>Competiciones: cómo se mide el ritmo.</span> Cada prueba enseña sus <b>parciales</b> (los tiempos de cada 50 m) con una barra por tramo: cuanto más larga, más rápido fue ese tramo. Cada tramo lleva una <b>nota de 0 a 100</b> y la carrera, otra <b>global</b>. <b>Nunca se te compara con "+NADS+"</b>: todo se mide contra tus propias marcas y contra lo que es normal en tu categoría."
+   +"<div class='lgF' style='margin-top:7px'>Los rangos de esta ventana son los de <b>"+CATL+"</b> en piscina de <b>"+PIS+"</b>. Cada categoría y cada piscina tienen los suyos, y solo se valoran las pruebas que ya tienen rango calibrado."+(larga?" Las notas de <b>50 m</b> y las de <b>25 m</b> no se pueden comparar entre sí: salen de tablas distintas.":"")+"</div>"
+   +"<div class='lgH'>Palabras que salen en esta ventana</div>"
+   +T("1er 50:","el primer parcial de <b>esta carrera</b>: sus primeros 50 m, con la salida desde el poyete.")
+   +T("Ritmo de crucero:","la <b>media de los parciales intermedios</b> de esta carrera, sin el primero ni el último. En un 200, la media del 2º y el 3er 50.")
+   +T("Tu marca de 50:","tu mejor tiempo en la <b>prueba de 50</b> del mismo estilo (50 libre, 50 braza…), en la misma piscina y nadada <b>hasta ese día</b>: en esa competición o antes. Es una prueba de 50 entera, no el primer parcial de otra carrera.")
+   +T("Tu mejor 100:","tu carrera de <b>100</b> del mismo estilo con mejor marca, en la misma piscina y nadada <b>antes</b> de esa competición.")
    +"<div class='lgH'>1 · Con qué se compara cada tramo</div>"
-   +"<table class='lgT'><tr><td>Salida</td><td style='text-align:left'>El 1er 50 frente a tu <b>mejor 50</b> de ese estilo <b>hasta esa fecha</b></td></tr><tr><td>Transición</td><td style='text-align:left'>El <b>escalón</b> entre el 1er 50 y el ritmo de crucero de esa misma carrera</td></tr><tr><td>Crucero</td><td style='text-align:left'>Cada parcial intermedio frente a la <b>media</b> de los parciales de crucero de esa carrera</td></tr><tr><td>Final</td><td style='text-align:left'>El último parcial frente a esa misma media de crucero</td></tr></table>En el <b>100</b> no hay crucero: el 2º 50 se compara con el 1º (la <b>caída</b>)."
-   +"<div class='lgH'>2 · Margen de salida</div><b>margen = (1er 50 − tu mejor 50 hasta ese día) ÷ ese mejor 50</b>. La referencia es la que tenías <b>en ese momento</b>, nunca una marca posterior: así una carrera de octubre no se compara con el 50 que hiciste en junio. <b>Se dice de cuándo es</b>: la tarjeta escribe si esa marca de 50 es de esa misma competición o de qué mes, porque una vara de hace medio año no pesa lo mismo que una de ayer. Es solo el dato — que la referencia sea antigua <b>no significa</b> que se haya quedado corta, y no cambia la nota.<br><br><b>Cuando el 50 se queda atrás, deja de usarse.</b> Si en algún 100 de ese estilo ya has nadado un <b>primer 50 más rápido que tu mejor 50 suelto</b>, esa marca ha dejado de servir como vara: el primer 50 de un 100 se nada dosificando, así que batirlo solo puede querer decir que el 50 se quedó antiguo. Pasa mucho a esta edad, cuando se mejora sin parar y se tarda meses en volver a competir un 50. En ese caso la Salida aparece en gris como <i>sin referencia fiable</i>, <b>no lleva nota</b> y la global se calcula con el resto — y en su lugar se compara tu primer parcial con el de <b>tu mejor 100</b> de ese estilo, que dice si hoy cargaste más o menos en la salida. El descarte vale para <b>todas las distancias</b>, no solo para el 100. Un margen <b>pequeño</b> significa que el primer 50 fue casi tan rápido como tu 50 puro (arriesgado, se paga al final); uno <b>grande</b>, que saliste con freno. Rango óptimo:"
+   +T("Salida:","el <b>1er 50</b> de esta carrera frente a <b>tu marca de 50</b> del mismo estilo.")
+   +T("Transición:","el salto entre el <b>1er 50</b> y el <b>ritmo de crucero</b>, los dos de esta carrera.")
+   +T("Crucero:","cada parcial intermedio de esta carrera frente a su <b>ritmo de crucero</b>.")
+   +T("Final:","el último parcial de esta carrera frente a su <b>ritmo de crucero</b>.")
+   +"En el <b>100</b> solo hay dos parciales y no hay crucero: el 2º 50 se compara con el 1er 50 de esa misma carrera (la <b>caída</b>)."
+   +"<div class='lgH'>2 · Salida: el margen</div>"
+   +"<b>Qué se compara:</b> el 1er 50 de esta carrera con <b>tu marca de 50</b> del mismo estilo. Por ejemplo, en un 200 libre, sus primeros 50 m frente a tu mejor tiempo en la prueba de 50 libre."
+   +T("Cómo se calcula:","margen = (1er 50 − tu marca de 50) ÷ tu marca de 50. Un margen del 8 % quiere decir que tu 1er 50 fue un 8 % más lento que tu marca de 50.")
+   +T("Qué quiere decir:","un margen <b>pequeño</b> es que saliste casi tan rápido como en una prueba de 50 entera (arriesgado: se suele pagar al final); uno <b>grande</b>, que saliste con freno.")
+   +T("Qué marca de 50 se usa:","la que tenías <b>en ese momento</b>, nunca una posterior: una carrera de octubre no se compara con un 50 que nadaste en junio. La tarjeta dice <b>de cuándo es</b> esa marca (de esa misma competición o de qué mes), porque una referencia de hace medio año no pesa lo mismo que una de ayer. Es solo el dato: que la referencia sea antigua <b>no significa</b> que se haya quedado corta, y no cambia la nota.")
+   +T("Cuando tu marca de 50 se queda vieja, deja de usarse.","Si en algún 100 de ese estilo ya has nadado un <b>1er 50 más rápido que tu marca de 50</b>, esa marca ya no sirve de referencia: el primer 50 de un 100 se nada dosificando, así que batirlo solo puede querer decir que tu 50 se ha quedado antiguo. Pasa mucho mientras se mejora sin parar y se tarda meses en volver a nadar un 50. Entonces la Salida sale en gris como <i>sin referencia fiable</i>, <b>no lleva nota</b> y la global se calcula con el resto. En su lugar, se compara tu 1er 50 con el 1er 50 de <b>tu mejor 100</b> de ese estilo, que dice si hoy cargaste más o menos en la salida. Esto vale para <b>todas las distancias</b>, no solo para el 100.")
+   +"<div style='margin-top:7px'>Rango óptimo del margen:</div>"
    +legT(salK.map(p=>[p,legRg(PC_SAL[p])]))+salTx
-   +"<div class='lgH'>3 · El escalón salida→crucero</div>El 1er 50 sale de <b>poyete</b> y, en piscina de 25, lleva <b>un viraje en vez de dos</b>, así que <b>siempre</b> es más rápido que los demás. Lo que se mide es <b>cuánto</b>: <b>escalón = (ritmo de crucero − 1er 50) ÷ 1er 50</b>. Un escalón <b>grande</b> significa que se salió más rápido de lo que luego se puede sostener; uno <b>pequeño</b>, que se salió contenida o que el crucero es muy bueno. <b>Solo penaliza el escalón grande</b>: comparando cada nadador/a consigo mismo, en sus mejores carreras el escalón es <b>menor</b> que en sus peores, y los estudios de 400 libre describen lo mismo en las mejores nadadas de las plusmarquistas (primer 50 más lento, último más rápido). Mide algo <b>distinto</b> del margen de salida: entre los dos la correlación es de solo 0,08. Rango habitual:"
+   +"<div class='lgH'>3 · Transición: el escalón de la salida al crucero</div>"
+   +"<b>Qué se compara:</b> el 1er 50 y el ritmo de crucero, <b>los dos de esta misma carrera</b>. Aquí no entra ninguna marca de otra prueba."
+   +T("Por qué hay escalón:","el 1er 50 sale desde el <b>poyete</b> y, en piscina de 25, lleva <b>un viraje en vez de dos</b>, así que <b>siempre</b> es más rápido que los demás. Lo que se mide es <b>cuánto</b>.")
+   +T("Cómo se calcula:","escalón = (ritmo de crucero − 1er 50) ÷ 1er 50.")
+   +T("Qué quiere decir:","un escalón <b>grande</b> es que saliste más rápido de lo que luego pudiste sostener; uno <b>pequeño</b>, que saliste con calma o que tu crucero es muy bueno. <b>Solo penaliza el escalón grande</b>: comparando a cada "+NAD+" consigo, en sus mejores carreras el escalón es <b>menor</b> que en las peores, y los estudios del 400 libre describen lo mismo en las mejores carreras de plusmarquistas (primer 50 más lento, último más rápido).")
+   +T("No es lo mismo que el margen de salida:","el margen compara el 1er 50 con tu prueba de 50; el escalón, con el resto de esta carrera. Miden cosas distintas: entre los dos la correlación es de solo 0,08.")
+   +"<div style='margin-top:7px'>Rango habitual del escalón:</div>"
    +legT(traK.map(p=>[p,legRg(PC_TRA[p])]))+traTx+nsTx
-   +"<div class='lgH'>4 · Caída del 2º 50 (solo 100)</div>El 2º 50 puede caer hasta este porcentaje sin restar nada; a partir de ahí baja la nota del <b>Final</b>:"
+   +"<div class='lgH'>4 · Caída del 2º 50 (solo en el 100)</div>"
+   +"<b>Qué se compara:</b> el 2º 50 con el 1er 50 de <b>esta misma carrera</b>. caída = (2º 50 − 1er 50) ÷ 1er 50. El 2º 50 puede caer hasta este porcentaje sin restar nada; a partir de ahí baja la nota del <b>Final</b>:"
    +legT(c100.map(e=>[e,dec(PC_100[e][1])+"%"]))
-   +(caiMn==="Espalda"?"La espalda aguanta menos caída porque <b>se sale del agua</b>: sin impulso de poyete el 1er 50 no lleva esa ventaja.":"")
-   +"<br><br><b>En el 100, el 2º 50 se juzga solo por la caída.</b> Antes se comparaba además con tu mejor 50, y esa lectura se ha quitado: daba dos cifras del mismo 50 con veredictos distintos, y colgaba de la misma marca de 50 que la Salida, así que si ese 50 estaba viejo las dos iban infladas a la vez. La caída, en cambio, compara los dos 50 <b>entre sí</b> y no depende de ninguna referencia externa.<br><br><b>Tu propio patrón manda.</b> Si ya tienes <b>dos carreras anteriores</b> de esa prueba con parciales, la referencia deja de ser la banda de la categoría y pasa a ser <b>tu caída en tu mejor carrera</b>. Repetirla (dentro de 2,8 puntos) cuenta como haber sostenido la forma, aunque tu caída sea mayor que la del resto: hay quien reparte así y le funciona. Solo se ignora si la caída entra en el 5% más extremo, que ya es un desfonde.<br><br><b>La línea gris: tú contra ti.</b> Cuando eso pasa, debajo de las notas aparece además una línea en gris que compara la caída de hoy con la de <b>tu mejor carrera</b> de esa prueba. Es solo información: <b>no cuenta para la nota</b>, ni cambia el color ni el puesto en el ranking. Por eso va en gris y no en el color del semáforo. Si la diferencia es menor de <b>2,5 puntos</b> no se nombra y dice que has repartido como sueles, porque tu caída se mueve sola unos <b>2,3 puntos</b> entre carreras y por menos de eso no se distingue de tu vaivén normal."
-   +"<div class='lgH'>5 · Crucero y Final</div>"
-   +(cru.length?"<b>Crucero:</b> cada parcial puede separarse de tu ritmo de crucero sin restar hasta "+legLista(cru.map(e=>dec(PC_CRU[e][0])+"% en "+e.toLowerCase()))+". A partir de ahí la nota baja, y toca suelo en el "+legLista(cru.map(e=>dec(PC_CRU[e][2])+"% ("+e.toLowerCase()+")"))+".<br>":"")
-   +(fin.length?"<b>Final:</b> el último parcial puntúa 100 si cierra al menos así respecto al ritmo de crucero:"
+   +(caiMn==="Espalda"?"La espalda aguanta menos caída porque <b>se sale desde el agua</b>: sin el impulso del poyete, su 1er 50 no lleva esa ventaja.":"")
+   +T("En el 100, el 2º 50 se juzga solo por la caída.","Antes se comparaba además con tu marca de 50 y se quitó: daba dos cifras del mismo 50 con veredictos distintos, y dependía de la misma marca de 50 que la Salida, así que si esa marca estaba vieja las dos salían infladas a la vez. La caída compara los dos 50 <b>entre sí</b> y no depende de ninguna otra prueba.")
+   +T("Tu propio patrón manda.","Si ya tienes <b>dos carreras anteriores</b> de ese mismo 100 con parciales, la referencia deja de ser la tabla de la categoría y pasa a ser <b>tu caída en tu mejor carrera</b> de ese 100. Repetirla (con 2,8 puntos de margen) cuenta como haber sostenido la forma, aunque tu caída sea mayor que la de los demás: hay quien reparte así y le funciona. Solo se ignora si la caída entra en el 5 % más extremo, que ya es un desfonde.")
+   +T("La línea gris: tú contra ti.","Cuando pasa eso, debajo de las notas sale además una línea gris que compara la caída de hoy con la de tu mejor carrera de ese 100. Es solo información: <b>no cuenta para la nota</b>, ni cambia el color ni el puesto en el ranking; por eso va en gris y no en el color del semáforo. Si la diferencia es de menos de <b>2,5 puntos</b>, no la nombra y dice que has repartido como sueles: tu caída cambia sola unos <b>2,3 puntos</b> de una carrera a otra, y por menos de eso no se distingue de tu vaivén normal.")
+   +"<div class='lgH'>5 · Crucero y Final (200 y más)</div>"
+   +(cru.length?"<b>Crucero:</b> cada parcial intermedio de la carrera frente a su ritmo de crucero. Puede separarse sin restar hasta "+legLista(cru.map(e=>dec(PC_CRU[e][0])+"% en "+e.toLowerCase()))+". A partir de ahí la nota baja, y llega al mínimo en el "+legLista(cru.map(e=>dec(PC_CRU[e][2])+"% ("+e.toLowerCase()+")"))+".<br>":"")
+   +(fin.length?"<b>Final:</b> el último parcial de la carrera frente a su ritmo de crucero. Saca 100 si cierra al menos así:"
       +legT(fin.map(e=>[e,PC_FIN[e][0]<0?dec(-PC_FIN[e][0])+"% más rápido":(PC_FIN[e][0]>0?"hasta "+dec(PC_FIN[e][0])+"% más lento":"al mismo ritmo")]))
-      +finTx+(cat==="alevin"?" El 92% de los 200 terminan más rápido que el 3er 50.":""):"")
+      +finTx+(cat==="alevin"?" El 92 % de los 200 terminan más rápido que el 3er 50.":""):"")
    +"<div class='lgH'>6 · Fondo y Estilos</div>"
-   +(cv.length?"<b>Fondo ("+legLista(cv.map(String))+"):</b> no se mira la caída sino la <b>regularidad</b> (variación entre parciales). Hasta "+legLista(cv.map(d=>dec(PC_CV[d][0])+"% ("+d+")"))+" es un crucero impecable; desde "+legLista(cv.map(d=>dec(PC_CV[d][1])+"% en el "+d))+" empieza a restar. La variación se mide <b>solo entre los parciales de crucero</b>: sin el primero, que sale de poyete, y sin el último, que se acelera. Suma 5 puntos si cierras más rápido que tu ritmo de crucero.<br>":"")
-   +(ims.length?"<b>Estilos:</b> cada estilo ocupa un porcentaje típico del total y se señala el que se pasa del suyo:"
+   +(cv.length?"<b>Fondo ("+legLista(cv.map(String))+"):</b> no se mira la caída sino la <b>regularidad</b>: cuánto varían entre sí los parciales intermedios de la carrera (sin el primero, que sale del poyete, ni el último, que se acelera). Hasta "+legLista(cv.map(d=>dec(PC_CV[d][0])+"% ("+d+")"))+" es un crucero impecable; desde "+legLista(cv.map(d=>dec(PC_CV[d][1])+"% en el "+d))+" empieza a restar. Suma 5 puntos si cierras más rápido que tu ritmo de crucero.<br>":"")
+   +(ims.length?"<b>Estilos:</b> cada estilo suele ocupar un porcentaje del tiempo total de la carrera; se señala el estilo que se pasa del suyo:"
       +legT([[""].concat(ims.map(x=>x[0]))].concat(IM_LEGS.map(e=>[e].concat(ims.map(x=>dec(x[1][e])+"%")))),ims.length>1?"l3":""):"")
-   +"<div class='lgH'>7 · Cómo se convierte en nota</div>Dentro del rango óptimo son <b>100 puntos</b>. Fuera, la nota baja en proporción a lo lejos que queda, hasta valer unos <b>30</b> justo en el 5% más extremo de la categoría.<br><span class='pcV pcV-opt' style='font-size:10px'>Ritmo óptimo</span> 90-100 &nbsp;<span class='pcV pcV-gd' style='font-size:10px'>Buen ritmo</span> 70-89 &nbsp;<span class='pcV pcV-low' style='font-size:10px'>Pierde ritmo</span> 50-69 &nbsp;<span class='pcV pcV-wk' style='font-size:10px'>Se resiente</span> 30-49 &nbsp;<span class='pcV pcV-fat' style='font-size:10px'>Fatigado</span> 0-29<br><span class='pcV pcV-na' style='font-size:10px'>Parciales</span> es la etiqueta gris de las carreras que <b>no llevan nota</b>: ahí no hay valoración, solo los tramos.<br><b>No penaliza igual todo:</b> salir con freno no baja de 50 porque es un error <b>táctico</b>; fundirse o salir muchísimo más fuerte de lo habitual sí puede llegar a 0, porque es un fallo <b>físico</b>.<br><br><b>La Salida no se puntúa casi nunca, y es a propósito.</b> Enseña los datos —cuánto te separas de tu mejor 50, cuál es el rango normal, cómo se compara con tu mejor 100— pero <b>no dice si saliste fuerte o con freno</b>. El motivo es que la frontera no es tan fina: hay salidas que se pasan del rango por una décima, y llamar «agresiva» a una y «medida» a la de al lado sería inventar una diferencia que los datos no sostienen. Solo cuando el arranque se va del <b>5% más extremo</b> <i>y además</i> la carrera lo acusa, la Salida recibe nota y color. En todo lo demás juzgan el <b>Final</b>, el <b>crucero</b> y la <b>regularidad</b>, que sí miden lo que pasó dentro de la carrera.<br><br><b>En 200, 400 y 800 la salida fuerte sí puede no restar, y lo avala la carrera entera.</b> Ahí hay más tramos, así que quien responde si pagaste la salida son los demás: si el <b>escalón hasta el ritmo de crucero</b> se queda dentro de lo normal —o sea, no saliste más rápido de lo que puedes sostener— y ningún tramo se resiente, la Salida no puntúa menos de lo que demuestra el resto de la carrera. Si algún tramo se cae, no hay rescate: eso <i>es</i> haberlo pagado."
+   +"<div class='lgH'>7 · Cómo se convierte en nota</div>Dentro del rango óptimo, <b>100 puntos</b>. Fuera, la nota baja según lo lejos que quede, hasta valer unos <b>30</b> justo en el 5 % más extremo de la categoría.<br><span class='pcV pcV-opt' style='font-size:10px'>Ritmo óptimo</span> 90-100 &nbsp;<span class='pcV pcV-gd' style='font-size:10px'>Buen ritmo</span> 70-89 &nbsp;<span class='pcV pcV-low' style='font-size:10px'>Pierde ritmo</span> 50-69 &nbsp;<span class='pcV pcV-wk' style='font-size:10px'>Se resiente</span> 30-49 &nbsp;<span class='pcV pcV-fat' style='font-size:10px'>Fatigado</span> 0-29<br><span class='pcV pcV-na' style='font-size:10px'>Parciales</span> es la etiqueta gris de las carreras que <b>no llevan nota</b>: solo se enseñan los tramos."
+   +T("No todo penaliza igual:","salir con freno no baja de 50, porque es un error <b>táctico</b>; fundirse o salir muchísimo más fuerte de lo habitual sí puede llegar a 0, porque es un fallo <b>físico</b>.")
+   +T("La Salida casi nunca lleva nota, y es a propósito.","Enseña los datos (cuánto te separas de tu marca de 50, cuál es el rango normal, cómo queda frente al 1er 50 de tu mejor 100), pero <b>no dice si saliste fuerte o con freno</b>: hay salidas que se pasan del rango por una décima, y llamar «agresiva» a una y «medida» a la de al lado sería inventar una diferencia que los datos no sostienen. Solo cuando la salida se va al <b>5 % más extremo</b> <i>y además</i> la carrera lo acusa, recibe nota y color. Lo demás lo juzgan el <b>Final</b>, el <b>crucero</b> y la <b>regularidad</b>, que sí miden lo que pasó dentro de la carrera.")
+   +T("En 200, 400 y 800, una salida fuerte puede no restar si el resto de la carrera la avala.","Ahí hay más tramos, y son ellos los que dicen si la pagaste: si el <b>escalón</b> hasta el crucero está dentro de lo normal (no saliste más rápido de lo que podías sostener) y ningún tramo se resiente, la Salida no puntúa menos de lo que demuestra el resto de la carrera. Si algún tramo se cae, no hay rescate: eso <i>es</i> haberla pagado.")
    +"<div class='lgH'>8 · La nota global</div><table class='lgT'><tr><td>100</td><td style='text-align:left'>50% Salida + 50% Final</td></tr><tr><td>200</td><td style='text-align:left'>20% Salida + 20% Transición + 35% Crucero + 25% Final</td></tr><tr><td>400 / 800</td><td style='text-align:left'>65% regularidad + 20% Salida + 15% Transición (+5 si cierra fuerte)</td></tr><tr><td>Estilos</td><td style='text-align:left'>60% el estilo más descompensado + 40% el conjunto</td></tr></table>"
-   +"<div class='lgH'>9 · Cuándo no se valora</div><b>En todas las pruebas</b>, encima del análisis aparece una línea gris con <b>tu marca frente a tu mejor marca anterior</b> de esa prueba, en segundos y centésimas. Es solo el dato del crono: <b>no tiene que ver con la nota de ritmo</b>, que mide cómo repartiste, no cuánto bajaste. En los <b>50</b> no hay tramos que comparar, así que esa línea es lo único que aparece. Si te quedas a menos del <b>2%</b> pone que la tienes al alcance, porque cuando no se baja marca la distancia habitual es del 1,7%. Tampoco cuenta para nada: es información. En el <b>100 estilos</b> cada 50 mezcla dos estilos, así que solo se muestran los parciales. Si el acta trae los parciales incompletos, se enseñan los que hay sin valorar el ritmo. Si el acta solo trae los parciales <b>cada 100</b> (pasa en algunos 800), no hay 1er 50 que medir y no se valoran ni la Salida ni la Transición. Y si <b>aún no habías nadado ningún 50 de ese estilo</b> antes de esa competición, la Salida aparece en gris como <i>sin referencia</i> y la global se calcula con el resto (pasa sobre todo al principio de temporada; según nadas 50s, se van valorando).<br><br><b>Cada piscina, con sus rangos.</b> En piscina larga el esfuerzo se reparte de otra manera —un 200 lleva 3 virajes en vez de 7—, así que no vale juzgarla con los rangos de 25 m. Las dos categorías tienen ya su <b>tabla propia de 50 m</b> —sacada de los <b>campeonatos de España</b> de la categoría, no de las marcas de esta app—, así que en piscina larga también hay nota. Y por venir de muestras distintas, una nota de 50 m y una de 25 m <b>no se comparan entre sí</b>. Una marca de una piscina <b>no sirve de referencia</b> para juzgar una carrera de la otra: los mejores 50 y los mejores 100 se buscan siempre dentro de la misma piscina. Lo que sí deja una carrera sin valorar es que el <b>acta traiga los parciales cada 100 m</b> en vez de cada 50, que en piscina larga pasa a menudo en el 200 y en el fondo: sin los parciales no hay nada que comparar."
-   +"<div class='lgH'>10 · De dónde salen estos números</div><div class='lgF'>"+(larga?"<b>Piscina de 50 m.</b> Estos rangos no salen de la app: son los <b>percentiles reales</b> de los <b>campeonatos de España</b> de "+CATL.toLowerCase()+", contando todas las nadadas, eliminatorias y finales, y quedándose solo con las edades que aquí forman la categoría. Se usa esa muestra porque en esta app todavía no hay carreras largas suficientes para fijar un rango fiable, y porque el reparto del esfuerzo es una <b>forma de nadar</b>, no una velocidad: se puede aprender de quien lo hace bien aunque vaya más rápido. Es un <b>estándar fijo</b>, no se recalcula cada temporada.<br><br>⚠️ Por eso una nota de <b>50 m</b> y una de <b>25 m</b> <b>no se comparan entre sí</b>: no salen de la misma muestra. La de 25 m mide contra las mejores carreras de esta app; esta mide contra un campeonato de España entero, eliminatorias incluidas, que es una muestra más ancha y por tanto algo más blanda. Sacar más nota en larga no significa haber repartido mejor.<br><br>Lo que sigue explica los rangos de <b>25 m</b>, que se calculan de otra manera:<br><br>":"")+"Los rangos son los <b>percentiles reales</b> de las marcas con parciales de esta misma app, <b>de "+CATL+"</b> y en <b>piscina de 25 m</b>, pero <b>no de todas</b>: de cada nadador/a se toma <b>su mejor carrera</b> en esa prueba, y solo cuenta la <b>mitad con mejor marca</b>. Así el listón no lo marca lo que hace la media, sino lo que hacen los mejores cuando les sale bien. En <b>alevín</b>, donde no quedaban al menos 12 marcas tras el filtro (mariposa de 200, el 800 y las de estilos) se mantienen los rangos calculados con todas; en <b>infantil</b>, la prueba que no llega a esas 12 marcas se queda directamente sin rango, y por eso hay pruebas que solo enseñan los parciales. La <b>Salida</b> es la excepción a propósito: se compara con la mejor marca de 50 de cada nadador/a, así que ya mide contra uno mismo y no depende del nivel del grupo. El rango óptimo es el tramo central y el extremo marca el suspenso. Por eso miden lo que de verdad hace un alevín o un infantil, no lo que hace un adulto de élite.<br><br>El modelo se apoya además en la literatura de <i>pacing</i>:<br>• <b>Menting y cols.</b>, <i>Pacing Behavior Development in Adolescent Swimmers</i> (3.498 nadadores en 100 y 2.230 en 200, de 12 a 24 años, cinco continentes): con la edad se aprende a contenerse en la salida para ir más fuerte por el medio, y el ritmo se vuelve más regular. Los perfiles juveniles son mucho más variables, y por eso aquí los márgenes son más anchos que en élite.<br>• <b><i>Pacing in World-Class Age Group Swimmers in 100 and 200 m Freestyle, Backstroke, Breaststroke and Butterfly</i></b> (IJERPH, 2020): las diferencias de ritmo entre estilos. <b>Ojo con el título</b>: ese <i>age group</i> no son categorías juveniles, sino <b>másters de 25 a 99 años</b>, y además en piscina de <b>50 m</b>. Por eso de aquí se toma solo la <b>comparación entre estilos</b> —que la braza reparta distinto que el libre es cosa de la brazada, no de la edad— y <b>nunca los valores</b>, que salen de nuestros propios datos en 25 m.<br>• <b><i>Pacing in World-Class Age Group Swimmers in 200 and 400 m Individual Medley</i></b> (Frontiers): el orden de los estilos dentro del IM —libre el más rápido, después mariposa, espalda y braza— que coincide exactamente con el reparto que sale en nuestros propios datos.</div>";
+   +"<div class='lgH'>9 · Cuándo no se valora</div>"
+   +T("La línea gris de arriba no es la nota.","En todas las pruebas, encima del análisis, sale una línea gris con <b>esta marca frente a tu mejor marca anterior en esa misma prueba</b>, en segundos y centésimas. Es solo el crono: <b>no tiene que ver con la nota de ritmo</b>, que mide cómo repartiste, no cuánto bajaste. Si te quedas a menos del <b>2 %</b>, dice que la tienes al alcance (cuando no se baja marca, lo habitual es quedarse a un 1,7 %). Tampoco cuenta para nada.")
+   +T("Sin nota:","en los <b>50</b> no hay tramos que comparar, así que esa línea es lo único que sale. En el <b>100 estilos</b> cada 50 mezcla dos estilos, así que solo se enseñan los parciales. Si el acta trae los parciales <b>incompletos</b>, se enseñan los que hay sin valorar. Si solo los trae <b>cada 100</b> (pasa en algunos 800, y en piscina de 50 a menudo en el 200 y el fondo), no hay 1er 50 que medir: no se valoran ni la Salida ni la Transición, y sin parciales de 50 no hay nada que comparar.")
+   +T("Salida sin referencia:","si antes de esa competición aún no habías nadado ninguna prueba de 50 de ese estilo, la Salida sale en gris como <i>sin referencia</i> y la global se calcula con el resto. Pasa sobre todo a principio de temporada; según nadas pruebas de 50, se van valorando.")
+   +T("Cada piscina, con sus rangos.","En piscina de 50 el esfuerzo se reparte de otra manera (un 200 lleva 3 virajes en vez de 7), así que no vale juzgarla con los rangos de 25 m: cada categoría tiene su <b>tabla propia de 50 m</b>, y por venir de muestras distintas, una nota de 50 m y una de 25 m <b>no se comparan entre sí</b>. Tampoco se mezclan las marcas: tu marca de 50 y tu mejor 100 se buscan siempre <b>en la misma piscina</b> que la carrera.")
+   +"<div class='lgH'>10 · De dónde salen estos números</div><div class='lgF'>"
+   +(larga?"<b>Piscina de 50 m.</b> Estos rangos no salen de la app: son los <b>percentiles reales</b> de "+(JOV?"los <b>campeonatos de España</b> de "+CATL.toLowerCase():"un <b>campeonato de España</b> en piscina de 50 (Sabadell)")+", contando todas las carreras, eliminatorias y finales, y solo con las edades que aquí forman la categoría. Se usa esa muestra porque todavía no hay bastantes carreras en piscina de 50 para fijar un rango fiable, y porque repartir el esfuerzo es una <b>forma de nadar</b>, no una velocidad: se puede aprender de quien lo hace bien aunque vaya más rápido. Es un <b>estándar fijo</b>, no se recalcula cada temporada.<br><br>⚠️ Por eso una nota de <b>50 m</b> y una de <b>25 m</b> <b>no se comparan entre sí</b>: no salen de la misma muestra"+(JOV?". La de 25 m mide contra las mejores carreras de la app; esta, contra un campeonato de España entero, eliminatorias incluidas, que es una muestra más ancha y por eso algo más blanda. Sacar más nota en 50 no significa haber repartido mejor":"")+".<br><br>Lo que sigue explica los rangos de <b>25 m</b>:<br><br>":"")
+   +(JOV?"<b>Piscina de 25 m.</b> Los rangos son los <b>percentiles reales</b> de las carreras con parciales de la app (calculados con las de Ranking Álava), <b>de "+CATL+"</b>, pero <b>no de todas</b>: de cada "+NAD+" se toma <b>su mejor carrera</b> en esa prueba, y solo cuenta la <b>mitad con mejor marca</b>. Así el listón no lo marca la media, sino lo que hacen los mejores cuando les sale bien. En <b>alevín</b>, donde tras ese filtro no quedaban al menos 12 marcas (200 mariposa, 800 y estilos), se mantienen los rangos calculados con todas; en <b>infantil</b>, la prueba que no llega a esas 12 marcas se queda sin rango, y por eso hay pruebas que solo enseñan los parciales."
+       :"<b>Piscina de 25 m.</b> Los rangos son los <b>percentiles reales</b> del <b>Cto. de España Absoluto Open de piscina de 25</b> (Barcelona, noviembre de 2025), contando todas las carreras, eliminatorias y finales, de "+(cat==="junior"?"edad júnior":"edad absoluta")+". Las pruebas que no llegan a 12 carreras se quedan sin rango y solo enseñan los parciales."+(cat==="master"?" Máster usa los rangos de absoluto.":""))
+   +" La <b>Salida</b> es la excepción a propósito: se compara con tu propia marca de 50, así que ya mide contra ti y no depende del nivel del grupo. El rango óptimo es el tramo central y el extremo marca el suspenso."+(JOV?" Por eso miden lo que de verdad hace un alevín o un infantil, no lo que hace un adulto de élite.":"")
+   +"<br><br>El modelo se apoya además en estudios sobre el reparto del esfuerzo (<i>pacing</i>):<br>• <b>Menting y cols.</b>, <i>Pacing Behavior Development in Adolescent Swimmers</i> (3.498 nadadores en 100 y 2.230 en 200, de 12 a 24 años, cinco continentes): con la edad se aprende a contenerse en la salida para ir más fuerte por el medio, y el ritmo se vuelve más regular. Los perfiles juveniles son mucho más variables, y por eso aquí los márgenes son más anchos que en élite.<br>• <b><i>Pacing in World-Class Age Group Swimmers in 100 and 200 m Freestyle, Backstroke, Breaststroke and Butterfly</i></b> (IJERPH, 2020): las diferencias de ritmo entre estilos. <b>Ojo con el título</b>: ese <i>age group</i> no son categorías juveniles, sino <b>másters de 25 a 99 años</b>, y además en piscina de <b>50 m</b>. Por eso de ahí se toma solo la <b>comparación entre estilos</b> (que la braza reparta distinto que el libre es cosa de la brazada, no de la edad) y <b>nunca los valores</b>, que salen de las muestras de arriba.<br>• <b><i>Pacing in World-Class Age Group Swimmers in 200 and 400 m Individual Medley</i></b> (Frontiers): el orden de los estilos dentro del estilos (libre el más rápido, después mariposa, espalda y braza), que coincide exactamente con el reparto que sale en nuestros datos.</div>";
   return L;
 }
 function render(){
@@ -5494,11 +5577,7 @@ function render(){
      +"<div class='lgI'><span class='tagO up' style='margin-right:3px'>ÚLT. COMP.</span> marca de la última competición: <span class='tag up' style='margin-top:0;padding:0 5px;font-size:10px;font-weight:600'>− más rápida</span> / <span class='tag down' style='margin-top:0;padding:0 5px;font-size:10px;font-weight:600'>+ más lenta</span> que su mejor marca anterior.</div>"
      +"<div class='lgI'>"+p50Pill()+" junto a la fecha: marca nadada en piscina de 50, puntúa con la tabla de 50. En <b>Mínimas</b> puede salir otra marca: la que mejor le sirve para la mínima.</div>"
      +"<div class='lgI'><b>Medallas</b> bajo el puesto: medallas oficiales de un Cto. de España o de Euskal Herria, una moneda por medalla. No son las insignias 🏅 del juego.</div>"
-     +"<div class='lgH'>Al tocar una prueba</div>Se abre en su propia pantalla, con cuatro pestañas:"
-     +"<div class='lgI'><b>Progreso</b>: cuánto ha bajado "+(isHist()?"desde su primera marca registrada":"en la temporada")+" y una barra hacia tres objetivos (bajar un 5, un 10 y un 15&nbsp;%), que se tiñe de <span style='color:var(--bronze);font-weight:800'>bronce</span>, <span style='color:#78848f;font-weight:800'>plata</span> y <span style='color:#a97b12;font-weight:800'>oro</span> al lograrlos. Debajo, <b>Su puesto</b> después de cada fin de semana.</div>"
-     +"<div class='lgI'><b>Su sitio</b>: todas las marcas de la prueba, la más rápida a la derecha; la montaña es más alta donde hay más "+(sexFilter==="M"?"nadadores":"nadadoras")+". ● es "+(sexFilter==="M"?"él":"ella")+", el punto dorado "+(sexFilter==="M"?"el Nº 1":"la Nº 1")+", ★ "+(sexFilter==="M"?"tus favoritos":"tus favoritas")+" y las rayas, las mínimas EH y ESP. Arrastra el dedo para ver el tiempo de cada punto. El 5&nbsp;% más lento no se dibuja.</div>"
-     +"<div class='lgI'><b>Historial</b>: todos sus tiempos "+(isHist()?"registrados":"de la temporada")+".</div>"
-     +"<div class='lgI'><b>Datos</b>: sus puestos en Euskal Herria, su provincia y su club, quién va delante y detrás, mínimas y parciales.</div>"
+     +"<div class='lgH'>Al tocar una prueba</div>Se abre en su propia pantalla, con cuatro pestañas: Progreso, Su sitio, Historial y Datos. Allí, el botón ⓘ explica la pestaña que tengas abierta."
      +"<div class='lgH'>⚔️ Duelo</div>Elige "+(sexFilter==="M"?"un rival":"una rival")+" y compara prueba a prueba; el marcador cuenta solo las pruebas que han nadado "+(sexFilter==="M"?"los dos":"las dos")+".",
     /* ⚠️ Las CUATRO leyendas que pueden ver una pastilla de piscina la explican: `marcas` y
        `marcasFicha` arriba, `minimas` y `minimasFicha` aquí abajo. Y todas la pintan llamando a
@@ -6173,7 +6252,7 @@ el("backFloat").addEventListener("click",()=>{if(compFecha){compFecha=null;rende
      encadenar comparaciones sin salir), y solo el siguiente toque cierra el módulo. */
   if(cmpB){cmpB=null;render();scrollSec();return;}
   if(cmpA){cmpA=null;cmpB=null;render();scrollSec();return;}mode="ranking";query="";cmpA=null;cmpB=null;const s=el("search");if(s)s.value="";render();window.scrollTo({top:0,behavior:"smooth"});});
-el("infoFab").addEventListener("click",()=>{const pop=el("legPop"),bd=el("legPopBody");if(pop&&bd){bd.innerHTML=(sumShown?(String(sumFecha||"").indexOf("CAL|")===0?calLeg():sumLeg()):"")+(LEG_HTML||"");pop.style.display="flex";}});
+el("infoFab").addEventListener("click",()=>{const pop=el("legPop"),bd=el("legPopBody");if(pop&&bd&&PSHEET){const tb=PSHEET.sh.querySelector(".pTab.on");bd.innerHTML=legPrueba(tb&&tb.dataset?tb.dataset.t:"prog");pop.style.display="flex";return;}if(pop&&bd){bd.innerHTML=(sumShown?(String(sumFecha||"").indexOf("CAL|")===0?calLeg():sumLeg()):"")+(LEG_HTML||"");pop.style.display="flex";}});
 el("summary").addEventListener("click",e=>{
   const t=e.target&&e.target.closest?e.target.closest:null;if(!t)return;
   const sb=e.target.closest(".stBtn");if(sb){const on=toggleMio(sb.dataset.n);sb.classList.toggle("on",on);sb.textContent=on?"★":"☆";return;}
