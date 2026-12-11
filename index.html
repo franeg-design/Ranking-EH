@@ -1971,9 +1971,14 @@ function accesoRef(r){const T=tablesAt(r.fecha)||{},A=T.ACCESO_ALEVIN;if(!A||r.f
    que es × 3/4 de la de 50 (§7.3), y con ella un 25 M en 15.87 daba 1022 puntos. Se descartó por no
    tener sentido; con × 1/2 da 303. Solo se ENSEÑAN en sus filas: no entran en Top FINA ni en nada más. */
 const NOOF_EQ_PTS={"25":"50","75":"100","150":"200","300":"400","600":"800"};
+/* Bases AQUA 2026 de las ACTAS (Fran, 11-dic-2026, DIARIO §90): tabla de Splash, deducida de las actas con puntos
+   (Navarra, Álava, Gipuzkoa; 0 fallos con floor). Manda sobre la regla de tres. Solo piscina de 25 ("25") y 50 ("50").
+   La línea NOOF_BASE la amplía auto_resultados_eh.py cuando un acta trae puntos en una prueba nueva: no partirla. */
+const NOOF_BASE={"25":{"F":{"25 Espalda":11.86,"25 Braza":13.18,"25 Mariposa":10.86,"300 Libre":169.8},"M":{"25 Espalda":10.3,"25 Braza":11.47,"25 Mariposa":9.66,"300 Libre":155.43}},"50":{"F":{},"M":{}}};
 function finaNoof(r){const T=tablesAt(r.fecha)||{};const w=r.prueba.split(" "),eq=NOOF_EQ_PTS[w[0]];if(!eq)return 0;
-  const cs=toCs(r.tiempo);if(!isFinite(cs)||cs<=0)return 0;
-  const B=(es50(r.competi)?T.BASE_50:T.BASE)||{};const x=(B[r.sexo]||{})[eq+" "+w[1]];if(!x)return 0;
+  const cs=toCs(r.tiempo);if(!isFinite(cs)||cs<=0)return 0;const l50=es50(r.competi);
+  const a=((NOOF_BASE[l50?"50":"25"]||{})[r.sexo]||{})[r.prueba];if(a)return Math.floor(1000*Math.pow(a/(cs/100),3));
+  const B=(l50?T.BASE_50:T.BASE)||{};const x=(B[r.sexo]||{})[eq+" "+w[1]];if(!x)return 0;
   const b=x*(+w[0])/(+eq);return Math.floor(1000*Math.pow(b/(cs/100),3));}
 /* Ranking de una prueba no oficial: mejor marca de cada nadador/a, empates con el mismo puesto. */
 function noofRank(recs,p){const best={};recs.filter(r=>r.prueba===p).forEach(r=>{const c=toCs(r.tiempo);if(!best[r.nadadora]||c<best[r.nadadora].cs)best[r.nadadora]={...r,cs:c,name:r.nadadora};});
