@@ -420,6 +420,19 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .lgT td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lgT.l3 td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
 .lgI{margin-top:6px}
+.lgT td[style*="text-align:left"]{white-space:normal}
+.lgW{margin:8px 0 2px;display:flex;flex-direction:column;gap:8px}
+.lgWb{background:#f4f8fa;border:1px solid var(--line);border-radius:10px;padding:9px 11px 8px}
+.lgWh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.lgWh b{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:var(--brand-deep)}
+.lgWh span{font-size:11px;color:var(--muted)}
+.lgWbar{display:flex;height:9px;border-radius:999px;overflow:hidden;gap:2px;background:#fff}
+.lgWbar i{display:block;height:100%}
+.lgWl{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:6px;font-size:12px;line-height:1.35}
+.lgWl span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lgWl span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.lgWl em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.lgWx{font-size:11px;color:var(--muted);margin-top:5px}
 .lgF{font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}
 .sumBand{min-height:44px;position:relative;width:auto;display:flex;align-items:center;gap:10px;margin:0 0 0 -14px;padding:10px 16px 10px 22px;border:1px solid #2f6a90;border-left:none;border-radius:0 16px 16px 0;cursor:pointer;text-align:left;font-family:inherit;color:#f2d79b;background:linear-gradient(120deg,#15455f,#1c5878 55%,#236a8c);box-shadow:0 3px 12px rgba(9,34,50,.22);overflow:hidden}
 .sumBand::before{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(246,216,155,.15),transparent);transform:skewX(-18deg);animation:sbShine 6.5s ease-in-out 6.5s infinite}
@@ -5516,7 +5529,18 @@ function legCompsIn(cat,larga){
    +T("No todo penaliza igual:","salir con freno no baja de 50, porque es un error <b>táctico</b>; fundirse o salir muchísimo más fuerte de lo habitual sí puede llegar a 0, porque es un fallo <b>físico</b>.")
    +T("La Salida casi nunca lleva nota, y es a propósito.","Enseña los datos (cuánto te separas de tu marca de 50, cuál es el rango normal, cómo queda frente al 1er 50 de tu mejor 100), pero <b>no dice si saliste fuerte o con freno</b>: hay salidas que se pasan del rango por una décima, y llamar «agresiva» a una y «medida» a la de al lado sería inventar una diferencia que los datos no sostienen. Solo cuando la salida se va al <b>5 % más extremo</b> <i>y además</i> la carrera lo acusa, recibe nota y color. Lo demás lo juzgan el <b>Final</b>, el <b>crucero</b> y la <b>regularidad</b>, que sí miden lo que pasó dentro de la carrera.")
    +T("En 200, 400 y 800, una salida fuerte puede no restar si el resto de la carrera la avala.","Ahí hay más tramos, y son ellos los que dicen si la pagaste: si el <b>escalón</b> hasta el crucero está dentro de lo normal (no saliste más rápido de lo que podías sostener) y ningún tramo se resiente, la Salida no puntúa menos de lo que demuestra el resto de la carrera. Si algún tramo se cae, no hay rescate: eso <i>es</i> haberla pagado.")
-   +"<div class='lgH'>8 · La nota global</div><table class='lgT'><tr><td>100</td><td style='text-align:left'>50% Salida + 50% Final</td></tr><tr><td>200</td><td style='text-align:left'>20% Salida + 20% Transición + 35% Crucero + 25% Final</td></tr><tr><td>400 / 800</td><td style='text-align:left'>65% regularidad + 20% Salida + 15% Transición (+5 si cierra fuerte)</td></tr><tr><td>Estilos</td><td style='text-align:left'>60% el estilo más descompensado + 40% el conjunto</td></tr></table>"
+   +"<div class='lgH'>8 · La nota global</div>La nota de la carrera es la media de las notas de sus tramos, con este peso cada uno:"
+   +(function(){const C={sal:"#9aaebd",tra:"#5ba9bb",cru:"#1d7286",fin:"#0c7c55",reg:"#2a5f8a",peor:"#c98a12",conj:"#1d7286"};
+      const B=(t,sub,parts,x)=>"<div class='lgWb'><div class='lgWh'><b>"+t+"</b><span>"+sub+"</span></div><div class='lgWbar'>"
+        +parts.map(p=>"<i style='width:"+p[1]+"%;background:"+C[p[2]]+"'></i>").join("")+"</div><div class='lgWl'>"
+        +parts.map(p=>"<span style='--c:"+C[p[2]]+"'>"+p[0]+" <em>"+p[1]+" %</em></span>").join("")+"</div>"+(x?"<div class='lgWx'>"+x+"</div>":"")+"</div>";
+      return "<div class='lgW'>"
+        +B("100","2 tramos",[["Salida",50,"sal"],["Final",50,"fin"]])
+        +B("200","4 tramos",[["Salida",20,"sal"],["Transición",20,"tra"],["Crucero",35,"cru"],["Final",25,"fin"]])
+        +B("400 y 800","fondo",[["Regularidad",65,"reg"],["Salida",20,"sal"],["Transición",15,"tra"]],"+5 puntos si cierras más rápido que tu ritmo de crucero.")
+        +B("Estilos","200 y 400",[["El estilo más descompensado",60,"peor"],["Los cuatro en conjunto",40,"conj"]])
+        +"</div>";})()
+   +"<div class='lgF'>Si un tramo no lleva nota (por ejemplo, la Salida casi siempre), su peso se reparte entre los demás.</div>"
    +"<div class='lgH'>9 · Cuándo no se valora</div>"
    +T("La línea gris de arriba no es la nota.","En todas las pruebas, encima del análisis, sale una línea gris con <b>esta marca frente a tu mejor marca anterior en esa misma prueba</b>, en segundos y centésimas. Es solo el crono: <b>no tiene que ver con la nota de ritmo</b>, que mide cómo repartiste, no cuánto bajaste. Si te quedas a menos del <b>2 %</b>, dice que la tienes al alcance (cuando no se baja marca, lo habitual es quedarse a un 1,7 %). Tampoco cuenta para nada.")
    +T("Sin nota:","en los <b>50</b> no hay tramos que comparar, así que esa línea es lo único que sale. En el <b>100 estilos</b> cada 50 mezcla dos estilos, así que solo se enseñan los parciales. Si el acta trae los parciales <b>incompletos</b>, se enseñan los que hay sin valorar. Si solo los trae <b>cada 100</b> (pasa en algunos 800, y en piscina de 50 a menudo en el 200 y el fondo), no hay 1er 50 que medir: no se valoran ni la Salida ni la Transición, y sin parciales de 50 no hay nada que comparar.")
