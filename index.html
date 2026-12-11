@@ -4734,6 +4734,17 @@ function podGrande(row,ms){
     return true;
   }catch(e){return false;}
 }
+/* CINTA ROTA Y MÍNIMA, LAS 3 PRIMERAS VECES (Fran, 11-dic-2026, DIARIO §86). Desde que la franja dura hasta
+   que su provincia vuelve a nadar la prueba (§84), el efecto de cada marca sale solo las 3 primeras veces que
+   llega a la pantalla en este móvil (localStorage `rehEfx`, clave data-ek: sexo, prueba, nombre, fecha y tiempo
+   de la marca; vale para cualquier ámbito). Repintar la MISMA lista en los 15 s siguientes (p. ej. al llegar
+   clasificaciones.csv) no cuenta otra vez; entrar en otra prueba y volver, sí. El podio grande va aparte (una vez, rehPodio). */
+const EFX_MAX=3,EFX_K="rehEfx",_EFX_T={};let _EFX_SIG="",_EFX_ST=0;
+function efxLee(){try{const o=JSON.parse(localStorage.getItem(EFX_K)||"{}");return o&&typeof o==="object"?o:{};}catch(e){return {};}}
+function efxQueda(k){if(!k)return true;if(_EFX_T[k])return true;return (efxLee()[k]||0)<EFX_MAX;}
+function efxCuenta(k){if(!k||_EFX_T[k])return;_EFX_T[k]=1;
+  try{const o=efxLee(),c=o[k]||0;delete o[k];const n=Object.keys(o);if(n.length>=1500)n.slice(0,n.length-1499).forEach(x=>delete o[x]);
+    o[k]=c+1;localStorage.setItem(EFX_K,JSON.stringify(o));}catch(e){}}
 function animateTags(vw){
   if(ROW_IO){try{ROW_IO.disconnect();}catch(e){}ROW_IO=null;}
   /* al repintar, fuera lo que quedara de la lista anterior (podio, cinta): si no, el podio seguía tapando la
@@ -4742,7 +4753,13 @@ function animateTags(vw){
   if(!vw||!vw.querySelectorAll)return;
   /* franjas con mínima nueva, MMP mejorada o podio grande: el podio, el tiempo grande y luego la MÍNIMA (Fran, 5/6-dic) */
   const rows=Array.prototype.filter.call(vw.querySelectorAll(".ucRow")||[],r=>{if(r.querySelector(".ucP"))return true;const f=r.closest&&r.closest(".row");return !!(f&&(f.querySelector(".tBig")||(f.getAttribute&&f.getAttribute("data-pk"))));});
+  /* ¿lista nueva o repintado de la misma? (los contados en esta entrada pueden volver a salir sin contar) */
+  const sig=[view,season,sexFilter,catFilter,provFilter,clubFilter,activePrueba].join("|");
+  if(sig!==_EFX_SIG||Date.now()-_EFX_ST>15000){for(const x in _EFX_T)delete _EFX_T[x];}
+  _EFX_SIG=sig;_EFX_ST=Date.now();
   if(!rows.length)return;
+  /* marca ya vista 3 veces: queda como al acabar la cinta (sin la marca anterior debajo) y no salta nada */
+  rows.forEach(u=>{const f=u.closest&&u.closest(".row"),k=f&&f.getAttribute&&f.getAttribute("data-ek");if(k&&!efxQueda(k)){const tp=f.querySelector(".tPrev");if(tp)tp.style.display="none";}});
   const reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if(reduce)return;
   /* las que ya están en pantalla al entrar en la prueba esperan 1 s desde que se pinta la lista (Fran, 5-dic) */
@@ -4751,7 +4768,8 @@ function animateTags(vw){
 /* podio grande primero (DIARIO §59; data-pk solo lo llevan favoritos ★): si sale, la cinta y la MÍNIMA esperan PD_MS */
 const pk=fila&&fila.getAttribute&&fila.getAttribute("data-pk"),pod=!!(pk&&!podVisto(pk)&&podGrande(fila,w0));if(pod)podApunta(pk);
 const w=(w0+(pod?PD_MS:0))/1000;/* primero el tiempo grande y luego la MÍNIMA (Fran): tras la cinta rota, cuando acaba (+0,2 s); si no, 0,3 s */
-const tb=fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=el.querySelector(".ucP");let ex=0;
+const ck=fila&&fila.getAttribute&&fila.getAttribute("data-ek"),va=efxQueda(ck);if(va&&ck)efxCuenta(ck);
+const tb=va&&fila&&fila.querySelector(".tBig"),tp=tb&&fila.querySelector(".tPrev"),mn=va&&el.querySelector(".ucP");let ex=0;
 if(tb){if(tp)ex=breakPrev(tb,tp,w);if(ex)ex=ex/1000+.2;else{tb.style.animationDelay=w.toFixed(2)+"s";tb.classList.add("go");ex=.3;}}
 if(mn){mn.style.animationDelay=(w+ex).toFixed(2)+"s";mn.classList.add("go");}};
   if(!window.IntersectionObserver){rows.forEach(fire);return;}
@@ -5710,7 +5728,7 @@ function render(){
       const minV=view==="minimas";
       return `<div class="row${mioCls(r.name)}" style="border-left-color:${m.rail}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div></div><div class="mid">${nm}<div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)} · ${esc(anioTxt(r.anio))}</div>${minV?noofMinLines(r):""}</div><div class="right"><div class="time mono">${dstr}${esc(r.tiempo)}</div>${minV?"":`<div>${noofBadge(r)}</div>`}</div></div>`;}
     const m=medal(r.rank);
-    let right,badges="",sub="",ucL="";
+    let right,badges="",sub="",ucL="",ckA="";
     if(view==="marcas"){
       /* MMP DE TEMPORADAS ANTERIORES (ago-2026). Solo en modo temporada: en Histórico la fila YA es
          la mejor de siempre y la línea sería la misma marca repetida. Solo si la de esta temporada
@@ -5728,6 +5746,8 @@ function render(){
       const ur=ultRec(r.name,r.prueba),hayUc=!!(ur||badges),sube=!!(ev&&ev.dir==="up");
       right=`<div class="time mono">${dstr}${sube?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}${sube&&hayUc?`<span class="tPrev">${esc(fmtClock(ev.lat+ev.d))}</span>`:""}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>`;
       ucL=hayUc?ucLine(ev,badges,r,ur):"";badges="";
+      /* clave de la marca para contar las veces que ha salido su efecto (DIARIO §86) */
+      if(hayUc){const rc=ev&&ev.rec?ev.rec:(ur||r);ckA=` data-ek="${esc([sexFilter,r.prueba,r.name,rc.fecha,rc.tiempo].join("|"))}"`;}
     }else{
       /* La pastilla va UNA VEZ, bajo el club, en el mismo sitio donde la vista de Marcas pone la
          línea de MMP anterior. Se enciende con la marca que eligió `marcaFila()`, que es contra la
@@ -5765,7 +5785,7 @@ function render(){
     const pvR=podOn&&r.fecha>=pdC?podPrevMap(pdC,r.prueba)[r.name]:undefined,esNuevo=podOn&&r.fecha>=pdC&&pvR===undefined&&bestBefore(r.name,r.prueba,r.fecha)===null;
     const podA=(podOn&&(esNuevo||(pvR!==undefined&&pvR>r.rank)))
       ?` data-pod="${esNuevo?0:pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
-    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(anioTxt(r.anio))}</span>`:` · ${esc(anioTxt(r.anio))}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
+    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA}${ckA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(anioTxt(r.anio))}</span>`:` · ${esc(anioTxt(r.anio))}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
   }).join("");
   const body=rk.length?`<div class="list">${rows}</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`;
   /* PASTILLAS QUE DESAPARECÍAN (Fran, 24-nov-2026, iPhone; DIARIO §13). Al tocar pruebas seguidas,
