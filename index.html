@@ -558,6 +558,7 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .pRowDsq{opacity:.72}
 .mmSin .pmin{margin-top:4px}
 .pSinH+.pRow{border-top:0}
+.pList>.pSinH:first-child{border-top:0}
 .calCerrar{align-self:center;margin:14px auto 2px}
 .mmOtra{font-size:12px;font-weight:700;color:var(--good);margin-top:2px}
 .pPoolH{padding:9px 13px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--brand-deep);background:#e3f1f5}
@@ -6228,7 +6229,7 @@ function renderProfile(vw){
     /* `pList` deja ver lo que se sale de la tarjeta: la prueba desplegada necesita pintar su
        marco JUSTO ENCIMA del borde de `.profile`, y con `overflow:hidden` quedaba recortado. */
     const sinB=sinH?`<div class="pSinH">Sin tiempo ${MPOOL?(_P50?"en piscina de 50 m ":"en piscina de 25 m "):""}esta temporada</div>`+sinH:"";
-    const poolH=MPOOL?`<div class="pPoolH${_P50?" p50":""}">Mínimas de piscina de ${_P50?"50":"25"} m</div>`:"";
+    const poolH=""; /* Sin franja «Mínimas de piscina de…»: repetía el selector de piscina de encima (Fran, 11-dic-2026, DIARIO §89). */
     return `<div class="profile pList">${poolH}${mh?`<div class="pMinHead"><div class="mhBox">${mh}</div></div>`:""}${rows}${sinB}</div>`;
   }).join("");
   _P50=false;
