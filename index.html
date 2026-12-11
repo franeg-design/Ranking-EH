@@ -1965,7 +1965,8 @@ function accesoRef(r){const T=tablesAt(r.fecha)||{},A=T.ACCESO_ALEVIN;if(!A||r.f
   const t=(((T.MIN_ESP||{})[r.sexo]||{})[NOOF_EQ[w[0]]+" "+w[1]]||{})[r.anio];
   return t?Math.round(toCs(t)*A.FACTOR):null;}
 /* ⛔ accesoPct y fmtPct RETIRADAS (§4.71): el % de acceso ya no se enseña en ningún sitio. */
-/* Puntos FINA ORIENTATIVOS de una prueba no oficial (Fran, 28-oct-2026, §4.67): base de su distancia
+/* ⛔ La regla de tres de abajo está SUPERADA (EH, DIARIO §90-§91: bases de las actas y reglas nuevas en finaNoof).
+   Puntos FINA ORIENTATIVOS de una prueba no oficial (Fran, 28-oct-2026, §4.67): base de su distancia
    oficial ajustada por REGLA DE TRES a la distancia nadada → 25 con 50 (× 1/2), 75 con 100, 150 con 200,
    300 con 400 y 600 con 800 (× 3/4). ⚠️ En 25 m NO coincide con la Liga: la RFEN da una base de 25 m
    que es × 3/4 de la de 50 (§7.3), y con ella un 25 M en 15.87 daba 1022 puntos. Se descartó por no
@@ -1978,8 +1979,12 @@ const NOOF_BASE={"25":{"F":{"25 Espalda":11.86,"25 Braza":13.18,"25 Mariposa":10
 function finaNoof(r){const T=tablesAt(r.fecha)||{};const w=r.prueba.split(" "),eq=NOOF_EQ_PTS[w[0]];if(!eq)return 0;
   const cs=toCs(r.tiempo);if(!isFinite(cs)||cs<=0)return 0;const l50=es50(r.competi);
   const a=((NOOF_BASE[l50?"50":"25"]||{})[r.sexo]||{})[r.prueba];if(a)return Math.floor(1000*Math.pow(a/(cs/100),3));
-  const B=(l50?T.BASE_50:T.BASE)||{};const x=(B[r.sexo]||{})[eq+" "+w[1]];if(!x)return 0;
-  const b=x*(+w[0])/(+eq);return Math.floor(1000*Math.pow(b/(cs/100),3));}
+  /* Sin base de acta, ORIENTATIVA (Fran, 11-dic-2026, DIARIO §91): 25 = (base 50)² / (base 100); 75, 150, 300 y 600 =
+     media de sus vecinas (50-100, 100-200, 200-400, 400-800). Con las actas: 300 L ±1 %, 25 entre 0 y −6 % de puntos. */
+  const B=(l50?T.BASE_50:T.BASE)||{},S=B[r.sexo]||{},st=" "+w[1],V=NOOF_VEC[w[0]];if(!V)return 0;
+  const x=S[V[0]+st],y=S[V[1]+st];if(!x||!y)return 0;
+  const b=w[0]==="25"?x*x/y:(x+y)/2;return Math.floor(1000*Math.pow(b/(cs/100),3));}
+const NOOF_VEC={"25":["50","100"],"75":["50","100"],"150":["100","200"],"300":["200","400"],"600":["400","800"]};
 /* Ranking de una prueba no oficial: mejor marca de cada nadador/a, empates con el mismo puesto. */
 function noofRank(recs,p){const best={};recs.filter(r=>r.prueba===p).forEach(r=>{const c=toCs(r.tiempo);if(!best[r.nadadora]||c<best[r.nadadora].cs)best[r.nadadora]={...r,cs:c,name:r.nadadora};});
   const L=Object.values(best).sort((a,b)=>a.cs-b.cs||a.name.localeCompare(b.name));let last=null,rk=0;
