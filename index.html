@@ -649,8 +649,10 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .clubPh.lleno{color:var(--brand-deep);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .clubPh.lleno.chico{font-size:12px}
 .clubPh.esc{left:8px;padding-left:28px}
-.clubPh .ce{position:absolute;left:0;top:50%;transform:translateY(-50%);width:22px;height:22px;display:flex}
-.clubPh .ce img{width:22px;height:22px;object-fit:contain}
+/* Escudo fuera del texto recortado: entero, 22×22, sin sombra (Fran, 12-dic-2026, DIARIO §97) */
+.clubEsc{display:none;position:absolute;left:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;pointer-events:none}
+.clubEsc.on{display:block}
+.clubEsc .clubLogo{display:block;width:22px;height:22px;margin:0;object-fit:contain;filter:none}
 .clubAr{right:12px;width:12px;height:12px;margin-top:-1px} /* flecha gris siempre, sin la del sistema (Fran, 12-dic) */
 .searchSug{margin:-4px 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-height:60vh;overflow-y:auto;box-shadow:0 6px 20px rgba(0,0,0,.10)}
 .sugEmpty{padding:12px 14px;font-size:13px;color:var(--muted);font-weight:600}
@@ -1404,6 +1406,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
     <div class="clubBox" id="clubBox">
       <select class="clubsel" id="clubSel" aria-label="Club"><option value="all">Todos los clubes</option></select>
       <span class="clubPh">Busca club…</span>
+      <span class="clubEsc"></span>
       <span class="clubAr"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 4l4 4 4-4" fill="none" stroke="#9fb6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
     </div>
@@ -6347,11 +6350,11 @@ function fillClubs(){const cs=[...new Set(RECORDS.map(r=>r.club).filter(c=>c&&pr
 sel.innerHTML='<option value="all">Todos los clubes</option>'+cs.map(c=>`<option value="${esc(c)}"${c===clubFilter?" selected":""}>${esc(c)}</option>`).join("");clubLbl();}
 /* Rótulo de la mitad de clubes (DIARIO §96): «Busca club…» en gris o escudo + nombre del club elegido en dos
    líneas; si en este móvil no cabe en dos líneas a 13 px, baja a 12. */
-function clubLbl(){try{const sel=el("clubSel"),ph=document.querySelector(".clubPh");if(!sel||!ph)return;
+function clubLbl(){try{const sel=el("clubSel"),ph=document.querySelector(".clubPh"),ce=document.querySelector(".clubEsc");if(!sel||!ph)return;
   const v=sel.value;
-  if(!v||v==="all"){ph.className="clubPh";ph.textContent="Busca club…";return;}
+  if(!v||v==="all"){ph.className="clubPh";ph.textContent="Busca club…";if(ce){ce.className="clubEsc";ce.innerHTML="";}return;}
   const lg=logoImg(v,"");ph.className="clubPh lleno"+(lg?" esc":"");
-  ph.innerHTML=(lg?`<span class="ce">${lg}</span>`:"")+esc(v);
+  ph.textContent=v;if(ce){ce.className="clubEsc"+(lg?" on":"");ce.innerHTML=lg;}
   const lh=parseFloat(getComputedStyle(ph).lineHeight)||15.6;
   ph.style.webkitLineClamp="unset";
   if(ph.scrollHeight>lh*2+2)ph.classList.add("chico");
