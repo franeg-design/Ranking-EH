@@ -3817,7 +3817,7 @@ function renderFichSummary(box){
      (todo eso sale de ALLRECS): sin esos botones, que abrirían pantallas vacías. */
   const pills=soloNoof(name)?`<div class="fPills"><span class="soloNoofNote">Solo marcas en pruebas no convencionales</span></div>`
     :`<div class="fPills"><button class="cmpBtn" data-n="${esc(name)}">⚔️ Duelo</button><button class="badgeBtn" data-n="${esc(name)}">🏅 Insignias</button><button class="compBtn" data-n="${esc(name)}">Competiciones</button></div>`;
-  box.innerHTML=`<div class="profile fTitleCard"><div class="pTop fTop"><div class="pHead fHead">${logoImg(rec0.club)}<div class="fNameWrap"><div class="pName fName">${esc(name)}</div><div class="pClub">${esc(rec0.club||"")} · ${esc(anioTxt(rec0.anio))}</div></div>${soloNoof(name)?"":`<button class="stBtn${MIOS.has(name)?" on":""}" data-n="${esc(name)}" aria-label="Marcar nadador">${MIOS.has(name)?"★":"☆"}</button>`}</div>${pills}</div></div>`+insFicha(name);
+  box.innerHTML=`<div class="profile fTitleCard"><div class="pTop fTop"><div class="pHead fHead">${logoImg(rec0.club)}<div class="fNameWrap"><div class="pName fName">${esc(name)}</div><div class="pClub">${esc(rec0.club||"")} · ${esc(anioTxt(rec0.anio))}</div></div>${soloNoof(name)?"":`<button class="stBtn${MIOS.has(name)?" on":""}" data-n="${esc(name)}" aria-label="Marcar nadador">${MIOS.has(name)?"★":"☆"}</button>`}</div>${pills}</div></div>`+((cmpA||badgesFor||compsFor)?"":insFicha(name)); /* Próxima competición solo en la ficha principal, no en Duelo/Insignias/Competiciones (Fran, 12-dic-2026, DIARIO §94) */
   ajustaFName(box);
 }
 /* ===== PRÓXIMAS COMPETICIONES EN LA BANDA (2-nov-2026, DIARIO §4.72) ==========================
@@ -5590,7 +5590,7 @@ function render(){
   try{paintProv();}catch(e){}
   if(PREV_FO===null)PREV_FO=fo;else if(PREV_FO!==fo){PREV_FO=fo;swoosh(fo);}
   try{document.body.classList.toggle("mfich",fo);}catch(e){}
-  {const fn=fo?((query.trim()&&foundSwimmers()[0]||{}).name||""):"";const bk=fo?("f|"+fn):"r";if(bk!==BAND_KEY){BAND_KEY=bk;if(fo){sumOpen=false;sumShown=false;}renderSummary(sumFecha);}}
+  {const fn=fo?((query.trim()&&foundSwimmers()[0]||{}).name||""):"";const bk=fo?("f|"+fn+((cmpA||badgesFor||compsFor)?"|sub":"")):"r";if(bk!==BAND_KEY){BAND_KEY=bk;if(fo){sumOpen=false;sumShown=false;}renderSummary(sumFecha);}}
   el("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if((isHist()||catFilter==="master")&&view==="minimas")view="marcas";
   const perPrueba=(view==="marcas"||view==="minimas");
@@ -5709,7 +5709,7 @@ function render(){
   if(isHist()&&!fo&&!badgesFor)LEG_HTML=HIST_LEG+"<div style='margin-top:9px;padding-top:9px;border-top:1px solid var(--line)'></div>"+LEG_HTML;
   if(badgesFor){const bsx=((ALLRECS.find(r=>r.nadadora===badgesFor)||{}).sexo)||sexFilter;const nb=bsx==="M"?"nadador":"nadadora";LEG_HTML="🏅 <span style='font-weight:700'>Insignias.</span> Las que ha ganado en los resúmenes de las competiciones "+legAmbito()+": una por cada podio (🥇🥈🥉) de estos cuatro:<br>"+legPodios(nb,false)+"<br>"+legOlimpico();}
   if(compsFor)LEG_HTML=legComps();
-  if(fo&&!badgesFor&&!compsFor&&INSCRITOS.length){const fs=query.trim()?foundSwimmers():[];
+  if(fo&&!cmpA&&!badgesFor&&!compsFor&&INSCRITOS.length){const fs=query.trim()?foundSwimmers():[];
     if(fs.length&&insFicha(fs[0].name)){const sx0=((ALLRECS.find(r=>r.nadadora===fs[0].name)||ALLNOOF.find(r=>r.nadadora===fs[0].name)||{}).sexo)||sexFilter;
       LEG_HTML+="<div style='margin-top:9px;padding-top:9px;border-top:1px solid var(--line)'></div>"+insLeg(sx0==="M"?"nadador":"nadadora");}}
 
