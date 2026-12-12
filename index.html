@@ -635,18 +635,18 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
    claro como el del buscador; elegido un club, su nombre en oscuro. Lo que se escribe sigue a 16 px (zoom de iOS). */
 .fuse{display:flex;align-items:stretch;height:44px;margin-bottom:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
 .fuse:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,124,147,.14)}
-.fuse .searchwrap{flex:1.35;margin:0;min-width:0}
+.fuse .searchwrap{flex:1;margin:0;min-width:0}
 .fuse .search{height:100%;border:none;border-radius:0;padding:0 34px 0 34px;background:transparent;box-shadow:none!important}
 .fuse .search::placeholder{font-size:13px;font-weight:600}
 .fuse .searchIc{font-size:14px;left:11px}
 .fuse .clear{right:4px}
 .clubBox{flex:1;min-width:0;position:relative;display:flex;border-left:1px solid var(--line)}
-.fuse .clubsel{width:100%;min-width:0;min-height:0;margin:0;border:none;border-radius:0;background:transparent;box-shadow:none!important;color:var(--brand-deep);padding:0 10px}
+.fuse .clubsel{width:100%;min-width:0;min-height:0;margin:0;border:none;border-radius:0;background:transparent;box-shadow:none!important;color:var(--brand-deep);padding:0 28px 0 10px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
 .clubsel.vacio{color:transparent}
 .clubPh,.clubAr{display:none;position:absolute;top:50%;transform:translateY(-50%);pointer-events:none}
 .clubPh{left:10px;right:28px;color:#9fb6bf;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
 .clubAr{right:12px;width:12px;height:12px;margin-top:-1px}
-.clubsel.vacio~.clubPh,.clubsel.vacio~.clubAr{display:block}
+.clubsel.vacio~.clubPh,.clubAr{display:block} /* flecha gris siempre, sin la del sistema (Fran, 12-dic) */
 .searchSug{margin:-4px 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-height:60vh;overflow-y:auto;box-shadow:0 6px 20px rgba(0,0,0,.10)}
 .sugEmpty{padding:12px 14px;font-size:13px;color:var(--muted);font-weight:600}
 .sugPick{min-height:44px;display:flex;align-items:center;gap:9px;padding:10px 13px;border-bottom:1px solid var(--line);cursor:pointer}
