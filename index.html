@@ -516,7 +516,7 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .insCd.hoy{background:#fdf0cd;color:#7a5408;box-shadow:inset 0 0 0 1px #ecd5a0}
 .insComp{font:700 16px 'Space Grotesk',sans-serif;color:var(--ink);margin-top:5px;line-height:1.25}
 .insFe{font-size:12px;font-weight:600;color:var(--muted);margin-top:1px}
-.insEv{display:grid;grid-template-columns:4px 74px 1fr auto;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden;color:#5c7386}
+.insEv{display:grid;grid-template-columns:4px 74px 1fr auto auto;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden;color:#5c7386}
 .insEv.st-l{color:#0e7c93}.insEv.st-e{color:#0f9d6b}.insEv.st-b{color:#d97706}.insEv.st-m{color:#7c3aed}.insEv.st-x{color:#5c7386}
 .insBar{align-self:stretch;background:currentColor}
 .insTm{padding:10px 0 10px 12px}
@@ -525,6 +525,17 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .insMd{padding:10px 8px 10px 10px;min-width:0}
 .insMd .calChip{display:inline-block;vertical-align:middle;line-height:1.3}
 .insSr{font-size:12px;font-weight:600;color:var(--muted);margin-top:5px}
+/* Marca a batir (Fran, 12-dic-2026): su mejor tiempo en esa prueba y en la piscina de la competición; sin marca, solo «1ª vez». */
+.insBt{padding:0 10px 0 0;text-align:right;white-space:nowrap}
+.insBt small{display:block;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.insBt b{display:block;font:700 13px 'Space Mono',monospace;color:var(--ink);margin-top:3px}
+.insBt i{font-size:11px;font-weight:600;font-style:normal;color:var(--muted)}
+/* El mismo día de la competición: franja de cuadros de meta arriba y «📍 HOY COMPITE» (Fran, 12-dic-2026). */
+.insCard.hoy{position:relative;overflow:hidden;padding-top:18px}
+.insCard.hoy:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-conic-gradient(#0b2a3a 0 25%,#fff 0 50%) 0 0/8px 8px;opacity:.85}
+.insCard.hoy .insHead{color:var(--ink);font-size:12px}
+/* Móviles estrechos (360): con «A BATIR» no cabía «100 Espalda»; se aprietan márgenes, no letras. */
+@media (max-width:374px){.insEv{grid-template-columns:4px 68px 1fr auto auto}.insTm{padding-left:10px}.insMd{padding:10px 4px 10px 6px}.insMd .calChip{padding:5px 8px}.insBt{padding-right:8px}.insLn{width:42px;margin-right:8px}}
 .insLn{margin:8px 10px 8px 0;width:46px;height:46px;border-radius:10px;background:#f1f8fa;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep)}
 .insLn small{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
 .insLn b{font:700 23px 'Space Grotesk',sans-serif;line-height:1}
@@ -4032,7 +4043,9 @@ function insNad(r,otra,yo){return `<div class="insNad${otra?" otra":""}${yo?" yo
 function insFicha(name){const hoy=hoyISO();let h="";
   insVivas().forEach(e=>{const L=insDe(e).filter(r=>r.nadadora===name);if(!L.length)return;
     const cd=calCuenta(e,hoy),sd=[...new Set(L.map(r=>r.sede).filter(Boolean))];
-    h+=`<div class="insCard"><div class="insTop"><div class="insHead">📅 Próxima competición<span class="insCd${cd==="hoy"||cd==="en curso"?" hoy":""}">${esc(cd)}</span></div>`
+    const l50=es50(e.n),mejor=p=>{let b=null;for(const x of ALLRECS)if(x.nadadora===name&&x.prueba===p&&x.tiempo&&es50(x.competi)===l50&&(b===null||toCs(x.tiempo)<toCs(b)))b=x.tiempo;
+      for(const x of ALLNOOF)if(x.nadadora===name&&x.prueba===p&&x.tiempo&&es50(x.competi)===l50&&(b===null||toCs(x.tiempo)<toCs(b)))b=x.tiempo;return b;};
+    h+=`<div class="insCard${cd==="hoy"?" hoy":""}"><div class="insTop"><div class="insHead">${cd==="hoy"?"📍 Hoy compite":`📅 Próxima competición<span class="insCd${cd==="en curso"?" hoy":""}">${esc(cd)}</span>`}</div>`
       +`<div class="insComp">${esc(e.n)}</div><div class="insFe">${esc(calCap(calDia(e.f)))}${sd.length===1?" · "+esc(sd[0]):""}</div></div>`
       /* Cada prueba se DESPLIEGA (Fran, 20-nov-2026) con su serie entera, todas las calles y edades. La
          tarjetita entera es .insTg; el panel va debajo con la misma data-ik. El estado vive en INS_OPEN para
@@ -4041,6 +4054,7 @@ function insFicha(name){const hoy=hoyISO();let h="";
         const S=insDe(e).filter(x=>x.num===r.num&&x.serie===r.serie).sort((a,b)=>a.calle-b.calle);
         return `<div class="insEv insTg ${stKlass(r.prueba)}${o}" data-ik="${ka}"><span class="insBar"></span><div class="insTm"><b>${r.hora?esc(r.hora):"—"}</b><small>${r.dia?esc(r.dia):"hora aprox."}</small></div>`
           +`<div class="insMd">${insChip(r.prueba)}<div class="insSr">${sd.length>1&&r.sede?esc(r.sede)+" · ":""}Serie ${r.serie}${r.series?" de "+r.series:""}<span class="pchev">▾</span></div></div>`
+          +(m=>`<div class="insBt">${m?`<small>A BATIR</small><b>${esc(m)}</b>`:`<i>1ª vez</i>`}</div>`)(mejor(r.prueba))
           +`<div class="insLn"><small>CALLE</small><b>${esc(String(r.calle))}</b></div></div>`
           +`<div class="insHeat${o}" data-ik="${ka}">`+S.map(x=>insNad(x,false,x.nadadora===name)).join("")+`</div>`;}).join("")
       +`</div>`;});
