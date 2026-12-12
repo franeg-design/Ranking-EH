@@ -652,6 +652,9 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 /* Escudo fuera del texto recortado: entero, 22×22, sin sombra (Fran, 12-dic-2026, DIARIO §97) */
 .clubEsc{display:none;position:absolute;left:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;pointer-events:none}
 .clubEsc.on{display:block}
+.clubEsc.gen{font-size:15px;line-height:22px;text-align:center}
+.clubPh.gen{left:8px;padding-left:28px;color:var(--muted)}
+.sugHead{padding:10px 14px 7px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--chip);border-bottom:1px solid var(--line)}
 .clubEsc .clubLogo{display:block;width:22px;height:22px;margin:0;object-fit:contain;filter:none}
 .clubAr{right:12px;width:12px;height:12px;margin-top:-1px} /* flecha gris siempre, sin la del sistema (Fran, 12-dic) */
 .searchSug{margin:-4px 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-height:60vh;overflow-y:auto;box-shadow:0 6px 20px rgba(0,0,0,.10)}
@@ -1405,7 +1408,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
     </div>
     <div class="clubBox" id="clubBox">
       <select class="clubsel" id="clubSel" aria-label="Club"><option value="all">Todos los clubes</option></select>
-      <span class="clubPh">Busca club…</span>
+      <span class="clubPh gen">Todos los clubes</span>
       <span class="clubEsc"></span>
       <span class="clubAr"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 4l4 4 4-4" fill="none" stroke="#9fb6bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
@@ -6348,11 +6351,11 @@ function applySex(){
   render();}
 function fillClubs(){const cs=[...new Set(RECORDS.map(r=>r.club).filter(c=>c&&provOk(c)))].sort((a,b)=>a.localeCompare(b));const sel=el("clubSel");if(!sel)return;
 sel.innerHTML='<option value="all">Todos los clubes</option>'+cs.map(c=>`<option value="${esc(c)}"${c===clubFilter?" selected":""}>${esc(c)}</option>`).join("");clubLbl();}
-/* Rótulo de la mitad de clubes (DIARIO §96): «Busca club…» en gris o escudo + nombre del club elegido en dos
+/* Rótulo de la mitad de clubes (DIARIO §96): «Todos los clubes» con 🛡️ (G) o escudo + nombre del club elegido en dos
    líneas; si en este móvil no cabe en dos líneas a 13 px, baja a 12. */
 function clubLbl(){try{const sel=el("clubSel"),ph=document.querySelector(".clubPh"),ce=document.querySelector(".clubEsc");if(!sel||!ph)return;
   const v=sel.value;
-  if(!v||v==="all"){ph.className="clubPh";ph.textContent="Busca club…";if(ce){ce.className="clubEsc";ce.innerHTML="";}return;}
+  if(!v||v==="all"){ph.className="clubPh gen";ph.textContent="Todos los clubes";if(ce){ce.className="clubEsc on gen";ce.textContent="🛡️";}return;} /* G: se lee como selector, no como buscador (DIARIO §96) */
   const lg=logoImg(v,"");ph.className="clubPh lleno"+(lg?" esc":"");
   ph.textContent=v;if(ce){ce.className="clubEsc"+(lg?" on":"");ce.innerHTML=lg;}
   const lh=parseFloat(getComputedStyle(ph).lineHeight)||15.6;
@@ -6361,22 +6364,35 @@ function clubLbl(){try{const sel=el("clubSel"),ph=document.querySelector(".clubP
   ph.style.webkitLineClamp="";
 }catch(e){}}
 
-function renderSug(q){
+function renderSug(q,abrir){
   const box=el("searchSug");if(!box)return;
   const qn=normName(q);
-  if(!qn){box.style.display="none";box.innerHTML="";return;}
-  const SREC=scopeRecs();
-  const seen={},list=[];
-  const qw=qn.split(" "); /* cada palabra = principio de una palabra del nombre o apellidos, en cualquier orden (DIARIO §53) */
-  const pri={};
-  [...SREC,...noofScopeAll()].forEach(r=>{if(seen[r.nadadora])return;if(nameMatch(r.nadadora,qw)){seen[r.nadadora]=1;list.push(r);const nb=nameWords(String(r.nadadora).split(",").slice(1).join(" "));pri[r.nadadora]=nb.some(x=>x.startsWith(qw[0]))?0:1;}});
-  list.sort((a,b)=>(a.sexo===sexFilter?0:1)-(b.sexo===sexFilter?0:1)||pri[a.nadadora]-pri[b.nadadora]||shortName(a.nadadora).localeCompare(shortName(b.nadadora)));
-  if(!list.length){box.innerHTML=`<div class="sugEmpty">Sin resultados</div>`;box.style.display="block";return;}
-  box.innerHTML=list.slice(0,40).map(r=>`<div class="sugPick" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="sgN">${esc(shortName(r.nadadora))}</span><span class="sgM">${esc(r.club)} · ${esc(anioTxt(r.anio))}</span></div>`).join("");
+  /* Con un club elegido (Fran, 12-dic-2026, DIARIO §96): al tocar el buscador sale la lista de sus nadadoras; al
+     escribir se filtra dentro del club y, si no hay ninguna, se busca directamente en todos los clubes. */
+  const cl=(clubFilter&&clubFilter!=="all")?clubFilter:null;
+  if(!qn&&!(cl&&abrir)){box.style.display="none";box.innerHTML="";return;}
+  const ALL=[...scopeRecs(),...noofScopeAll()];
+  const qw=qn?qn.split(" "):[]; /* cada palabra = principio de una palabra del nombre o apellidos, en cualquier orden (DIARIO §53) */
+  const busca=fil=>{const seen={},list=[],pri={};
+    ALL.forEach(r=>{if(seen[r.nadadora]||(fil&&r.club!==fil))return;if(!qw.length||nameMatch(r.nadadora,qw)){seen[r.nadadora]=1;list.push(r);const nb=nameWords(String(r.nadadora).split(",").slice(1).join(" "));pri[r.nadadora]=qw.length&&nb.some(x=>x.startsWith(qw[0]))?0:1;}});
+    list.sort((a,b)=>(a.sexo===sexFilter?0:1)-(b.sexo===sexFilter?0:1)||pri[a.nadadora]-pri[b.nadadora]||shortName(a.nadadora).localeCompare(shortName(b.nadadora)));
+    return list;};
+  let list,head="";
+  if(cl){list=busca(cl);
+    list=list.filter(r=>r.sexo===sexFilter);
+    if(list.length)head=`${list.length} ${list.length===1?(sexFilter==="M"?"nadador":"nadadora"):(sexFilter==="M"?"nadadores":"nadadoras")} de ${esc(cl)}`;
+    else if(qn){list=busca(null);head=`${sexFilter==="M"?"Ninguno":"Ninguna"} en ${esc(cl)} · en todos los clubes`;}
+    else head=`Sin ${sexFilter==="M"?"nadadores":"nadadoras"} en ${esc(cl)}`;}
+  else list=busca(null);
+  const hd=head?`<div class="sugHead">${head}</div>`:"";
+  if(!list.length){box.innerHTML=hd+(head&&!qn?"":`<div class="sugEmpty">Sin resultados</div>`);box.style.display="block";return;}
+  const enClub=cl&&list[0].club===cl&&!/^Ningun/.test(head);
+  box.innerHTML=hd+list.slice(0,enClub?200:40).map(r=>`<div class="sugPick" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="sgN">${esc(shortName(r.nadadora))}</span><span class="sgM">${enClub?"":esc(r.club)+" · "}${esc(anioTxt(r.anio))}</span></div>`).join("");
   box.style.display="block";
 }
 function hideSug(){const b=el("searchSug");if(b){b.style.display="none";b.innerHTML="";}}
-el("search").addEventListener("input",e=>{el("clear").style.display=e.target.value.trim()?"block":"none";renderSug(e.target.value);});
+el("search").addEventListener("input",e=>{el("clear").style.display=e.target.value.trim()?"block":"none";renderSug(e.target.value,true);});
+el("search").addEventListener("focus",e=>{if(clubFilter&&clubFilter!=="all")renderSug(e.target.value,true);});
 el("searchSug").addEventListener("click",e=>{const sp=e.target.closest?e.target.closest(".sugPick"):null;if(sp){hideSug();goProfile(sp.dataset.n);}});
 el("clear").addEventListener("click",()=>{query="";el("search").value="";el("clear").style.display="none";hideSug();badgesFor=null;cmpA=null;cmpB=null;compsFor=null;compFecha=null;render();if(mode==="fichas")scrollSec();});
 el("backFloat").addEventListener("click",()=>{if(compFecha){compFecha=null;render();scrollSec();return;}if(compsFor){compsFor=null;render();scrollSec();return;}if(badgesFor){badgesFor=null;render();scrollSec();return;}
@@ -6589,7 +6605,7 @@ el("segYear").addEventListener("click",e=>{const b=e.target.closest("button");if
   render();});
 el("segFina").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;finaN=+b.dataset.n;el("segFina").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render();});
 el("segPool").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;poolSel=b.dataset.p;el("segPool").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render();});
-el("clubSel").addEventListener("change",e=>{clubFilter=e.target.value;render();});
+el("clubSel").addEventListener("change",e=>{clubFilter=e.target.value;hideSug();render();});
 /* Selector de provincia (Todas · Álava · Bizkaia · Gipuzkoa · Navarra): ámbito como el sexo y la categoría. */
 const PROV_COL={all:["#0e7c93","#3290a3"],"Álava":["#d4465a","#db6273"],"Bizkaia":["#1e9e6a","#40ae80"],"Gipuzkoa":["#2b6fd6","#4b85dc"],"Navarra":["#c98a1c","#d19c3f"]};
 /* Recuento de cada pastilla: nadadores distintos con marca en el ranking del ámbito (RECORDS ya va
