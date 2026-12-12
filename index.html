@@ -505,26 +505,38 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .insCa{flex:0 0 50px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .insClub{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
 .insNota{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4}
-.insCard{background:#fbfdfe;border:1px dashed #a9c9d4;border-radius:16px;padding:11px 13px;margin:-4px 0 16px}
-.insHead{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.05em}
-.insHead .calCnt{text-transform:none;letter-spacing:0}
-.insComp{font-size:13px;color:var(--ink);margin:4px 0 2px;line-height:1.4}
-.insComp b{font-family:'Space Grotesk',sans-serif;font-weight:700}
-/* ⚠️ La pastilla va DENTRO de un span (.insTg): sin inline-block su relleno vertical no cuenta en la
-   altura de la fila y las pastillas se montan unas sobre otras (lo vio Fran en el iPhone, 20-nov-2026). */
-.insRows{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px 12px;margin-top:10px;font-size:13px}
-.insRows>.insTg:first-child,.insRows>.insHeat+.insTg{justify-self:start}
-.insRows .calChip,.insPr .calChip{display:inline-block;vertical-align:middle;line-height:1.3}
+/* PRÓXIMA COMPETICIÓN DE LA FICHA (Fran, 12-dic-2026, DIARIO §94, variante G1): tarjeta blanca sin cabecera de
+   color (no compite con la del nombre), fondo azul muy claro y una tarjetita blanca por prueba con raya del color
+   del estilo: hora grande a la izquierda, prueba y serie en medio y cuadro «CALLE» a la derecha. Toda la tarjetita
+   despliega la serie entera (.insTg, INS_OPEN). */
+.insCard{background:#f3f9fb;border:1px solid var(--line);border-radius:16px;padding:12px 12px 4px;margin:-4px 0 16px;box-shadow:0 1px 2px rgba(11,42,58,.04),0 4px 14px rgba(11,61,92,.06)}
+.insTop{padding:0 2px 10px}
+.insHead{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.insCd{border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;letter-spacing:0;text-transform:none;background:#e6f4f7;color:var(--brand)}
+.insCd.hoy{background:#fdf0cd;color:#7a5408;box-shadow:inset 0 0 0 1px #ecd5a0}
+.insComp{font:700 16px 'Space Grotesk',sans-serif;color:var(--ink);margin-top:5px;line-height:1.25}
+.insFe{font-size:12px;font-weight:600;color:var(--muted);margin-top:1px}
+.insEv{display:grid;grid-template-columns:4px 74px 1fr auto;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden;color:#5c7386}
+.insEv.st-l{color:#0e7c93}.insEv.st-e{color:#0f9d6b}.insEv.st-b{color:#d97706}.insEv.st-m{color:#7c3aed}.insEv.st-x{color:#5c7386}
+.insBar{align-self:stretch;background:currentColor}
+.insTm{padding:10px 0 10px 12px}
+.insTm b{display:block;font:700 19px 'Space Mono',monospace;color:var(--brand-deep);line-height:1;white-space:nowrap}
+.insTm small{display:block;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.insMd{padding:10px 8px 10px 10px;min-width:0}
+.insMd .calChip{display:inline-block;vertical-align:middle;line-height:1.3}
+.insSr{font-size:12px;font-weight:600;color:var(--muted);margin-top:5px}
+.insLn{margin:8px 10px 8px 0;width:46px;height:46px;border-radius:10px;background:#f1f8fa;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep)}
+.insLn small{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.insLn b{font:700 23px 'Space Grotesk',sans-serif;line-height:1}
+.insPr .calChip{display:inline-block;vertical-align:middle;line-height:1.3}
 .insTg{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.insT .pchev{display:inline-block;margin-left:6px;font-size:12px;color:var(--muted);transition:transform .2s}
-.insT.open .pchev{transform:rotate(180deg)}
-.insHeat{grid-column:1/-1;display:none;margin:0 0 2px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.insEv .pchev{display:inline-block;margin-left:4px;font-size:11px;transition:transform .2s}
+.insEv.open .pchev{transform:rotate(180deg)}
+.insHeat{display:none;margin:-4px 0 8px;padding:6px 10px;background:#fff;border:1px solid var(--line);border-radius:10px}
 .insHeat.open{display:block}
 .insNad.yo{font-weight:700;color:var(--brand-deep)}
 .insNad.otra{color:var(--muted)}
 .insAn{font-size:11px;color:var(--muted);font-weight:400}
-.insSC{color:var(--ink)}
-.insT{font-weight:700;color:var(--brand-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pHead{display:flex;align-items:center;gap:11px;padding-right:80px}
 .clubLogo{width:46px;height:46px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(11,42,58,.35))}
 .clubLogo.sm{width:34px;height:34px;margin-bottom:4px}
@@ -4019,18 +4031,19 @@ function insNad(r,otra,yo){return `<div class="insNad${otra?" otra":""}${yo?" yo
 /* Ficha: arriba de las pestañas, solo si esa persona está en la lista de una próxima. */
 function insFicha(name){const hoy=hoyISO();let h="";
   insVivas().forEach(e=>{const L=insDe(e).filter(r=>r.nadadora===name);if(!L.length)return;
-    h+=`<div class="insCard"><div class="insHead">📅 Próxima competición<span class="calCnt">${esc(calCuenta(e,hoy))}</span></div>`
-      +`<div class="insComp"><b>${esc(e.n)}</b> · ${esc(calCap(calDia(e.f)))}</div>`
-      /* Las tres piezas de cada prueba son hijas DIRECTAS de una sola rejilla: así la serie y la
-         hora quedan en columna aunque las pastillas midan distinto (como .pmin en Mínimas). */
-      /* Cada prueba se DESPLIEGA (Fran, 20-nov-2026) con su serie entera, todas las calles y edades.
-         Las tres celdas llevan .insTg y la misma data-ik; el panel va a lo ancho de la rejilla. El
-         estado vive en INS_OPEN para que un repintado no lo cierre. */
-      +`<div class="insRows">`+L.map(r=>{const k=e.id+"|"+r.num+"|"+r.serie,o=INS_OPEN.has(k)?" open":"",ka=esc(k);
+    const cd=calCuenta(e,hoy),sd=[...new Set(L.map(r=>r.sede).filter(Boolean))];
+    h+=`<div class="insCard"><div class="insTop"><div class="insHead">📅 Próxima competición<span class="insCd${cd==="hoy"||cd==="en curso"?" hoy":""}">${esc(cd)}</span></div>`
+      +`<div class="insComp">${esc(e.n)}</div><div class="insFe">${esc(calCap(calDia(e.f)))}${sd.length===1?" · "+esc(sd[0]):""}</div></div>`
+      /* Cada prueba se DESPLIEGA (Fran, 20-nov-2026) con su serie entera, todas las calles y edades. La
+         tarjetita entera es .insTg; el panel va debajo con la misma data-ik. El estado vive en INS_OPEN para
+         que un repintado no lo cierre. La sede solo va en la fila si hay más de una. */
+      +L.map(r=>{const k=e.id+"|"+r.num+"|"+r.serie,o=INS_OPEN.has(k)?" open":"",ka=esc(k);
         const S=insDe(e).filter(x=>x.num===r.num&&x.serie===r.serie).sort((a,b)=>a.calle-b.calle);
-        return `<span class="insTg${o}" data-ik="${ka}">${insChip(r.prueba)}</span><span class="insSC insTg${o}" data-ik="${ka}">${r.sede?esc(r.sede)+" · ":""}Serie ${r.serie}${r.series?" de "+r.series:""} · Calle ${r.calle}</span><span class="insT insTg${o}" data-ik="${ka}">${r.hora?(r.dia?esc(r.dia)+" ":"")+"~"+esc(r.hora):""}<span class="pchev">▾</span></span>`
+        return `<div class="insEv insTg ${stKlass(r.prueba)}${o}" data-ik="${ka}"><span class="insBar"></span><div class="insTm"><b>${r.hora?esc(r.hora):"—"}</b><small>${r.dia?esc(r.dia):"hora aprox."}</small></div>`
+          +`<div class="insMd">${insChip(r.prueba)}<div class="insSr">${sd.length>1&&r.sede?esc(r.sede)+" · ":""}Serie ${r.serie}${r.series?" de "+r.series:""}<span class="pchev">▾</span></div></div>`
+          +`<div class="insLn"><small>CALLE</small><b>${esc(String(r.calle))}</b></div></div>`
           +`<div class="insHeat${o}" data-ik="${ka}">`+S.map(x=>insNad(x,false,x.nadadora===name)).join("")+`</div>`;}).join("")
-      +`</div></div>`;});
+      +`</div>`;});
   return h;}
 function insLeg(nb){const el1=nb==="nadador"?"el más lento":"la más lenta";
   return `<div class="lgH">Series y calles</div><div>Cuando la federación publica la lista de salida, la próxima competición enseña todas sus series, calle a calle; quien no es del sexo o la categoría elegidos va en gris. En la ficha de cada ${nb} sale su <b>serie</b> y su <b>calle</b>, y al tocar la prueba, la serie entera. En «Próximas» lo avisa la pastilla <span class="calSer">Series</span>. Todo desaparece al cargar los resultados.</div>`
