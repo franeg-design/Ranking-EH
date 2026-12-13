@@ -403,7 +403,7 @@ select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12
    dorado. Mientras está, se oculta el ⓘ y el botón flotante de volver sube por encima de ella. */
 .updBar{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:516px;margin:0 auto;z-index:58;display:none;align-items:center;gap:10px;background:var(--brand-deep);color:#fff;border-radius:16px;padding:12px 12px 12px 16px;box-shadow:0 8px 24px rgba(11,42,58,.35);font:600 13px 'Inter',system-ui,sans-serif;cursor:pointer}
 .updBar span{flex:1}.updBar small{display:block;font:400 11px 'Inter',system-ui,sans-serif;opacity:.8;margin-top:2px}
-.updL{display:flex;flex-direction:column;gap:6px}.updT{display:inline-flex;align-items:center;gap:5px;font:700 9px 'Space Mono',monospace;letter-spacing:.06em;font-style:normal;opacity:.92}.updT em{width:8px;height:8px;border-radius:999px;display:inline-block}.updN{font:600 13px 'Inter',system-ui,sans-serif;margin-top:1px}
+.updL{display:flex;flex-direction:column;gap:6px}.updT{display:inline-flex;align-items:center;gap:5px;font:700 9px 'Space Mono',monospace;letter-spacing:.06em;font-style:normal;opacity:.92}.updT em{width:8px;height:8px;border-radius:999px;display:inline-block}.updN{font:600 13px 'Inter',system-ui,sans-serif;margin-top:1px}.updC{font-weight:400;opacity:.8}
 .updBar b{background:var(--gold);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 12px 'Inter',system-ui,sans-serif}
 body.updOn .updBar{display:flex}body.updOn .infoFab{display:none}
 body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -6323,7 +6323,7 @@ function pintaOff(){try{
     t=`<b>Sin conexión</b> · datos guardados el ${f.getDate()} ${M[f.getMonth()]}, ${String(f.getHours()).padStart(2,"0")}:${String(f.getMinutes()).padStart(2,"0")}`;}
   d.innerHTML="📵 "+t;
 }catch(e){}}
-async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDiaM=fetch("dia_marca.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-cache"});if(res.ok){try{OFF_DESDE=+(res.headers.get("X-Reh-Guardado")||0)||0;}catch(e){}const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);DATA_MAP=mapaCSV(t);}}}catch(e){}if(txt===null){txt=SAMPLE_CSV;OFF_SIN=true;}pintaOff();
+async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDiaM=fetch("dia_marca.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-cache"});if(res.ok){try{OFF_DESDE=+(res.headers.get("X-Reh-Guardado")||0)||0;}catch(e){}const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);UPD_INFO={};DATA_MAP=mapaCSV(t,UPD_INFO);}}}catch(e){}if(txt===null){txt=SAMPLE_CSV;OFF_SIN=true;}pintaOff();
   const tIns=await pIns;INSCRITOS=parseIns(tIns);INS_MAP=mapaCSV(tIns);
   JOR_DIAS=parseDias(await pDias);DIA_MARCA=parseDiaMarca(await pDiaM);
   ALLRECS=parseCSV(txt);_B50=null;_TPL=null;_T1=null;_PREVB=null;_PMMP=null;_ANIO=null;
@@ -6660,9 +6660,10 @@ function vistoAlArrancar(){if(DATA_MAP===null)return;let v=null;
 function huellaTxt(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return t.length+":"+(h>>>0);}
 /* Huella por competición de un CSV: clave «Fecha|Competicion» → huella de sus líneas. Sin parseCSV, que
    rehace ALLDSQ/ALLNOOF y no debe tocarse aquí. */
-function mapaCSV(t){const M={};if(!t)return M;const L=t.replace(/\r/g,"").split("\n");if(!L.length)return M;
-  const H=splitLine(L[0]).map(h=>h.trim()),iF=H.indexOf("Fecha"),iC=H.indexOf("Competicion");if(iF<0||iC<0)return M;
-  const G={};for(let i=1;i<L.length;i++){if(!L[i].trim())continue;const c=splitLine(L[i]);const k=(c[iF]||"").trim()+"|"+(c[iC]||"").trim();(G[k]=G[k]||[]).push(L[i]);}
+function mapaCSV(t,I){const M={};if(!t)return M;const L=t.replace(/\r/g,"").split("\n");if(!L.length)return M;
+  const H=splitLine(L[0]).map(h=>h.trim()),iF=H.indexOf("Fecha"),iC=H.indexOf("Competicion"),iA=H.indexOf("Año"),iK=H.indexOf("Club");if(iF<0||iC<0)return M;
+  const G={};for(let i=1;i<L.length;i++){if(!L[i].trim())continue;const c=splitLine(L[i]);const k=(c[iF]||"").trim()+"|"+(c[iC]||"").trim();(G[k]=G[k]||[]).push(L[i]);
+    if(I){const x=I[k]||(I[k]={a:{},p:{}});const y=(c[iA]||"").trim(),pr=CLUB_PROV[(c[iK]||"").trim()];if(y)x.a[y]=1;if(pr)x.p[pr]=(x.p[pr]||0)+1;}}
   Object.keys(G).forEach(k=>M[k]=huellaTxt(G[k].join("\n")));return M;}
 function cambiosMapa(viejo,nuevo){return Object.keys(nuevo).filter(k=>viejo[k]!==nuevo[k]).sort();}
 /* Temporadas con mínimas en el bloque TABLES de un index.html (por llaves: los tiempos no llevan llaves). */
@@ -6675,13 +6676,31 @@ function tempMinTxt(t){const i=t.indexOf("const TABLES=");if(i<0)return[];let j=
 function tempMinApp(){try{return Object.keys(TABLES).filter(s=>TABLES[s]&&TABLES[s].MIN_EH);}catch(e){return[];}}
 function urlApp(){return location.href.split("#")[0].split("?")[0];}
 function pedirTxt(u){return fetch(u,{cache:"no-cache"}).then(r=>r&&r.ok?r.text():null).catch(()=>null);}
+/* CATEGORÍA EN EL AVISO (Fran, 13-dic-2026; DIARIO §100): cada línea de RESULTADOS dice de qué categorías es la
+   jornada, sacadas de los años de sus marcas en el data.csv nuevo (UPD_INFO; aún no está en ALLRECS) o, si no
+   hay, del `cat` de su entrada del CALENDARIO. No se pone si el nombre ya la dice («Jornada Alevín…», máster).
+   La provincia, igual: si la jornada aún no está cargada, por los clubes del data.csv nuevo. */
+var UPD_INFO={};
+const UPD_CN={alevin:"alevín",infantil:"infantil",junior:"júnior",absjov:"absoluta",absoluto:"absoluta",absoluta:"absoluta"};
+function updCats(k,n){if(/m[aá]ster/i.test(n))return"";const f=k.split("|")[0],inf=UPD_INFO[k];let cs=[];
+  if(inf)Object.keys(inf.a).forEach(y=>{const c=UPD_CN[catOf(y,f)];if(c&&cs.indexOf(c)<0)cs.push(c);});
+  if(!cs.length){let e=null;Object.keys(CALENDARIO).some(s=>(e=(CALENDARIO[s]||[]).find(x=>x.n===n&&x.f===f)||null));
+    if(e&&e.cat)e.cat.forEach(c0=>{const c=UPD_CN[c0];if(c&&cs.indexOf(c)<0)cs.push(c);});}
+  const O=["alevín","infantil","júnior","absoluta"];cs=O.filter(c=>cs.indexOf(c)>=0);
+  const sn=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(!cs.length||cs.every(c=>sn(n).indexOf(sn(c).slice(0,5))>=0))return"";
+  const u=cs.pop();return cs.length?cs.join(", ")+(/^i/.test(u)?" e ":" y ")+u:u;}
+function updProvK(k){let p="all";try{p=compProv(k);}catch(e){}
+  const inf=UPD_INFO[k],n=k.split("|").slice(1).join("|");
+  if(p==="all"&&inf&&!COMP_TODAS.test(n)){let bn=0;Object.keys(inf.p).forEach(q=>{if(inf.p[q]>bn){bn=inf.p[q];p=q;}});}
+  return updProv(p);}
 function updProv(p){return p&&p!=="all"&&PROV_COL[p]?p:null;}
-function updLinea(tipo,nombre,p){const c=p?PROV_COL[p][0]:"var(--gold)";
-  return `<div class="updI"><i class="updT"><em style="background:${c}"></em>${tipo}${p?" · "+esc(p).toUpperCase():""}</i><div class="updN">${esc(nombre)}</div></div>`;}
+function updLinea(tipo,nombre,p,cat){const c=p?PROV_COL[p][0]:"var(--gold)";
+  return `<div class="updI"><i class="updT"><em style="background:${c}"></em>${tipo}${p?" · "+esc(p).toUpperCase():""}</i><div class="updN">${esc(nombre)}${cat?`<span class="updC"> · ${esc(cat)}</span>`:""}</div></div>`;}
 function pintaUpd(){
   const u=document.querySelector(".updBar");if(!u)return;
   const L=[];
-  UPD_RES.forEach(k=>{const n=k.split("|").slice(1).join("|");let p=null;try{p=updProv(compProv(k));}catch(e){}L.push(updLinea("RESULTADOS",n,p));});
+  UPD_RES.forEach(k=>{const n=k.split("|").slice(1).join("|");let p=null,ct="";try{p=updProvK(k);}catch(e){}try{ct=updCats(k,n);}catch(e){}L.push(updLinea("RESULTADOS",n,p,ct));});
   UPD_SER.forEach(k=>{const n=k.split("|").slice(1).join("|");let p=null;try{const e=(CALENDARIO[season]||[]).find(e=>e.n===n);if(e)p=updProv(calProv(e));}catch(e){}L.push(updLinea("SERIES",n,p));});
   UPD_MIN.forEach(s=>L.push(updLinea("MÍNIMAS","Nuevas mínimas "+s,null)));
   if(!L.length&&!UPD_APP)return;
@@ -6699,8 +6718,8 @@ function mirarDatosNuevos(){
     if(!t||!/<html/i.test(t)||huellaTxt(t)===APP_HUELLA)return;
     UPD_APP=true;const ya=tempMinApp();UPD_MIN=tempMinTxt(t).filter(s=>ya.indexOf(s)<0);pintaUpd();});
   if(DATA_MAP!==null)pedirTxt("data.csv").then(t=>{
-    if(!t||huellaTxt(t)===DATA_HUELLA)return;const m=mapaCSV(t);if(!Object.keys(m).length)return;
-    UPD_YA=false;UPD_ND=m;UPD_RES=cambiosMapa(DATA_MAP,m);pintaUpd();});
+    if(!t||huellaTxt(t)===DATA_HUELLA)return;const I={},m=mapaCSV(t,I);if(!Object.keys(m).length)return;
+    UPD_INFO=I;UPD_YA=false;UPD_ND=m;UPD_RES=cambiosMapa(DATA_MAP,m);pintaUpd();});
   if(INS_MAP!==null)pedirTxt("inscritos.csv").then(t=>{
     if(t===null)return;const m=mapaCSV(t),c=cambiosMapa(INS_MAP,m);if(!c.length)return;
     UPD_YA=false;UPD_NI=m;UPD_SER=c;pintaUpd();});
