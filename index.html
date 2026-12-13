@@ -6676,7 +6676,7 @@ function tempMinTxt(t){const i=t.indexOf("const TABLES=");if(i<0)return[];let j=
 function tempMinApp(){try{return Object.keys(TABLES).filter(s=>TABLES[s]&&TABLES[s].MIN_EH);}catch(e){return[];}}
 function urlApp(){return location.href.split("#")[0].split("?")[0];}
 function pedirTxt(u){return fetch(u,{cache:"no-cache"}).then(r=>r&&r.ok?r.text():null).catch(()=>null);}
-/* CATEGORÍA EN EL AVISO (Fran, 13-dic-2026; DIARIO §100): cada línea de RESULTADOS dice de qué categorías es la
+/* CATEGORÍA EN EL AVISO (Fran, 13-dic-2026; DIARIO §101): cada línea de RESULTADOS dice de qué categorías es la
    jornada, sacadas de los años de sus marcas en el data.csv nuevo (UPD_INFO; aún no está en ALLRECS) o, si no
    hay, del `cat` de su entrada del CALENDARIO. No se pone si el nombre ya la dice («Jornada Alevín…», máster).
    La provincia, igual: si la jornada aún no está cargada, por los clubes del data.csv nuevo. */
