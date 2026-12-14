@@ -158,6 +158,27 @@ select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12
 .seg button{flex:1;display:flex;align-items:center;justify-content:center;min-height:31px;border:none;background:none;padding:7px 6px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;line-height:1.15}
 .seg button.on{background:var(--surface);color:var(--brand-deep);box-shadow:inset 0 0 0 1.5px var(--brand),0 1px 3px rgba(0,0,0,.08)}
 .chipwrap{position:relative}
+/* HISTÓRICO: DOS MODOS (Fran, 14-dic-2026, DIARIO §104, variante A). Un interruptor separa
+   «🕒 AHORA · por año de nacimiento» (lo que antes era «Promoción»: su mejor marca de siempre) de
+   «📸 FOTO · por categoría» (lo que hicieron CUANDO pasaron por esa categoría). Debajo, en una caja
+   del color del modo, solo el selector de ese modo y una frase que dice qué se está viendo. */
+.histSw{display:flex;gap:6px;background:var(--chip);padding:4px;border-radius:16px;margin-bottom:8px}
+.histSw button{flex:1;border:none;background:none;border-radius:12px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);cursor:pointer;font-family:inherit;line-height:1.15}
+.histSw button b{font-size:13px;font-weight:700;letter-spacing:.04em}
+.histSw button span{font-size:11px;font-weight:600;opacity:.85}
+.histSw button.ahora.on{background:var(--brand);color:#fff;box-shadow:0 2px 6px rgba(14,124,147,.35)}
+.histSw button.foto.on{background:var(--amber);color:#fff;box-shadow:0 2px 6px rgba(178,106,0,.35)}
+#histBox.hb{border-radius:16px;padding:6px 6px 4px;border:1.5px solid;margin-bottom:12px}
+#histBox.hb.ahora{background:#e4f4f7;border-color:#9fd3de}
+#histBox.hb.foto{background:#fff4e2;border-color:#f0cf98}
+#histBox.hb .seg{background:none;padding:0;margin-bottom:5px}
+#histBox.hb .seg button{background:rgba(255,255,255,.55)}
+#histBox.hb .seg button.on{background:var(--surface)}
+#histBox.hb.foto .seg button.on{color:#6b3f00;box-shadow:inset 0 0 0 1.5px var(--amber),0 1px 3px rgba(0,0,0,.08)}
+#histBox.hb #segCat button{flex-direction:column}
+#segCat button small{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:1px}
+.histTxt{font-size:12px;line-height:1.35;color:var(--ink-soft);padding:1px 4px 3px}
+.histTxt b{color:var(--ink);font-weight:700}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 12px;margin-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;border:1px solid transparent;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
@@ -1468,12 +1489,19 @@ body:has(.backFloat) .foot{padding-bottom:64px}
     </div>
     <div id="searchSug" class="searchSug" style="display:none"></div>
 
+    <div class="histSw" id="histSw" style="display:none">
+      <button data-m="ahora" class="ahora"><b>🕒 AHORA</b><span>por año de nacimiento</span></button>
+      <button data-m="foto" class="foto"><b>📸 FOTO</b><span>por categoría</span></button>
+    </div>
+    <div id="histBox">
     <div class="seg" id="segCat" style="display:none"></div>
 
     <div class="seg" id="segYear">
       <button data-y="all" class="on">Alevín</button>
       <button data-y="2013">2013</button>
       <button data-y="2014">2014</button>
+    </div>
+    <div class="histTxt" id="histTxt" style="display:none"></div>
     </div>
 
     <div class="tabs" id="tabs">
@@ -1906,7 +1934,14 @@ function claveEdad(r){
 const ABS_LAB={all:"Abs + Abs joven",abs:"Absoluto","2006":"Joven 06","2007":"Joven 07","0607":"Abs joven"};
 function claveLab(v){if(catFilter==="absoluta")return ABS_LAB[v]||v;
   if(catFilter==="master")return /^M\d/.test(v)?mLab(v):v;
-  return (isHist()&&catFilter!=="all")?(ORD_LAB[v]||v):v;}
+  if(isHist()&&catFilter!=="all"){
+    /* Modo FOTO: «1.º año · 12» (la edad de ese año dentro de la categoría; DIARIO §104). */
+    const e=catEdad(catFilter),m=/^(\d+)-\d+$/.exec(e||"");
+    return ORD_LAB[v]?ORD_LAB[v]+(m?" · "+(+m[1]+(+v-1)):""):v;}
+  /* Modo AHORA: los grupos máster y «abs» no son años; que se lean. */
+  if(isHist()&&/^M\d/.test(v))return "Máster "+mLab(v);
+  if(isHist()&&v==="abs")return "Absoluto";
+  return v;}
 function isHist(){return season===HIST;}
 function seasonOf(f){const y=+String(f).slice(0,4),m=+String(f).slice(5,7);if(!y)return"";const st=m>=9?y:y-1;return st+"/"+String((st+1)%100).padStart(2,"0");}
 function initSeasons(){SEASONS=[...new Set(ALLRECS.map(r=>seasonOf(r.fecha)).filter(Boolean))].sort();
@@ -1981,19 +2016,56 @@ function fillCats(){
   catSync();
   if(arr){
     if(!hay){arr.style.display="none";arr.innerHTML="";}
-    else{arr.style.display="";arr.style.opacity=isHist()?".45":"";
+    /* En Histórico la de arriba no manda (manda el interruptor AHORA/FOTO): se oculta para no liar
+       (Fran, 14-dic-2026, DIARIO §104). Sigue guardando la categoría con la que vuelves a la temporada. */
+    else if(isHist()){arr.style.display="none";}
+    else{arr.style.display="";arr.style.opacity="";
       arr.innerHTML=cs.map(c=>`<option value="${c}"${c===catTemp?" selected":""}>${CAT_LAB[c]}</option>`).join("");}
   }
+  const sw=el("histSw"),hb=el("histBox"),modo=(hay&&isHist())?(catHist==="all"?"ahora":"foto"):"";
+  if(sw){sw.style.display=modo?"flex":"none";
+    const bs=sw.querySelectorAll?sw.querySelectorAll("button"):[];
+    if(bs.forEach)bs.forEach(b=>{if(b.classList)b.classList.toggle("on",b.dataset&&b.dataset.m===modo);});}
+  if(hb)hb.className=modo?("hb "+modo):"";
   if(ab){
-    if(!hay||!isHist()){ab.style.display="none";ab.innerHTML="";}
+    if(modo!=="foto"){ab.style.display="none";ab.innerHTML="";}
     else{ab.style.display="flex";
       /* Con cinco categorías más «Promoción» la fila pide ~437px y no cabe ni en un móvil de 390:
          se desliza en horizontal, igual que ya hacen los botones de año. */
       if(ab.classList)ab.classList.toggle("scr",cs.length>=3);
-      ab.innerHTML=`<button data-c="all"${catHist==="all"?' class="on"':''}>Promoción</button><i class="segSep"></i>`
-        +cs.map(c=>`<button data-c="${c}"${c===catHist?' class="on"':''}>${CAT_LAB[c]}</button>`).join("");}
+      /* «Promoción» ya no va aquí: es el modo AHORA del interruptor. Cada categoría lleva sus edades. */
+      ab.innerHTML=cs.map(c=>`<button data-c="${c}"${c===catHist?' class="on"':''}>${CAT_LAB[c]}${catEdad(c)?`<small>${catEdad(c)} años</small>`:""}</button>`).join("");}
   }
 }
+/* EDADES de cada categoría para el modo FOTO (DIARIO §104): edad que se cumple el año en que acaba la
+   temporada de la tabla más nueva, como `edadDe`. Alevín «12-13», Júnior «16-18», Absoluta «19+». */
+let catFoto="";
+function catEdades(){const ks=Object.keys(TABLES).sort(),k=ks[ks.length-1];if(!k)return {};
+  const fin=+k.slice(0,4)+1,C=tablesFor(k).CAT||{},o={};
+  Object.keys(C).forEach(c=>{const ys=(C[c]||[]).map(Number).filter(Boolean);if(ys.length)o[c]=[fin-Math.max(...ys),fin-Math.min(...ys)];});
+  return o;}
+function catEdad(c){const E=catEdades();
+  if(c==="absoluta"){const a=E.absjov;return a?a[0]+"+":"";}
+  if(c==="master")return "20+";
+  const a=E[c];return a?(a[0]===a[1]?String(a[0]):a[0]+"-"+a[1]):"";}
+/* Frase de la caja del Histórico: qué se está viendo, en cada modo. */
+function pintaHistTxt(){const t=el("histTxt"),hb=el("histBox");if(!t)return;
+  const modo=hb&&hb.className?(String(hb.className).indexOf("foto")>=0?"foto":"ahora"):"";
+  if(!modo){t.style.display="none";t.innerHTML="";return;}
+  const fem=sexFilter!=="M";let h;
+  if(modo==="ahora"){
+    const ys=yearAll()?[]:yearFilter.slice().sort();
+    const quien=ys.length&&ys.every(y=>/^\d{4}$/.test(y))?(fem?"Las nacidas en ":"Los nacidos en ")+"<b>"+ys.join(", ").replace(/, (\d{4})$/," y $1")+"</b>":(fem?"Cada nadadora":"Cada nadador");
+    h=quien+" con su <b>mejor marca de siempre</b>: cómo "+(ys.length?"están":"está")+" <b>hoy</b>.";
+  }else{
+    const c=catHist,lab=c==="absoluta"?(fem?"absoluta":"absoluto"):(CAT_LAB[c]||"").toLowerCase();
+    let ed=catEdad(c);const o=(!yearAll()&&yearFilter.length===1&&ORD_LAB[yearFilter[0]])?yearFilter[0]:"";
+    let extra="";
+    if(o&&/^\d+-\d+$/.test(ed)){extra=" de "+ORD_LAB[o];ed=String(+ed.split("-")[0]+(+o-1));}
+    h="📸 Lo que hizo cada "+(fem?"nadadora":"nadador")+" <b>cuando era "+lab+extra+"</b>"+(ed?" ("+ed+" años)":"")
+      +", sea del año que sea. Para "+(fem?"muchas":"muchos")+" <b>ya no es su categoría</b>.";
+  }
+  t.innerHTML=h;t.style.display="";}
 /* Las claves de año (o cohorte) del ámbito: las que pinta el selector de año. La usan `fillYears` y la
    cabecera de mínimas del ranking (`minRefCard`, §4.90), para que las dos digan siempre lo mismo (§0.7). */
 function clavesAmbito(){return [...new Set(ALLRECS.filter(r=>(isHist()||seasonOf(r.fecha)===season)&&(!catFilter||catFilter==="all"||grupoDe(r.anio,r.fecha)===catFilter)).map(claveEdad).filter(Boolean))].sort();}
@@ -5804,14 +5876,13 @@ function render(){
    +"se juntan <b>todas</b>, y cada nadador/a aparece con su <b>mejor marca de siempre</b>. Cada marca puntúa "
    +"con la tabla FINA de la temporada en que se nadó, así que los puntos de una marca antigua no cambian nunca."
    +"<div style='margin-top:9px;padding-top:9px;border-top:1px solid var(--line)'>"
-   +"<span style='font-weight:700'>Categoría.</span> Al elegir <b>Alevín</b> o <b>Infantil</b>, <b>todo</b> lo que veas "
-   +"será de esa categoría: ranking, competiciones, resúmenes y medallero. Cada marca cuenta en la categoría que "
-   +"se tenía <b>el día que se nadó</b>, no en la de ahora: por eso alguien puede figurar en las dos."
-   +"<div style='margin-top:7px'><span style='font-weight:700'>Dentro de una categoría</span> puedes separar por "
-   +"<b>1.º año</b> y <b>2.º año</b>. Eso compara promociones distintas <b>a la misma edad</b>: en «Alevín · 1.º año» "
-   +"están todos los que pasaron por su primer año alevín, nacieran cuando nacieran.</div>"
-   +"<div style='margin-top:7px'><span style='font-weight:700'>En «Promoción»</span> los botones son <b>años de nacimiento</b>: "
-   +"la promoción entera con sus mejores marcas, haya cambiado de categoría o no.</div>"
+   +"<span style='font-weight:700'>🕒 Ahora · por año de nacimiento.</span> Cada nadador/a con su <b>mejor marca de siempre</b>, "
+   +"haya cambiado de categoría o no: cómo está <b>hoy</b>. Los botones son <b>años de nacimiento</b>."
+   +"<div style='margin-top:7px'><span style='font-weight:700'>📸 Foto · por categoría.</span> Lo que hizo cada uno "
+   +"<b>cuando pasó por esa categoría</b>: cada marca cuenta en la categoría que tenía <b>el día que se nadó</b>, no en la "
+   +"de ahora. Para muchos ya no es su categoría. Todo (ranking, competiciones, resúmenes y medallero) es de esa etapa.</div>"
+   +"<div style='margin-top:7px'><span style='font-weight:700'>1.º año y 2.º año</span> comparan generaciones distintas "
+   +"<b>a la misma edad</b>: en «Alevín · 1.º año» están todos los que pasaron por su primer año alevín, nacieran cuando nacieran.</div>"
    +"<div style='margin-top:7px'><span style='font-weight:700'>Varias a la vez.</span> Aquí puedes marcar <b>más de un botón</b> "
    +"y ver un ranking conjunto (por ejemplo <b>2013 + 2014</b>); se pulsa otra vez para quitarlo. El primero "
    +"(<b>Todas</b> / <b>Todos</b>) va solo: al pulsarlo se apagan los demás, y si quitas el último vuelve él.</div></div>"
@@ -6613,7 +6684,7 @@ window.addEventListener("mouseup",scrubSoltar);
 el("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;render();});
 el("segSex").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sexFilter=b.dataset.s;el("segSex").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));applySex();});
 function cambiarCat(c,hist){
-  if(hist){if(c===catHist)return;catHist=c;}else{if(c===catTemp)return;catTemp=c;}
+  if(hist){if(c!=="all")catFoto=c;if(c===catHist)return;catHist=c;}else{if(c===catTemp)return;catTemp=c;}
   if(hist!==isHist()){fillCats();return;}   /* tocar el de arriba estando en Histórico: solo se anota
                                                para cuando vuelvas a la temporada, no recarga nada */
   /* ⚠️ CAUSA DEL PARPADEO, encontrada tras cuatro intentos fallidos: aquí se hacía
@@ -6645,6 +6716,10 @@ function cambiarCat(c,hist){
 }
 el("segCatH").addEventListener("change",e=>{cambiarCat(e.target.value,false);});
 el("segCat").addEventListener("click",e=>{const b=e.target.closest("button");if(b)cambiarCat(b.dataset.c,true);});
+/* Interruptor AHORA / FOTO del Histórico (DIARIO §104). FOTO vuelve a la última categoría elegida. */
+el("histSw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.m==="ahora")cambiarCat("all",true);
+  else cambiarCat(catFoto&&catsPresent().indexOf(catFoto)>=0?catFoto:catDefault(),true);});
 /* Reglas del segmentado de años (Fran, ago-2026):
    · "Todas" apaga las demás · en Histórico cada pastilla alterna (se pulsa otra vez para quitarla)
    · quitar la última equivale a "Todas": lista vacía, nunca un ranking en blanco
@@ -6677,8 +6752,13 @@ function provCounts(){const c={all:new Set()};["Álava","Bizkaia","Gipuzkoa","Na
   const o={};Object.keys(c).forEach(k=>o[k]=c[k].size);return o;}
 function paintProv(){const box=el("provPills");if(!box)return;let n;try{n=provCounts();}catch(e){n={};}
   box.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.p===provFilter);const x=b.querySelector(".pn");if(x)x.textContent=(n[b.dataset.p]!=null?n[b.dataset.p]:"");});
-  const cs=el("segCatH"),cl=(cs&&cs.selectedOptions&&cs.selectedOptions[0])?cs.selectedOptions[0].text:"";
-  const cp=el("provCap");if(cp)cp.textContent=(sexFilter==="M"?"Nadadores":"Nadadoras")+" en el ranking"+(cl?" · "+cl:"")+(yearAll()?"":" "+yearFilter.join(", "));}
+  const cs=el("segCatH"),hb=el("histBox"),hm=hb&&hb.className?String(hb.className):"";
+  let cl=(cs&&cs.selectedOptions&&cs.selectedOptions[0])?cs.selectedOptions[0].text:"",ys=yearAll()?"":" "+yearFilter.join(", ");
+  /* Histórico (DIARIO §104): dice el modo («Ahora 2012», «Foto alevín · 1.º año»), no la pastilla de arriba. */
+  if(hm.indexOf("ahora")>=0)cl="Ahora";
+  else if(hm.indexOf("foto")>=0){cl="Foto "+(CAT_LAB[catHist]||"").toLowerCase();ys=yearAll()?"":" · "+yearFilter.map(y=>ORD_LAB[y]||y).join(", ");}
+  const cp=el("provCap");if(cp)cp.textContent=(sexFilter==="M"?"Nadadores":"Nadadoras")+" en el ranking"+(cl?" · "+cl:"")+ys;
+  try{pintaHistTxt();}catch(e){}}
 (function(){const box=el("provPills");const P=["all","Álava","Bizkaia","Gipuzkoa","Navarra"];
  box.innerHTML=P.map(p=>`<button data-p="${p}" style="--c:${PROV_COL[p][0]};--c1:${PROV_COL[p][1]}"${p==="all"?' class="on"':''}><span class="pt">${p==="all"?'<span class="pq"><i style="background:#d4465a"></i><i style="background:#1e9e6a"></i><i style="background:#2b6fd6"></i><i style="background:#c98a1c"></i></span>Todas':'<span class="pd"></span>'+p}</span><span class="pn"></span></button>`).join("");
  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
