@@ -1404,6 +1404,9 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .row.rM>.right .time{line-height:19px}
 .row.rM>.right .time .tdate{display:block;margin:0 -10px 3px;padding:2px 10px;line-height:13px;font-size:11px;font-weight:700;background:var(--rc,rgba(14,124,147,.12));color:var(--rt,var(--brand-deep))}
 .row.rM>.right .tag.fina{display:block;background:none;padding:0;margin-top:1px;line-height:13px}
+/* PISCINA 50 EN EL RECUADRO DEL RANKING (Fran, 14-dic-2026, DIARIO §107, variante C1): franja azul oscuro
+   al pie del recuadro con «Piscina 50 m», en vez de la pastilla «50M» junto a los puntos. */
+.p50Band{margin:3px -10px -5px;padding:2px 6px;background:var(--brand-deep);color:#fff;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;line-height:13px;text-align:center;white-space:nowrap}
 .ucRow{flex-basis:auto;width:calc(100% + 24px);margin:10px -12px -10px;padding:5px 12px 6px;display:flex;align-items:stretch;background:rgba(11,42,58,.03);border-top:1px solid rgba(11,42,58,.06);border-radius:0 0 12px 12px}
 .ucC{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 4px;border-left:1px solid rgba(11,42,58,.07)}
 .ucC:first-child{flex:1.9 1 0;border-left:none;align-items:flex-start;padding-left:0}
@@ -4568,6 +4571,7 @@ function minRefCard(p){
   if(!filas)return"";
   return `<div class="mRef"><div class="mRefT">Mínimas · ${esc(p)}</div><div class="mRefG"><div></div><div class="hd2" style="grid-column:2/4">EH</div><div class="hd2 sep" style="grid-column:4/6">ESP</div><div></div><div class="hd">Piscina 25 m</div><div class="hd">Piscina 50 m</div><div class="hd sep">Piscina 25 m</div><div class="hd">Piscina 50 m</div>${filas}</div></div>`;}
 function p50Pill(){return '<span class="mb mb50">50m</span>';}
+function p50Band(){return '<div class="p50Band">Piscina 50 m</div>';}
 function pisPill(){return '<span class="pis50">Piscina 50m</span>';}
 function minsList(name){const esp=[],eh=[];if(!minsOn())return{esp:esp,eh:eh};
   PRUEBA_ORDER.forEach(p=>{if(!bestOf(RECORDS,name,p))return;
@@ -5828,7 +5832,7 @@ function render(){
      +"<div class='lgI'><b>ÚLT. COMP.</b> tiempo de ese día y diferencia con su mejor marca anterior: <span style='color:var(--good);font-weight:700'>−</span> en verde si la bajó, <span style='color:var(--muted);font-weight:700'>+</span> en gris si no («1ª marca» si no tenía).</div>"
      +"<div class='lgI'><b>PUESTO</b> en el acta · <b>MÍNIMA</b> EH o ESP conseguida ese día · <b>FINA</b> puntos ganados o perdidos.</div>"
      +"<div class='lgH'>Flechas</div>↑ ↓ puestos ganados o perdidos con la última competición · <span class='pos new' style='display:inline-block;margin-top:0;padding:0 5px;font-size:10px'>nuevo</span> primera marca en esta prueba."
-     +"<div class='lgH'>Piscina de 50 m</div>La pastilla "+p50Pill()+" indica que la marca se nadó en piscina de 50. Va en la misma lista y se ordena por tiempo, pero sus puntos salen de la tabla de 50: por eso puede tener más puntos que una marca de 25 más rápida.",
+     +"<div class='lgH'>Piscina de 50 m</div>La franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> al pie del recuadro indica que la marca se nadó en piscina de 50. Va en la misma lista y se ordena por tiempo, pero sus puntos salen de la tabla de 50: por eso puede tener más puntos que una marca de 25 más rápida.",
     marcasFicha:"<div class='lgH' style='margin-top:0'>En la ficha</div><b>Nº 4 de 16 en Bizkaia</b>: su puesto en la prueba entre "+(sexFilter==="M"?"los nadadores":"las nadadoras")+" del año elegido arriba, en Euskal Herria o en la provincia elegida."
      +"<div class='lgI'><span class='tagO up' style='margin-right:3px'>ÚLT. COMP.</span> marca de la última competición: <span class='tag up' style='margin-top:0;padding:0 5px;font-size:10px;font-weight:600'>− más rápida</span> / <span class='tag down' style='margin-top:0;padding:0 5px;font-size:10px;font-weight:600'>+ más lenta</span> que su mejor marca anterior.</div>"
      +"<div class='lgI'>"+p50Pill()+" junto a la fecha: marca nadada en piscina de 50, puntúa con la tabla de 50. En <b>Mínimas</b> puede salir otra marca: la que mejor le sirve para la mínima.</div>"
@@ -5952,7 +5956,7 @@ function render(){
          turno se vuelve una cinta de meta que el nuevo parte de un golpe (`breakPrev`; Fran, 6-dic, DIARIO §58).
          Solo si hay franja, que es la que dispara el efecto. */
       const ur=ultRec(r.name,r.prueba),hayUc=!!(ur||badges),sube=!!(ev&&ev.dir==="up");
-      right=`<div class="time mono">${dstr}${sube?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}${sube&&hayUc?`<span class="tPrev">${esc(fmtClock(ev.lat+ev.d))}</span>`:""}</div><div><span class="tag fina">${es50(r.competi)?p50Pill()+" ":""}${f} FINA</span></div>`;
+      right=`<div class="time mono">${dstr}${sube?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}${sube&&hayUc?`<span class="tPrev">${esc(fmtClock(ev.lat+ev.d))}</span>`:""}</div><div><span class="tag fina">${f} FINA</span></div>${es50(r.competi)?p50Band():""}`;
       ucL=hayUc?ucLine(ev,badges,r,ur):"";badges="";
       /* clave de la marca para contar las veces que ha salido su efecto (DIARIO §86) */
       if(hayUc){const rc=ev&&ev.rec?ev.rec:(ur||r);ckA=` data-ek="${esc([sexFilter,r.prueba,r.name,rc.fecha,rc.tiempo].join("|"))}"`;}
