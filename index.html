@@ -171,7 +171,8 @@ select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12
 #histBox.hb{border-radius:16px;padding:6px 6px 4px;border:1.5px solid;margin-bottom:12px}
 #histBox.hb.ahora{background:#e4f4f7;border-color:#9fd3de}
 #histBox.hb.foto{background:#fff4e2;border-color:#f0cf98}
-#histBox.hb .seg{background:none;padding:0;margin-bottom:5px}
+/* padding de 2 px: la fila se desliza (overflow) y recortaba el borde de la elegida en las esquinas (Fran, 14-dic) */
+#histBox.hb .seg{background:none;padding:2px;margin-bottom:3px;scroll-padding-inline:2px}
 #histBox.hb .seg button{background:rgba(255,255,255,.55)}
 #histBox.hb .seg button.on{background:var(--surface)}
 #histBox.hb.foto .seg button.on{color:#6b3f00;box-shadow:inset 0 0 0 1.5px var(--amber),0 1px 3px rgba(0,0,0,.08)}
