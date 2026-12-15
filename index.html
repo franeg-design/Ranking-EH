@@ -1411,6 +1411,11 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
    bronce, como la raya y el número) o en azul suave del 4º para abajo; tiempo y FINA, juntos debajo. */
 .row.rM>.right{background:#fff;border:1px solid var(--rc,rgba(14,124,147,.25));border-radius:10px;padding:0 10px 5px;text-align:center;overflow:hidden}
 .row.rM>.right .time{line-height:19px}
+/* MISMO ANCHO PARA TODOS LOS RECUADROS (Fran, 15-dic-2026, DIARIO §111). Antes cada uno se ajustaba a su fecha
+   («16 may» más ancho que «21 jun») y a la franja de 50. Ahora: 84 px como mínimo (cabe la fecha más ancha y
+   «Piscina 50 m») o, si la lista tiene tiempos más largos, el ancho del más largo (`--tch`, en cifras de Space Mono). */
+.row.rM>.right{min-width:84px}
+.row.rM>.right .time{min-width:calc(var(--tch,0) * 1ch)}
 .row.rM>.right .time .tdate{display:block;margin:0 -10px 3px;padding:2px 10px;line-height:13px;font-size:11px;font-weight:700;background:var(--rc,rgba(14,124,147,.12));color:var(--rt,var(--brand-deep))}
 .row.rM>.right .tag.fina{display:block;background:none;padding:0;margin-top:1px;line-height:13px}
 /* PISCINA 50 EN EL RECUADRO DEL RANKING (Fran, 14-dic-2026, DIARIO §107, variante C1): franja azul oscuro
@@ -6032,7 +6037,10 @@ function render(){
       ?` data-pod="${esNuevo?0:pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
     return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA}${ckA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(anioTxt(r.anio))}</span>`:` · ${esc(anioTxt(r.anio))}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
   }).join("");
-  const body=rk.length?`<div class="list">${rows}</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`;
+  /* RECUADROS DE MARCAS DEL MISMO ANCHO (Fran, 15-dic-2026, DIARIO §111): `--tch` = caracteres del tiempo más
+     largo de la lista; el CSS da a todos los recuadros ese ancho (y nunca menos que la fecha o la franja de 50). */
+  const tch=Math.max(0,...rk.map(r=>String(r.tiempo||"").length));
+  const body=rk.length?`<div class="list" style="--tch:${tch}">${rows}</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`;
   /* PASTILLAS QUE DESAPARECÍAN (Fran, 24-nov-2026, iPhone; DIARIO §13). Al tocar pruebas seguidas,
      cada toque tiraba la fila y montaba otra nueva en mitad del deslizamiento suave, y el temporizador
      del toque anterior (450 ms) seguía vivo: apagaba `chipAnim` a mitad del deslizamiento del nuevo
