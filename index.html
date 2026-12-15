@@ -1503,7 +1503,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
 .mzTL.wide .mzP{position:absolute;top:0;width:76px;margin-left:-38px}
 .mzK{font-size:11px;color:var(--muted);text-align:center;margin:0 0 4px}
 
-/* RÉCORDS DE LA FICHA COMO CALLE DE TELE (Fran, 15-dic-2026, DIARIO §119, muestra T2). Una calle azul noche por récord:
+/* RÉCORDS DE LA FICHA COMO CALLE DE TELE (Fran, 15-dic-2026, DIARIO §120, muestra T2). Una calle azul noche por récord:
    la pared a la derecha con la línea amarilla del récord y su etiqueta, la nadadora donde estaría cuando la del récord
    toca la pared (la calle = el último 20 % de la prueba), «LE FALTAN · N m» y el tiempo. A la derecha, el % (récord ÷ su
    marca). Si es suyo o lo bate: calle dorada, sello «RÉCORD BATIDO» (cae la primera vez, como CLASIFICADA) y 100 %. */
@@ -1532,7 +1532,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
 @keyframes rlFd{from{opacity:0}}
 @keyframes rlSlam{0%{opacity:0;transform:rotate(-6deg) scale(2.7)}60%{opacity:1}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.rlSw,.rlFd,.rlGd,.rlBy,.rlSt.slam{animation:none!important}}
-/* MÍNIMAS DEL RANKING EN TEXTO (Fran, 15-dic-2026, DIARIO §119, R1; sustituye a los círculos de agua del §50). */
+/* MÍNIMAS DEL RANKING EN TEXTO (Fran, 15-dic-2026, DIARIO §120, R1; sustituye a los círculos de agua del §50). */
 .mcT{display:flex;align-items:baseline;gap:5px;font-size:12px;white-space:nowrap;line-height:16px}
 .mcT b{font-weight:800;color:var(--ink);font-size:11px;letter-spacing:.03em}
 .mcT .pc{font-family:'Space Mono',monospace;font-weight:700;color:var(--ink);font-size:13px}
@@ -1967,7 +1967,7 @@ function keyAnio(anio,fecha){const c=tablesAt(fecha).CAT||{};const k=catOf(anio,
    registra, el absoluto; si está por debajo o la celda está vacía, nada (Fran, 27-nov-2026: a un alevín no se
    le enseña el récord absoluto). Navarra solo tiene absolutos: los ve quien tiene 18 o más. */
 const PROV_REC={"Álava":["REC_ARA","ALA"],"Bizkaia":["REC_BIZ","BIZ"],"Gipuzkoa":["REC_GIP","GIP"]};
-/* RÉCORDS DE LA FICHA COMO CALLE DE TELE (Fran, 15-dic-2026, DIARIO §119, T2). `x`: {n:"EH", e:"16" o "", t, rc}.
+/* RÉCORDS DE LA FICHA COMO CALLE DE TELE (Fran, 15-dic-2026, DIARIO §120, T2). `x`: {n:"EH", e:"16" o "", t, rc}.
    Metros: lo que le queda cuando la del récord toca la pared, a su ritmo (distancia × diferencia ÷ su tiempo).
    La calle es el último 20 % de la prueba, así que la nadadora se coloca con (1 − récord/su tiempo) ÷ 0,2. */
 function recSwim(c){return `<svg viewBox="0 0 26 14" width="28" height="15"><path d="M2 8.5 Q8 2.5 16 6" stroke="${c}" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="19.5" cy="6.2" r="3.4" fill="${c}"/><path d="M1 12.2 q3 -2 6 0 t6 0 t6 0 t6 0" stroke="${c}" stroke-opacity=".45" stroke-width="1.3" fill="none"/></svg>`;}
@@ -4699,7 +4699,7 @@ function hasMin(rec,par){const nm=rec.name||rec.nadadora;
    mínima: ver `minRing` (agua, Q1). */
 function bestOfPool(recs,name,prueba,l50){let b=null,bc=Infinity;for(const r of recs){if(r.nadadora===name&&r.prueba===prueba&&es50(r.competi)===l50){const c=toCs(r.tiempo);if(c<bc){bc=c;b=r;}}}return b;}
 let MR_N=0;
-/* MÍNIMAS DEL RANKING EN TEXTO (Fran, 15-dic-2026, DIARIO §119, R1; ⛔ sustituye a los círculos de agua Q1 del §50).
+/* MÍNIMAS DEL RANKING EN TEXTO (Fran, 15-dic-2026, DIARIO §120, R1; ⛔ sustituye a los círculos de agua Q1 del §50).
    Una línea por mínima bajo el club: conseguida, todo en verde «EH 100% −3.60»; sin conseguir, «ESP 93%» en negro
    y lo que le falta en rojo «+4.35». % = mínima ÷ su tiempo, sin pasar de 100. */
 function minRing(par,lab,mf){
@@ -6663,7 +6663,7 @@ function renderProfile(vw){
         const RF=k=>recAlDia(k+(_P50?"_50":""),sexFilter,p,recFicha(T(k),p,b.anio,b.fecha));
         const fd=RF(nav?"REC_NAV":"REC_EH"),es=recFicha(T("REC_ESP"),p,b.anio,b.fecha);
         const pv=PROV_REC[CLUB_PROV[b.club]],pr=pv?RF(pv[0]):null;
-        /* Calle de tele por récord (DIARIO §119, T2; sustituye a las barras con el tiempo a la derecha del §118). */
+        /* Calle de tele por récord (DIARIO §120, T2; sustituye a las barras con el tiempo a la derecha del §118). */
         detail=recLanes([[pr,pr&&pv[1]],[fd,fN],[es,"ESP"]].filter(x=>x[0]).map(([r,n])=>{const rc=toCs(r.t);return{n:n,e:r.e,t:r.t,rc:rc,pend:cs<rc};}),cs,p,name);
       }else if(view==="marcas"){
         /* Los dos gráficos se montan aparte y NO van en `detail`: `detail` cae dentro de .mid y
