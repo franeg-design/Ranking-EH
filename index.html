@@ -5272,7 +5272,7 @@ function puestoEvo(name,p,b,enProv){
   const o=sexFilter==="M"?"º":"ª",prov=CLUB_PROV[b.club]||"";
   const fd=f=>{const q=f.split("-");return (+q[2])+" "+MES_C[(+q[1])-1];};
   const S=[["eh","EH","en Euskal Herria"],["pv",prov,"en "+prov],["cl","Club","en su club"]].filter(s=>s[1]&&E.some(x=>x[s[0]]));
-  if(!S.length)return "";   /* sin ningún puesto (p. ej. FOTO con un año en que no la nadó): sin esto, la ficha no se repintaba (§113) */
+  if(!S.length)return "";   /* sin ningún puesto (p. ej. FOTO con un año en que no la nadó): sin esto, la ficha no se repintaba (§114) */
   const k0=enProv&&S.some(s=>s[0]==="pv")?"pv":S[0][0];
   const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>';
   return S.map(([k,,en])=>{const F=E.filter(x=>x[k]),last=F[F.length-1][k],first=F[0][k],best=Math.min(...F.map(x=>x[k].r)),d=first.r-last.r;
@@ -6355,7 +6355,7 @@ function renderProfile(vw){
   const html=[exact||found[0]].map(c=>{
     const name=c.name;
     if(sexFilter!==c.sexo){sexFilter=c.sexo;setRecs(SREC.filter(r=>r.sexo===sexFilter));}
-    /* FOTO CON 1.º/2.º AÑO EN LA FICHA (Fran, 15-dic-2026, DIARIO §113): sus marcas también son las de ese año
+    /* FOTO CON 1.º/2.º AÑO EN LA FICHA (Fran, 15-dic-2026, DIARIO §114): sus marcas también son las de ese año
        (su mejor marca de cuando era alevín de 1.º año, no la de toda la categoría), igual que en el ranking. */
     if(isHist()&&catFilter!=="all"&&!yearAll())setRecs(RECORDS.filter(r=>yearOn(claveEdad(r))));
     /* ⚠️ El selector filtra en el ORIGEN y filtra SIEMPRE, en los dos sentidos.
@@ -6373,7 +6373,7 @@ function renderProfile(vw){
     _MINSTRICT=MPOOL;
     const rec0=RECORDS.find(r=>r.nadadora===name);
     let ri=0;const sinRows=[];
-    /* Las no convencionales siguen también a los años marcados, como las demás (§113). */
+    /* Las no convencionales siguen también a los años marcados, como las demás (§114). */
     const NSC=yearAll()?noofScope():noofScope().filter(r=>yearOn(claveEdad(r)));
     const NOFR=NSC.filter(r=>r.nadadora===name);
     const ordFicha=(view==="marcas"||view==="minimas")?ordPruebas([...PRUEBA_ORDER,...new Set(NOFR.map(r=>r.prueba))]):PRUEBA_ORDER;
