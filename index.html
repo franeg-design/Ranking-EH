@@ -6096,7 +6096,7 @@ function render(){
        sitio, este texto sobra por la mitad. */
     minimas:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>)."
      +"<br>El <b>círculo</b> se llena de agua a medida que se acerca (desde el 60 %). Conseguida, dentro pone <b style='color:#0b5c40'>EH</b> o <b style='color:#0b5c40'>ESP</b> en verde. Al lado, la diferencia: <b style='color:#0c7c55'>−</b> en verde, ya la tiene · <b style='color:#c0392b'>+</b> en rojo, lo que le falta."
-     +"<div class='lgH'>Piscina de 25 y de 50</div>En el recuadro, la marca que miden los círculos, con su fecha; la franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> si es de 50. Debajo, en gris, su mejor marca en la otra piscina."
+     +"<div class='lgH'>Piscina de 25 y de 50</div>En el recuadro, la marca que miden los círculos, con su fecha y sus puntos FINA; la franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> si es de 50. Debajo, en gris, su mejor marca en la otra piscina."
      +"<div class='lgH'>Recuadro de arriba</div>Las mínimas de la prueba por año de nacimiento. «—»: no hay mínima para esa prueba y año.",
     minimasFicha:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>). "
      +"Cada prueba lleva una barra por mínima: <b style='color:#0c7c55'>−</b> en verde, ya la tiene · <b style='color:#c0392b'>+</b> en rojo, lo que le falta."
@@ -6235,7 +6235,7 @@ function render(){
          recuadro de Marcas con la marca que mide la mínima (`marcaFila`), su fecha y la franja «Piscina 50 m» si es
          de 50; debajo, en gris pequeño, su mejor marca en la otra piscina, si la tiene. */
       const mm=mfR||b25||b50,ot=mm?(es50(mm.competi)?b25:b50):null;
-      right=mm?mBox(mm,null,true)+(ot?`<div class="mbOtra">en ${es50(mm.competi)?"25":"50"} m <span class="mono">${esc(ot.tiempo)}</span></div>`:""):`<div class="time mono">${esc(r.tiempo)}</div>`;
+      right=mm?mBox(mm,fina(r.prueba,toCs(mm.tiempo),mm.fecha,es50(mm.competi)),true)+(ot?`<div class="mbOtra">en ${es50(mm.competi)?"25":"50"} m <span class="mono">${esc(ot.tiempo)}</span></div>`:""):`<div class="time mono">${esc(r.tiempo)}</div>`;
     }
     /* PODIO GRANDE (Fran, 6-dic, DIARIO §59): solo favoritos ★, en Marcas, temporada, sin filtro de club ni de año.
        Sube al podio desde el 4º o más abajo, sube dentro de él (3º→2º/1º, 2º→1º) o entra con «nuevo» (data-pod="0").
