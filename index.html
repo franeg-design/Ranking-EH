@@ -291,7 +291,7 @@ body.fhist #histBox.hb{margin-top:-2px}
 .tag.no{color:#c0392b;background:none;padding:2px 0}
 .tag.na{color:var(--muted);background:none;padding:2px 0}
 /* Mínimas del ranking, M1 (DIARIO §50): círculos bajo el club y mejor marca de cada piscina a la derecha. */
-.mcR{display:flex;gap:12px;margin-top:8px}
+.mcR{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px;margin-top:6px}
 .mcI{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .mcC{position:relative;width:46px;height:46px;flex:0 0 auto}
 .mcC svg{position:absolute;inset:0;width:46px;height:46px}
@@ -1502,6 +1502,42 @@ body:has(.backFloat) .foot{padding-bottom:64px}
 .mzTL.wide>i.cut{background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px)}
 .mzTL.wide .mzP{position:absolute;top:0;width:76px;margin-left:-38px}
 .mzK{font-size:11px;color:var(--muted);text-align:center;margin:0 0 4px}
+
+/* RÉCORDS DE LA FICHA COMO CALLE DE TELE (Fran, 15-dic-2026, DIARIO §119, muestra T2). Una calle azul noche por récord:
+   la pared a la derecha con la línea amarilla del récord y su etiqueta, la nadadora donde estaría cuando la del récord
+   toca la pared (la calle = el último 20 % de la prueba), «LE FALTAN · N m» y el tiempo. A la derecha, el % (récord ÷ su
+   marca). Si es suyo o lo bate: calle dorada, sello «RÉCORD BATIDO» (cae la primera vez, como CLASIFICADA) y 100 %. */
+.rlS{margin-top:10px}.rlR{display:flex;align-items:center;gap:8px;margin-top:8px}.rlR:first-child{margin-top:0}
+.rlL{position:relative;flex:1;min-width:0;height:54px;border-radius:10px;overflow:hidden;background:linear-gradient(#123f5e,#0b2a40)}
+.rlL:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.08)}
+.rlLn{position:absolute;left:8px;right:10px;bottom:4px;height:3px;background:radial-gradient(circle,#ff6b5e 1.3px,transparent 1.6px) 0 0/6px 3px;opacity:.6}
+.rlW{position:absolute;right:0;top:0;bottom:0;width:6px;background:#e8eef1;z-index:3}
+.rlY{position:absolute;right:6px;top:0;bottom:0;width:3px;background:#ffd23f;box-shadow:0 0 8px #ffd23f;z-index:2}
+.rlTg{position:absolute;right:14px;top:6px;font-family:'Inter',sans-serif;font-size:9px;font-weight:800;letter-spacing:.04em;color:#ffd23f;white-space:nowrap;z-index:3;text-align:right;line-height:12px}
+.rlTg .mono{display:block;color:#fff;font-size:13px;line-height:16px;letter-spacing:0}
+.rlF{position:absolute;left:10px;top:6px;font-family:'Inter',sans-serif;font-size:9px;font-weight:800;letter-spacing:.04em;color:#9fc3d6;white-space:nowrap;line-height:12px}
+.rlF .mono{display:block;font-size:13px;color:#ffb27a;line-height:16px;letter-spacing:0}
+.rlD{position:absolute;bottom:9px;right:12px;height:0;border-top:2px dashed rgba(255,178,122,.8)}
+.rlSw{position:absolute;bottom:4px;transform:translateX(-100%);z-index:2}.rlSw svg{display:block}
+.rlP{width:44px;height:54px;flex-shrink:0;border-radius:10px;background:#0b2a40;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:13px;font-weight:800}
+.rlP.ok{background:#f5c518;color:#3b2a06}
+.rlGd{position:absolute;inset:0;background:linear-gradient(90deg,#5b4300,#b8860b)}
+.rlSt{position:absolute;left:10px;top:9px;transform:rotate(-6deg);transform-origin:left center;border:2.5px solid #ffd23f;color:#ffd23f;background:rgba(20,14,0,.55);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:.06em;padding:1px 7px;border-radius:6px;white-space:nowrap;z-index:4}
+.rlBy{position:absolute;left:10px;bottom:5px;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#fff3c4;white-space:nowrap;z-index:3}
+.rlSw{animation:rlSwim 1.1s cubic-bezier(.3,.7,.35,1) both paused}
+.rlFd,.rlGd{animation:rlFd .3s 1.05s both paused}.rlBy{animation:rlFd .3s 1.6s both paused}
+.rlSt.slam{animation:rlSlam .42s cubic-bezier(.2,1.5,.35,1) 1.35s both paused}
+.rlL.rlGo .rlSw,.rlL.rlGo .rlFd,.rlL.rlGo .rlGd,.rlL.rlGo .rlBy,.rlL.rlGo .rlSt.slam{animation-play-state:running}
+@keyframes rlSwim{from{left:26px}}
+@keyframes rlFd{from{opacity:0}}
+@keyframes rlSlam{0%{opacity:0;transform:rotate(-6deg) scale(2.7)}60%{opacity:1}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.rlSw,.rlFd,.rlGd,.rlBy,.rlSt.slam{animation:none!important}}
+/* MÍNIMAS DEL RANKING EN TEXTO (Fran, 15-dic-2026, DIARIO §119, R1; sustituye a los círculos de agua del §50). */
+.mcT{display:flex;align-items:baseline;gap:5px;font-size:12px;white-space:nowrap;line-height:16px}
+.mcT b{font-weight:800;color:var(--ink);font-size:11px;letter-spacing:.03em}
+.mcT .pc{font-family:'Space Mono',monospace;font-weight:700;color:var(--ink);font-size:13px}
+.mcT .d{font-weight:700;font-size:11px}.mcT .d.no{color:#c0392b}.mcT .d.na{color:var(--muted);font-weight:600}
+.mcT.ok b,.mcT.ok .pc,.mcT.ok .d{color:var(--good)}
 </style>
 </head>
 <body>
@@ -1931,6 +1967,38 @@ function keyAnio(anio,fecha){const c=tablesAt(fecha).CAT||{};const k=catOf(anio,
    registra, el absoluto; si está por debajo o la celda está vacía, nada (Fran, 27-nov-2026: a un alevín no se
    le enseña el récord absoluto). Navarra solo tiene absolutos: los ve quien tiene 18 o más. */
 const PROV_REC={"Álava":["REC_ARA","ALA"],"Bizkaia":["REC_BIZ","BIZ"],"Gipuzkoa":["REC_GIP","GIP"]};
+/* RÉCORDS DE LA FICHA COMO CALLE DE TELE (Fran, 15-dic-2026, DIARIO §119, T2). `x`: {n:"EH", e:"16" o "", t, rc}.
+   Metros: lo que le queda cuando la del récord toca la pared, a su ritmo (distancia × diferencia ÷ su tiempo).
+   La calle es el último 20 % de la prueba, así que la nadadora se coloca con (1 − récord/su tiempo) ÷ 0,2. */
+function recSwim(c){return `<svg viewBox="0 0 26 14" width="28" height="15"><path d="M2 8.5 Q8 2.5 16 6" stroke="${c}" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="19.5" cy="6.2" r="3.4" fill="${c}"/><path d="M1 12.2 q3 -2 6 0 t6 0 t6 0 t6 0" stroke="${c}" stroke-opacity=".45" stroke-width="1.3" fill="none"/></svg>`;}
+function recLanes(L,cs,prueba,name){
+  const D=parseInt(prueba)||0;
+  return `<div class="rlS">`+L.map(x=>{
+    const d=cs-x.rc,tg=`<span class="rlTg">RÉCORD ${x.n}${x.e?" "+x.e+" AÑOS":""}<span class="mono">${esc(x.t)}</span></span>`;
+    if(d<=0){
+      const k="rc:"+sexFilter+"|"+name+"|"+prueba+"|"+x.n+"|"+x.t+(_P50?"|50":""),pend=pendingKey(k);
+      const by=d===0?"Es su récord":`Batido por ${fmtClock(-d)}${x.pend?" · pendiente de homologar":""}`;
+      return `<div class="rlR"><div class="rlL ok"><div class="rlGd"></div><div class="rlY"></div>${tg}<div class="rlSw" style="left:calc(100% - 10px)">${recSwim("#fff")}</div><span class="rlSt${pend?" slam":""}" data-k="${esc(k)}">RÉCORD BATIDO</span><span class="rlBy">${by}</span><div class="rlW"></div></div><span class="rlP ok">100%</span></div>`;}
+    const f=Math.max(.05,Math.min(.9,(1-x.rc/cs)/0.2)),Lp=`calc((100% - 6px) * ${(1-f).toFixed(3)})`;
+    const m=D?D*d/cs:0,mt=D?" · "+(m<10?m.toFixed(1).replace(".",","):Math.round(m))+" m":"";
+    return `<div class="rlR"><div class="rlL"><div class="rlLn"></div><div class="rlY"></div>${tg}<span class="rlF rlFd">LE FALTAN${mt}<span class="mono">${fmtClock(d)}</span></span><div class="rlD rlFd" style="left:calc(${Lp} + 2px)"></div><div class="rlSw" style="left:${Lp}">${recSwim("#fff")}</div><div class="rlW"></div></div><span class="rlP">${Math.floor(x.rc/cs*100)}%</span></div>`;
+  }).join("")+`</div>`;}
+/* La calle nada y el sello cae cuando la fila entra en pantalla (como las barras de mínimas, `animateBars`). El sello
+   solo cae la primera vez de cada récord en cada móvil (localStorage `rc:…`, como el de CLASIFICADA); luego sale quieto. */
+let REC_IO=null;
+function animateRecs(vw){
+  try{
+    if(REC_IO){try{REC_IO.disconnect();}catch(e){}REC_IO=null;}
+    if(!vw||!vw.querySelectorAll)return;
+    const L=vw.querySelectorAll(".rlL");if(!L||!L.length)return;
+    const reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const go=e=>{e.classList.add("rlGo");const st=e.querySelector(".rlSt.slam");
+      if(st){if(reduce){st.className="rlSt";}else setTimeout(levelUp,1350);try{localStorage.setItem(st.dataset.k,"1");}catch(x){}}};
+    if(reduce||!window.IntersectionObserver){Array.prototype.forEach.call(L,go);return;}
+    REC_IO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){REC_IO.unobserve(en.target);go(en.target);}});},{rootMargin:"0px 0px -12.5% 0px",threshold:0});
+    Array.prototype.forEach.call(L,e=>REC_IO.observe(e));
+  }catch(e){}
+}
 function recFicha(tab,prueba,anio,fecha){
   const t=(tab||{})[prueba];if(!t||!anio||!fecha)return null;
   const e=(+String(fecha).slice(0,4))-(+anio);if(!(e>0))return null;
@@ -4631,21 +4699,14 @@ function hasMin(rec,par){const nm=rec.name||rec.nadadora;
    mínima: ver `minRing` (agua, Q1). */
 function bestOfPool(recs,name,prueba,l50){let b=null,bc=Infinity;for(const r of recs){if(r.nadadora===name&&r.prueba===prueba&&es50(r.competi)===l50){const c=toCs(r.tiempo);if(c<bc){bc=c;b=r;}}}return b;}
 let MR_N=0;
-/* Círculo de AGUA (Q1, Fran 5-dic-2026, DIARIO §50): el agua sube con la ola desde el 60 % (mínima/tiempo
-   de 60 % → vacío, 100 % → lleno; por debajo, un fondo de agua) y el % real va dentro. Lleno: misma agua
-   y «EH»/«ESP» en letras verdes con halo blanco (sin ✓, sin aros, sin verde de fondo); entonces fuera
-   ya no se repite el rótulo negro, solo la diferencia (Fran, 5-dic). */
+/* MÍNIMAS DEL RANKING EN TEXTO (Fran, 15-dic-2026, DIARIO §119, R1; ⛔ sustituye a los círculos de agua Q1 del §50).
+   Una línea por mínima bajo el club: conseguida, todo en verde «EH 100% −3.60»; sin conseguir, «ESP 93%» en negro
+   y lo que le falta en rojo «+4.35». % = mínima ÷ su tiempo, sin pasar de 100. */
 function minRing(par,lab,mf){
   const rt=minRow(par,mf);
-  const ok=!!(rt&&rt.got),pc=rt?rt.mc/rt.cs:0;
-  const inn=!rt?"—":ok?lab:Math.floor(pc*100)+"%";
-  const d=rt?(ok?`<span class="mcD ok">−${fmtClock(rt.mc-rt.cs)}</span>`:`<span class="mcD no">+${fmtClock(rt.cs-rt.mc)}</span>`):`<span class="mcD na">sin mínima</span>`;
-  let w="";
-  if(rt){const n=++MR_N,lv=ok?1.08:Math.max(0.08,Math.min(1,(pc-0.6)/0.4)),top=(44-lv*42).toFixed(2);
-    let pth=`M-12 ${top}`;for(let x=-12;x<58;x+=12)pth+=" q3 -2.6 6 0 q3 2.6 6 0";pth+=" L58 50 L-12 50 Z";
-    w=`<defs><clipPath id="mrc${n}"><circle cx="23" cy="23" r="21"/></clipPath><linearGradient id="mrg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6e3"/><stop offset="1" stop-color="#7ea4b8"/></linearGradient></defs>`
-     +`<g clip-path="url(#mrc${n})"><path d="${pth}" fill="url(#mrg${n})"/><path d="${pth}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1" transform="translate(4 3)" opacity=".6"/></g>`;}
-  return `<div class="mcI"><div class="mcC${ok?" ok":""}"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#f2f8fa"/>${w}<circle cx="23" cy="23" r="21.5" fill="none" stroke="#9fb6c2" stroke-width="1.5"/></svg><span>${inn}</span></div><div class="mcX">${ok?"":`<b>${lab}</b>`}${d}</div></div>`;}
+  if(!rt)return `<div class="mcT"><b>${lab}</b><span class="d na">sin mínima</span></div>`;
+  const ok=rt.got;
+  return `<div class="mcT${ok?" ok":""}"><b>${lab}</b><span class="pc">${ok?100:Math.floor(rt.mc/rt.cs*100)}%</span><span class="d ${ok?"ok":"no"}">${ok?"−"+fmtClock(rt.mc-rt.cs):"+"+fmtClock(rt.cs-rt.mc)}</span></div>`;}
 /* ===== MINIMAS POR PISCINA =====================================================
    `par` es SIEMPRE [tabla25, tabla50]. minTbl() elige por la competicion de la marca.
    Si la celda larga no existe, cae a la de 25 m: preferimos comportarnos como antes
@@ -6095,8 +6156,8 @@ function render(){
        filas donde la marca medida no es la que se ve. Si algún día la pastilla vuelve a un solo
        sitio, este texto sobra por la mitad. */
     minimas:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>)."
-     +"<br>El <b>círculo</b> se llena de agua a medida que se acerca (desde el 60 %). Conseguida, dentro pone <b style='color:#0b5c40'>EH</b> o <b style='color:#0b5c40'>ESP</b> en verde. Al lado, la diferencia: <b style='color:#0c7c55'>−</b> en verde, ya la tiene · <b style='color:#c0392b'>+</b> en rojo, lo que le falta."
-     +"<div class='lgH'>Piscina de 25 y de 50</div>En el recuadro, la marca que miden los círculos, con su fecha y sus puntos FINA; la franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> si es de 50. Debajo, en gris, su mejor marca en la otra piscina."
+     +"<br>Bajo el club, cada mínima con su <b>%</b> (mínima ÷ su tiempo) y la diferencia. <b style='color:#0c7c55'>EH 100% −3.60</b> en verde: ya la tiene · <b>ESP 93%</b> <b style='color:#c0392b'>+4.35</b>: lo que le falta."
+     +"<div class='lgH'>Piscina de 25 y de 50</div>En el recuadro, la marca con la que se miden las mínimas, con su fecha y sus puntos FINA; la franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> si es de 50. Debajo, en gris, su mejor marca en la otra piscina."
      +"<div class='lgH'>Recuadro de arriba</div>Las mínimas de la prueba por año de nacimiento. «—»: no hay mínima para esa prueba y año.",
     minimasFicha:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>). "
      +"Cada prueba lleva una barra por mínima: <b style='color:#0c7c55'>−</b> en verde, ya la tiene · <b style='color:#c0392b'>+</b> en rojo, lo que le falta."
@@ -6109,7 +6170,8 @@ function render(){
       const ks=Object.keys(SPEC_FINA).filter(k=>k!=="gfo"||hayGF());
       return "<span style='font-weight:700'>"+ks.map(k=>SPEC_LAB[k].split(" ")[0]).join("")+" Especialistas.</span> Suma de los puntos FINA de sus mejores marcas en dos distancias: "
         +ks.map(k=>"<b>"+SPEC_LAB[k].split(" ").slice(1).join(" ")+"</b> = "+SPEC_FINA[k][0]+" + "+SPEC_FINA[k][1]).join(" · ")
-        +". Solo aparece quien tiene marca en las dos.";})(),topfinaFicha:"Cada barra muestra lo cerca que está su marca del <b>récord de su edad</b>: el de su provincia (ALA, BIZ, GIP), el de su federación (<b>EH</b>; <b>NAV</b> en Navarra) y el de <b>España</b> (ESP). A la derecha, en gris, esos récords."
+        +". Solo aparece quien tiene marca en las dos.";})(),topfinaFicha:"Una calle por <b>récord de su edad</b>: el de su provincia (ALA, BIZ, GIP), el de su federación (<b>EH</b>; <b>NAV</b> en Navarra) y el de <b>España</b> (ESP). La línea amarilla de la pared es el récord. La nadadora está donde iría cuando la del récord toca la pared: <b>le faltan</b> ese tiempo y esos metros. A la derecha, el <b>%</b> (récord ÷ su marca)."
+     +"<br>Si es suyo o lo bate, la calle se pone dorada con el sello <b>RÉCORD BATIDO</b> y 100 %. «Pendiente de homologar»: su marca es mejor, pero la federación aún no la ha apuntado."
      +"<br>La edad es la que cumple en el año de la marca, como cuentan las federaciones. Sin récord para su edad no sale nada; por encima de las edades de la tabla, sale el absoluto."
      +"<div class='lgH'>Puesto</div><b>Nº 4 de 16</b> cuenta solo las marcas de la piscina elegida, entre "+(sexFilter==="M"?"los":"las")+" del año elegido arriba. Por eso puede no coincidir con el de MMP/progreso."};
   /* En Histórico la leyenda de la vista no basta: hay que explicar el modo entero, porque cambian
@@ -6601,15 +6663,8 @@ function renderProfile(vw){
         const RF=k=>recAlDia(k+(_P50?"_50":""),sexFilter,p,recFicha(T(k),p,b.anio,b.fecha));
         const fd=RF(nav?"REC_NAV":"REC_EH"),es=recFicha(T("REC_ESP"),p,b.anio,b.fecha);
         const pv=PROV_REC[CLUB_PROV[b.club]],pr=pv?RF(pv[0]):null;
-        const lab=(n,r)=>"Récord "+n+(r.e?" · "+r.e+" años":"");
-        const bar=(r,n)=>{if(!r)return "";const rcs=toCs(r.t),dif=cs-rcs;
-          return dif<=0
-            ?`<div class="raline rabeat">¡${lab(n,r)} batido!${dif<0?' <span class="rpend">pendiente de homologar</span>':''}</div><div class="rmbar"><div class="rmfill rfbeat" style="width:100%"></div></div>`
-            :`<div class="raline">${lab(n,r)} a ${fmtClock(dif)}</div><div class="rmbar"><div class="rmfill" style="width:${Math.max(1,Math.min(100,rcs/cs*100)).toFixed(1)}%"></div></div>`;};
-        const tm=(r,n,c2)=>r?`<div class="time mono recFaint${c2}"><span class="recL">${n}${r.e?" "+r.e:""}</span>${esc(r.t)}</div>`:"";
-        /* Cada récord en su línea a lo ancho, barra a la izquierda y tiempo a la derecha, bajo el recuadro de la marca
-           (DIARIO §118: antes los tiempos iban bajo la marca y, con el recuadro, ya no quedaban a la altura de su barra). */
-        detail=[[pr,pr&&pv[1],""],[fd,fN,pr?" rm2":""],[es,"ESP"," rm2"]].filter(x=>x[0]).map(([r,n,c2])=>`<div class="mmRec"><div>${bar(r,n)}</div>${tm(r,n,c2)}</div>`).join("");
+        /* Calle de tele por récord (DIARIO §119, T2; sustituye a las barras con el tiempo a la derecha del §118). */
+        detail=recLanes([[pr,pr&&pv[1]],[fd,fN],[es,"ESP"]].filter(x=>x[0]).map(([r,n])=>{const rc=toCs(r.t);return{n:n,e:r.e,t:r.t,rc:rc,pend:cs<rc};}),cs,p,name);
       }else if(view==="marcas"){
         /* Los dos gráficos se montan aparte y NO van en `detail`: `detail` cae dentro de .mid y
            estos van a lo ancho de la fila entera. Ver el `return` de más abajo. */
@@ -6715,7 +6770,7 @@ function renderProfile(vw){
   _P50=false;
   clubFilter=savedClub;provFilter=savedProv;sexFilter=savedSex;RECORDS=savedRec;MAXFECHA=savedMax;MAXJOR=savedJor;
   vw.innerHTML=html;
-  animateBars(vw);mBoxTch(vw);
+  animateBars(vw);animateRecs(vw);mBoxTch(vw);
 }
 
 /* Aviso «Sin conexión» (DIARIO §56): OFF_DESDE = cuándo se guardó la copia que sirve sw.js (0 = datos de la red);
