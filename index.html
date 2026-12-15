@@ -291,7 +291,7 @@ body.fhist #histBox.hb{margin-top:-2px}
 .tag.no{color:#c0392b;background:none;padding:2px 0}
 .tag.na{color:var(--muted);background:none;padding:2px 0}
 /* Mínimas del ranking, M1 (DIARIO §50): círculos bajo el club y mejor marca de cada piscina a la derecha. */
-.mcR{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px;margin-top:6px}
+/* DIARIO §121: EH y ESP siempre en dos líneas alineadas (Fran: igual en todas las filas) */.mcR{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:baseline;column-gap:6px;row-gap:1px;margin-top:6px}.mcR>.mcT{display:contents}.mcT .pc{text-align:right}.mcT .d.na{grid-column:span 2}
 .mcI{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .mcC{position:relative;width:46px;height:46px;flex:0 0 auto}
 .mcC svg{position:absolute;inset:0;width:46px;height:46px}
@@ -1514,7 +1514,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
 .rlW{position:absolute;right:0;top:0;bottom:0;width:6px;background:#e8eef1;z-index:3}
 .rlY{position:absolute;right:6px;top:0;bottom:0;width:3px;background:#ffd23f;box-shadow:0 0 8px #ffd23f;z-index:2}
 .rlTg{position:absolute;right:14px;top:6px;font-family:'Inter',sans-serif;font-size:9px;font-weight:800;letter-spacing:.04em;color:#ffd23f;white-space:nowrap;z-index:3;text-align:right;line-height:12px}
-.rlTg .mono{display:block;color:#fff;font-size:13px;line-height:16px;letter-spacing:0}
+.rlL.ok .rlTg{letter-spacing:0}.rlL.ok .rlSt{font-size:10px;padding:1px 5px}.rlTg .mono{display:block;color:#fff;font-size:13px;line-height:16px;letter-spacing:0}
 .rlF{position:absolute;left:10px;top:6px;font-family:'Inter',sans-serif;font-size:9px;font-weight:800;letter-spacing:.04em;color:#9fc3d6;white-space:nowrap;line-height:12px}
 .rlF .mono{display:block;font-size:13px;color:#ffb27a;line-height:16px;letter-spacing:0}
 .rlD{position:absolute;bottom:9px;right:12px;height:0;border-top:2px dashed rgba(255,178,122,.8)}
@@ -1974,7 +1974,7 @@ function recSwim(c){return `<svg viewBox="0 0 26 14" width="28" height="15"><pat
 function recLanes(L,cs,prueba,name){
   const D=parseInt(prueba)||0;
   return `<div class="rlS">`+L.map(x=>{
-    const d=cs-x.rc,tg=`<span class="rlTg">RÉCORD ${x.n}${x.e?" "+x.e+" AÑOS":""}<span class="mono">${esc(x.t)}</span></span>`;
+    const d=cs-x.rc,tg=`<span class="rlTg">RÉCORD ${({ALA:"ÁLAVA",BIZ:"BIZKAIA",GIP:"GIPUZKOA",NAV:"NAVARRA",ESP:"ESPAÑA"})[x.n]||x.n}${x.e?" "+x.e+" AÑOS":""}<span class="mono">${esc(x.t)}</span></span>`;
     if(d<=0){
       const k="rc:"+sexFilter+"|"+name+"|"+prueba+"|"+x.n+"|"+x.t+(_P50?"|50":""),pend=pendingKey(k);
       const by=d===0?"Es su récord":`Batido por ${fmtClock(-d)}${x.pend?" · pendiente de homologar":""}`;
@@ -4706,7 +4706,7 @@ function minRing(par,lab,mf){
   const rt=minRow(par,mf);
   if(!rt)return `<div class="mcT"><b>${lab}</b><span class="d na">sin mínima</span></div>`;
   const ok=rt.got;
-  return `<div class="mcT${ok?" ok":""}"><b>${lab}</b><span class="pc">${ok?100:Math.floor(rt.mc/rt.cs*100)}%</span><span class="d ${ok?"ok":"no"}">${ok?"−"+fmtClock(rt.mc-rt.cs):"+"+fmtClock(rt.cs-rt.mc)}</span></div>`;}
+  return `<div class="mcT${ok?" ok":""}"><b>${lab}</b><span class="pc">${Math.floor(rt.mc/rt.cs*100)}%</span><span class="d ${ok?"ok":"no"}">${ok?"−"+fmtClock(rt.mc-rt.cs):"+"+fmtClock(rt.cs-rt.mc)}</span></div>`;}
 /* ===== MINIMAS POR PISCINA =====================================================
    `par` es SIEMPRE [tabla25, tabla50]. minTbl() elige por la competicion de la marca.
    Si la celda larga no existe, cae a la de 25 m: preferimos comportarnos como antes
@@ -6156,7 +6156,7 @@ function render(){
        filas donde la marca medida no es la que se ve. Si algún día la pastilla vuelve a un solo
        sitio, este texto sobra por la mitad. */
     minimas:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>)."
-     +"<br>Bajo el club, cada mínima con su <b>%</b> (mínima ÷ su tiempo) y la diferencia. <b style='color:#0c7c55'>EH 100% −3.60</b> en verde: ya la tiene · <b>ESP 93%</b> <b style='color:#c0392b'>+4.35</b>: lo que le falta."
+     +"<br>Bajo el club, cada mínima con su <b>%</b> (mínima ÷ su tiempo) y la diferencia. <b style='color:#0c7c55'>EH 112% −3.60</b> en verde: ya la tiene (más de 100 %: va por debajo de la mínima) · <b>ESP 93%</b> <b style='color:#c0392b'>+4.35</b>: lo que le falta."
      +"<div class='lgH'>Piscina de 25 y de 50</div>En el recuadro, la marca con la que se miden las mínimas, con su fecha y sus puntos FINA; la franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> si es de 50. Debajo, en gris, su mejor marca en la otra piscina."
      +"<div class='lgH'>Recuadro de arriba</div>Las mínimas de la prueba por año de nacimiento. «—»: no hay mínima para esa prueba y año.",
     minimasFicha:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>). "
@@ -6170,7 +6170,7 @@ function render(){
       const ks=Object.keys(SPEC_FINA).filter(k=>k!=="gfo"||hayGF());
       return "<span style='font-weight:700'>"+ks.map(k=>SPEC_LAB[k].split(" ")[0]).join("")+" Especialistas.</span> Suma de los puntos FINA de sus mejores marcas en dos distancias: "
         +ks.map(k=>"<b>"+SPEC_LAB[k].split(" ").slice(1).join(" ")+"</b> = "+SPEC_FINA[k][0]+" + "+SPEC_FINA[k][1]).join(" · ")
-        +". Solo aparece quien tiene marca en las dos.";})(),topfinaFicha:"Una calle por <b>récord de su edad</b>: el de su provincia (ALA, BIZ, GIP), el de su federación (<b>EH</b>; <b>NAV</b> en Navarra) y el de <b>España</b> (ESP). La línea amarilla de la pared es el récord. La nadadora está donde iría cuando la del récord toca la pared: <b>le faltan</b> ese tiempo y esos metros. A la derecha, el <b>%</b> (récord ÷ su marca)."
+        +". Solo aparece quien tiene marca en las dos.";})(),topfinaFicha:"Una calle por <b>récord de su edad</b>: el de su provincia (Álava, Bizkaia, Gipuzkoa), el de su federación (<b>EH</b>; <b>Navarra</b> en Navarra) y el de <b>España</b>. La línea amarilla de la pared es el récord. La nadadora está donde iría cuando la del récord toca la pared: <b>le faltan</b> ese tiempo y esos metros. A la derecha, el <b>%</b> (récord ÷ su marca)."
      +"<br>Si es suyo o lo bate, la calle se pone dorada con el sello <b>RÉCORD BATIDO</b> y 100 %. «Pendiente de homologar»: su marca es mejor, pero la federación aún no la ha apuntado."
      +"<br>La edad es la que cumple en el año de la marca, como cuentan las federaciones. Sin récord para su edad no sale nada; por encima de las edades de la tabla, sale el absoluto."
      +"<div class='lgH'>Puesto</div><b>Nº 4 de 16</b> cuenta solo las marcas de la piscina elegida, entre "+(sexFilter==="M"?"los":"las")+" del año elegido arriba. Por eso puede no coincidir con el de MMP/progreso."};
