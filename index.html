@@ -1426,6 +1426,19 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .row.rM>.right .tag.fina{display:block;background:none;padding:0;margin-top:1px;line-height:13px}
 /* PISCINA 50 EN EL RECUADRO DEL RANKING (Fran, 14-dic-2026, DIARIO §107, variante C1): franja azul oscuro
    al pie del recuadro con «Piscina 50 m», en vez de la pastilla «50M» junto a los puntos. */
+/* RECUADRO DE LA MARCA TAMBIÉN EN LA FICHA Y EN MÍNIMAS (Fran, 15-dic-2026, DIARIO §118): el mismo de Marcas
+   (fecha arriba, marca y FINA; franja «Piscina 50 m» al pie). Azul; oro/plata/bronce si su puesto es 1º-3º.
+   En cada lista, todos del mismo ancho (`--tch`, como §111). */
+.right.mbCol{display:flex;flex-direction:column;align-items:flex-end}
+.mBox{background:#fff;border:1px solid var(--rc,rgba(14,124,147,.25));border-radius:10px;padding:0 10px 5px;text-align:center;overflow:hidden;min-width:84px;box-sizing:border-box}
+.mBox .time{display:block;font-size:16px;line-height:19px;min-width:calc(var(--tch,0) * 1ch)}
+.mBox .time .tdate{display:block;margin:0 -10px 3px;padding:2px 10px;line-height:13px;font-size:11px;font-weight:700;background:var(--rc,rgba(14,124,147,.12));color:var(--rt,var(--brand-deep))}
+.mBox .mbF{font-size:11px;font-weight:700;color:var(--brand);line-height:13px;margin-top:1px;white-space:nowrap}
+.mbOtra{font-size:11px;font-weight:600;color:#9fb3bd;margin-top:4px;line-height:13px;white-space:nowrap}
+.mbOtra .mono{font-weight:700}
+.pRow>.ucRow{width:calc(100% + 26px);margin:10px -13px -10px;border-radius:0}
+.mmRecs{margin-top:6px}.mmRec{display:flex;align-items:flex-end;gap:12px}.mmRec>div:first-child{flex:1;min-width:0}.mmRec>.time{flex-shrink:0}
+.mmRow>.stamp{z-index:2}   /* el sello pasa por encima del recuadro, no se esconde detrás */
 .p50Band{margin:3px -10px -5px;padding:2px 6px;background:var(--brand-deep);color:#fff;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;line-height:13px;text-align:center;white-space:nowrap}
 .ucRow{flex-basis:auto;width:calc(100% + 24px);margin:10px -12px -10px;padding:5px 12px 6px;display:flex;align-items:stretch;background:rgba(11,42,58,.03);border-top:1px solid rgba(11,42,58,.06);border-radius:0 0 12px 12px}
 .ucC{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 4px;border-left:1px solid rgba(11,42,58,.07)}
@@ -4725,6 +4738,18 @@ function minRefCard(p){
   return `<div class="mRef"><div class="mRefT">Mínimas · ${esc(p)}</div><div class="mRefG"><div></div><div class="hd2" style="grid-column:2/4">EH</div><div class="hd2 sep" style="grid-column:4/6">ESP</div><div></div><div class="hd">Piscina 25 m</div><div class="hd">Piscina 50 m</div><div class="hd sep">Piscina 25 m</div><div class="hd">Piscina 50 m</div>${filas}</div></div>`;}
 function p50Pill(){return '<span class="mb mb50">50m</span>';}
 function p50Band(){return '<div class="p50Band">Piscina 50 m</div>';}
+/* Recuadro de la marca fuera de Marcas (DIARIO §118). `band`: franja de 50 solo si la lista mezcla piscinas. */
+function mBox(x,f,band){const d=!/^Ranking /.test(x.competi||"")?`<span class="tdate">${fmtMarca(x)}</span>`:"";
+  return `<div class="mBox"><div class="time mono">${d}<span class="mbT">${esc(x.tiempo)}</span></div>${f?`<div class="mbF">${f} FINA</div>`:""}${band&&es50(x.competi)?p50Band():""}</div>`;}
+function mBoxSty(rank){if(!(rank>=1&&rank<=3))return "";const m=medal(rank);return ` style="--rc:${m.bg};--rt:${m.ink}"`;}
+/* Mismo ancho en cada lista: `--tch` = caracteres del tiempo más largo de sus recuadros. */
+function mBoxTch(vw){try{vw.querySelectorAll(".pList,.list").forEach(l=>{const T=[...l.querySelectorAll(".mBox .mbT")];if(T.length)l.style.setProperty("--tch",Math.max(...T.map(e=>e.textContent.length)));});}catch(e){}}
+/* Bajo «Nº X de N …»: su puesto en Euskal Herria y en su provincia, una línea cada uno (Fran, 15-dic-2026, DIARIO §118).
+   `rankF(L)` = la lista de la prueba con el `provFilter` puesto en ese momento. */
+function puestoEP(name,club,rankF){const pv=CLUB_PROV[club],o=provFilter;let L0,Lp=null;
+  try{provFilter="all";L0=rankF();if(pv){provFilter=pv;Lp=rankF();}}finally{provFilter=o;}
+  const m0=L0.find(x=>x.name===name),mp=Lp&&Lp.find(x=>x.name===name);
+  return (m0?`<span class="p3">Nº ${m0.rank} de ${L0.length} en Euskal Herria</span>`:"Nº -")+(mp?`<span class="p3">Nº ${mp.rank} de ${Lp.length} en ${esc(pv)}</span>`:"");}
 function pisPill(){return '<span class="pis50">Piscina 50m</span>';}
 function minsList(name){const esp=[],eh=[];if(!minsOn())return{esp:esp,eh:eh};
   PRUEBA_ORDER.forEach(p=>{if(!bestOf(RECORDS,name,p))return;
@@ -5523,7 +5548,14 @@ function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),fe=fmtMarca(rc),p
   const df=ev?`<span class="ucDf${d} mono">${ev.dir==="up"?"−":"+"}${fmtClock(ev.d)}</span>`:(bestBefore(r.name,r.prueba,ultDesdeDe(r.name,r.prueba))===null?'<span class="ucDf ucNo">1ª marca</span>':'<span class="ucDf ucNo">= MMP</span>');
   return`<div class="ucRow">${c(`ÚLT. COMP.<span class="ucFe">${fe}</span>`,`<span class="mono ucTd">${esc(rc.tiempo)}</span>${df}`)}${c("PUESTO",pu?`<b>${pu.p}º</b><span class="pt"><span class="ptD"> de </span><span class="ptS">/</span>${pu.t}</span>`:no)}${c("MÍNIMA",bd?`<span class="ucB ucP">${bd}</span>`:no)}`
    +c("FINA",(ev&&ev.fp)?`<span class="mono">${ev.fp>0?"+":"−"}${Math.abs(ev.fp)}</span>`:no,d)+`</div>`;}
-/* Pastilla ÚLT. COMP. de la ficha (en las listas la sustituyó la franja, DIARIO §45). */
+/* Franja de la última competición también en la ficha (MMP/progreso), la misma del ranking y con la misma regla:
+   si nadó la última vez que su provincia nadó la prueba o sacó mínima en ella (Fran, 15-dic-2026, DIARIO §118).
+   Sin animaciones: la cinta y el salto de la MÍNIMA son solo del ranking. */
+function uFicha(name,p,b,cs,ev){const r={...b,name,prueba:p,cs};let bd="";
+  if(newMin(r,PAR_EH))bd+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
+  if(newMin(r,PAR_ESP))bd+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
+  const ur=ultRec(name,p);return (ur||bd)?ucLine(ev,bd,r,ur):"";}
+/* Pastilla ÚLT. COMP. (en las listas la sustituyó la franja, DIARIO §45; en la ficha también desde §118). */
 function deltaTag(ev){if(!ev)return"";
   const c=ev.dir==="up"?"up":"down",sg=ev.dir==="up"?"−":"+";
   return`<span class="tagO ${c}">ÚLT. COMP.</span><span class="tag ${c} mono">${sg}${fmtClock(ev.d)}</span>`;}
@@ -6042,9 +6074,9 @@ function render(){
      +"<div class='lgI'><b>PUESTO</b> en el acta · <b>MÍNIMA</b> EH o ESP conseguida ese día · <b>FINA</b> puntos ganados o perdidos.</div>"
      +"<div class='lgH'>Flechas</div>↑ ↓ puestos ganados o perdidos con la última competición · <span class='pos new' style='display:inline-block;margin-top:0;padding:0 5px;font-size:10px'>nuevo</span> primera marca en esta prueba."
      +"<div class='lgH'>Piscina de 50 m</div>La franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> al pie del recuadro indica que la marca se nadó en piscina de 50. Va en la misma lista y se ordena por tiempo, pero sus puntos salen de la tabla de 50: por eso puede tener más puntos que una marca de 25 más rápida.",
-    marcasFicha:"<div class='lgH' style='margin-top:0'>En la ficha</div><b>Nº 4 de 16 en Bizkaia</b>: su puesto en la prueba entre "+(sexFilter==="M"?"los nadadores":"las nadadoras")+" del año elegido arriba, en Euskal Herria o en la provincia elegida."
-     +"<div class='lgI'><span class='tagO up' style='margin-right:3px'>ÚLT. COMP.</span> marca de la última competición: <span class='tag up' style='margin-top:0;padding:0 5px;font-size:10px;font-weight:600'>− más rápida</span> / <span class='tag down' style='margin-top:0;padding:0 5px;font-size:10px;font-weight:600'>+ más lenta</span> que su mejor marca anterior.</div>"
-     +"<div class='lgI'>"+p50Pill()+" junto a la fecha: marca nadada en piscina de 50, puntúa con la tabla de 50. En <b>Mínimas</b> puede salir otra marca: la que mejor le sirve para la mínima.</div>"
+    marcasFicha:"<div class='lgH' style='margin-top:0'>En la ficha</div><b>Nº 4 de 115 en Euskal Herria</b> y debajo <b>Nº 2 de 16 en Bizkaia</b>: su puesto en la prueba entre "+(sexFilter==="M"?"los nadadores":"las nadadoras")+" del año elegido arriba, en Euskal Herria y en su provincia."
+     +"<div class='lgI'><b>Recuadro</b>: fecha, su mejor marca y puntos FINA. Arriba en oro, plata o bronce si es 1º, 2º o 3º. La franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> al pie: marca nadada en piscina de 50, puntúa con la tabla de 50.</div>"
+     +"<div class='lgI'><b>Franja gris</b>: la última competición, como en el ranking (ÚLT. COMP. · PUESTO · MÍNIMA · FINA).</div>"
      +"<div class='lgI'><b>Medallas</b> bajo el puesto: medallas oficiales de un Cto. de España o de Euskal Herria, una moneda por medalla. No son las insignias 🏅 del juego.</div>"
      +"<div class='lgH'>Al tocar una prueba</div>Se abre en su propia pantalla, con cuatro pestañas: Progreso, Su sitio, Historial y Datos. Allí, el botón ⓘ explica la pestaña que tengas abierta."
      +"<div class='lgH'>⚔️ Duelo</div>Elige "+(sexFilter==="M"?"un rival":"una rival")+" y compara prueba a prueba; el marcador cuenta solo las pruebas que han nadado "+(sexFilter==="M"?"los dos":"las dos")+".",
@@ -6064,7 +6096,7 @@ function render(){
        sitio, este texto sobra por la mitad. */
     minimas:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>)."
      +"<br>El <b>círculo</b> se llena de agua a medida que se acerca (desde el 60 %). Conseguida, dentro pone <b style='color:#0b5c40'>EH</b> o <b style='color:#0b5c40'>ESP</b> en verde. Al lado, la diferencia: <b style='color:#0c7c55'>−</b> en verde, ya la tiene · <b style='color:#c0392b'>+</b> en rojo, lo que le falta."
-     +"<div class='lgH'>Piscina de 25 y de 50</div>A la derecha, su mejor marca en cada piscina («—» si no ha nadado en ella). Los círculos miden la que va <b>en negro</b>; la de 50 solo si es la que le da la mínima."
+     +"<div class='lgH'>Piscina de 25 y de 50</div>En el recuadro, la marca que miden los círculos, con su fecha; la franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> si es de 50. Debajo, en gris, su mejor marca en la otra piscina."
      +"<div class='lgH'>Recuadro de arriba</div>Las mínimas de la prueba por año de nacimiento. «—»: no hay mínima para esa prueba y año.",
     minimasFicha:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>). "
      +"Cada prueba lleva una barra por mínima: <b style='color:#0c7c55'>−</b> en verde, ya la tiene · <b style='color:#c0392b'>+</b> en rojo, lo que le falta."
@@ -6198,10 +6230,12 @@ function render(){
          mínima (`marcaFila`, misma regla de siempre) y la otra en gris. Bajo el club, un círculo por
          mínima (EH y ESP) lleno con mínima/tiempo y la diferencia al lado. */
       const b25=bestOfPool(RECORDS,r.name,r.prueba,false),b50=bestOfPool(RECORDS,r.name,r.prueba,true);
-      const c50=!!(mfR&&es50(mfR.competi));
-      const pv=(b,on)=>b?`<span class="mpV mono${on?"":" off"}">${esc(b.tiempo)}</span>`:`<span class="mpV mono na">—</span>`;
       sub=`<div class="mcR">${minRing(PAR_EH,"EH",mfR)}${minRing(PAR_ESP,"ESP",mfR)}</div>`;
-      right=`<div class="mpT"><span class="mpK">PISCINA 25 m</span>${pv(b25,!c50)}<span class="mpK">PISCINA 50 m</span>${pv(b50,c50)}</div>`;
+      /* ⛔ La M1 (PISCINA 25 m / 50 m a la derecha) queda SUPERADA por la MA (Fran, 15-dic-2026, DIARIO §118): el
+         recuadro de Marcas con la marca que mide la mínima (`marcaFila`), su fecha y la franja «Piscina 50 m» si es
+         de 50; debajo, en gris pequeño, su mejor marca en la otra piscina, si la tiene. */
+      const mm=mfR||b25||b50,ot=mm?(es50(mm.competi)?b25:b50):null;
+      right=mm?mBox(mm,null,true)+(ot?`<div class="mbOtra">en ${es50(mm.competi)?"25":"50"} m <span class="mono">${esc(ot.tiempo)}</span></div>`:""):`<div class="time mono">${esc(r.tiempo)}</div>`;
     }
     /* PODIO GRANDE (Fran, 6-dic, DIARIO §59): solo favoritos ★, en Marcas, temporada, sin filtro de club ni de año.
        Sube al podio desde el 4º o más abajo, sube dentro de él (3º→2º/1º, 2º→1º) o entra con «nuevo» (data-pod="0").
@@ -6210,7 +6244,7 @@ function render(){
     const pvR=podOn&&r.fecha>=pdC?podPrevMap(pdC,r.prueba)[r.name]:undefined,esNuevo=podOn&&r.fecha>=pdC&&pvR===undefined&&bestBefore(r.name,r.prueba,r.fecha)===null;
     const podA=(podOn&&(esNuevo||(pvR!==undefined&&pvR>r.rank)))
       ?` data-pod="${esNuevo?0:pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
-    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA}${ckA} style="border-left-color:${m.rail}${view==="marcas"&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(anioTxt(r.anio))}</span>`:` · ${esc(anioTxt(r.anio))}`}${badges}</div>${sub}</div><div class="right">${right}</div>${ucL}</div>`;
+    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA}${ckA} style="border-left-color:${m.rail}${(view==="marcas"||view==="minimas")&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(anioTxt(r.anio))}</span>`:` · ${esc(anioTxt(r.anio))}`}${badges}</div>${sub}</div><div class="right${view==="minimas"?" mbCol":""}">${right}</div>${ucL}</div>`;
   }).join("");
   /* RECUADROS DE MARCAS DEL MISMO ANCHO (Fran, 15-dic-2026, DIARIO §111): `--tch` = caracteres del tiempo más
      largo de la lista; el CSS da a todos los recuadros ese ancho (y nunca menos que la fecha o la franja de 50). */
@@ -6235,6 +6269,7 @@ function render(){
     oldCe.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.p===activePrueba));
   }else vw.innerHTML=`<div class="chipwrap"><div class="chips">${chips}</div></div>${resto}`;
   animateTags(vw);
+  if(view==="minimas")mBoxTch(vw);
   const ce=vw.querySelector(".chips");
   if(ce){
     ce._pk=chipKey;
@@ -6497,7 +6532,9 @@ function renderProfile(vw){
           try{const Lp=noofRank(poolRecs(NSC),p);if(Lp.some(x=>x.name===name)){L=Lp;enPv=true;}}finally{provFilter=o;}}
         const me=L.find(x=>x.name===name);if(!me)return"";
         const fN=finaNoof(me);const anim3=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
-        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no convencional</span></div><div class="puesto">${P3&&view==="marcas"?puesto3(L,name,enPv?savedProv:""):`Nº ${me.rank} de ${L.length}${ambDe(enPv?savedProv:"")}`}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtMarca(me)}</span>${esc(me.tiempo)}</div>${fN?finaTx(fN):""}</div></div>`;}
+        /* Recuadro y puesto en EH + su provincia, como las demás (DIARIO §118). */
+        const pEP=puestoEP(name,me.club,()=>noofRank(poolRecs(NSC),p));
+        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no convencional</span></div><div class="puesto">${P3&&view==="marcas"?puesto3(L,name,enPv?savedProv:""):pEP}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right mbCol"${mBoxSty(me.rank)}>${mBox(me,fN,true)}</div></div>`;}
       const b=bestOf(RECORDS,name,p);
       /* (22-nov-2026, §4.89) EN MÍNIMAS, TAMBIÉN LAS PRUEBAS SIN TIEMPO EN LA TEMPORADA (Fran): sale su
          mínima EH y ESP de 25 m como referencia y «Sin tiempo esta temporada». Solo si alguna de las dos
@@ -6544,6 +6581,10 @@ function renderProfile(vw){
          piscina y no el del total. Es correcto —allí nada se compara entre piscinas— y ahora se
          ve, que es justo lo que el percentil escondía. */
       const puestoTxt=rk?`Nº ${rk.rank} de ${rkList.length}${ambDe(enProv?savedProv:"")}`:"Nº -";
+      /* En las filas de la ficha, dos líneas: Euskal Herria y su provincia (DIARIO §118). `puestoTxt` sigue para la
+         cabecera de la pantalla de la prueba. El color del recuadro, con el puesto del ámbito elegido arriba (`rk`),
+         como en el ranking. */
+      const puestoF=puestoEP(name,b.club,()=>rankTime(RECORDS,p)),boxS=mBoxSty(rk&&rk.rank);
       const dt=deltaTag(ev);const dstr=!/^Ranking /.test(b.competi||"")?`<span class="tdate">${fmtMarca(b)}</span>`:"";
       const f=fina(p,cs,b.fecha,es50(b.competi));
       let detail,recs="",stamp="";
@@ -6566,8 +6607,9 @@ function renderProfile(vw){
             ?`<div class="raline rabeat">¡${lab(n,r)} batido!${dif<0?' <span class="rpend">pendiente de homologar</span>':''}</div><div class="rmbar"><div class="rmfill rfbeat" style="width:100%"></div></div>`
             :`<div class="raline">${lab(n,r)} a ${fmtClock(dif)}</div><div class="rmbar"><div class="rmfill" style="width:${Math.max(1,Math.min(100,rcs/cs*100)).toFixed(1)}%"></div></div>`;};
         const tm=(r,n,c2)=>r?`<div class="time mono recFaint${c2}"><span class="recL">${n}${r.e?" "+r.e:""}</span>${esc(r.t)}</div>`:"";
-        detail=(pr?bar(pr,pv[1]):"")+bar(fd,fN)+bar(es,"ESP");
-        recs=(pr?tm(pr,pv[1],""):"")+tm(fd,fN,pr?" rm2":"")+tm(es,"ESP"," rm2");
+        /* Cada récord en su línea a lo ancho, barra a la izquierda y tiempo a la derecha, bajo el recuadro de la marca
+           (DIARIO §118: antes los tiempos iban bajo la marca y, con el recuadro, ya no quedaban a la altura de su barra). */
+        detail=[[pr,pr&&pv[1],""],[fd,fN,pr?" rm2":""],[es,"ESP"," rm2"]].filter(x=>x[0]).map(([r,n,c2])=>`<div class="mmRec"><div>${bar(r,n)}</div>${tm(r,n,c2)}</div>`).join("");
       }else if(view==="marcas"){
         /* Los dos gráficos se montan aparte y NO van en `detail`: `detail` cae dentro de .mid y
            estos van a lo ancho de la fila entera. Ver el `return` de más abajo. */
@@ -6611,7 +6653,8 @@ function renderProfile(vw){
            —era su única puerta— y la clase `tog`, que ya no significa nada aquí.
            Con ella se fue la envoltura `.right` que se había metido en esta fila solo para colgarla:
            el tiempo vuelve a ser hijo directo de `.mHead`, como siempre lo fue. */
-        return `<div class="pRow mmRow" style="${anim}">${stamp}<div class="mHead"><div><div class="prueba ${stKlass(p)}">${esc(p)}${(!MPOOL&&es50(mf.competi))?pisPill():""}</div><div class="puesto">${puestoTxt}</div></div><div class="right"><div class="time mono">${dMF}${esc(mf.tiempo)}</div>${fMF?finaTx(fMF):""}</div></div>${detail}</div>`;}
+        /* Recuadro de la marca (DIARIO §118): con selector de piscina no lleva franja de 50 (ya lo dice el selector). */
+        return `<div class="pRow mmRow" style="${anim}">${stamp}<div class="mHead"><div><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoF}</div></div><div class="right mbCol"${boxS}>${mBox(mf,fMF,!MPOOL)}</div></div>${detail}</div>`;}
       /* Rótulo de piscina larga en MARCAS (MMP/progreso). Se pregunta por `b`, la marca que
          ESTA fila enseña (la mejor), NO por marcaFila(): mínimas puede estar enseñando otra.
          Caso real: quien tiene su mejor 100 en 25 m pero consigue la mínima por la vía larga ve
@@ -6630,7 +6673,8 @@ function renderProfile(vw){
       const p50=(view==="marcas"&&es50(b.competi))?`<span class="mb mb50">50m</span>`:"";
       /* PUNTOS BAJO EL TIEMPO (Fran, 7-dic-2026, DIARIO §66): «336 FINA» en texto, sin pastilla, debajo del tiempo;
          a la izquierda queda solo el puesto «Nº 4 de 115 en Euskal Herria». */
-      const der=`<div class="right"><div class="time mono">${p50}${dstr}${esc(b.tiempo)}</div>${f?finaTx(f):""}${recs}${(!tf&&dt)?("<div>"+dt+"</div>"):""}</div>`;
+      /* Recuadro de la marca (DIARIO §118); ÚLT. COMP. ya no va aquí: en MMP/progreso es la franja de abajo, como en el ranking. */
+      const der=`<div class="right mbCol"${boxS}>${mBox(b,f,view==="marcas")}</div>`;
       if(view==="marcas"){
         /* La insignia TOP se muda al lado del nombre de la prueba y los dos gráficos van a lo ancho
            de la fila entera, fuera de .pCols. `pmRow` devuelve la fila a display:block: .pRow es
@@ -6639,10 +6683,10 @@ function renderProfile(vw){
            medio: descoloca la columna derecha. Los gráficos y el historial se van al panel. */
         return `<div class="pRow tog pmRow" style="${anim}">${stamp}<div class="pCols"><div class="mid">`+
           `<div class="prueba ${stKlass(p)}">${esc(p)}<span class="pchev">›</span></div>`+
-          `<div class="puesto">${P3?puesto3(rkList,name,enProv?savedProv:""):puestoTxt}</div>${medLine(name,p)}</div>${der}</div>`+
+          `<div class="puesto">${P3?puesto3(rkList,name,enProv?savedProv:""):puestoF}</div>${medLine(name,p)}</div>${der}</div>`+uFicha(name,p,b,cs,ev)+
           `<div class="pBody">${psHead(name,p,b,puestoTxt,f)}<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,rk,rkList,b)}</div></div></div>`;
       }
-      return `<div class="pRow" style="${anim}">${stamp}<div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoTxt}</div>${detail}</div>${der}</div>`;
+      return `<div class="pRow mmRow" style="${anim}">${stamp}<div class="mHead"><div><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoF}</div></div>${der}</div><div class="mmRecs">${detail}</div></div>`;
     }).join("");
     /* (§4.89) Las pruebas sin tiempo, al final y bajo su rótulo; con `_MINSTRICT` aún puesto (piscina). */
     const sinH=sinRows.map(p=>sinTiempoRow(p,c.anio,`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`,MPOOL?selloPool(name,p,RALL,1):"")).join("");
@@ -6671,7 +6715,7 @@ function renderProfile(vw){
   _P50=false;
   clubFilter=savedClub;provFilter=savedProv;sexFilter=savedSex;RECORDS=savedRec;MAXFECHA=savedMax;MAXJOR=savedJor;
   vw.innerHTML=html;
-  animateBars(vw);
+  animateBars(vw);mBoxTch(vw);
 }
 
 /* Aviso «Sin conexión» (DIARIO §56): OFF_DESDE = cuándo se guardó la copia que sirve sw.js (0 = datos de la red);
