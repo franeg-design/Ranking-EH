@@ -182,6 +182,12 @@ select.seasonSel.hist option{font-style:normal;color:#000}
 #histBox.hb #segCat button{flex-direction:column}
 #segCat button small{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:1px}
 .histTxt{font-size:12px;line-height:1.35;color:var(--ink-soft);padding:1px 4px 3px}
+/* Aviso / barra de años marcados del Histórico «Ahora» (muestra A, DIARIO §110): ver pintaYrBar(). */
+.yrBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 6px;font-size:12.5px;color:#0b6e82;font-weight:600}
+.yrBar .yrH b{font-weight:800}
+.yrBar .yrV{color:var(--brand-deep,#0b4f63);font-weight:700;font-size:13px}
+.yrBar .yrP{background:var(--brand,#0e7c93);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.yrBar .yrQ{margin-left:auto;background:#fff;border:1px solid #c9dfe5;color:#b3261e;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer}
 .histTxt b{color:var(--ink);font-weight:700}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 12px;margin-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -2069,7 +2075,7 @@ function catEdad(c){const E=catEdades();
 /* Frase de la caja del Histórico: qué se está viendo, en cada modo. */
 function pintaHistTxt(){const t=el("histTxt"),hb=el("histBox");if(!t)return;
   const modo=hb&&hb.className?(String(hb.className).indexOf("foto")>=0?"foto":"ahora"):"";
-  if(!modo){t.style.display="none";t.innerHTML="";return;}
+  if(!modo){t.style.display="none";t.innerHTML="";try{pintaYrBar("");}catch(e){}return;}
   const fem=sexFilter!=="M";let h;
   if(modo==="ahora"){
     const ys=yearAll()?[]:yearFilter.slice().sort();
@@ -2083,7 +2089,20 @@ function pintaHistTxt(){const t=el("histTxt"),hb=el("histBox");if(!t)return;
     h="📸 Lo que hizo cada "+(fem?"nadadora":"nadador")+" <b>cuando era "+lab+extra+"</b>"+(ed?" ("+ed+" años)":"")
       +", sea del año que sea. Para "+(fem?"muchas":"muchos")+" <b>ya no es su categoría</b>.";
   }
-  t.innerHTML=h;t.style.display="";}
+  t.innerHTML=h;t.style.display="";try{pintaYrBar(modo);}catch(e){}}
+/* VARIOS AÑOS EN «AHORA» (Fran, 15-dic-2026, muestra A, DIARIO §110). Se podían marcar varios años sin que
+   se notara, y se quedaba uno marcado sin darse cuenta. Debajo de los años: sin ninguno, el aviso «Puedes marcar
+   varios años a la vez»; con alguno, «Viendo: 2009 · 2010 · ✕ Quitar» (Quitar = «Todas»). SOLO en Histórico
+   «Ahora»: en «Foto» y en temporada no sale. El rótulo de cada año es el de su botón (vale para «Máster 40+»). */
+function pintaYrBar(modo){const seg=el("segYear");if(!seg||!seg.parentNode||!document.createElement)return;let b=el("yrBar");
+  if(modo!=="ahora"){if(b)b.style.display="none";return;}
+  if(!b){b=document.createElement("div");b.id="yrBar";b.className="yrBar";seg.parentNode.insertBefore(b,seg.nextSibling);
+    b.addEventListener("click",e=>{const q=e.target&&e.target.closest?e.target.closest(".yrQ"):null;if(!q)return;yearFilter=[];pintaYears();render();});}
+  const ys=yearAll()?[]:yearFilter.slice().sort();
+  const lab=y=>{const x=seg.querySelector?seg.querySelector('button[data-y="'+y+'"]'):null;return x?x.textContent:y;};
+  b.innerHTML=ys.length?'<span class="yrV">Viendo:</span>'+ys.map(y=>'<span class="yrP">'+esc(lab(y))+'</span>').join("")+'<button class="yrQ" type="button">✕ Quitar</button>'
+    :'<span class="yrH">👆 Puedes marcar <b>varios años</b> a la vez</span>';
+  b.style.display="";}
 /* Las claves de año (o cohorte) del ámbito: las que pinta el selector de año. La usan `fillYears` y la
    cabecera de mínimas del ranking (`minRefCard`, §4.90), para que las dos digan siempre lo mismo (§0.7). */
 function clavesAmbito(){return [...new Set(ALLRECS.filter(r=>(isHist()||seasonOf(r.fecha)===season)&&(!catFilter||catFilter==="all"||grupoDe(r.anio,r.fecha)===catFilter)).map(claveEdad).filter(Boolean))].sort();}
