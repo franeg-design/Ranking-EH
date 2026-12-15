@@ -1924,6 +1924,28 @@ function recFicha(tab,prueba,anio,fecha){
   let max=-Infinity;for(const p in tab)for(const k in tab[p])if(/^\d+$/.test(k)&&+k>max)max=+k;
   if(max===-Infinity)max=17;
   return (e>max&&t.abs)?{t:t.abs,e:""}:null;}
+/* RÉCORD AL DÍA (Fran, 15-dic-2026, DIARIO §117). Cada federación pone al día su tabla cuando quiere: el 27.62
+   de Nahia Garrido ya era récord EH y ESP, pero la tabla de Gipuzkoa seguía con 27.73. Si una marca de data.csv
+   de un club de ese territorio baja una casilla que la tabla ya tiene (su edad o el absoluto, misma piscina y
+   sexo), esa casilla pasa a ser su tiempo. Vale para ALA/BIZ/GIP, EH y NAV (sus marcas las tenemos todas).
+   ESP no: no vemos al resto de España. No crea casillas nuevas: donde la tabla no tiene récord, nada.
+   La edad se cuenta igual que en recFicha (año natural de la marca − año de nacimiento). */
+let _RVIVO=null,_RVIVO_SRC=null;
+function recVivoMap(){
+  if(_RVIVO&&_RVIVO_SRC===ALLRECS)return _RVIVO;
+  const M={};
+  const put=(k,sx,pr,slot,r,c)=>{const a=((M[k]=M[k]||{})[sx]=M[k][sx]||{})[pr]=(M[k][sx][pr]||{});
+    if(!a[slot]||c<a[slot].c)a[slot]={c,t:r.tiempo};};
+  for(const r of ALLRECS){const pv=CLUB_PROV[r.club];if(!pv||!r.sexo||!r.tiempo)continue;
+    const e=(+String(r.fecha).slice(0,4))-(+r.anio);if(!(e>0))continue;const c=toCs(r.tiempo);if(!isFinite(c))continue;
+    const suf=es50(r.competi)?"_50":"";
+    const ks=[pv==="Navarra"?"REC_NAV":"REC_EH"];if(PROV_REC[pv])ks.push(PROV_REC[pv][0]);
+    for(const k0 of ks){put(k0+suf,r.sexo,r.prueba,String(e),r,c);put(k0+suf,r.sexo,r.prueba,"abs",r,c);}}
+  _RVIVO=M;_RVIVO_SRC=ALLRECS;return M;}
+function recAlDia(k,sx,prueba,rec){
+  if(!rec)return rec;
+  const b=((recVivoMap()[k]||{})[sx]||{})[prueba];const v=b&&b[rec.e||"abs"];
+  return (v&&v.c<toCs(rec.t))?{t:v.t,e:rec.e}:rec;}
 /* CLAVE DE PODIO. Los podios y las insignias se reparten por AÑO DE NACIMIENTO y eso NO SE TOCA
    (§4.4: es la fuente de las insignias ya publicadas). La única excepción es la categoría ABIERTA:
    absoluto no es una cohorte sino un cajón sin fondo, y sus años sueltos —2004 con 3 marcas, 2002
@@ -6526,8 +6548,10 @@ function renderProfile(vw){
            tiempos en tenue. Sin récord del mundo. Los de 25 y 50 m no se mezclan (_P50). */
         const nav=CLUB_PROV[b.club]==="Navarra",fN=nav?"NAV":"EH";
         const T=k=>(REC_FICHA[k+(_P50?"_50":"")]||{})[sexFilter]||{};
-        const fd=recFicha(T(nav?"REC_NAV":"REC_EH"),p,b.anio,b.fecha),es=recFicha(T("REC_ESP"),p,b.anio,b.fecha);
-        const pv=PROV_REC[CLUB_PROV[b.club]],pr=pv?recFicha(T(pv[0]),p,b.anio,b.fecha):null;
+        /* RF: récord de la tabla, puesto al día con nuestras marcas (recAlDia, DIARIO §117). ESP queda como la tabla. */
+        const RF=k=>recAlDia(k+(_P50?"_50":""),sexFilter,p,recFicha(T(k),p,b.anio,b.fecha));
+        const fd=RF(nav?"REC_NAV":"REC_EH"),es=recFicha(T("REC_ESP"),p,b.anio,b.fecha);
+        const pv=PROV_REC[CLUB_PROV[b.club]],pr=pv?RF(pv[0]):null;
         const lab=(n,r)=>"Récord "+n+(r.e?" · "+r.e+" años":"");
         const bar=(r,n)=>{if(!r)return "";const rcs=toCs(r.t),dif=cs-rcs;
           return dif<=0
