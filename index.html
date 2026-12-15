@@ -870,6 +870,7 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 #summary.upd .fTop::after,#summary.upd .mfill::after{animation:none!important}
 /* Modo ficha: sin cabecera azul ni buscador; el título del nadador es el principal */
 body.mfich .head{display:none}
+body.mduel #histSw,body.mduel #histBox{display:none!important}
 body.mfich .searchwrap,body.mfich .fuse{display:none}
 body.mfich .body{padding-top:calc(10px + env(safe-area-inset-top))}
 /* Título principal de la ficha: escudo + nombre + pastillas; destello en toda la tarjeta al entrar */
@@ -5264,12 +5265,19 @@ function histBox(name,p){
     return `<div class="histRow${r.cs===best?" hbest":""}"><span class="hd">${fmtMarca(r)}</span><span class="hc">${esc(r.competi||"")}</span>${r.medalla&&r.medalla.length?rmPill(["oro","plata","bronce"][medBest(r.medalla)],true)+(r.medalla.length>1?`<span class="rmMas">+${r.medalla.length-1}</span>`:""):""}<span class="ht mono">${esc(r.tiempo)}</span>${r.cs===best?'<span class="hmmp">MMP</span>':""}</div>`;
   }).join("")+`</div>`;
 }
+/* DUELO EN HISTÓRICO (Fran, 15-dic-2026, DIARIO §112): se compara con cualquier nadadora de cualquier
+   categoría y con su mejor marca de siempre, esté el interruptor en AHORA o en FOTO (la FOTO de una
+   categoría dejaba fuera a las de otras). Por eso aquí manda todo el histórico, sin categoría, y el
+   interruptor y su aviso («Puedes marcar varios años…») no salen en el Duelo (body.mduel). En temporada
+   sigue el ámbito de siempre (temporada + categoría). */
 function renderCompare(vw){
-  const _ss=sexFilter,_sr=RECORDS,_sm=MAXFECHA,_sj=MAXJOR;
+  const _ss=sexFilter,_sr=RECORDS,_sm=MAXFECHA,_sj=MAXJOR,_cf=catFilter;
+  if(isHist())catFilter="all";
   const SREC=scopeRecs();
   const _a=SREC.find(r=>r.nadadora===cmpA);
   if(_a&&_a.sexo!==sexFilter){sexFilter=_a.sexo;setRecs(SREC.filter(r=>r.sexo===sexFilter));}
-  try{renderCompareInner(vw);}finally{sexFilter=_ss;RECORDS=_sr;MAXFECHA=_sm;MAXJOR=_sj;}
+  else if(isHist())setRecs(SREC.filter(r=>r.sexo===sexFilter));
+  try{renderCompareInner(vw);}finally{sexFilter=_ss;RECORDS=_sr;MAXFECHA=_sm;MAXJOR=_sj;catFilter=_cf;}
 }
 function renderCompareInner(vw){
   const recA=RECORDS.find(r=>r.nadadora===cmpA);
@@ -5828,6 +5836,7 @@ function render(){
   try{paintProv();}catch(e){}
   if(PREV_FO===null)PREV_FO=fo;else if(PREV_FO!==fo){PREV_FO=fo;swoosh(fo);}
   try{document.body.classList.toggle("mfich",fo);}catch(e){}
+  try{document.body.classList.toggle("mduel",fo&&!!cmpA);}catch(e){}
   {const fn=fo?((query.trim()&&foundSwimmers()[0]||{}).name||""):"";const bk=fo?("f|"+fn+((cmpA||badgesFor||compsFor)?"|sub":"")):"r";if(bk!==BAND_KEY){BAND_KEY=bk;if(fo){sumOpen=false;sumShown=false;}renderSummary(sumFecha);}}
   el("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if((isHist()||catFilter==="master")&&view==="minimas")view="marcas";
