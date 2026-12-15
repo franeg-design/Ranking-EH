@@ -174,6 +174,10 @@ select.seasonSel.hist option{font-style:normal;color:#000}
 #histBox.hb{border-radius:16px;padding:6px 6px 4px;border:1.5px solid;margin-bottom:12px}
 #histBox.hb.ahora{background:#e4f4f7;border-color:#9fd3de}
 #histBox.hb.foto{background:#fff4e2;border-color:#f0cf98}
+body.fhist.fhAhora #histBox,body.fhist #histSw,body.fhist #yrBar{display:none!important}
+body.fhist #histBox.hb{margin-top:-2px}
+#histBox .seg button.off{opacity:.35;pointer-events:none}
+.puesto .p3{display:block;line-height:1.35}
 /* padding de 2 px: la fila se desliza (overflow) y recortaba el borde de la elegida en las esquinas (Fran, 14-dic) */
 #histBox.hb .seg{background:none;padding:2px;margin-bottom:3px;scroll-padding-inline:2px}
 #histBox.hb .seg button{background:rgba(255,255,255,.55)}
@@ -1556,6 +1560,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
     <div class="tabs" id="tabs">
       <button data-v="marcas" class="on">Marcas (MMP)</button>
       <button data-v="minimas">Mínimas</button>
+      <button data-v="foto" style="display:none">📸 Foto</button>
       <button data-v="topfina">Top FINA</button>
     </div>
 
@@ -2108,6 +2113,27 @@ function catEdad(c){const E=catEdades();
   if(c==="absoluta"){const a=E.absjov;return a?a[0]+"+":"";}
   if(c==="master")return "20+";
   const a=E[c];return a?(a[0]===a[1]?String(a[0]):a[0]+"-"+a[1]):"";}
+/* FICHA DEL HISTÓRICO (Fran, 15-dic-2026, DIARIO §115). En la ficha principal del Histórico no sale el interruptor
+   AHORA/FOTO: las pestañas son MMP/progreso · 📸 Foto · Récords. MMP = su mejor marca de siempre, con tres puestos
+   (todas las edades, su categoría actual y su año). Foto = la caja ámbar del ranking (categorías y años) DEBAJO de
+   las pestañas, con la frase adaptada a ella; en gris y sin tocar lo que no nadó. Solo la ficha principal: el
+   ranking, el Duelo, Insignias, Competiciones y la temporada siguen como estaban. */
+function fichaHist(){return mode==="fichas"&&isHist()&&!cmpA&&!badgesFor&&!compsFor&&!!query.trim();}
+let _HOYH=null;function hoyHist(){if(_HOYH&&_HOYH.n===ALLRECS.length)return _HOYH.f;
+  const f=ALLRECS.reduce((m,r)=>r.fecha>m?r.fecha:m,"");_HOYH={n:ALLRECS.length,f};return f;}
+function fichaNombre(){try{const f=foundSwimmers(),q=normName(query);const c=f.find(x=>normName(x.name)===q)||f[0];return c?c.name:"";}catch(e){return "";}}
+function susCats(name){const o={};ALLRECS.forEach(r=>{if(r.nadadora!==name)return;const c=grupoDe(r.anio,r.fecha);if(c&&(!o[c]||r.fecha>o[c]))o[c]=r.fecha;});return o;}
+const CAT_PL={alevin:"alevines",infantil:"infantiles",junior:"júniors",master:"máster"};
+function catPl(c,fem){return c==="absoluta"?(fem?"absolutas":"absolutos"):(CAT_PL[c]||(CAT_LAB[c]||c).toLowerCase());}
+/* Las tres líneas de puesto de MMP en la ficha del Histórico. Una línea que repite el «de N» de la de arriba no sale. */
+function puesto3(L,name,prov){const me=L.find(q=>q.name===name);if(!me)return "Nº -";
+  const pr=x=>1+L.filter(q=>q.cs<x.cs).length,r0=me.rank||pr(me),hoy=hoyHist(),fem=sexFilter!=="M";
+  const cat=grupoDe(me.anio,hoy),C=cat?L.filter(q=>grupoDe(q.anio,hoy)===cat):[],Y=/^\d{4}$/.test(String(me.anio))?L.filter(q=>String(q.anio)===String(me.anio)):[];
+  const rk=A=>1+A.filter(q=>q.cs<me.cs).length;
+  const ln=[`Nº ${r0} de ${L.length}${prov?" en "+esc(prov):""} · todas las edades`];
+  if(C.length&&C.length!==L.length)ln.push(`Nº ${rk(C)} de ${C.length} · ${catPl(cat,fem)}`);
+  if(Y.length&&Y.length!==(C.length||L.length))ln.push(`Nº ${rk(Y)} de ${Y.length} · ${fem?"nacidas":"nacidos"} en ${me.anio}`);
+  return ln.map(t=>`<span class="p3">${t}</span>`).join("");}
 /* Frase de la caja del Histórico: qué se está viendo, en cada modo. */
 function pintaHistTxt(){const t=el("histTxt"),hb=el("histBox");if(!t)return;
   const modo=hb&&hb.className?(String(hb.className).indexOf("foto")>=0?"foto":"ahora"):"";
@@ -2122,7 +2148,12 @@ function pintaHistTxt(){const t=el("histTxt"),hb=el("histBox");if(!t)return;
     let ed=catEdad(c);const o=(!yearAll()&&yearFilter.length===1&&ORD_LAB[yearFilter[0]])?yearFilter[0]:"";
     let extra="";
     if(o&&/^\d+-\d+$/.test(ed)){extra=" de "+ORD_LAB[o];ed=String(+ed.split("-")[0]+(+o-1));}
-    h="📸 Lo que hizo cada "+(fem?"nadadora":"nadador")+" <b>cuando era "+lab+extra+"</b>"+(ed?" ("+ed+" años)":"")
+    const fn=fichaHist()?fichaNombre():"";
+    if(fn){const r0=ALLRECS.find(r=>r.nadadora===fn),pila=esc(((fn.split(", ")[1]||fn).split(" ")[0])),
+        lb=c==="absoluta"?(r0&&r0.sexo==="M"?"absoluto":"absoluta"):lab,act=r0&&grupoDe(r0.anio,hoyHist())===c;
+      h=act?"📸 <b>"+pila+"</b> como <b>"+lb+extra+"</b>"+(ed?" ("+ed+" años)":"")+": <b>su categoría actual</b>."
+        :"📸 Lo que hizo <b>"+pila+"</b> cuando era <b>"+lb+extra+"</b>"+(ed?" ("+ed+" años)":"")+". <b>Ya no es su categoría</b>.";}
+    else h="📸 Lo que hizo cada "+(fem?"nadadora":"nadador")+" <b>cuando era "+lab+extra+"</b>"+(ed?" ("+ed+" años)":"")
       +", sea del año que sea. Para "+(fem?"muchas":"muchos")+" <b>ya no es su categoría</b>.";
   }
   t.innerHTML=h;t.style.display="";try{pintaYrBar(modo);}catch(e){}}
@@ -5885,6 +5916,19 @@ function legCompsIn(cat,larga){
    +"<br><br>El modelo se apoya además en estudios sobre el reparto del esfuerzo (<i>pacing</i>):<br>• <b>Menting y cols.</b>, <i>Pacing Behavior Development in Adolescent Swimmers</i> (3.498 nadadores en 100 y 2.230 en 200, de 12 a 24 años, cinco continentes): con la edad se aprende a contenerse en la salida para ir más fuerte por el medio, y el ritmo se vuelve más regular. Los perfiles juveniles son mucho más variables, y por eso aquí los márgenes son más anchos que en élite.<br>• <b><i>Pacing in World-Class Age Group Swimmers in 100 and 200 m Freestyle, Backstroke, Breaststroke and Butterfly</i></b> (IJERPH, 2020): las diferencias de ritmo entre estilos. <b>Ojo con el título</b>: ese <i>age group</i> no son categorías juveniles, sino <b>másters de 25 a 99 años</b>, y además en piscina de <b>50 m</b>. Por eso de ahí se toma solo la <b>comparación entre estilos</b> (que la braza reparta distinto que el libre es cosa de la brazada, no de la edad) y <b>nunca los valores</b>, que salen de las muestras de arriba.<br>• <b><i>Pacing in World-Class Age Group Swimmers in 200 and 400 m Individual Medley</i></b> (Frontiers): el orden de los estilos dentro del estilos (libre el más rápido, después mariposa, espalda y braza), que coincide exactamente con el reparto que sale en nuestros datos.</div>";
   return L;
 }
+/* Coloca la caja del Histórico según se esté en la ficha principal (§115) o no. */
+function fichaHistLayout(){const hb=el("histBox"),tb=el("tabs");if(!hb||!tb||!hb.parentNode||!document.createElement)return;
+  const HF=fichaHist();
+  if(HF&&hb.nextElementSibling!==tb&&tb.nextElementSibling!==hb)return;
+  if(HF){if(tb.nextElementSibling!==hb)hb.parentNode.insertBefore(tb,hb);}else if(hb.nextElementSibling!==tb)hb.parentNode.insertBefore(hb,tb);
+  const sc=el("segCat"),sy=el("segYear");
+  if(!HF){if(document.body&&document.body.classList)document.body.classList.remove("fhist");[sc,sy].forEach(x=>{if(x&&x.querySelectorAll)x.querySelectorAll(".off").forEach(b=>b.classList.remove("off"));});return;}
+  document.body.classList.toggle("fhist",true);document.body.classList.toggle("fhAhora",catHist==="all");
+  if(catHist==="all")return;
+  const nm=fichaNombre(),mis=susCats(nm);
+  if(sc)sc.querySelectorAll("button").forEach(b=>b.classList.toggle("off",!mis[b.dataset.c]&&b.dataset.c!==catHist));
+  if(sy){const ks=new Set(ALLRECS.filter(r=>r.nadadora===nm&&grupoDe(r.anio,r.fecha)===catHist).map(claveEdad));
+    sy.querySelectorAll("button").forEach(b=>{const y=b.dataset.y;b.classList.toggle("off",y!=="all"&&y!=="0607"&&!ks.has(y)&&!yearFilter.includes(y));});}}
 function render(){
   if(PSHEET){PSHEET=null;document.documentElement.classList.remove("psOpen");}
   const fo=(mode==="fichas");
@@ -5924,6 +5968,8 @@ function render(){
        ficha salían con "Nº -". */
     const nm=new Set(foundSwimmers().slice(0,20).map(c=>c.name));
     const yrs=[...new Set(scopeRecs().filter(r=>nm.has(r.nadadora)).map(claveEdad).filter(Boolean))].sort();
+    /* Ficha del Histórico (§115): en AHORA no hay años (tres puestos); en Foto, todos los de la categoría. */
+    if(fichaHist()){if(catHist==="all")yearFilter=[];fillYears(null);}else
     fillYears(yrs.length?yrs:null);}
   else if(PREV_YRS){fillYears(null);PREV_YRS=false;}
   if(fo)PREV_YRS=true;else{const cs=el("clubBox");if(cs)cs.style.display="";{const pb=el("provBox");if(pb)pb.style.display="";}const sx=el("segSex");if(sx)sx.style.display="";const tb=el("tabs");if(tb)tb.style.display="";}
@@ -6018,7 +6064,11 @@ function render(){
   const st=el("secTitle");if(st)st.textContent=fo?"Fichas individuales":(isHist()?"Ranking histórico":"Ranking de la temporada");
   const sc=el("secdiv");if(sc&&sc.classList)sc.classList.toggle("fmode",fo);
   const tbs=el("tabs");
-  if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=(isHist()||catFilter==="master")?"none":"";const fo2=fo;const lbl=fo2?{marcas:"MMP/progreso",minimas:"Mínimas",topfina:"Récords"}:{marcas:"Marcas (MMP)",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});}
+  if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=(isHist()||catFilter==="master")?"none":"";const fo2=fo;const lbl=fo2?{marcas:"MMP/progreso",minimas:"Mínimas",topfina:"Récords"}:{marcas:"Marcas (MMP)",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});
+    /* Ficha del Histórico (§115): pestaña Foto; MMP/progreso solo encendida en AHORA. */
+    const HF=fichaHist(),bF=tbs.querySelector('button[data-v="foto"]');if(bF)bF.style.display=HF?"":"none";
+    if(HF){const ft=catHist!=="all"&&view==="marcas";tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;bt.classList.toggle("on",v==="foto"?ft:(v===view&&!ft));});}}
+  try{fichaHistLayout();}catch(e){}
   const bf=el("backFloat");if(bf)bf.style.display=(fo||cmpA||badgesFor||compsFor)?"inline-flex":"none";
   const sIn=el("search");if(sIn)sIn.placeholder=(sexFilter==="M"?"Nadador…":"Nadadora…");
   const vw=el("view");
@@ -6372,6 +6422,8 @@ function renderProfile(vw){
     if(view==="topfina"||MPOOL)RECORDS=RECORDS.filter(r=>es50(r.competi)===_P50);
     _MINSTRICT=MPOOL;
     const rec0=RECORDS.find(r=>r.nadadora===name);
+    /* Tres puestos en MMP/progreso de la ficha del Histórico en AHORA (§115). */
+    const P3=fichaHist()&&catFilter==="all"&&view==="marcas"&&!MPOOL;
     let ri=0;const sinRows=[];
     /* Las no convencionales siguen también a los años marcados, como las demás (§114). */
     const NSC=yearAll()?noofScope():noofScope().filter(r=>yearOn(claveEdad(r)));
@@ -6384,7 +6436,7 @@ function renderProfile(vw){
           try{const Lp=noofRank(poolRecs(NSC),p);if(Lp.some(x=>x.name===name)){L=Lp;enPv=true;}}finally{provFilter=o;}}
         const me=L.find(x=>x.name===name);if(!me)return"";
         const fN=finaNoof(me);const anim3=`animation:vfade .32s ease-out ${(ri++)*38}ms backwards`;
-        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no convencional</span></div><div class="puesto">Nº ${me.rank} de ${L.length}${ambDe(enPv?savedProv:"")}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtMarca(me)}</span>${esc(me.tiempo)}</div>${fN?finaTx(fN):""}</div></div>`;}
+        return `<div class="pRow pRowNoof" style="${anim3}"><div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}<span class="mb noofMb">no convencional</span></div><div class="puesto">${P3&&view==="marcas"?puesto3(L,name,enPv?savedProv:""):`Nº ${me.rank} de ${L.length}${ambDe(enPv?savedProv:"")}`}</div>${view==="minimas"?noofMinLines(me):""}</div><div class="right"><div class="time mono"><span class="tdate">${fmtMarca(me)}</span>${esc(me.tiempo)}</div>${fN?finaTx(fN):""}</div></div>`;}
       const b=bestOf(RECORDS,name,p);
       /* (22-nov-2026, §4.89) EN MÍNIMAS, TAMBIÉN LAS PRUEBAS SIN TIEMPO EN LA TEMPORADA (Fran): sale su
          mínima EH y ESP de 25 m como referencia y «Sin tiempo esta temporada». Solo si alguna de las dos
@@ -6524,7 +6576,7 @@ function renderProfile(vw){
            medio: descoloca la columna derecha. Los gráficos y el historial se van al panel. */
         return `<div class="pRow tog pmRow" style="${anim}">${stamp}<div class="pCols"><div class="mid">`+
           `<div class="prueba ${stKlass(p)}">${esc(p)}<span class="pchev">›</span></div>`+
-          `<div class="puesto">${puestoTxt}</div>${medLine(name,p)}</div>${der}</div>`+
+          `<div class="puesto">${P3?puesto3(rkList,name,enProv?savedProv:""):puestoTxt}</div>${medLine(name,p)}</div>${der}</div>`+
           `<div class="pBody">${psHead(name,p,b,puestoTxt,f)}<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,rk,rkList,b)}</div></div></div>`;
       }
       return `<div class="pRow" style="${anim}">${stamp}<div class="mid"><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoTxt}</div>${detail}</div>${der}</div>`;
@@ -6796,7 +6848,13 @@ el("view").addEventListener("mousedown",e=>{
   SCRUB=c;scrubMover(c,e.clientX);});
 window.addEventListener("mousemove",e=>{if(SCRUB)scrubMover(SCRUB,e.clientX);});
 window.addEventListener("mouseup",scrubSoltar);
-el("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;render();});
+el("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  /* Ficha del Histórico (§115): Foto abre la caja de categorías en la última que nadó; MMP y Récords vuelven a AHORA. */
+  if(fichaHist()){const v=b.dataset.v;
+    if(v==="foto"){view="marcas";if(catHist==="all"){const sc=susCats(fichaNombre()),cs=catsPresent().filter(c=>sc[c]);
+        const c=cs.length?cs.reduce((a,x)=>sc[x]>sc[a]?x:a):catDefault();cambiarCat(c,true);}else render();return;}
+    view=v;if(catHist!=="all"){cambiarCat("all",true);return;}render();return;}
+  view=b.dataset.v;render();});
 el("segSex").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sexFilter=b.dataset.s;el("segSex").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));applySex();});
 function cambiarCat(c,hist){
   if(hist){if(c!=="all")catFoto=c;if(c===catHist)return;catHist=c;}else{if(c===catTemp)return;catTemp=c;}
@@ -6830,7 +6888,7 @@ function cambiarCat(c,hist){
   if(compPrev&&!ALLRECS.some(r=>r.nadadora===compPrev&&r.sexo===sexFilter&&(isHist()||seasonOf(r.fecha)===season)&&(!catFilter||catFilter==="all"||grupoDe(r.anio,r.fecha)===catFilter))){compsFor=null;badgesFor=null;cmpA=null;cmpB=null;render();}
 }
 el("segCatH").addEventListener("change",e=>{cambiarCat(e.target.value,false);});
-el("segCat").addEventListener("click",e=>{const b=e.target.closest("button");if(b)cambiarCat(b.dataset.c,true);});
+el("segCat").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("off"))cambiarCat(b.dataset.c,true);});
 /* Interruptor AHORA / FOTO del Histórico (DIARIO §104). FOTO vuelve a la última categoría elegida. */
 el("histSw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.m==="ahora")cambiarCat("all",true);
@@ -6848,7 +6906,7 @@ el("histSw").addEventListener("click",e=>{const b=e.target.closest("button");if(
    `fillYears`. Tenerlo escrito dos veces con dos fórmulas distintas es lo que hacía que «Abs joven»
    se viera de una manera al pulsarlo y de otra tras cualquier repintado. Se sigue sin reconstruir
    el `innerHTML` (eso haría parpadear la fila y perdería el desplazamiento horizontal). */
-el("segYear").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const y=b.dataset.y;
+el("segYear").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.classList.contains("off"))return;const y=b.dataset.y;
   if(y==="all")yearFilter=[];
   else if(catFilter==="absoluta")yearFilter=[y];
   else if(!multiYear())yearFilter=[y];
