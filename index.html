@@ -1454,6 +1454,36 @@ body:has(.backFloat) .foot{padding-bottom:64px}
 /* Aviso «Sin conexión» arriba del todo (DIARIO §56) */
 .offBar{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a0;color:#6b4e00;font-size:13px;line-height:1.35;text-align:center}
 .offBar b{font-weight:700}
+/* SUS MARCAS EN DATOS (casillas) Y LÍNEA EN HISTORIAL (Fran, 15-dic-2026, DIARIO §113). Hueco abajo para que el
+   botón ⓘ (que no se mueve) no tape la última fila de Datos ni de Historial. */
+.pSheet .psDatos,.pSheet .pHist{padding-bottom:64px!important}
+.pSheet .dTab th{width:33%}
+.mzR{display:flex;gap:6px;margin:4px 0 10px}
+.mzT{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 3px 7px;text-align:center;background:var(--surface)}
+.mzT .l2{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.mzT .v{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--ink);margin-top:3px;white-space:nowrap}
+.mzR.lg .mzT .v{font-size:13px}
+.mzT .l{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap}
+.mzT.best{background:var(--sac,var(--brand));border-color:transparent}.mzT.best .l2,.mzT.best .v,.mzT.best .l{color:#fff}
+.mzT.ok{background:#eaf7f0;border-color:#cfe9db}.mzT.ok .v{color:var(--good)}
+.mzHi{margin:2px 0 8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.mzTL{display:flex;position:relative;margin:4px 0 6px;align-items:flex-start}
+.mzTL:before{content:"";position:absolute;left:8px;right:8px;top:27px;height:2px;background:var(--line)}
+.mzP{flex:1;min-width:0;text-align:center;position:relative}
+.mzP .t{font-size:12px;font-weight:700;color:var(--muted);line-height:18px;height:18px;white-space:nowrap}
+.mzP .dot{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #b7c6cf;margin:2px auto 6px;position:relative;box-sizing:border-box}
+.mzP .f{font-size:11px;color:var(--muted);white-space:nowrap}
+.mzP .g{font-size:11px;font-weight:700;color:var(--good);margin-top:2px}
+.mzP .p5{display:inline-block;margin-top:2px;font-size:9px;font-weight:700;color:#fff;background:var(--brand-deep);border-radius:4px;padding:0 4px;line-height:13px}
+.mzP.pb .t{color:var(--ink)}.mzP.pb .dot{border-color:var(--sac,var(--brand))}
+.mzP.best .t span{color:#fff;background:var(--sac,var(--brand));border-radius:6px;display:inline-block;padding:0 5px}
+.mzP.best .dot{background:var(--sac,var(--brand));border-color:var(--sac,var(--brand))}
+.mzSc{overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.mzSc::-webkit-scrollbar{display:none}
+.mzTL.wide{display:block;margin-bottom:2px}.mzTL.wide:before{display:none}
+.mzTL.wide>i{position:absolute;top:27px;height:2px;background:var(--line)}
+.mzTL.wide>i.cut{background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px)}
+.mzTL.wide .mzP{position:absolute;top:0;width:76px;margin-left:-38px}
+.mzK{font-size:11px;color:var(--muted);text-align:center;margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -4788,21 +4818,23 @@ function legPrueba(t){const M=sexFilter==="M",la=M?"el":"la",nad=M?"nadadores":"
     +"<div class='lgF'>Si "+(M?"algún nadador va muy rezagado":"alguna nadadora va muy rezagada")+", queda fuera del dibujo para que se vea bien el grueso del grupo, y el borde izquierdo sale desvanecido para avisarlo. Se deja fuera el 5 % más lento, nunca su marca.</div>";
   if(t==="hist")return H(["Historial de tiempos",0])
     +"Todos sus tiempos "+(isHist()?"registrados":"de la temporada")+" en esta prueba, con el día y la competición. <span class='mb' style='margin-left:0'>MMP</span> marca su mejor marca."
+    +I("Arriba, una línea con cada vez que la nadó: su tiempo, el día y, en verde, lo que bajó si fue marca nueva. Su mejor marca va en color y las de piscina de 50 llevan «50 m».")
+    +I("Con 5 o más veces, los puntos se separan según los días entre una y otra (una pausa larga se acorta y va a trazos). Desliza hacia la izquierda para ver las anteriores.")
     +I("Las descalificaciones también salen. Si ganó medallas oficiales (Cto. de España o de Euskal Herria), sale la mejor, con «+N» si hay más.");
   if(t==="datos")return H(["Arriba",0])
     +"Su puesto en la prueba en <b>Euskal Herria</b>, en <b>su provincia</b> y en <b>su club</b>, y de cuántos."
+    +H([isHist()?"Sus marcas en la prueba":"Su temporada en la prueba",1])+"Cuántas veces la ha nadado (y las DSQ), su primera marca, su mejor marca y cuánto ha bajado desde la primera."
     +H(["Su sitio en la tabla",1])+"Las mismas tres columnas:"
     +I("<b>Nacidas/os en su año</b>: su puesto contando solo a los de su año de nacimiento.".replace("Nacidas/os",M?"Nacidos":"Nacidas"))
     +I("<b>Por delante</b> y <b>por detrás</b>: cuánto le separa de quien va justo delante y justo detrás, con su nombre.")
     +I("<b>"+(M?"Al":"A la")+" Nº 1</b>: lo que le saca "+(M?"el primero":"la primera")+" de la lista.")
-    +I("<b>Más "+(M?"rápido":"rápida")+" que el</b> X %: la parte de la lista que tiene por detrás.")
+    +I("<b>Más "+(M?"rápido":"rápida")+" que</b> el X %: la parte de la lista que tiene por detrás.")
     +H(["Mínimas",1])+"Lo que le falta para la mínima de Euskal Herria y la de España (en pequeño, el tiempo de la mínima), o «conseguida»."
-    +H(["Su mejor marca",1])+"Dónde y cuándo la hizo, y su puesto en la clasificación oficial de esa competición."
+    +H(["Su mejor marca",1])+"Dónde y cuándo la hizo, su puesto en la clasificación oficial de esa competición y su <b>ritmo medio</b>: su mejor marca repartida en tramos de 50."
     +H(["Parciales de su mejor marca",1])+"Cada 50 m de esa carrera, con una barra (más larga, más rápido)."
     +I("<b>Su primer 50, entre "+(M?"todos":"todas")+"</b>: el puesto de su primer 50 frente al primer 50 de las mejores marcas de esta prueba con los mismos parciales.")
     +I("<b>Del 1º al último 50 pierde</b>: cuánto más lento va su último 50 que el primero. Al lado, la media de "+(M?"los demás":"las demás")+" en sus mejores marcas.")
-    +I("<b>Frente a la media</b>: «aguanta mejor», «igual que la media» (si se queda a menos del 10 %) o «se le cae más».")
-    +H([isHist()?"Sus marcas en la prueba":"Su temporada en la prueba",1])+"Cuántas veces la ha nadado (y las DSQ), su primera marca, cuánto ha bajado desde ella y su <b>ritmo medio</b>: su mejor marca repartida en tramos de 50.";
+    +I("<b>Frente a la media</b>: «aguanta mejor», «igual que la media» (si se queda a menos del 10 %) o «se le cae más».");
   return H(["Progreso "+(isHist()?"registrado":"de la temporada"),0])
     +"Cuánto ha bajado desde su <b>marca de partida</b> en esta prueba, en segundos y en porcentaje."
     +I("Arriba: <b>Actual</b>, su mejor marca de ahora; <b>Objetivo</b>, el siguiente tiempo a conseguir, y en medio, lo que le falta.")
@@ -5110,7 +5142,7 @@ function pTabs(name,p,cs,rk,rkList,b){
   const hb=histBox(name,p);
   const enP=b&&rkList.length<rankTime(RECORDS,p).length,pz=b?puestoEvo(name,p,b,enP):"";
   const T=[["prog","Progreso",ICONO.barras,mmpProg(name,p,cs)+(pz?`<div class="pSec pzSec">${pz}</div>`:"")],["sitio","Su sitio",ICONO.gente,sitioSel(name,p,cs,rk,rkList,b)],
-    ["hist","Historial",ICONO.reloj,hb?`<div class="pSec pHist"><div class="secH">${ICONO.reloj}<span class="gt">Historial de tiempos</span></div>${hb}</div>`:""],
+    ["hist","Historial",ICONO.reloj,hb?`<div class="pSec pHist"><div class="secH">${ICONO.reloj}<span class="gt">Historial de tiempos</span></div>${lineaMarcas(name,p,cs)}${hb}</div>`:""],
     ["datos","Datos",ICO_DATOS,b?datosPrueba(name,p,cs,b):""]].filter(t=>t[3]);
   return `<div class="pTabs">`+T.map((t,i)=>`<button type="button" class="pTab${i?"":" on"}" data-t="${t[0]}">${t[2]}<span>${t[1]}</span></button>`).join("")+`</div>`+
     T.map((t,i)=>`<div class="pTabC${i?"":" on"}" data-t="${t[0]}">${t[3]}</div>`).join("");
@@ -5134,6 +5166,22 @@ function psRank(L,name){const x=L.find(q=>q.name===name);return x?{r:1+L.filter(
 /* PESTAÑA «DATOS» (Fran, 7-dic-2026). Arriba sus puestos en Euskal Herria, su provincia y su club;
    luego tarjetas: su sitio en la tabla, mínimas, su mejor marca, parciales y su temporada. Una línea
    sin dato no sale. Todo con las marcas del ámbito de la ficha (temporada y categoría elegidas). */
+/* LÍNEA DE SUS MARCAS EN HISTORIAL (Fran, 15-dic-2026, DIARIO §113): encima de la lista, un punto por cada vez que
+   la nadó con su tiempo, el día y lo que bajó si fue marca nueva; la mejor en el color del estilo y «50 m» en las de
+   piscina de 50. Hasta 4 veces, repartidas a lo ancho. Desde 5, separadas según los días que hay entre una y otra
+   (2,6 px por día, mínimo 76 px para que no se pisen; una pausa de más de 100 días se corta a 260 px con raya a
+   trazos), se desliza y se abre en las últimas (`mzFin`). Alto según lleve «50 m» o bajadas. ⛔ Descartados por Fran: gráfico de líneas (tiempo contra
+   fecha), solo las marcas nuevas, por temporada, y la línea en Datos. Sin DSQ (no tienen tiempo); con una sola vez, sin línea. */
+function lineaMarcas(name,p,cs){
+  const fm=fmtClock,R=RECORDS.filter(r=>r.nadadora===name&&r.prueba===p).sort((x,y)=>(x.dia||x.fecha)<(y.dia||y.fecha)?-1:1);if(R.length<2)return "";
+  let mb=Infinity;const P=R.map(r=>{const c=toCs(r.tiempo),pb=c<mb,d=pb&&isFinite(mb)?mb-c:0;if(pb)mb=c;return {r,c,pb,d};});
+  const it=(x,st)=>`<div class="mzP${x.c===cs?" best":x.pb?" pb":""}"${st||""}><div class="t"><span class="mono">${esc(x.r.tiempo)}</span></div><div class="dot"></div><div class="f">${fmtMarca(x.r)}</div>${es50(x.r.competi)?`<div class="p5">50 m</div>`:""}${x.d>0?`<div class="g">−${fm(x.d)}</div>`:""}</div>`;
+  if(P.length<5)return `<div class="mzHi"><div class="mzTL">${P.map(x=>it(x)).join("")}</div></div>`;
+  const dd=r=>new Date((r.dia||r.fecha)+"T12:00:00Z").getTime()/864e5;let xx=38;
+  const XS=P.map((q,i)=>{if(i){const g=(dd(q.r)-dd(P[i-1].r))*2.6;xx+=Math.max(76,Math.min(260,g));q.cut=g>260;}return xx;});
+  const seg=P.map((q,i)=>i?`<i class="${q.cut?"cut":""}" style="left:${XS[i-1]}px;width:${XS[i]-XS[i-1]}px"></i>`:"").join("");
+  return `<div class="mzHi"><div class="mzSc"><div class="mzTL wide" style="width:${xx+38}px;height:${54+(P.some(q=>es50(q.r.competi))?16:0)+(P.some(q=>q.d>0)?15:0)}px">${seg}${P.map((x,i)=>it(x,` style="left:${XS[i]}px"`)).join("")}</div></div><div class="mzK">‹ desliza para ver las anteriores</div></div>`;}
+function mzFin(r){(r||document).querySelectorAll(".mzSc").forEach(e=>{e.scrollLeft=e.scrollWidth;});}
 function datosPrueba(name,p,cs,b){
   const M=sexFilter==="M",fm=fmtClock;
   const L=rankTime(RECORDS,p);const yo=L.find(q=>q.name===name);if(!yo)return "";
@@ -5145,6 +5193,17 @@ function datosPrueba(name,p,cs,b){
   const N=L.length,iY=L.findIndex(q=>q.name===name),ant=iY>0?L[iY-1]:null,sig=L[iY+1]||null;
   const yr=psRank(LY,name);
   let h=`<div class="pSec psDatos"><div class="dTop">${tile("Euskal Herria",L)}${tile(prov||"",LP)}${tile("Su club",LC)}</div>`;
+  /* SUS MARCAS EN LA PRUEBA, ARRIBA (Fran, 15-dic-2026, DIARIO §113): encima de Su sitio en la tabla y en casillas
+     Nadada · Primera · Mejor (color del estilo) · Ha bajado. Sin gráfico: la línea con cada vez va en Historial
+     (`lineaMarcas`). Primera y Ha bajado solo si la ha nadado más de una vez (Ha bajado, si bajó). */
+  const R=RECORDS.filter(r=>r.nadadora===name&&r.prueba===p).sort((x,y)=>(x.dia||x.fecha)<(y.dia||y.fecha)?-1:1);
+  const nd=dsqOf(name,p).length,c0=R.length?toCs(R[0].tiempo):NaN,baja=R.length>1&&c0>cs;
+  if(R.length){const cas=(l,v,s2,c)=>`<div class="mzT${c?" "+c:""}"><div class="l2">${l}</div><div class="v">${v}</div><div class="l">${s2}</div></div>`;
+    const V=[R.length,R.length>1?esc(R[0].tiempo):"",fm(cs),baja?"−"+fm(c0-cs):""],lg=V.some(v=>String(v).length>=8);
+    h+=`<div class="dG"><div class="dT">${isHist()?"Sus marcas en la prueba":"Su temporada en la prueba"}</div><div class="mzR${lg?" lg":""}">`+
+      cas("Nadada",R.length,(R.length===1?"vez":"veces")+(nd?` + ${nd} DSQ`:""))+
+      (R.length>1?cas("Primera",V[1],fmtMarca(R[0])):"")+cas("Mejor",V[2],fmtMarca(b),"best")+
+      (baja?cas("Ha bajado",V[3],((c0-cs)/c0*100).toFixed(1).replace(".",",")+" %","ok"):"")+`</div></div>`;}
   /* SU SITIO EN LA TABLA POR ÁMBITOS (Fran, 7-dic-2026, DIARIO §65): cada dato en tres columnas, Euskal Herria ·
      su provincia · su club, para que se vea con respecto a qué es cada puesto. Columna sin dato: «—». */
   const SC=[["Euskal Herria",L],[prov||"",LP],["Su club",LC]].filter(c=>c[1]&&c[1].some(q=>q.name===name));
@@ -5152,11 +5211,11 @@ function datosPrueba(name,p,cs,b){
     if(k==="y"){const Y=LL.filter(q=>q.anio===b.anio),x=psRank(Y,name);return x?`<b>Nº ${x.r}</b><i>de ${x.n}</i>`:"—";}
     if(k==="a"){const o=LL[i-1];return o?`<b>${cs-o.cs>0?fm(cs-o.cs):"empate"}</b><i>${esc(shortName(o.name))}</i>`:"—";}
     if(k==="d"){const o=LL[i+1];return o?`<b>${o.cs-cs>0?fm(o.cs-cs):"empate"}</b><i>${esc(shortName(o.name))}</i>`:"—";}
-    if(k==="p"){if(LL===LC||LL.length<5)return "—";return `<b>${Math.round(LL.filter(q=>q.cs>cs).length/(LL.length-1)*100)}%</b><i>de ${LL.length}</i>`;}
+    if(k==="p"){if(LL===LC||LL.length<5)return "—";return `<b>el ${Math.round(LL.filter(q=>q.cs>cs).length/(LL.length-1)*100)} %</b><i>de ${LL.length}</i>`;}
     return cs<=LL[0].cs?`<b>${M?"es el":"es la"} Nº 1</b>`:`<b>${fm(cs-LL[0].cs)}</b><i>${esc(shortName(LL[0].name))}</i>`;};
   const tr=(lab,k)=>`<tr><th>${lab}</th>${SC.map(c=>`<td>${cel(c[1],k)}</td>`).join("")}</tr>`;
   h+=`<div class="dG"><div class="dT">Su sitio en la tabla</div><table class="dTab"><thead><tr><th></th>${SC.map(c=>`<td>${esc(c[0])}</td>`).join("")}</tr></thead><tbody>`+
-    tr(`${M?"Nacidos":"Nacidas"} en ${esc(anioTxt(b.anio))}`,"y")+tr("Por delante","a")+tr("Por detrás","d")+tr(`${M?"Al":"A la"} Nº 1`,"l")+tr(`Más ${M?"rápido":"rápida"} que el`,"p")+`</tbody></table></div>`;
+    tr(`${M?"Nacidos":"Nacidas"} en ${esc(anioTxt(b.anio))}`,"y")+tr("Por delante","a")+tr("Por detrás","d")+tr(`${M?"Al":"A la"} Nº 1`,"l")+tr(`Más ${M?"rápido":"rápida"} que`,"p")+`</tbody></table></div>`;
   if(minsOn()){const mT=m=>{if(!m)return `<span class="na">sin mínima</span>`;const d=cs-toCs(m);return (d<=0?`<span class="ok">conseguida</span>`:`le faltan ${fm(d)}`)+`<i>${esc(m)}</i>`;};
     const eh=minDe(PAR_EH,b),es=minDe(PAR_ESP,b);
     if(eh||es)h+=`<div class="dG"><div class="dT">Mínimas</div>${row("Euskal Herria",mT(eh))}${row("España",mT(es))}</div>`;}
@@ -5178,12 +5237,7 @@ function datosPrueba(name,p,cs,b){
     h+=`<div class="dG"><div class="dT">Parciales de su mejor marca</div>`+pa.map((x,i)=>`<div class="sp"><span class="a">${i+1}º 50</span><div class="pBar"><i style="width:${Math.round(mn/x*100)}%"></i></div><span class="m mono">${fm(x)}</span></div>`).join("")+
       (n5?row(`Su primer 50, entre ${M?"todos":"todas"}`,`Nº ${r1}<i>de ${f1.length}</i>`):"")+
       (med!=null?row(`Del 1º al último 50 ${yoC<0?"gana":"pierde"}`,`${fm(Math.abs(yoC))}<i>la media, ${med<0?"−":""}${fm(Math.abs(med))}</i>`)+row("Frente a la media",ver):"")+`</div>`;}
-  const R=RECORDS.filter(r=>r.nadadora===name&&r.prueba===p).sort((x,y)=>(x.dia||x.fecha)<(y.dia||y.fecha)?-1:1);
-  const nd=dsqOf(name,p).length,c0=R.length?toCs(R[0].tiempo):NaN;
-  h+=`<div class="dG"><div class="dT">${isHist()?"Sus marcas en la prueba":"Su temporada en la prueba"}</div>`+
-    row("Veces nadada",`${R.length}${nd?`<i>+ ${nd} DSQ</i>`:""}`)+
-    (R.length>1?row("Primera marca",`${esc(R[0].tiempo)}<i>${fmtMarca(R[0])}</i>`):"")+
-    (R.length>1&&c0>cs?row("Ha bajado",`<span class="ok">−${fm(c0-cs)}</span><i>${((c0-cs)/c0*100).toFixed(1).replace(".",",")}%</i>`):"")+`</div></div>`;
+  h+=`</div>`;
   return h;
 }
 /* SU PUESTO, FIN DE SEMANA A FIN DE SEMANA (Fran, 8-dic-2026, DIARIO §74). Puesto en el ranking de la prueba (mismo
@@ -5244,7 +5298,7 @@ function abrirPrueba(row){
   const card=sh.querySelector(".psCard");while(bd.firstChild)card.appendChild(bd.firstChild);
   const hd=card.querySelector(".psH");if(hd)sh.style.cssText=hd.style.cssText;
   const tw=card.querySelector(".psTabsW"),tb=card.querySelector(".pTabs");if(tw&&tb)tw.appendChild(tb);
-  vw.appendChild(sh);PSHEET={sh,bd,row};document.documentElement.classList.add("psOpen");sh.scrollTop=0;
+  vw.appendChild(sh);mzFin(sh);PSHEET={sh,bd,row};document.documentElement.classList.add("psOpen");sh.scrollTop=0;
 }
 function cerrarPrueba(){
   if(!PSHEET)return;const {sh,bd}=PSHEET;const card=sh.querySelector(".psCard");
@@ -6637,7 +6691,7 @@ el("view").addEventListener("click",e=>{
   const zs=cl(".pzSel button");if(zs){const c=zs.closest(".pzSec");if(c)c.querySelectorAll(".pzV").forEach(v=>v.hidden=v.dataset.v!==zs.dataset.v);return;}
   const zm=cl(".pzMore");if(zm){const v=zm.closest(".pzV");if(v){v.querySelector(".pzPool").classList.add("all");zm.remove();}return;}
   const ss=cl(".sitSel button");if(ss){const c=ss.closest(".pTabC");if(c)c.querySelectorAll(".sitV").forEach(v=>v.hidden=v.dataset.v!==ss.dataset.v);return;}
-  const pt=cl(".pTab");if(pt){const bd=pt.closest(".pSheet");if(bd){bd.querySelectorAll(".pTab").forEach(x=>x.classList.toggle("on",x===pt));bd.querySelectorAll(".pTabC").forEach(x=>x.classList.toggle("on",x.dataset.t===pt.dataset.t));}return;}
+  const pt=cl(".pTab");if(pt){const bd=pt.closest(".pSheet");if(bd){bd.querySelectorAll(".pTab").forEach(x=>x.classList.toggle("on",x===pt));bd.querySelectorAll(".pTabC").forEach(x=>x.classList.toggle("on",x.dataset.t===pt.dataset.t));mzFin(bd);}return;}
   if(cl(".pClose")||cl(".psBack")){cerrarPrueba();return;}
   const hp=cl(".hPill");if(hp){const pr=hp.closest(".pRow");if(pr)toggleHist(pr);return;}
   /* SOLO la cabecera despliega la prueba (§4.50). Acotado a `.pCols` a propósito: así el panel
