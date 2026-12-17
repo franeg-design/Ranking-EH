@@ -3110,7 +3110,17 @@ function calCard(e){
       const its=dd.pr.map(x=>calItem(x,sx)).filter(Boolean);if(its.some(i=>i.par))par=true;
       return (multi?`<div class="calDay">${esc(calCap(calDia(dd.f)))}</div>`:"")+`<div class="calChips">${its.map(calChip).join("")}</div>`;
     }).join("")+`</div>`;
-  }else h+=`<div class="sumline"><span class="lbl">Pruebas</span><div class="sitem calNone">Programa aún no publicado.</div></div>`;
+  }else{
+    /* Sin programa en el CALENDARIO pero con series: las pruebas salen de las series (Fran, 17-dic-2026, DIARIO §125):
+       por nº de prueba, las de su sexo, sin repetir nombre (eliminatorias por edades) y por días si son varios. */
+    const IA=(hoyISO()<=e.f?insDe(e):[]).filter(r=>r.sexo===sx).sort((a,b)=>(parseFloat(a.num)||0)-(parseFloat(b.num)||0));
+    const dd=[];for(let t=+calD(e.d||e.f);t<=+calD(e.f);t+=864e5)dd.push(calIso(new Date(t)));
+    const diaDe=r=>{const k=String(r.dia||"").toLowerCase();return dd.find(f=>CAL_DS[calD(f).getUTCDay()]===k)||"";};
+    const G=[];IA.forEach(r=>{const f=dd.length>1?diaDe(r):"";let g=G.find(x=>x.f===f);if(!g)G.push(g={f,ps:[]});if(g.ps.indexOf(r.prueba)<0)g.ps.push(r.prueba);});
+    G.sort((a,b)=>a.f.localeCompare(b.f));
+    h+=G.length?`<div class="sumline"><span class="lbl">${lbl}</span>`+G.map(g=>(G.length>1&&g.f?`<div class="calDay">${esc(calCap(calDia(g.f)))}</div>`:"")
+        +`<div class="calChips">${g.ps.map(p=>calChip({t:p,ps:[p]})).join("")}</div>`).join("")+`</div>`
+      :`<div class="sumline"><span class="lbl">Pruebas</span><div class="sitem calNone">Programa aún no publicado.</div></div>`;}
   const nor=[];
   if(e.reg==="esc")nor.push("Máximo 3 pruebas individuales; como mucho 2 de ellas no convencionales (las de borde discontinuo).");
   if(e.reg==="fan")nor.push("Máximo 3 pruebas; 2 si una es 400 libre, 800 libre, 1500 libre o 400 estilos.","800 y 1500 libre: tres series como máximo por sexo, por mejor marca acreditada.");
