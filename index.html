@@ -938,6 +938,10 @@ html.psOpen .legPop{z-index:90}
 .secH{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 /* CRITERIO DE TAMAÑO DE ICONO (26-ago-2026): **un escalón de la escala por encima del texto al que… */
 .secH svg{width:16px;height:16px;flex:0 0 auto;color:var(--brand)}
+.psG{display:flex;align-items:center;gap:8px;margin-top:10px}.psGl{font-size:12px;font-weight:600;opacity:.85}
+.psG .grpSel{display:inline-flex;background:rgba(255,255,255,.18);border-radius:999px;padding:2px}
+.psG .grpSel button{border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:#fff;padding:4px 11px;border-radius:999px;cursor:pointer}
+.psG .grpSel button.on{background:#fff;color:var(--sdk)}
 .sitSel{margin-left:auto;display:inline-flex;background:#eef3f6;border-radius:999px;padding:2px;flex:0 0 auto}
 .sitSel button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
 .sitSel button.on{background:#fff;color:var(--sdk,var(--ink));box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -3964,7 +3968,7 @@ function psHead(name,p,b,puestoTxt,f){
     `</div></div>`+
     /* El puesto va en su propia línea, a TODO el ancho: al decir «en Euskal Herria» (§66) ya no cabía… */
     /* Fran (7-dic, §66): sin ÚLT. COMP. en la cabecera (ya está en la fila de la ficha) y los puntos… */
-    `<div class="psR2"><div class="psP">${puestoTxt}</div>${f?`<span class="psF">${f} FINA</span>`:""}</div><div class="psTabsW"></div></div>`;
+    `<div class="psR2"><div class="psP">${puestoTxt}</div>${f?`<span class="psF">${f} FINA</span>`:""}</div>${PZ_SEL?`<div class="psG"><span class="psGl">Comparar con</span>${PZ_SEL}</div>`:""}<div class="psTabsW"></div></div>`;
 }
 const ICO_DATOS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';
 function pTabs(name,p,cs,rk,rkList,b){
@@ -3976,6 +3980,37 @@ function pTabs(name,p,cs,rk,rkList,b){
   return `<div class="pTabs">`+T.map((t,i)=>`<button type="button" class="pTab${i?"":" on"}" data-t="${t[0]}">${t[2]}<span>${t[1]}</span></button>`).join("")+`</div>`+
     T.map((t,i)=>`<div class="pTabC${i?"":" on"}" data-t="${t[0]}">${t[3]}</div>`).join("");
 }
+/* Cabecera y pestañas de la prueba. Con `CH` (ficha del Histórico) se cuenta solo entre las del grupo elegido en el selector (DIARIO §132). */
+let PZ_LAB="",PZ_GRP="cat",PZ_SEL="",PS_ARG={};
+function pantallaPrueba(name,p,b,cs,f,CH,sp,X){
+  if(!CH)return psHead(name,p,b,X.puestoTxt,f)+`<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,X.rk,X.rkList,b)}</div>`;
+  /* Los grupos, por nadador y como en puesto3(): la categoría (o el año) de su mejor marca en esta prueba. Las máster llevan
+     el grupo («M45») como año en sus marcas máster: por marca, una misma persona caería en dos grupos. */
+  if(!CH.all){const R=RECORDS,LA=rankTime(R,p),me=LA.find(q=>q.name===name);CH.all={recs:R,lab:"",bt:"Todas"};
+    if(me){const hoy=hoyHist(),c=grupoDe(me.anio,hoy),y=String(me.anio),fem=sexFilter!=="M";
+      const sub=ok=>{const N=new Set(LA.filter(ok).map(q=>q.name));return R.filter(r=>N.has(r.nadadora));};
+      if(c)CH.cat={recs:sub(q=>grupoDe(q.anio,hoy)===c),lab:catPl(c,fem),bt:CAT_LAB[c]||c};
+      if(/^\d{4}$/.test(y))CH.year={recs:sub(q=>String(q.anio)===y),lab:(fem?"nacidas":"nacidos")+" en "+y,bt:y};}}
+  PS_ARG[p]={name,b,cs,f,CH,sp,sx:sexFilter};
+  const g=CH[PZ_GRP]?PZ_GRP:(CH.cat?"cat":"all"),G=CH[g];
+  const o=RECORDS;RECORDS=G.recs;PZ_LAB=G.lab;
+  PZ_SEL=`<span class="grpSel" data-p="${esc(p)}">${["cat","year","all"].filter(k=>CH[k]).map(k=>`<button type="button" data-g="${k}"${k===g?' class="on"':""}>${esc(CH[k].bt)}</button>`).join("")}</span>`;
+  try{let enP=false;
+    const L=(()=>{if(sp==="all")return rankTime(RECORDS,p);const q=provFilter;provFilter=sp;
+      try{const M=rankTime(RECORDS,p);if(M.some(x=>x.name===name)){enP=true;return M;}return null;}finally{provFilter=q;}})()||rankTime(RECORDS,p);
+    const rk=L.find(x=>x.name===name);
+    const pt=rk?`Nº ${rk.rank} de ${L.length}${ambDe(enP?sp:"")}`:"Nº -";
+    return psHead(name,p,b,pt,f)+`<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,rk,L,b)}</div>`;}
+  finally{RECORDS=o;PZ_LAB="";PZ_SEL="";}
+}
+/* Cambiar el grupo con la hoja abierta: se rehace su contenido y se queda en la misma pestaña. */
+function cambiaGrupo(btn){const sp=btn.closest(".grpSel"),p=sp&&sp.dataset.p,A=p&&PS_ARG[p];if(!A||!PSHEET)return;
+  PZ_GRP=btn.dataset.g;const card=PSHEET.sh.querySelector(".psCard"),t0=card.querySelector(".pTab.on"),tk=t0?t0.dataset.t:"";
+  /* Fuera del pintado de la ficha, los filtros del ranking vuelven a estar puestos: se quitan mientras se rehace. */
+  const o=RECORDS,oc=clubFilter,op=provFilter,os=sexFilter;clubFilter="all";provFilter="all";sexFilter=A.sx;
+  try{card.innerHTML=pantallaPrueba(A.name,p,A.b,A.cs,A.f,A.CH,A.sp,{});}finally{RECORDS=o;clubFilter=oc;provFilter=op;sexFilter=os;}
+  const tw=card.querySelector(".psTabsW"),tb=card.querySelector(".pTabs");if(tw&&tb)tw.appendChild(tb);
+  if(tk)card.querySelectorAll(".pTab,.pTabC").forEach(x=>x.classList.toggle("on",x.dataset.t===tk));mzFin(PSHEET.sh);}
 /* SELECTOR «Todas · su provincia» EN SU SITIO (Fran, 7-dic-2026, DIARIO §64) */
 function sitioSel(name,p,cs,rk,rkList,b){
   const prov=b&&CLUB_PROV[b.club];const LA=rankTime(RECORDS,p);
@@ -4085,7 +4120,7 @@ function puestoEvo(name,p,b,enProv){
     const dif=F.length<2?`<span class="pzE">estreno el ${fd(F[0].fe)}</span>`:d>0?`<span class="pzU">↑${d} desde el ${fd(F[0].fe)}</span>`:d<0?`<span class="pzD">↓${-d} desde el ${fd(F[0].fe)}</span>`:`<span class="pzE">igual que el ${fd(F[0].fe)}</span>`;
     const mx=Math.max(8,Math.ceil(Math.max(...F.map(x=>x[k].r))*1.2)),X=r=>8+(1-(r-1)/(mx-1))*84,VIS=5,oc=Math.max(0,F.length-VIS);
     let h=`<div class="pzV" data-v="${k}"${k===k0?"":" hidden"}><div class="secH">${ico}<span class="gt">Su puesto</span>${sel}</div>`+
-      `<div class="pzTop"><div class="pzNow"><span class="pzBig">${last.r}<sup>${o}</sup></span><span class="pzOf">de ${last.n}<br>${esc(en)}</span></div><div class="pzMeta">${dif}${best<last.r?`<span class="pzBest">su mejor: ${best}${o}</span>`:""}</div></div><div class="pzPool">`;
+      `<div class="pzTop"><div class="pzNow"><span class="pzBig">${last.r}<sup>${o}</sup></span><span class="pzOf">de ${last.n}${PZ_LAB?" "+esc(PZ_LAB):""}<br>${esc(en)}</span></div><div class="pzMeta">${dif}${best<last.r?`<span class="pzBest">su mejor: ${best}${o}</span>`:""}</div></div><div class="pzPool">`;
     F.forEach((x,i)=>{const r=x[k].r,j=i-oc;
       h+=`<div class="pzLW${j<0?" pzOld":""}"><div class="pzCork"></div><div class="pzLane"><div class="pzLl"><b>${fd(x.fe)}</b>${x.sw?` · nadó <span class="mono">${esc(x.t)}</span>`:" · no nadó"}</div>`+
         `<div class="pzTrack"><span class="pzMe${i===F.length-1?" now":""}${x.sw?"":" gh"}" style="left:${X(r).toFixed(1)}%;--x:${X(r).toFixed(1)}%;animation-delay:${(Math.max(j,0)*0.5).toFixed(1)}s"><b>${r}${o}</b></span></div></div></div>`;});
@@ -4993,6 +5028,8 @@ function renderProfile(vw){
     const rec0=RECORDS.find(r=>r.nadadora===name);
     /* Tres puestos en MMP/progreso de la ficha del Histórico en AHORA (§115). */
     const P3=fichaHist()&&catFilter==="all"&&view==="marcas"&&!MPOOL;
+    /* Pantalla de la prueba en la ficha del Histórico: selector «su categoría · su año · todas»; de entrada, su categoría actual, como en temporada (Fran, 19-dic-2026, DIARIO §132). */
+    const CATH=P3&&rec0?{}:null;
     let ri=0;const sinRows=[];
     /* Las no convencionales siguen también a los años marcados, como las demás (§114). */
     const NSC=yearAll()?noofScope():noofScope().filter(r=>yearOn(claveEdad(r)));
@@ -5094,7 +5131,7 @@ function renderProfile(vw){
         return `<div class="pRow tog pmRow" style="${anim}">${stamp}<div class="pCols"><div class="mid">`+
           `<div class="prueba ${stKlass(p)}">${esc(p)}<span class="pchev">›</span></div>`+
           `<div class="puesto">${P3?puesto3(rkList,name,enProv?savedProv:""):puestoF}</div>${medLine(name,p)}</div>${der}</div>`+uFicha(name,p,b,cs,ev)+
-          `<div class="pBody">${psHead(name,p,b,puestoTxt,f)}<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,rk,rkList,b)}</div></div></div>`;
+          `<div class="pBody">${pantallaPrueba(name,p,b,cs,f,CATH&&{},savedProv,{rk,rkList,puestoTxt})}</div></div>`;
       }
       return `<div class="pRow mmRow" style="${anim}">${stamp}<div class="mHead"><div><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoF}</div></div>${der}</div><div class="mmRecs">${detail}</div></div>`;
     }).join("");
@@ -5243,6 +5280,7 @@ el("view").addEventListener("click",e=>{
   const cc=cl(".cmpClose");if(cc){cmpA=null;cmpB=null;render();return;}
   /* EL HISTORIAL SOLO SE ABRE DESDE SU PASTILLA (21-ago-2026, petición de Fran) */
   /* Pestañas y «Cerrar» de la prueba abierta (DIARIO §54). */
+  const gs=cl(".grpSel button");if(gs){if(!gs.classList.contains("on"))cambiaGrupo(gs);return;}
   const zs=cl(".pzSel button");if(zs){const c=zs.closest(".pzSec");if(c)c.querySelectorAll(".pzV").forEach(v=>v.hidden=v.dataset.v!==zs.dataset.v);return;}
   const zm=cl(".pzMore");if(zm){const v=zm.closest(".pzV");if(v){v.querySelector(".pzPool").classList.add("all");zm.remove();}return;}
   const ss=cl(".sitSel button");if(ss){const c=ss.closest(".pTabC");if(c)c.querySelectorAll(".sitV").forEach(v=>v.hidden=v.dataset.v!==ss.dataset.v);return;}
