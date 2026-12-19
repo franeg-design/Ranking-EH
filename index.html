@@ -938,10 +938,10 @@ html.psOpen .legPop{z-index:90}
 .secH{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 /* CRITERIO DE TAMAÑO DE ICONO (26-ago-2026): **un escalón de la escala por encima del texto al que… */
 .secH svg{width:16px;height:16px;flex:0 0 auto;color:var(--brand)}
-.psG{display:flex;align-items:center;gap:8px;margin-top:10px}.psGl{font-size:12px;font-weight:600;opacity:.85}
-.psG .grpSel{display:inline-flex;background:rgba(255,255,255,.18);border-radius:999px;padding:2px}
-.psG .grpSel button{border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:#fff;padding:4px 11px;border-radius:999px;cursor:pointer}
-.psG .grpSel button.on{background:#fff;color:var(--sdk)}
+.pzG{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-2px 0 10px}.pzG .psGl{font-size:12px;font-weight:600;color:var(--muted)}
+.pzG .grpSel{display:inline-flex;background:#eef3f6;border-radius:999px;padding:2px}
+.pzG .grpSel button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
+.pzG .grpSel button.on{background:#fff;color:var(--sdk,var(--ink));box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .sitSel{margin-left:auto;display:inline-flex;background:#eef3f6;border-radius:999px;padding:2px;flex:0 0 auto}
 .sitSel button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}
 .sitSel button.on{background:#fff;color:var(--sdk,var(--ink));box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -3968,7 +3968,7 @@ function psHead(name,p,b,puestoTxt,f){
     `</div></div>`+
     /* El puesto va en su propia línea, a TODO el ancho: al decir «en Euskal Herria» (§66) ya no cabía… */
     /* Fran (7-dic, §66): sin ÚLT. COMP. en la cabecera (ya está en la fila de la ficha) y los puntos… */
-    `<div class="psR2"><div class="psP">${puestoTxt}</div>${f?`<span class="psF">${f} FINA</span>`:""}</div>${PZ_SEL?`<div class="psG"><span class="psGl">Comparar con</span>${PZ_SEL}</div>`:""}<div class="psTabsW"></div></div>`;
+    `<div class="psR2"><div class="psP">${puestoTxt}</div>${f?`<span class="psF">${f} FINA</span>`:""}</div><div class="psTabsW"></div></div>`;
 }
 const ICO_DATOS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>';
 function pTabs(name,p,cs,rk,rkList,b){
@@ -3999,18 +3999,20 @@ function pantallaPrueba(name,p,b,cs,f,CH,sp,X){
     const L=(()=>{if(sp==="all")return rankTime(RECORDS,p);const q=provFilter;provFilter=sp;
       try{const M=rankTime(RECORDS,p);if(M.some(x=>x.name===name)){enP=true;return M;}return null;}finally{provFilter=q;}})()||rankTime(RECORDS,p);
     const rk=L.find(x=>x.name===name);
-    const pt=rk?`Nº ${rk.rank} de ${L.length}${ambDe(enP?sp:"")}`:"Nº -";
+    const pt=rk?`Nº ${rk.rank} de ${L.length}${G.lab?" "+esc(G.lab):""}${ambDe(enP?sp:"")}`:"Nº -";
     return psHead(name,p,b,pt,f)+`<div class="psBody">${medDet(name,p)}${pTabs(name,p,cs,rk,L,b)}</div>`;}
   finally{RECORDS=o;PZ_LAB="";PZ_SEL="";}
 }
 /* Cambiar el grupo con la hoja abierta: se rehace su contenido y se queda en la misma pestaña. */
 function cambiaGrupo(btn){const sp=btn.closest(".grpSel"),p=sp&&sp.dataset.p,A=p&&PS_ARG[p];if(!A||!PSHEET)return;
-  PZ_GRP=btn.dataset.g;const card=PSHEET.sh.querySelector(".psCard"),t0=card.querySelector(".pTab.on"),tk=t0?t0.dataset.t:"";
+  PZ_GRP=btn.dataset.g;const card=PSHEET.sh.querySelector(".psCard"),t0=card.querySelector(".pTab.on"),tk=t0?t0.dataset.t:"",v0=btn.closest(".pzV"),vk=v0?v0.dataset.v:"";
   /* Fuera del pintado de la ficha, los filtros del ranking vuelven a estar puestos: se quitan mientras se rehace. */
   const o=RECORDS,oc=clubFilter,op=provFilter,os=sexFilter;clubFilter="all";provFilter="all";sexFilter=A.sx;
   try{card.innerHTML=pantallaPrueba(A.name,p,A.b,A.cs,A.f,A.CH,A.sp,{});}finally{RECORDS=o;clubFilter=oc;provFilter=op;sexFilter=os;}
   const tw=card.querySelector(".psTabsW"),tb=card.querySelector(".pTabs");if(tw&&tb)tw.appendChild(tb);
-  if(tk)card.querySelectorAll(".pTab,.pTabC").forEach(x=>x.classList.toggle("on",x.dataset.t===tk));mzFin(PSHEET.sh);}
+  if(tk)card.querySelectorAll(".pTab,.pTabC").forEach(x=>x.classList.toggle("on",x.dataset.t===tk));
+  /* Y en el mismo ámbito de «Su puesto» (EH, provincia o club) en que estaba. */
+  if(vk&&card.querySelector(`.pzV[data-v="${vk}"]`))card.querySelectorAll(".pzV").forEach(v=>v.hidden=v.dataset.v!==vk);mzFin(PSHEET.sh);}
 /* SELECTOR «Todas · su provincia» EN SU SITIO (Fran, 7-dic-2026, DIARIO §64) */
 function sitioSel(name,p,cs,rk,rkList,b){
   const prov=b&&CLUB_PROV[b.club];const LA=rankTime(RECORDS,p);
@@ -4119,7 +4121,7 @@ function puestoEvo(name,p,b,enProv){
     const sel=S.length>1?`<span class="sitSel pzSel">${S.map(s=>`<button type="button" data-v="${s[0]}"${s[0]===k?' class="on"':""}>${esc(s[1])}</button>`).join("")}</span>`:"";
     const dif=F.length<2?`<span class="pzE">estreno el ${fd(F[0].fe)}</span>`:d>0?`<span class="pzU">↑${d} desde el ${fd(F[0].fe)}</span>`:d<0?`<span class="pzD">↓${-d} desde el ${fd(F[0].fe)}</span>`:`<span class="pzE">igual que el ${fd(F[0].fe)}</span>`;
     const mx=Math.max(8,Math.ceil(Math.max(...F.map(x=>x[k].r))*1.2)),X=r=>8+(1-(r-1)/(mx-1))*84,VIS=5,oc=Math.max(0,F.length-VIS);
-    let h=`<div class="pzV" data-v="${k}"${k===k0?"":" hidden"}><div class="secH">${ico}<span class="gt">Su puesto</span>${sel}</div>`+
+    let h=`<div class="pzV" data-v="${k}"${k===k0?"":" hidden"}><div class="secH">${ico}<span class="gt">Su puesto</span>${sel}</div>${PZ_SEL?`<div class="pzG"><span class="psGl">Entre</span>${PZ_SEL}</div>`:""}`+
       `<div class="pzTop"><div class="pzNow"><span class="pzBig">${last.r}<sup>${o}</sup></span><span class="pzOf">de ${last.n}${PZ_LAB?" "+esc(PZ_LAB):""}<br>${esc(en)}</span></div><div class="pzMeta">${dif}${best<last.r?`<span class="pzBest">su mejor: ${best}${o}</span>`:""}</div></div><div class="pzPool">`;
     F.forEach((x,i)=>{const r=x[k].r,j=i-oc;
       h+=`<div class="pzLW${j<0?" pzOld":""}"><div class="pzCork"></div><div class="pzLane"><div class="pzLl"><b>${fd(x.fe)}</b>${x.sw?` · nadó <span class="mono">${esc(x.t)}</span>`:" · no nadó"}</div>`+
