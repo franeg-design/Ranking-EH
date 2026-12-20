@@ -3210,10 +3210,10 @@ function parseIns(t){const L=String(t||"").replace(/\r/g,"").split("\n").filter(
       sexo:String(o.Sexo).trim().toUpperCase()==="M"?"M":"F",serie:+o.Serie||0,series:+o.Series||0,calle:+o.Calle||0,hora:o.Hora||"",dia:o.Dia||"",sede:o.Sede||"",marca:o.Marca||""});}
   return out;}
 function insDe(e){return INSCRITOS.filter(r=>r.fecha===e.f&&calNorm(r.competi)===calNorm(e.n));}
-/* Próximas con lista de salida: sin acta y sin haber pasado. Como el calendario (D-CAL): solo en la
-   temporada que se ve y nunca en Histórico. */
-function insVivas(){if(isHist())return [];const hoy=hoyISO();
-  return (CALENDARIO[season]||[]).filter(e=>hoy<=e.f&&!calDisputada(e)&&insDe(e).length).sort((a,b)=>a.f.localeCompare(b.f));}
+/* Próximas con lista de salida: sin acta y sin haber pasado. Solo las usa la ficha: en la temporada que se ve y,
+   en Histórico, las de la temporada actual, igual que en la ficha de la temporada (Fran, 20-dic-2026, DIARIO §140). */
+function insVivas(){const hoy=hoyISO(),T=isHist()?SEASONS[SEASONS.length-1]:season;
+  return (CALENDARIO[T]||[]).filter(e=>hoy<=e.f&&!calDisputada(e)&&insDe(e).length).sort((a,b)=>a.f.localeCompare(b.f));}
 let INS_OPEN=new Set();
 function insChip(p){return `<span class="chip calChip ${stKlass(p)}${esNoof(p)?" noof":""}">${esc(p)}</span>`;}
 /* Tarjeta de la próxima: quién de Álava nada cada prueba, por series y calles */
