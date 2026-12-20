@@ -3207,7 +3207,7 @@ function parseIns(t){const L=String(t||"").replace(/\r/g,"").split("\n").filter(
   const out=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};H.forEach((h,k)=>o[h]=(c[k]??"").trim());
     if(!o.Nadadora||!o.Prueba||!o.Fecha)continue;
     out.push({competi:o.Competicion||"",fecha:o.Fecha,num:o.NumPrueba||o.Prueba,prueba:o.Prueba,nadadora:o.Nadadora,anio:mAnio(o["Año"]||"",o.Competicion),club:o.Club||"",
-      sexo:String(o.Sexo).trim().toUpperCase()==="M"?"M":"F",serie:+o.Serie||0,series:+o.Series||0,calle:+o.Calle||0,hora:o.Hora||"",dia:o.Dia||"",sede:o.Sede||""});}
+      sexo:String(o.Sexo).trim().toUpperCase()==="M"?"M":"F",serie:+o.Serie||0,series:+o.Series||0,calle:+o.Calle||0,hora:o.Hora||"",dia:o.Dia||"",sede:o.Sede||"",marca:o.Marca||""});}
   return out;}
 function insDe(e){return INSCRITOS.filter(r=>r.fecha===e.f&&calNorm(r.competi)===calNorm(e.n));}
 /* Próximas con lista de salida: sin acta y sin haber pasado. Como el calendario (D-CAL): solo en la
@@ -3241,7 +3241,8 @@ function insBloque(e,sx){
         +S.map(r=>insNad(r,!enCat(r))).join("");});});
   return h+`<div class="insNota">Todas las pruebas y series de chicas y chicos, en el orden del programa; en gris, quien no es del sexo o la categoría elegidos. ~ = hora estimada de la serie; es orientativa, conviene estar con margen.</div></div>`;}
 /* MEJOR MARCA AL LADO (Fran, 20-dic-2026, DIARIO §138, muestra C): la de la app, en la piscina de esa competición
-   (la misma que el «A BATIR» de la ficha); sin marca, «—». Índice hecho una vez por cada ALLRECS/ALLNOOF. */
+   (la misma que el «A BATIR» de la ficha); si no tiene, el tiempo de inscripción del PDF de series (Marca de inscritos.csv,
+   DIARIO §139); sin ninguno, «—». Índice hecho una vez por cada ALLRECS/ALLNOOF. */
 const _MBX=new WeakMap();
 function insMejor(n,p,l50){let m=_MBX.get(ALLRECS);
   if(!m||m.nf!==ALLNOOF){m={nf:ALLNOOF,x:new Map()};
@@ -3250,7 +3251,7 @@ function insMejor(n,p,l50){let m=_MBX.get(ALLRECS);
     _MBX.set(ALLRECS,m);}
   const o=m.x.get(n+"|"+p+"|"+(l50?1:0));return o?o.t:null;}
 /* Un renglón de serie: calle; nombre y año, y debajo el club; a la derecha su mejor marca. `otra` = de otra edad (gris); `yo` = la de la ficha. */
-function insNad(r,otra,yo){const mb=insMejor(r.nadadora,r.prueba,es50(r.competi));
+function insNad(r,otra,yo){const mb=insMejor(r.nadadora,r.prueba,es50(r.competi))||r.marca||"";
   return `<div class="insNad${otra?" otra":""}${yo?" yo":""}${yo?"":mioCls(r.nadadora)}"><span class="insCa">Calle ${r.calle}</span><span class="insCol"><span class="insNm">${yo?"":mioSt(r.nadadora)}${esc(shortName(r.nadadora))} <span class="insAn">${esc(String(anioTxt(r.anio)).slice(-2))}</span></span><span class="insClub">${esc(String(r.club).replace(/^C[NI] /,""))}</span></span><span class="insMb${mb?"":" nt"}">${mb?esc(mb):"—"}</span></div>`;}
 /* Ficha: arriba de las pestañas, solo si esa persona está en la lista de una próxima. */
 function insFicha(name){const hoy=hoyISO();let h="";
