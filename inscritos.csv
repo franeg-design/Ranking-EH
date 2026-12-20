@@ -1,413 +1,4 @@
 Competicion,Fecha,NumPrueba,Prueba,Nadadora,Año,Club,Sexo,Serie,Series,Calle,Hora,Dia,Sede,Marca
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"VAZQUEZ MANTAS, June",2018,CN Menditxo,F,1,4,1,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"AGUADO MARTINEZ, Fernando",2018,CN Menditxo,M,1,4,2,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MATA FERNANDEZ, Asier",2016,CN Menditxo,M,1,4,3,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SIERRA PEREZ, Kilian",2016,CN Menditxo,M,1,4,4,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SANCHEZ RODRIGUEZ, Jon",2018,CN Menditxo,M,1,4,5,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MARTIN MARTIN, Amaia",2017,CN Menditxo,F,1,4,6,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SEDO MARTIN, Oihan",2018,CN Menditxo,M,1,4,7,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"GOIKOETXEA BAHON, Mikel",2018,CN Menditxo,M,2,4,0,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SANCHEZ TIERRADENTRO, Milan Camilo",2016,CN Menditxo,M,2,4,1,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"AGUILAR DONAYRE, Yosmar Julio Cesar",2017,CN Menditxo,M,2,4,2,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"DE MIGUEL ESPARTERO, Maria",2018,CN Menditxo,F,2,4,3,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SANCHEZ PARRA, Erik",2016,CN Menditxo,M,2,4,4,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"HERMOSILLA BARRIO, Aiur",2018,CN Menditxo,M,2,4,5,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"TELLETXE GONZALEZ, Izar",2017,CN Menditxo,F,2,4,6,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"BLANCO ARANDA, Evan",2016,CN Menditxo,,2,4,7,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"GONZALEZ MARTIN, Danel",2018,CN Menditxo,M,2,4,8,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"LOPEZ DE MUNAIN SEDANO, Iker",2018,CN Menditxo,M,2,4,9,10:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ESCUDERO CABALLERO, Naroa",2017,CN Menditxo,F,3,4,0,10:30,,,1:19.88
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MATIAS PRADA, Alba",2016,CN Menditxo,F,3,4,1,10:30,,,1:12.17
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ETXEBARRIA LOPEZ, Alaia",2016,CN Menditxo,F,3,4,2,10:30,,,1:10.47
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"CANTERA VAZQUEZ, David",2016,CN Menditxo,M,3,4,3,10:30,,,1:06.41
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SAN MIGUEL DEL VAL, Garazi",2017,CN Menditxo,F,3,4,4,10:30,,,1:06.14
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"AGUADO MARTINEZ, Francisco Javier",2016,CN Menditxo,M,3,4,5,10:30,,,1:06.34
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ETXANIZ ZUBIZARRETA, Asier",2016,CN Menditxo,M,3,4,6,10:30,,,1:09.47
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ETXANIZ ZUBIZARRETA, Eneko",2016,CN Menditxo,M,3,4,7,10:30,,,1:11.13
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ETXANIZ ZUBIZARRETA, Oier",2017,CN Menditxo,M,3,4,8,10:30,,,1:18.21
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MONTOYA ESCUDERO, Ada",2017,CN Menditxo,F,3,4,9,10:30,,,1:36.75
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ZUBILLAGA BLAHUT, Lea",2017,CN Menditxo,F,4,4,0,10:35,,,1:05.35
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"GARITAGOITIA VAZQUEZ, Irati",2016,CN Menditxo,F,4,4,1,10:35,,,1:04.05
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"FERNANDEZ, Ane Fernandez",2016,CN Menditxo,F,4,4,2,10:35,,,1:03.66
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SALOMAO ANTEPARA, Thiago",2017,CN Menditxo,M,4,4,3,10:35,,,57.31
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MARCO GARCIA, Maialen",2016,CN Menditxo,F,4,4,4,10:35,,,53.02
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MEDINA VARA, Nahia",2016,CN Menditxo,F,4,4,5,10:35,,,54.01
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MARTINEZ GOMEZ, Jimena",2016,CN Menditxo,F,4,4,6,10:35,,,59.62
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"AGUIRRE SANTIBAÑEZ, Naroa",2016,CN Menditxo,F,4,4,7,10:35,,,1:03.97
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"BAZAN ALVAREZ, Martina",2016,CN Menditxo,F,4,4,8,10:35,,,1:04.12
-Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"GOIKOETXEA FERRO, Lain",2016,CN Menditxo,,4,4,9,10:35,,,1:05.61
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"VELEZ DE MENDIZABAL SERRANO, Sergio",2015,CN Menditxo,M,1,2,0,10:35,,,
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"DURAN JORGE, Danel",2015,CN Menditxo,M,1,2,1,10:35,,,54.12
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"DE COS ASCARZA, Xabier",2015,CN Menditxo,M,1,2,2,10:35,,,49.55
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"PRIETO BOTO, Olatz",2014,CN Menditxo,F,1,2,3,10:35,,,45.60
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"SEDO MARTIN, Ibai",2014,CN Menditxo,M,1,2,4,10:35,,,44.56
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,F,1,2,5,10:35,,,45.50
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,M,1,2,6,10:35,,,47.90
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,F,1,2,7,10:35,,,50.85
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"FIDALGO MONTES, Elias",2015,CN Menditxo,M,1,2,8,10:35,,,1:04.15
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"MARCO GARCIA, June",2014,CN Menditxo,F,2,2,0,10:40,,,43.15
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,M,2,2,1,10:40,,,41.37
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,F,2,2,2,10:40,,,40.69
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"SALOMAO ANTEPARA, Gabriel",2014,CN Menditxo,M,2,2,3,10:40,,,37.87
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"SANTOS GARCIA, Uxue",2014,CN Menditxo,F,2,2,4,10:40,,,34.10
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,M,2,2,5,10:40,,,34.98
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"DAQUANNO, Gaia",2014,CN Menditxo,F,2,2,6,10:40,,,40.61
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"ZERUKO CANTERA VAZQUEZ, Adrian",2014,CN Menditxo,M,2,2,7,10:40,,,40.82
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"GIL LOPEZ, Erik",2014,CN Menditxo,M,2,2,8,10:40,,,41.92
-Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"BASTON VARELA, Carla",2014,CN Menditxo,F,2,2,9,10:40,,,44.46
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"BARANCO CARCEDO, Eneko",2010,CN Menditxo,M,1,5,3,10:40,,,
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"OTERINO GARCIA-MENDAZA, Edurne",2009,CN Menditxo,F,1,5,4,10:40,,,1:01.78
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"BARRIO ARZAMENDI, Oihan",2012,CN Menditxo,M,1,5,5,10:40,,,
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"GRISALEÑA SAN JOSE, Olaia",2013,CN Menditxo,F,2,5,1,10:40,,,48.18
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"NUÑEZ ASPIAZU, Miren",2011,CN Menditxo,F,2,5,2,10:40,,,43.88
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"MENDIBE SAN JUAN, Amaia",2011,CN Menditxo,F,2,5,3,10:40,,,40.57
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CARAZO ARISTIMUÑO, Nerea",2011,CN Menditxo,F,2,5,4,10:40,,,37.44
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CONDE GARCIA, Aingeru",2010,CN Menditxo,M,2,5,5,10:40,,,39.35
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"IBARRA FERNANDEZ, Iris",2012,CN Menditxo,F,2,5,6,10:40,,,41.34
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"FREIRE MARTIN, Haizea",2013,CN Menditxo,F,2,5,7,10:40,,,44.27
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CASADO BAZAN, Alain",2013,CN Menditxo,M,2,5,8,10:40,,,49.31
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"SAINZ MONGE, Idurre",2011,CN Menditxo,F,3,5,0,10:45,,,37.06
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"FDZ. DE LABASTIDA DIAZ, Ainhize",2011,CN Menditxo,F,3,5,1,10:45,,,35.22
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"ORTIZ DE ZARATE VILLEN, Leizuri",2012,CN Menditxo,F,3,5,2,10:45,,,34.67
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"LOPEZ DE MUNAIN SEDANO, Oier",2011,CN Menditxo,M,3,5,3,10:45,,,33.97
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"GAISAN PEREZ, Leire",2003,CN Menditxo,F,3,5,4,10:45,,,33.43
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"VARA DIAZ DE GARAYO, Aimar",2011,CN Menditxo,M,3,5,5,10:45,,,33.72
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"ANGULO SANTAMARIA, Irune",2011,CN Menditxo,F,3,5,6,10:45,,,34.45
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"DAQUANNO, Giorgia",2012,CN Menditxo,F,3,5,7,10:45,,,34.75
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"PULIDO CRESPO, Nahia",2011,CN Menditxo,F,3,5,8,10:45,,,35.76
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"ZUFIAUR GOMEZ, Maite",2011,CN Menditxo,F,3,5,9,10:45,,,37.49
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"HERRANZ FDZ DE LANDA, Haizea",2011,CN Menditxo,F,4,5,0,10:45,,,32.27
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"MENDIA GAINZARAIN, Oihan",2011,CN Menditxo,M,4,5,1,10:45,,,31.01
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"HORNAS GONZALEZ, Gorka",2008,CN Menditxo,M,4,5,2,10:45,,,29.51
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CASTELLANO LOPEZ, Maialen",2006,CN Menditxo,F,4,5,3,10:45,,,29.08
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"GARCIA DE LOMANA VESGA, Nacho",2010,CN Menditxo,M,4,5,4,10:45,,,28.07
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"GOTXIKOA TORRECILLA, Ainhoa",2005,CN Menditxo,F,4,5,5,10:45,,,28.07
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"SAINZ MONGE, Iker",2009,CN Menditxo,M,4,5,6,10:45,,,29.55
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"RUIZ GARITANO, Izaro",2008,CN Menditxo,F,4,5,7,10:45,,,30.91
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"SASIAIN IRAURGI, Lur",2007,CN Menditxo,F,4,5,8,10:45,,,32.16
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"HERNANDEZ QUEREJAZU, John",2011,CN Menditxo,M,4,5,9,10:45,,,32.72
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"MONDEJAR MOYA, Ekine",2007,CN Menditxo,F,5,5,0,10:45,,,27.36
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CANTERO RISQUE, Danel",2002,CN Menditxo,M,5,5,1,10:45,,,27.01
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"HERVIAS FERNANDEZ, Saul",1999,CN Menditxo,M,5,5,2,10:45,,,26.18
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"LOPEZ DE SABANDO GONZALEZ, Uztaritz",2006,CN Menditxo,M,5,5,3,10:45,,,26.21
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"LIZARDUY CASTILLO, Sergio",2006,CN Menditxo,M,5,5,4,10:45,,,24.92
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"SASTRE OCHOA DE EGUILEOR, Aitor",2002,CN Menditxo,M,5,5,5,10:45,,,25.53
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"NANCLARES IBARGUTXI, Xabier",2003,CN Menditxo,M,5,5,6,10:45,,,26.42
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"FERNANDEZ HUARTE, Asier",2007,CN Menditxo,M,5,5,7,10:45,,,26.59
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"RITUERTO PEREZ DEL NOTARIO, Iker",2007,CN Menditxo,M,5,5,8,10:45,,,26.62
-Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"PEÑA BARCENA, Alvaro",2009,CN Menditxo,M,5,5,9,10:45,,,27.48
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"MARTINEZ DE ESTIVARIZ ERQUICIA, Leire",2020,CN Menditxo,F,1,1,0,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"IBAÑEZ SOLETO, Danel",2020,CN Menditxo,M,1,1,1,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"LAFITA, Jon",2019,CN Menditxo,M,1,1,2,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"DIAZ VECILLAS, Aihotz",2019,CN Menditxo,,1,1,3,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"RODRIGUEZ, Unai",2019,CN Menditxo,M,1,1,4,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"ARTARAZ LAGO, Malen",2020,CN Menditxo,F,1,1,5,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"BARTOLOME EIGUREN, Eñaut",2019,CN Menditxo,M,1,1,6,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"SIERRA PEREZ, Alai",2020,CN Menditxo,,1,1,7,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"ESCUDERO CABALLERO, Libe",2020,CN Menditxo,F,1,1,8,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"MATA FERNANDEZ, Sara",2020,CN Menditxo,F,1,1,9,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SEDO MARTIN, Oihan",2018,CN Menditxo,M,1,4,1,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MATA FERNANDEZ, Asier",2016,CN Menditxo,M,1,4,2,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"TELLETXE GONZALEZ, Izar",2017,CN Menditxo,F,1,4,3,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SANCHEZ RODRIGUEZ, Jon",2018,CN Menditxo,M,1,4,4,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"GARITAGOITIA VAZQUEZ, Irati",2016,CN Menditxo,F,1,4,5,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"GOIKOETXEA BAHON, Mikel",2018,CN Menditxo,M,1,4,6,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"DE MIGUEL ESPARTERO, Maria",2018,CN Menditxo,F,1,4,7,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"BLANCO ARANDA, Evan",2016,CN Menditxo,,2,4,0,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MARTIN MARTIN, Amaia",2017,CN Menditxo,F,2,4,1,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ETXANIZ ZUBIZARRETA, Eneko",2016,CN Menditxo,M,2,4,2,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"HERMOSILLA BARRIO, Aiur",2018,CN Menditxo,M,2,4,3,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"AGUILAR DONAYRE, Yosmar Julio Cesar",2017,CN Menditxo,M,2,4,4,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SANCHEZ TIERRADENTRO, Milan Camilo",2016,CN Menditxo,M,2,4,5,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"AGUADO MARTINEZ, Fernando",2018,CN Menditxo,M,2,4,6,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SANCHEZ PARRA, Erik",2016,CN Menditxo,M,2,4,7,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"GONZALEZ MARTIN, Danel",2018,CN Menditxo,M,2,4,8,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"VAZQUEZ MANTAS, June",2018,CN Menditxo,F,2,4,9,10:50,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ETXEBARRIA LOPEZ, Alaia",2016,CN Menditxo,F,3,4,0,10:55,,,1:17.06
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ZUBILLAGA BLAHUT, Lea",2017,CN Menditxo,F,3,4,1,10:55,,,1:10.54
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MATIAS PRADA, Alba",2016,CN Menditxo,F,3,4,2,10:55,,,1:06.63
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"GOIKOETXEA FERRO, Lain",2016,CN Menditxo,,3,4,3,10:55,,,1:03.78
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"CANTERA VAZQUEZ, David",2016,CN Menditxo,M,3,4,4,10:55,,,1:03.68
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ETXANIZ ZUBIZARRETA, Oier",2017,CN Menditxo,M,3,4,5,10:55,,,1:03.74
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"AGUIRRE SANTIBAÑEZ, Naroa",2016,CN Menditxo,F,3,4,6,10:55,,,1:04.53
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MONTOYA ESCUDERO, Ada",2017,CN Menditxo,F,3,4,7,10:55,,,1:08.40
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ESCUDERO CABALLERO, Naroa",2017,CN Menditxo,F,3,4,8,10:55,,,1:14.85
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"LOPEZ DE MUNAIN SEDANO, Iker",2018,CN Menditxo,M,3,4,9,10:55,,,
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MARTINEZ GOMEZ, Jimena",2016,CN Menditxo,F,4,4,0,10:55,,,1:01.53
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ETXANIZ ZUBIZARRETA, Asier",2016,CN Menditxo,M,4,4,1,10:55,,,1:00.08
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"AGUADO MARTINEZ, Francisco Javier",2016,CN Menditxo,M,4,4,2,10:55,,,57.42
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MEDINA VARA, Nahia",2016,CN Menditxo,F,4,4,3,10:55,,,52.54
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SIERRA PEREZ, Kilian",2016,CN Menditxo,M,4,4,4,10:55,,,49.64
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"FERNANDEZ, Ane Fernandez",2016,CN Menditxo,F,4,4,5,10:55,,,50.65
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SALOMAO ANTEPARA, Thiago",2017,CN Menditxo,M,4,4,6,10:55,,,54.17
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MARCO GARCIA, Maialen",2016,CN Menditxo,F,4,4,7,10:55,,,58.50
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"BAZAN ALVAREZ, Martina",2016,CN Menditxo,F,4,4,8,10:55,,,1:01.15
-Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SAN MIGUEL DEL VAL, Garazi",2017,CN Menditxo,F,4,4,9,10:55,,,1:02.39
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"FIDALGO MONTES, Elias",2015,CN Menditxo,M,1,2,0,10:55,,,
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"VELEZ DE MENDIZABAL SERRANO, Sergio",2015,CN Menditxo,M,1,2,1,10:55,,,49.36
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,F,1,2,2,10:55,,,47.46
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"GIL LOPEZ, Erik",2014,CN Menditxo,M,1,2,3,10:55,,,45.90
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,F,1,2,4,10:55,,,45.43
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"ZERUKO CANTERA VAZQUEZ, Adrian",2014,CN Menditxo,M,1,2,5,10:55,,,45.43
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"DE COS ASCARZA, Xabier",2015,CN Menditxo,M,1,2,6,10:55,,,47.05
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,M,1,2,7,10:55,,,47.53
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"BASTON VARELA, Carla",2014,CN Menditxo,F,1,2,8,10:55,,,52.39
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,M,2,2,0,11:00,,,43.87
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"PRIETO BOTO, Olatz",2014,CN Menditxo,F,2,2,1,11:00,,,43.33
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"SEDO MARTIN, Ibai",2014,CN Menditxo,M,2,2,2,11:00,,,40.55
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,F,2,2,3,11:00,,,39.54
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"SALOMAO ANTEPARA, Gabriel",2014,CN Menditxo,M,2,2,4,11:00,,,37.73
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"DAQUANNO, Gaia",2014,CN Menditxo,F,2,2,5,11:00,,,39.01
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,M,2,2,6,11:00,,,39.58
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"SANTOS GARCIA, Uxue",2014,CN Menditxo,F,2,2,7,11:00,,,41.23
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"MARCO GARCIA, June",2014,CN Menditxo,F,2,2,8,11:00,,,43.73
-Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"DURAN JORGE, Danel",2015,CN Menditxo,M,2,2,9,11:00,,,44.47
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"BARRIO ARZAMENDI, Oihan",2012,CN Menditxo,M,1,5,3,11:00,,,
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CONDE GARCIA, Aingeru",2010,CN Menditxo,M,1,5,4,11:00,,,45.50
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"OTERINO GARCIA-MENDAZA, Edurne",2009,CN Menditxo,F,1,5,5,11:00,,,47.45
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"GRISALEÑA SAN JOSE, Olaia",2013,CN Menditxo,F,2,5,1,11:00,,,40.29
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"ANGULO SANTAMARIA, Irune",2011,CN Menditxo,F,2,5,2,11:00,,,40.08
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CARAZO ARISTIMUÑO, Nerea",2011,CN Menditxo,F,2,5,3,11:00,,,39.49
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"BARANCO CARCEDO, Eneko",2010,CN Menditxo,M,2,5,4,11:00,,,38.81
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"GAISAN PEREZ, Leire",2003,CN Menditxo,F,2,5,5,11:00,,,38.84
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"NUÑEZ ASPIAZU, Miren",2011,CN Menditxo,F,2,5,6,11:00,,,39.66
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"FREIRE MARTIN, Haizea",2013,CN Menditxo,F,2,5,7,11:00,,,40.11
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"MENDIBE SAN JUAN, Amaia",2011,CN Menditxo,F,2,5,8,11:00,,,41.68
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CASADO BAZAN, Alain",2013,CN Menditxo,M,3,5,0,11:05,,,38.48
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"ZUFIAUR GOMEZ, Maite",2011,CN Menditxo,F,3,5,1,11:05,,,38.34
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"FDZ. DE LABASTIDA DIAZ, Ainhize",2011,CN Menditxo,F,3,5,2,11:05,,,37.66
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"VARA DIAZ DE GARAYO, Aimar",2011,CN Menditxo,M,3,5,3,11:05,,,36.49
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"HORNAS GONZALEZ, Gorka",2008,CN Menditxo,M,3,5,4,11:05,,,35.46
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"MENDIA GAINZARAIN, Oihan",2011,CN Menditxo,M,3,5,5,11:05,,,36.05
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"ORTIZ DE ZARATE VILLEN, Leizuri",2012,CN Menditxo,F,3,5,6,11:05,,,38.08
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"PULIDO CRESPO, Nahia",2011,CN Menditxo,F,3,5,7,11:05,,,39.00
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"SAINZ MONGE, Idurre",2011,CN Menditxo,F,3,5,8,11:05,,,39.29
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"IBARRA FERNANDEZ, Iris",2012,CN Menditxo,F,3,5,9,11:05,,,38.76
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"SASIAIN IRAURGI, Lur",2007,CN Menditxo,F,4,5,0,11:05,,,34.88
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"HERRANZ FDZ DE LANDA, Haizea",2011,CN Menditxo,F,4,5,1,11:05,,,34.29
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"RUIZ GARITANO, Izaro",2008,CN Menditxo,F,4,5,2,11:05,,,33.15
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"GOTXIKOA TORRECILLA, Ainhoa",2005,CN Menditxo,F,4,5,3,11:05,,,32.60
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"LOPEZ DE SABANDO GONZALEZ, Uztaritz",2006,CN Menditxo,M,4,5,4,11:05,,,30.04
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CASTELLANO LOPEZ, Maialen",2006,CN Menditxo,F,4,5,5,11:05,,,30.73
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"LOPEZ DE MUNAIN SEDANO, Oier",2011,CN Menditxo,M,4,5,6,11:05,,,32.47
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"SAINZ MONGE, Iker",2009,CN Menditxo,M,4,5,7,11:05,,,33.70
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"HERNANDEZ QUEREJAZU, John",2011,CN Menditxo,M,4,5,8,11:05,,,36.20
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"DAQUANNO, Giorgia",2012,CN Menditxo,F,4,5,9,11:05,,,34.89
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CANTERO RISQUE, Danel",2002,CN Menditxo,M,5,5,0,11:05,,,29.30
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"PEÑA BARCENA, Alvaro",2009,CN Menditxo,M,5,5,1,11:05,,,28.42
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"HERVIAS FERNANDEZ, Saul",1999,CN Menditxo,M,5,5,2,11:05,,,28.64
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"GARCIA DE LOMANA VESGA, Nacho",2010,CN Menditxo,M,5,5,3,11:05,,,27.96
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"SASTRE OCHOA DE EGUILEOR, Aitor",2002,CN Menditxo,M,5,5,4,11:05,,,24.76
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"FERNANDEZ HUARTE, Asier",2007,CN Menditxo,M,5,5,5,11:05,,,27.55
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"LIZARDUY CASTILLO, Sergio",2006,CN Menditxo,M,5,5,6,11:05,,,26.46
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"NANCLARES IBARGUTXI, Xabier",2003,CN Menditxo,M,5,5,7,11:05,,,28.00
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"MONDEJAR MOYA, Ekine",2007,CN Menditxo,F,5,5,8,11:05,,,30.03
-Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"RITUERTO PEREZ DEL NOTARIO, Iker",2007,CN Menditxo,M,5,5,9,11:05,,,29.39
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MONTOYA ESCUDERO, Ada",2017,CN Menditxo,F,1,4,1,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SANCHEZ TIERRADENTRO, Milan Camilo",2016,CN Menditxo,M,1,4,2,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"TELLETXE GONZALEZ, Izar",2017,CN Menditxo,F,1,4,3,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"DE MIGUEL ESPARTERO, Maria",2018,CN Menditxo,F,1,4,4,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ETXANIZ ZUBIZARRETA, Asier",2016,CN Menditxo,M,1,4,5,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"AGUILAR DONAYRE, Yosmar Julio Cesar",2017,CN Menditxo,M,1,4,6,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SIERRA PEREZ, Kilian",2016,CN Menditxo,M,1,4,7,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"LOPEZ DE MUNAIN SEDANO, Iker",2018,CN Menditxo,M,2,4,0,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MARTIN MARTIN, Amaia",2017,CN Menditxo,F,2,4,1,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"VAZQUEZ MANTAS, June",2018,CN Menditxo,F,2,4,2,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ETXANIZ ZUBIZARRETA, Eneko",2016,CN Menditxo,M,2,4,3,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"GOIKOETXEA BAHON, Mikel",2018,CN Menditxo,M,2,4,4,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"GONZALEZ MARTIN, Danel",2018,CN Menditxo,M,2,4,5,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MATIAS PRADA, Alba",2016,CN Menditxo,F,2,4,6,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SEDO MARTIN, Oihan",2018,CN Menditxo,M,2,4,7,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ETXANIZ ZUBIZARRETA, Oier",2017,CN Menditxo,M,2,4,8,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"AGUADO MARTINEZ, Fernando",2018,CN Menditxo,M,2,4,9,11:10,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ESCUDERO CABALLERO, Naroa",2017,CN Menditxo,F,3,4,0,11:15,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SANCHEZ RODRIGUEZ, Jon",2018,CN Menditxo,M,3,4,1,11:15,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MATA FERNANDEZ, Asier",2016,CN Menditxo,M,3,4,2,11:15,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SAN MIGUEL DEL VAL, Garazi",2017,CN Menditxo,F,3,4,3,11:15,,,1:18.05
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ETXEBARRIA LOPEZ, Alaia",2016,CN Menditxo,F,3,4,4,11:15,,,1:15.62
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"GARITAGOITIA VAZQUEZ, Irati",2016,CN Menditxo,F,3,4,5,11:15,,,1:17.19
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SANCHEZ PARRA, Erik",2016,CN Menditxo,M,3,4,6,11:15,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"CANTERA VAZQUEZ, David",2016,CN Menditxo,M,3,4,7,11:15,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"HERMOSILLA BARRIO, Aiur",2018,CN Menditxo,M,3,4,8,11:15,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"BLANCO ARANDA, Evan",2016,CN Menditxo,,3,4,9,11:15,,,
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"AGUIRRE SANTIBAÑEZ, Naroa",2016,CN Menditxo,F,4,4,0,11:15,,,1:07.52
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"AGUADO MARTINEZ, Francisco Javier",2016,CN Menditxo,M,4,4,1,11:15,,,1:07.10
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"BAZAN ALVAREZ, Martina",2016,CN Menditxo,F,4,4,2,11:15,,,1:06.00
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MEDINA VARA, Nahia",2016,CN Menditxo,F,4,4,3,11:15,,,59.86
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SALOMAO ANTEPARA, Thiago",2017,CN Menditxo,M,4,4,4,11:15,,,55.32
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MARCO GARCIA, Maialen",2016,CN Menditxo,F,4,4,5,11:15,,,58.96
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ZUBILLAGA BLAHUT, Lea",2017,CN Menditxo,F,4,4,6,11:15,,,1:01.01
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MARTINEZ GOMEZ, Jimena",2016,CN Menditxo,F,4,4,7,11:15,,,1:06.91
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"GOIKOETXEA FERRO, Lain",2016,CN Menditxo,,4,4,8,11:15,,,1:07.46
-Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"FERNANDEZ, Ane Fernandez",2016,CN Menditxo,F,4,4,9,11:15,,,1:12.66
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"FIDALGO MONTES, Elias",2015,CN Menditxo,M,1,2,0,11:15,,,1:00.62
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"DURAN JORGE, Danel",2015,CN Menditxo,M,1,2,1,11:15,,,57.05
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"DE COS ASCARZA, Xabier",2015,CN Menditxo,M,1,2,2,11:15,,,54.93
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"SEDO MARTIN, Ibai",2014,CN Menditxo,M,1,2,3,11:15,,,50.50
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"BASTON VARELA, Carla",2014,CN Menditxo,F,1,2,4,11:15,,,49.74
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"ZERUKO CANTERA VAZQUEZ, Adrian",2014,CN Menditxo,M,1,2,5,11:15,,,50.04
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"GIL LOPEZ, Erik",2014,CN Menditxo,M,1,2,6,11:15,,,51.77
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,M,1,2,7,11:15,,,56.66
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"VELEZ DE MENDIZABAL SERRANO, Sergio",2015,CN Menditxo,M,1,2,8,11:15,,,57.20
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,F,2,2,0,11:20,,,47.67
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"PRIETO BOTO, Olatz",2014,CN Menditxo,F,2,2,1,11:20,,,45.83
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"SALOMAO ANTEPARA, Gabriel",2014,CN Menditxo,M,2,2,2,11:20,,,44.47
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"DAQUANNO, Gaia",2014,CN Menditxo,F,2,2,3,11:20,,,42.47
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,M,2,2,4,11:20,,,39.80
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,M,2,2,5,11:20,,,40.07
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,F,2,2,6,11:20,,,42.53
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,F,2,2,7,11:20,,,45.82
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"SANTOS GARCIA, Uxue",2014,CN Menditxo,F,2,2,8,11:20,,,46.21
-Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"MARCO GARCIA, June",2014,CN Menditxo,F,2,2,9,11:20,,,48.14
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"BARRIO ARZAMENDI, Oihan",2012,CN Menditxo,M,1,5,3,11:20,,,
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"OTERINO GARCIA-MENDAZA, Edurne",2009,CN Menditxo,F,1,5,4,11:20,,,59.22
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"BARANCO CARCEDO, Eneko",2010,CN Menditxo,M,1,5,5,11:20,,,
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"IBARRA FERNANDEZ, Iris",2012,CN Menditxo,F,2,5,1,11:20,,,46.56
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CARAZO ARISTIMUÑO, Nerea",2011,CN Menditxo,F,2,5,2,11:20,,,46.10
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"ORTIZ DE ZARATE VILLEN, Leizuri",2012,CN Menditxo,F,2,5,3,11:20,,,44.68
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"DAQUANNO, Giorgia",2012,CN Menditxo,F,2,5,4,11:20,,,44.37
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"GAISAN PEREZ, Leire",2003,CN Menditxo,F,2,5,5,11:20,,,44.64
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"FREIRE MARTIN, Haizea",2013,CN Menditxo,F,2,5,6,11:20,,,45.42
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"GRISALEÑA SAN JOSE, Olaia",2013,CN Menditxo,F,2,5,7,11:20,,,45.62
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CASADO BAZAN, Alain",2013,CN Menditxo,M,2,5,8,11:20,,,57.01
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"PULIDO CRESPO, Nahia",2011,CN Menditxo,F,3,5,0,11:25,,,43.68
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"FDZ. DE LABASTIDA DIAZ, Ainhize",2011,CN Menditxo,F,3,5,1,11:25,,,42.53
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"HERNANDEZ QUEREJAZU, John",2011,CN Menditxo,M,3,5,2,11:25,,,42.77
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"LOPEZ DE MUNAIN SEDANO, Oier",2011,CN Menditxo,M,3,5,3,11:25,,,40.81
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"MENDIA GAINZARAIN, Oihan",2011,CN Menditxo,M,3,5,4,11:25,,,40.68
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"HERRANZ FDZ DE LANDA, Haizea",2011,CN Menditxo,F,3,5,5,11:25,,,40.78
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"SAINZ MONGE, Idurre",2011,CN Menditxo,F,3,5,6,11:25,,,41.12
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"MENDIBE SAN JUAN, Amaia",2011,CN Menditxo,F,3,5,7,11:25,,,42.61
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"NUÑEZ ASPIAZU, Miren",2011,CN Menditxo,F,3,5,8,11:25,,,42.89
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"EGUIDON VARGAS, Maren",2013,CN Menditxo,F,3,5,9,11:25,,,44.16
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"ZUFIAUR GOMEZ, Maite",2011,CN Menditxo,F,4,5,0,11:25,,,38.83
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"ANGULO SANTAMARIA, Irune",2011,CN Menditxo,F,4,5,1,11:25,,,38.50
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"SASIAIN IRAURGI, Lur",2007,CN Menditxo,F,4,5,2,11:25,,,37.11
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"PEÑA BARCENA, Alvaro",2009,CN Menditxo,M,4,5,3,11:25,,,35.95
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"GARCIA DE LOMANA VESGA, Nacho",2010,CN Menditxo,M,4,5,4,11:25,,,35.08
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"SAINZ MONGE, Iker",2009,CN Menditxo,M,4,5,5,11:25,,,35.77
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CASTELLANO LOPEZ, Maialen",2006,CN Menditxo,F,4,5,6,11:25,,,36.04
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"RUIZ GARITANO, Izaro",2008,CN Menditxo,F,4,5,7,11:25,,,37.48
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"VARA DIAZ DE GARAYO, Aimar",2011,CN Menditxo,M,4,5,8,11:25,,,39.31
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CONDE GARCIA, Aingeru",2010,CN Menditxo,M,4,5,9,11:25,,,40.07
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"MONDEJAR MOYA, Ekine",2007,CN Menditxo,F,5,5,0,11:30,,,32.45
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CANTERO RISQUE, Danel",2002,CN Menditxo,M,5,5,1,11:30,,,32.27
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"HERVIAS FERNANDEZ, Saul",1999,CN Menditxo,M,5,5,2,11:30,,,31.05
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"LIZARDUY CASTILLO, Sergio",2006,CN Menditxo,M,5,5,3,11:30,,,30.55
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"NANCLARES IBARGUTXI, Xabier",2003,CN Menditxo,M,5,5,4,11:30,,,29.13
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"RITUERTO PEREZ DEL NOTARIO, Iker",2007,CN Menditxo,M,5,5,5,11:30,,,29.84
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"SASTRE OCHOA DE EGUILEOR, Aitor",2002,CN Menditxo,M,5,5,6,11:30,,,31.01
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"FERNANDEZ HUARTE, Asier",2007,CN Menditxo,M,5,5,7,11:30,,,31.41
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"GOTXIKOA TORRECILLA, Ainhoa",2005,CN Menditxo,F,5,5,8,11:30,,,32.39
-Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"HORNAS GONZALEZ, Gorka",2008,CN Menditxo,M,5,5,9,11:30,,,34.28
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"BARTOLOME EIGUREN, Eñaut",2019,CN Menditxo,M,1,1,0,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"DIAZ VECILLAS, Aihotz",2019,CN Menditxo,,1,1,1,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"IBAÑEZ SOLETO, Danel",2020,CN Menditxo,M,1,1,2,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"MATA FERNANDEZ, Sara",2020,CN Menditxo,F,1,1,3,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"SIERRA PEREZ, Alai",2020,CN Menditxo,,1,1,4,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"ARTARAZ LAGO, Malen",2020,CN Menditxo,F,1,1,5,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"ESCUDERO CABALLERO, Libe",2020,CN Menditxo,F,1,1,6,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"RODRIGUEZ, Unai",2019,CN Menditxo,M,1,1,7,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"MARTINEZ DE ESTIVARIZ ERQUICIA, Leire",2020,CN Menditxo,F,1,1,8,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"LAFITA, Jon",2019,CN Menditxo,M,1,1,9,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"GOIKOETXEA BAHON, Mikel",2018,CN Menditxo,M,1,4,1,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MATA FERNANDEZ, Asier",2016,CN Menditxo,M,1,4,2,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"TELLETXE GONZALEZ, Izar",2017,CN Menditxo,F,1,4,3,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"HERMOSILLA BARRIO, Aiur",2018,CN Menditxo,M,1,4,4,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"VAZQUEZ MANTAS, June",2018,CN Menditxo,F,1,4,5,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MARTIN MARTIN, Amaia",2017,CN Menditxo,F,1,4,6,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"LOPEZ DE MUNAIN SEDANO, Iker",2018,CN Menditxo,M,1,4,7,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SEDO MARTIN, Oihan",2018,CN Menditxo,M,2,4,0,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"AGUILAR DONAYRE, Yosmar Julio Cesar",2017,CN Menditxo,M,2,4,1,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SANCHEZ RODRIGUEZ, Jon",2018,CN Menditxo,M,2,4,2,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SANCHEZ PARRA, Erik",2016,CN Menditxo,M,2,4,3,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ETXEBARRIA LOPEZ, Alaia",2016,CN Menditxo,F,2,4,4,11:30,,,1:13.91
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MONTOYA ESCUDERO, Ada",2017,CN Menditxo,F,2,4,5,11:30,,,1:17.53
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"AGUADO MARTINEZ, Fernando",2018,CN Menditxo,M,2,4,6,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SANCHEZ TIERRADENTRO, Milan Camilo",2016,CN Menditxo,M,2,4,7,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"GONZALEZ MARTIN, Danel",2018,CN Menditxo,M,2,4,8,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"DE MIGUEL ESPARTERO, Maria",2018,CN Menditxo,F,2,4,9,11:30,,,
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MATIAS PRADA, Alba",2016,CN Menditxo,F,3,4,0,11:35,,,1:00.03
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ETXANIZ ZUBIZARRETA, Asier",2016,CN Menditxo,M,3,4,1,11:35,,,55.64
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"GARITAGOITIA VAZQUEZ, Irati",2016,CN Menditxo,F,3,4,2,11:35,,,54.40
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ETXANIZ ZUBIZARRETA, Oier",2017,CN Menditxo,M,3,4,3,11:35,,,53.18
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SAN MIGUEL DEL VAL, Garazi",2017,CN Menditxo,F,3,4,4,11:35,,,51.91
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"BLANCO ARANDA, Evan",2016,CN Menditxo,,3,4,5,11:35,,,52.18
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MARTINEZ GOMEZ, Jimena",2016,CN Menditxo,F,3,4,6,11:35,,,53.97
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ZUBILLAGA BLAHUT, Lea",2017,CN Menditxo,F,3,4,7,11:35,,,54.91
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ETXANIZ ZUBIZARRETA, Eneko",2016,CN Menditxo,M,3,4,8,11:35,,,55.95
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ESCUDERO CABALLERO, Naroa",2017,CN Menditxo,F,3,4,9,11:35,,,1:04.90
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"AGUADO MARTINEZ, Francisco Javier",2016,CN Menditxo,M,4,4,0,11:35,,,50.79
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"AGUIRRE SANTIBAÑEZ, Naroa",2016,CN Menditxo,F,4,4,1,11:35,,,46.85
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"BAZAN ALVAREZ, Martina",2016,CN Menditxo,F,4,4,2,11:35,,,44.69
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"GOIKOETXEA FERRO, Lain",2016,CN Menditxo,,4,4,3,11:35,,,42.43
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SIERRA PEREZ, Kilian",2016,CN Menditxo,M,4,4,4,11:35,,,37.76
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MARCO GARCIA, Maialen",2016,CN Menditxo,F,4,4,5,11:35,,,41.20
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SALOMAO ANTEPARA, Thiago",2017,CN Menditxo,M,4,4,6,11:35,,,43.62
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MEDINA VARA, Nahia",2016,CN Menditxo,F,4,4,7,11:35,,,46.34
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"FERNANDEZ, Ane Fernandez",2016,CN Menditxo,F,4,4,8,11:35,,,48.29
-Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"CANTERA VAZQUEZ, David",2016,CN Menditxo,M,4,4,9,11:35,,,51.07
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"FIDALGO MONTES, Elias",2015,CN Menditxo,M,1,2,0,11:40,,,53.62
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"DURAN JORGE, Danel",2015,CN Menditxo,M,1,2,1,11:40,,,43.50
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"BASTON VARELA, Carla",2014,CN Menditxo,F,1,2,2,11:40,,,39.47
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,F,1,2,3,11:40,,,39.19
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"DE COS ASCARZA, Xabier",2015,CN Menditxo,M,1,2,4,11:40,,,39.13
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"GIL LOPEZ, Erik",2014,CN Menditxo,M,1,2,5,11:40,,,38.71
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"SANTOS GARCIA, Uxue",2014,CN Menditxo,F,1,2,6,11:40,,,39.21
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"ZERUKO CANTERA VAZQUEZ, Adrian",2014,CN Menditxo,M,1,2,7,11:40,,,40.38
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"VELEZ DE MENDIZABAL SERRANO, Sergio",2015,CN Menditxo,M,1,2,8,11:40,,,45.46
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"SEDO MARTIN, Ibai",2014,CN Menditxo,M,2,2,0,11:40,,,37.67
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,M,2,2,1,11:40,,,36.31
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"PRIETO BOTO, Olatz",2014,CN Menditxo,F,2,2,2,11:40,,,35.68
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,F,2,2,3,11:40,,,33.95
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,M,2,2,4,11:40,,,30.59
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"DAQUANNO, Gaia",2014,CN Menditxo,F,2,2,5,11:40,,,32.13
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,F,2,2,6,11:40,,,34.59
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"SALOMAO ANTEPARA, Gabriel",2014,CN Menditxo,M,2,2,7,11:40,,,35.68
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"MARCO GARCIA, June",2014,CN Menditxo,F,2,2,8,11:40,,,36.79
-Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,M,2,2,9,11:40,,,38.34
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"BARRIO ARZAMENDI, Oihan",2012,CN Menditxo,M,1,5,3,11:40,,,
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"NUÑEZ ASPIAZU, Miren",2011,CN Menditxo,F,1,5,4,11:40,,,35.56
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"OTERINO GARCIA-MENDAZA, Edurne",2009,CN Menditxo,F,1,5,5,11:40,,,37.60
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"IBARRA FERNANDEZ, Iris",2012,CN Menditxo,F,2,5,1,11:45,,,35.02
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"SAINZ MONGE, Idurre",2011,CN Menditxo,F,2,5,2,11:45,,,33.48
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"FREIRE MARTIN, Haizea",2013,CN Menditxo,F,2,5,3,11:45,,,32.90
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"MENDIBE SAN JUAN, Amaia",2011,CN Menditxo,F,2,5,4,11:45,,,32.43
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CONDE GARCIA, Aingeru",2010,CN Menditxo,M,2,5,5,11:45,,,32.49
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CASADO BAZAN, Alain",2013,CN Menditxo,M,2,5,6,11:45,,,33.37
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"ZUFIAUR GOMEZ, Maite",2011,CN Menditxo,F,2,5,7,11:45,,,34.63
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"GRISALEÑA SAN JOSE, Olaia",2013,CN Menditxo,F,2,5,8,11:45,,,35.56
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"BARANCO CARCEDO, Eneko",2010,CN Menditxo,M,3,5,0,11:45,,,31.97
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"FDZ. DE LABASTIDA DIAZ, Ainhize",2011,CN Menditxo,F,3,5,1,11:45,,,31.50
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"DAQUANNO, Giorgia",2012,CN Menditxo,F,3,5,2,11:45,,,31.39
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"GAISAN PEREZ, Leire",2003,CN Menditxo,F,3,5,3,11:45,,,31.01
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"ANGULO SANTAMARIA, Irune",2011,CN Menditxo,F,3,5,4,11:45,,,30.54
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"HERRANZ FDZ DE LANDA, Haizea",2011,CN Menditxo,F,3,5,5,11:45,,,30.58
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"PULIDO CRESPO, Nahia",2011,CN Menditxo,F,3,5,6,11:45,,,30.76
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"ORTIZ DE ZARATE VILLEN, Leizuri",2012,CN Menditxo,F,3,5,7,11:45,,,31.05
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"EGUIDON VARGAS, Maren",2013,CN Menditxo,F,3,5,8,11:45,,,31.56
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CARAZO ARISTIMUÑO, Nerea",2011,CN Menditxo,F,3,5,9,11:45,,,32.18
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"LOPEZ DE MUNAIN SEDANO, Oier",2011,CN Menditxo,M,4,5,0,11:45,,,29.38
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"MENDIA GAINZARAIN, Oihan",2011,CN Menditxo,M,4,5,1,11:45,,,29.13
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CASTELLANO LOPEZ, Maialen",2006,CN Menditxo,F,4,5,2,11:45,,,28.80
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"GOTXIKOA TORRECILLA, Ainhoa",2005,CN Menditxo,F,4,5,3,11:45,,,27.28
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"HORNAS GONZALEZ, Gorka",2008,CN Menditxo,M,4,5,4,11:45,,,26.86
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"VARA DIAZ DE GARAYO, Aimar",2011,CN Menditxo,M,4,5,5,11:45,,,27.28
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"SAINZ MONGE, Iker",2009,CN Menditxo,M,4,5,6,11:45,,,27.91
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"RUIZ GARITANO, Izaro",2008,CN Menditxo,F,4,5,7,11:45,,,28.72
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"SASIAIN IRAURGI, Lur",2007,CN Menditxo,F,4,5,8,11:45,,,29.27
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"HERNANDEZ QUEREJAZU, John",2011,CN Menditxo,M,4,5,9,11:45,,,30.47
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"PEÑA BARCENA, Alvaro",2009,CN Menditxo,M,5,5,0,11:45,,,26.53
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"GARCIA DE LOMANA VESGA, Nacho",2010,CN Menditxo,M,5,5,1,11:45,,,25.49
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"HERVIAS FERNANDEZ, Saul",1999,CN Menditxo,M,5,5,2,11:45,,,25.06
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"SASTRE OCHOA DE EGUILEOR, Aitor",2002,CN Menditxo,M,5,5,3,11:45,,,23.49
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"FERNANDEZ HUARTE, Asier",2007,CN Menditxo,M,5,5,4,11:45,,,22.55
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"LIZARDUY CASTILLO, Sergio",2006,CN Menditxo,M,5,5,5,11:45,,,23.95
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"NANCLARES IBARGUTXI, Xabier",2003,CN Menditxo,M,5,5,6,11:45,,,24.44
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"RITUERTO PEREZ DEL NOTARIO, Iker",2007,CN Menditxo,M,5,5,7,11:45,,,24.73
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CANTERO RISQUE, Danel",2002,CN Menditxo,M,5,5,8,11:45,,,25.66
-Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"MONDEJAR MOYA, Ekine",2007,CN Menditxo,F,5,5,9,11:45,,,26.44
-Trofeo Olentzero Menditxo,2026-12-20,15,50 Libre,"LOPEZ DE SABANDO GONZALEZ, Uztaritz",2006,CN Menditxo,M,1,1,4,11:50,,,25.07
 Trials Navarra Inf-Jun,2026-12-20,1,200 Mariposa,"USAR MACAYA, Mikel",2007,CD Amaya,M,1,1,3,10:00,sáb,,2:19.33
 Trials Navarra Inf-Jun,2026-12-20,1,200 Mariposa,"RODRIGUEZ BEUNZA, Adrian",2012,Club Tenis Pamplona,M,1,1,4,10:00,sáb,,2:11.07
 Trials Navarra Inf-Jun,2026-12-20,1,200 Mariposa,"PASQUEL BALEZTENA, Jon",2010,SCDR Anaitasuna,M,1,1,5,10:00,sáb,,2:16.16
@@ -1312,3 +903,412 @@ Trials Navarra Inf-Jun,2026-12-20,50,400 Libre,"SOBRIDO MOSCOSO, Alain",2010,CD 
 Trials Navarra Inf-Jun,2026-12-20,50,400 Libre,"ORTIZ PEREZ, Guillermo",2008,CD Amaya,M,3,3,6,11:30,dom,,4:16.71
 Trials Navarra Inf-Jun,2026-12-20,50,400 Libre,"OYARZUN ANSOAIN, Pablo",2009,CD Amaya,M,3,3,7,11:30,dom,,4:32.15
 Trials Navarra Inf-Jun,2026-12-20,50,400 Libre,"DOMINGUEZ RODRIGUEZ-MEJIA, Eder",2012,CN Campoamor,M,3,3,8,11:30,dom,,4:40.81
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"VAZQUEZ MANTAS, June",2018,CN Menditxo,F,1,4,1,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"AGUADO MARTINEZ, Fernando",2018,CN Menditxo,M,1,4,2,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MATA FERNANDEZ, Asier",2016,CN Menditxo,M,1,4,3,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SIERRA PEREZ, Kilian",2016,CN Menditxo,M,1,4,4,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SANCHEZ RODRIGUEZ, Jon",2018,CN Menditxo,M,1,4,5,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MARTIN MARTIN, Amaia",2017,CN Menditxo,F,1,4,6,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SEDO MARTIN, Oihan",2018,CN Menditxo,M,1,4,7,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"GOIKOETXEA BAHON, Mikel",2018,CN Menditxo,M,2,4,0,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SANCHEZ TIERRADENTRO, Milan Camilo",2016,CN Menditxo,M,2,4,1,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"AGUILAR DONAYRE, Yosmar Julio Cesar",2017,CN Menditxo,M,2,4,2,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"DE MIGUEL ESPARTERO, Maria",2018,CN Menditxo,F,2,4,3,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SANCHEZ PARRA, Erik",2016,CN Menditxo,M,2,4,4,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"HERMOSILLA BARRIO, Aiur",2018,CN Menditxo,M,2,4,5,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"TELLETXE GONZALEZ, Izar",2017,CN Menditxo,F,2,4,6,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"BLANCO ARANDA, Evan",2016,CN Menditxo,,2,4,7,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"GONZALEZ MARTIN, Danel",2018,CN Menditxo,M,2,4,8,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"LOPEZ DE MUNAIN SEDANO, Iker",2018,CN Menditxo,M,2,4,9,10:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ESCUDERO CABALLERO, Naroa",2017,CN Menditxo,F,3,4,0,10:30,,,1:19.88
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MATIAS PRADA, Alba",2016,CN Menditxo,F,3,4,1,10:30,,,1:12.17
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ETXEBARRIA LOPEZ, Alaia",2016,CN Menditxo,F,3,4,2,10:30,,,1:10.47
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"CANTERA VAZQUEZ, David",2016,CN Menditxo,M,3,4,3,10:30,,,1:06.41
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SAN MIGUEL DEL VAL, Garazi",2017,CN Menditxo,F,3,4,4,10:30,,,1:06.14
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"AGUADO MARTINEZ, Francisco Javier",2016,CN Menditxo,M,3,4,5,10:30,,,1:06.34
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ETXANIZ ZUBIZARRETA, Asier",2016,CN Menditxo,M,3,4,6,10:30,,,1:09.47
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ETXANIZ ZUBIZARRETA, Eneko",2016,CN Menditxo,M,3,4,7,10:30,,,1:11.13
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ETXANIZ ZUBIZARRETA, Oier",2017,CN Menditxo,M,3,4,8,10:30,,,1:18.21
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MONTOYA ESCUDERO, Ada",2017,CN Menditxo,F,3,4,9,10:30,,,1:36.75
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"ZUBILLAGA BLAHUT, Lea",2017,CN Menditxo,F,4,4,0,10:35,,,1:05.35
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"GARITAGOITIA VAZQUEZ, Irati",2016,CN Menditxo,F,4,4,1,10:35,,,1:04.05
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"FERNANDEZ, Ane Fernandez",2016,CN Menditxo,F,4,4,2,10:35,,,1:03.66
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"SALOMAO ANTEPARA, Thiago",2017,CN Menditxo,M,4,4,3,10:35,,,57.31
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MARCO GARCIA, Maialen",2016,CN Menditxo,F,4,4,4,10:35,,,53.02
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MEDINA VARA, Nahia",2016,CN Menditxo,F,4,4,5,10:35,,,54.01
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"MARTINEZ GOMEZ, Jimena",2016,CN Menditxo,F,4,4,6,10:35,,,59.62
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"AGUIRRE SANTIBAÑEZ, Naroa",2016,CN Menditxo,F,4,4,7,10:35,,,1:03.97
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"BAZAN ALVAREZ, Martina",2016,CN Menditxo,F,4,4,8,10:35,,,1:04.12
+Trofeo Olentzero Menditxo,2026-12-20,1,50 Mariposa,"GOIKOETXEA FERRO, Lain",2016,CN Menditxo,,4,4,9,10:35,,,1:05.61
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"VELEZ DE MENDIZABAL SERRANO, Sergio",2015,CN Menditxo,M,1,2,0,10:35,,,
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"DURAN JORGE, Danel",2015,CN Menditxo,M,1,2,1,10:35,,,54.12
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"DE COS ASCARZA, Xabier",2015,CN Menditxo,M,1,2,2,10:35,,,49.55
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"PRIETO BOTO, Olatz",2014,CN Menditxo,F,1,2,3,10:35,,,45.60
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"SEDO MARTIN, Ibai",2014,CN Menditxo,M,1,2,4,10:35,,,44.56
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,F,1,2,5,10:35,,,45.50
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,M,1,2,6,10:35,,,47.90
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,F,1,2,7,10:35,,,50.85
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"FIDALGO MONTES, Elias",2015,CN Menditxo,M,1,2,8,10:35,,,1:04.15
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"MARCO GARCIA, June",2014,CN Menditxo,F,2,2,0,10:40,,,43.15
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,M,2,2,1,10:40,,,41.37
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,F,2,2,2,10:40,,,40.69
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"SALOMAO ANTEPARA, Gabriel",2014,CN Menditxo,M,2,2,3,10:40,,,37.87
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"SANTOS GARCIA, Uxue",2014,CN Menditxo,F,2,2,4,10:40,,,34.10
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,M,2,2,5,10:40,,,34.98
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"DAQUANNO, Gaia",2014,CN Menditxo,F,2,2,6,10:40,,,40.61
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"ZERUKO CANTERA VAZQUEZ, Adrian",2014,CN Menditxo,M,2,2,7,10:40,,,40.82
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"GIL LOPEZ, Erik",2014,CN Menditxo,M,2,2,8,10:40,,,41.92
+Trofeo Olentzero Menditxo,2026-12-20,2,50 Mariposa,"BASTON VARELA, Carla",2014,CN Menditxo,F,2,2,9,10:40,,,44.46
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"BARANCO CARCEDO, Eneko",2010,CN Menditxo,M,1,5,3,10:40,,,
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"OTERINO GARCIA-MENDAZA, Edurne",2009,CN Menditxo,F,1,5,4,10:40,,,1:01.78
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"BARRIO ARZAMENDI, Oihan",2012,CN Menditxo,M,1,5,5,10:40,,,
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"GRISALEÑA SAN JOSE, Olaia",2013,CN Menditxo,F,2,5,1,10:40,,,48.18
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"NUÑEZ ASPIAZU, Miren",2011,CN Menditxo,F,2,5,2,10:40,,,43.88
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"MENDIBE SAN JUAN, Amaia",2011,CN Menditxo,F,2,5,3,10:40,,,40.57
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CARAZO ARISTIMUÑO, Nerea",2011,CN Menditxo,F,2,5,4,10:40,,,37.44
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CONDE GARCIA, Aingeru",2010,CN Menditxo,M,2,5,5,10:40,,,39.35
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"IBARRA FERNANDEZ, Iris",2012,CN Menditxo,F,2,5,6,10:40,,,41.34
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"FREIRE MARTIN, Haizea",2013,CN Menditxo,F,2,5,7,10:40,,,44.27
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CASADO BAZAN, Alain",2013,CN Menditxo,M,2,5,8,10:40,,,49.31
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"SAINZ MONGE, Idurre",2011,CN Menditxo,F,3,5,0,10:45,,,37.06
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"FDZ. DE LABASTIDA DIAZ, Ainhize",2011,CN Menditxo,F,3,5,1,10:45,,,35.22
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"ORTIZ DE ZARATE VILLEN, Leizuri",2012,CN Menditxo,F,3,5,2,10:45,,,34.67
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"LOPEZ DE MUNAIN SEDANO, Oier",2011,CN Menditxo,M,3,5,3,10:45,,,33.97
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"GAISAN PEREZ, Leire",2003,CN Menditxo,F,3,5,4,10:45,,,33.43
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"VARA DIAZ DE GARAYO, Aimar",2011,CN Menditxo,M,3,5,5,10:45,,,33.72
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"ANGULO SANTAMARIA, Irune",2011,CN Menditxo,F,3,5,6,10:45,,,34.45
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"DAQUANNO, Giorgia",2012,CN Menditxo,F,3,5,7,10:45,,,34.75
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"PULIDO CRESPO, Nahia",2011,CN Menditxo,F,3,5,8,10:45,,,35.76
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"ZUFIAUR GOMEZ, Maite",2011,CN Menditxo,F,3,5,9,10:45,,,37.49
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"HERRANZ FDZ DE LANDA, Haizea",2011,CN Menditxo,F,4,5,0,10:45,,,32.27
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"MENDIA GAINZARAIN, Oihan",2011,CN Menditxo,M,4,5,1,10:45,,,31.01
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"HORNAS GONZALEZ, Gorka",2008,CN Menditxo,M,4,5,2,10:45,,,29.51
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CASTELLANO LOPEZ, Maialen",2006,CN Menditxo,F,4,5,3,10:45,,,29.08
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"GARCIA DE LOMANA VESGA, Nacho",2010,CN Menditxo,M,4,5,4,10:45,,,28.07
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"GOTXIKOA TORRECILLA, Ainhoa",2005,CN Menditxo,F,4,5,5,10:45,,,28.07
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"SAINZ MONGE, Iker",2009,CN Menditxo,M,4,5,6,10:45,,,29.55
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"RUIZ GARITANO, Izaro",2008,CN Menditxo,F,4,5,7,10:45,,,30.91
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"SASIAIN IRAURGI, Lur",2007,CN Menditxo,F,4,5,8,10:45,,,32.16
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"HERNANDEZ QUEREJAZU, John",2011,CN Menditxo,M,4,5,9,10:45,,,32.72
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"MONDEJAR MOYA, Ekine",2007,CN Menditxo,F,5,5,0,10:45,,,27.36
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"CANTERO RISQUE, Danel",2002,CN Menditxo,M,5,5,1,10:45,,,27.01
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"HERVIAS FERNANDEZ, Saul",1999,CN Menditxo,M,5,5,2,10:45,,,26.18
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"LOPEZ DE SABANDO GONZALEZ, Uztaritz",2006,CN Menditxo,M,5,5,3,10:45,,,26.21
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"LIZARDUY CASTILLO, Sergio",2006,CN Menditxo,M,5,5,4,10:45,,,24.92
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"SASTRE OCHOA DE EGUILEOR, Aitor",2002,CN Menditxo,M,5,5,5,10:45,,,25.53
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"NANCLARES IBARGUTXI, Xabier",2003,CN Menditxo,M,5,5,6,10:45,,,26.42
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"FERNANDEZ HUARTE, Asier",2007,CN Menditxo,M,5,5,7,10:45,,,26.59
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"RITUERTO PEREZ DEL NOTARIO, Iker",2007,CN Menditxo,M,5,5,8,10:45,,,26.62
+Trofeo Olentzero Menditxo,2026-12-20,3,50 Mariposa,"PEÑA BARCENA, Alvaro",2009,CN Menditxo,M,5,5,9,10:45,,,27.48
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"MARTINEZ DE ESTIVARIZ ERQUICIA, Leire",2020,CN Menditxo,F,1,1,0,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"IBAÑEZ SOLETO, Danel",2020,CN Menditxo,M,1,1,1,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"LAFITA, Jon",2019,CN Menditxo,M,1,1,2,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"DIAZ VECILLAS, Aihotz",2019,CN Menditxo,,1,1,3,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"RODRIGUEZ, Unai",2019,CN Menditxo,M,1,1,4,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"ARTARAZ LAGO, Malen",2020,CN Menditxo,F,1,1,5,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"BARTOLOME EIGUREN, Eñaut",2019,CN Menditxo,M,1,1,6,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"SIERRA PEREZ, Alai",2020,CN Menditxo,,1,1,7,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"ESCUDERO CABALLERO, Libe",2020,CN Menditxo,F,1,1,8,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,4,25 Espalda,"MATA FERNANDEZ, Sara",2020,CN Menditxo,F,1,1,9,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SEDO MARTIN, Oihan",2018,CN Menditxo,M,1,4,1,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MATA FERNANDEZ, Asier",2016,CN Menditxo,M,1,4,2,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"TELLETXE GONZALEZ, Izar",2017,CN Menditxo,F,1,4,3,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SANCHEZ RODRIGUEZ, Jon",2018,CN Menditxo,M,1,4,4,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"GARITAGOITIA VAZQUEZ, Irati",2016,CN Menditxo,F,1,4,5,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"GOIKOETXEA BAHON, Mikel",2018,CN Menditxo,M,1,4,6,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"DE MIGUEL ESPARTERO, Maria",2018,CN Menditxo,F,1,4,7,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"BLANCO ARANDA, Evan",2016,CN Menditxo,,2,4,0,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MARTIN MARTIN, Amaia",2017,CN Menditxo,F,2,4,1,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ETXANIZ ZUBIZARRETA, Eneko",2016,CN Menditxo,M,2,4,2,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"HERMOSILLA BARRIO, Aiur",2018,CN Menditxo,M,2,4,3,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"AGUILAR DONAYRE, Yosmar Julio Cesar",2017,CN Menditxo,M,2,4,4,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SANCHEZ TIERRADENTRO, Milan Camilo",2016,CN Menditxo,M,2,4,5,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"AGUADO MARTINEZ, Fernando",2018,CN Menditxo,M,2,4,6,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SANCHEZ PARRA, Erik",2016,CN Menditxo,M,2,4,7,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"GONZALEZ MARTIN, Danel",2018,CN Menditxo,M,2,4,8,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"VAZQUEZ MANTAS, June",2018,CN Menditxo,F,2,4,9,10:50,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ETXEBARRIA LOPEZ, Alaia",2016,CN Menditxo,F,3,4,0,10:55,,,1:17.06
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ZUBILLAGA BLAHUT, Lea",2017,CN Menditxo,F,3,4,1,10:55,,,1:10.54
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MATIAS PRADA, Alba",2016,CN Menditxo,F,3,4,2,10:55,,,1:06.63
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"GOIKOETXEA FERRO, Lain",2016,CN Menditxo,,3,4,3,10:55,,,1:03.78
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"CANTERA VAZQUEZ, David",2016,CN Menditxo,M,3,4,4,10:55,,,1:03.68
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ETXANIZ ZUBIZARRETA, Oier",2017,CN Menditxo,M,3,4,5,10:55,,,1:03.74
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"AGUIRRE SANTIBAÑEZ, Naroa",2016,CN Menditxo,F,3,4,6,10:55,,,1:04.53
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MONTOYA ESCUDERO, Ada",2017,CN Menditxo,F,3,4,7,10:55,,,1:08.40
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ESCUDERO CABALLERO, Naroa",2017,CN Menditxo,F,3,4,8,10:55,,,1:14.85
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"LOPEZ DE MUNAIN SEDANO, Iker",2018,CN Menditxo,M,3,4,9,10:55,,,
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MARTINEZ GOMEZ, Jimena",2016,CN Menditxo,F,4,4,0,10:55,,,1:01.53
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"ETXANIZ ZUBIZARRETA, Asier",2016,CN Menditxo,M,4,4,1,10:55,,,1:00.08
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"AGUADO MARTINEZ, Francisco Javier",2016,CN Menditxo,M,4,4,2,10:55,,,57.42
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MEDINA VARA, Nahia",2016,CN Menditxo,F,4,4,3,10:55,,,52.54
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SIERRA PEREZ, Kilian",2016,CN Menditxo,M,4,4,4,10:55,,,49.64
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"FERNANDEZ, Ane Fernandez",2016,CN Menditxo,F,4,4,5,10:55,,,50.65
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SALOMAO ANTEPARA, Thiago",2017,CN Menditxo,M,4,4,6,10:55,,,54.17
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"MARCO GARCIA, Maialen",2016,CN Menditxo,F,4,4,7,10:55,,,58.50
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"BAZAN ALVAREZ, Martina",2016,CN Menditxo,F,4,4,8,10:55,,,1:01.15
+Trofeo Olentzero Menditxo,2026-12-20,5,50 Espalda,"SAN MIGUEL DEL VAL, Garazi",2017,CN Menditxo,F,4,4,9,10:55,,,1:02.39
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"FIDALGO MONTES, Elias",2015,CN Menditxo,M,1,2,0,10:55,,,
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"VELEZ DE MENDIZABAL SERRANO, Sergio",2015,CN Menditxo,M,1,2,1,10:55,,,49.36
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,F,1,2,2,10:55,,,47.46
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"GIL LOPEZ, Erik",2014,CN Menditxo,M,1,2,3,10:55,,,45.90
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,F,1,2,4,10:55,,,45.43
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"ZERUKO CANTERA VAZQUEZ, Adrian",2014,CN Menditxo,M,1,2,5,10:55,,,45.43
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"DE COS ASCARZA, Xabier",2015,CN Menditxo,M,1,2,6,10:55,,,47.05
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,M,1,2,7,10:55,,,47.53
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"BASTON VARELA, Carla",2014,CN Menditxo,F,1,2,8,10:55,,,52.39
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,M,2,2,0,11:00,,,43.87
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"PRIETO BOTO, Olatz",2014,CN Menditxo,F,2,2,1,11:00,,,43.33
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"SEDO MARTIN, Ibai",2014,CN Menditxo,M,2,2,2,11:00,,,40.55
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,F,2,2,3,11:00,,,39.54
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"SALOMAO ANTEPARA, Gabriel",2014,CN Menditxo,M,2,2,4,11:00,,,37.73
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"DAQUANNO, Gaia",2014,CN Menditxo,F,2,2,5,11:00,,,39.01
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,M,2,2,6,11:00,,,39.58
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"SANTOS GARCIA, Uxue",2014,CN Menditxo,F,2,2,7,11:00,,,41.23
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"MARCO GARCIA, June",2014,CN Menditxo,F,2,2,8,11:00,,,43.73
+Trofeo Olentzero Menditxo,2026-12-20,6,50 Espalda,"DURAN JORGE, Danel",2015,CN Menditxo,M,2,2,9,11:00,,,44.47
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"BARRIO ARZAMENDI, Oihan",2012,CN Menditxo,M,1,5,3,11:00,,,
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CONDE GARCIA, Aingeru",2010,CN Menditxo,M,1,5,4,11:00,,,45.50
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"OTERINO GARCIA-MENDAZA, Edurne",2009,CN Menditxo,F,1,5,5,11:00,,,47.45
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"GRISALEÑA SAN JOSE, Olaia",2013,CN Menditxo,F,2,5,1,11:00,,,40.29
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"ANGULO SANTAMARIA, Irune",2011,CN Menditxo,F,2,5,2,11:00,,,40.08
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CARAZO ARISTIMUÑO, Nerea",2011,CN Menditxo,F,2,5,3,11:00,,,39.49
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"BARANCO CARCEDO, Eneko",2010,CN Menditxo,M,2,5,4,11:00,,,38.81
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"GAISAN PEREZ, Leire",2003,CN Menditxo,F,2,5,5,11:00,,,38.84
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"NUÑEZ ASPIAZU, Miren",2011,CN Menditxo,F,2,5,6,11:00,,,39.66
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"FREIRE MARTIN, Haizea",2013,CN Menditxo,F,2,5,7,11:00,,,40.11
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"MENDIBE SAN JUAN, Amaia",2011,CN Menditxo,F,2,5,8,11:00,,,41.68
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CASADO BAZAN, Alain",2013,CN Menditxo,M,3,5,0,11:05,,,38.48
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"ZUFIAUR GOMEZ, Maite",2011,CN Menditxo,F,3,5,1,11:05,,,38.34
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"FDZ. DE LABASTIDA DIAZ, Ainhize",2011,CN Menditxo,F,3,5,2,11:05,,,37.66
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"VARA DIAZ DE GARAYO, Aimar",2011,CN Menditxo,M,3,5,3,11:05,,,36.49
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"HORNAS GONZALEZ, Gorka",2008,CN Menditxo,M,3,5,4,11:05,,,35.46
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"MENDIA GAINZARAIN, Oihan",2011,CN Menditxo,M,3,5,5,11:05,,,36.05
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"ORTIZ DE ZARATE VILLEN, Leizuri",2012,CN Menditxo,F,3,5,6,11:05,,,38.08
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"PULIDO CRESPO, Nahia",2011,CN Menditxo,F,3,5,7,11:05,,,39.00
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"SAINZ MONGE, Idurre",2011,CN Menditxo,F,3,5,8,11:05,,,39.29
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"IBARRA FERNANDEZ, Iris",2012,CN Menditxo,F,3,5,9,11:05,,,38.76
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"SASIAIN IRAURGI, Lur",2007,CN Menditxo,F,4,5,0,11:05,,,34.88
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"HERRANZ FDZ DE LANDA, Haizea",2011,CN Menditxo,F,4,5,1,11:05,,,34.29
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"RUIZ GARITANO, Izaro",2008,CN Menditxo,F,4,5,2,11:05,,,33.15
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"GOTXIKOA TORRECILLA, Ainhoa",2005,CN Menditxo,F,4,5,3,11:05,,,32.60
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"LOPEZ DE SABANDO GONZALEZ, Uztaritz",2006,CN Menditxo,M,4,5,4,11:05,,,30.04
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CASTELLANO LOPEZ, Maialen",2006,CN Menditxo,F,4,5,5,11:05,,,30.73
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"LOPEZ DE MUNAIN SEDANO, Oier",2011,CN Menditxo,M,4,5,6,11:05,,,32.47
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"SAINZ MONGE, Iker",2009,CN Menditxo,M,4,5,7,11:05,,,33.70
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"HERNANDEZ QUEREJAZU, John",2011,CN Menditxo,M,4,5,8,11:05,,,36.20
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"DAQUANNO, Giorgia",2012,CN Menditxo,F,4,5,9,11:05,,,34.89
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"CANTERO RISQUE, Danel",2002,CN Menditxo,M,5,5,0,11:05,,,29.30
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"PEÑA BARCENA, Alvaro",2009,CN Menditxo,M,5,5,1,11:05,,,28.42
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"HERVIAS FERNANDEZ, Saul",1999,CN Menditxo,M,5,5,2,11:05,,,28.64
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"GARCIA DE LOMANA VESGA, Nacho",2010,CN Menditxo,M,5,5,3,11:05,,,27.96
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"SASTRE OCHOA DE EGUILEOR, Aitor",2002,CN Menditxo,M,5,5,4,11:05,,,24.76
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"FERNANDEZ HUARTE, Asier",2007,CN Menditxo,M,5,5,5,11:05,,,27.55
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"LIZARDUY CASTILLO, Sergio",2006,CN Menditxo,M,5,5,6,11:05,,,26.46
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"NANCLARES IBARGUTXI, Xabier",2003,CN Menditxo,M,5,5,7,11:05,,,28.00
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"MONDEJAR MOYA, Ekine",2007,CN Menditxo,F,5,5,8,11:05,,,30.03
+Trofeo Olentzero Menditxo,2026-12-20,7,50 Espalda,"RITUERTO PEREZ DEL NOTARIO, Iker",2007,CN Menditxo,M,5,5,9,11:05,,,29.39
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MONTOYA ESCUDERO, Ada",2017,CN Menditxo,F,1,4,1,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SANCHEZ TIERRADENTRO, Milan Camilo",2016,CN Menditxo,M,1,4,2,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"TELLETXE GONZALEZ, Izar",2017,CN Menditxo,F,1,4,3,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"DE MIGUEL ESPARTERO, Maria",2018,CN Menditxo,F,1,4,4,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ETXANIZ ZUBIZARRETA, Asier",2016,CN Menditxo,M,1,4,5,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"AGUILAR DONAYRE, Yosmar Julio Cesar",2017,CN Menditxo,M,1,4,6,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SIERRA PEREZ, Kilian",2016,CN Menditxo,M,1,4,7,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"LOPEZ DE MUNAIN SEDANO, Iker",2018,CN Menditxo,M,2,4,0,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MARTIN MARTIN, Amaia",2017,CN Menditxo,F,2,4,1,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"VAZQUEZ MANTAS, June",2018,CN Menditxo,F,2,4,2,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ETXANIZ ZUBIZARRETA, Eneko",2016,CN Menditxo,M,2,4,3,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"GOIKOETXEA BAHON, Mikel",2018,CN Menditxo,M,2,4,4,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"GONZALEZ MARTIN, Danel",2018,CN Menditxo,M,2,4,5,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MATIAS PRADA, Alba",2016,CN Menditxo,F,2,4,6,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SEDO MARTIN, Oihan",2018,CN Menditxo,M,2,4,7,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ETXANIZ ZUBIZARRETA, Oier",2017,CN Menditxo,M,2,4,8,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"AGUADO MARTINEZ, Fernando",2018,CN Menditxo,M,2,4,9,11:10,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ESCUDERO CABALLERO, Naroa",2017,CN Menditxo,F,3,4,0,11:15,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SANCHEZ RODRIGUEZ, Jon",2018,CN Menditxo,M,3,4,1,11:15,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MATA FERNANDEZ, Asier",2016,CN Menditxo,M,3,4,2,11:15,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SAN MIGUEL DEL VAL, Garazi",2017,CN Menditxo,F,3,4,3,11:15,,,1:18.05
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ETXEBARRIA LOPEZ, Alaia",2016,CN Menditxo,F,3,4,4,11:15,,,1:15.62
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"GARITAGOITIA VAZQUEZ, Irati",2016,CN Menditxo,F,3,4,5,11:15,,,1:17.19
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SANCHEZ PARRA, Erik",2016,CN Menditxo,M,3,4,6,11:15,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"CANTERA VAZQUEZ, David",2016,CN Menditxo,M,3,4,7,11:15,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"HERMOSILLA BARRIO, Aiur",2018,CN Menditxo,M,3,4,8,11:15,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"BLANCO ARANDA, Evan",2016,CN Menditxo,,3,4,9,11:15,,,
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"AGUIRRE SANTIBAÑEZ, Naroa",2016,CN Menditxo,F,4,4,0,11:15,,,1:07.52
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"AGUADO MARTINEZ, Francisco Javier",2016,CN Menditxo,M,4,4,1,11:15,,,1:07.10
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"BAZAN ALVAREZ, Martina",2016,CN Menditxo,F,4,4,2,11:15,,,1:06.00
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MEDINA VARA, Nahia",2016,CN Menditxo,F,4,4,3,11:15,,,59.86
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"SALOMAO ANTEPARA, Thiago",2017,CN Menditxo,M,4,4,4,11:15,,,55.32
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MARCO GARCIA, Maialen",2016,CN Menditxo,F,4,4,5,11:15,,,58.96
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"ZUBILLAGA BLAHUT, Lea",2017,CN Menditxo,F,4,4,6,11:15,,,1:01.01
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"MARTINEZ GOMEZ, Jimena",2016,CN Menditxo,F,4,4,7,11:15,,,1:06.91
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"GOIKOETXEA FERRO, Lain",2016,CN Menditxo,,4,4,8,11:15,,,1:07.46
+Trofeo Olentzero Menditxo,2026-12-20,8,50 Braza,"FERNANDEZ, Ane Fernandez",2016,CN Menditxo,F,4,4,9,11:15,,,1:12.66
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"FIDALGO MONTES, Elias",2015,CN Menditxo,M,1,2,0,11:15,,,1:00.62
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"DURAN JORGE, Danel",2015,CN Menditxo,M,1,2,1,11:15,,,57.05
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"DE COS ASCARZA, Xabier",2015,CN Menditxo,M,1,2,2,11:15,,,54.93
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"SEDO MARTIN, Ibai",2014,CN Menditxo,M,1,2,3,11:15,,,50.50
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"BASTON VARELA, Carla",2014,CN Menditxo,F,1,2,4,11:15,,,49.74
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"ZERUKO CANTERA VAZQUEZ, Adrian",2014,CN Menditxo,M,1,2,5,11:15,,,50.04
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"GIL LOPEZ, Erik",2014,CN Menditxo,M,1,2,6,11:15,,,51.77
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,M,1,2,7,11:15,,,56.66
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"VELEZ DE MENDIZABAL SERRANO, Sergio",2015,CN Menditxo,M,1,2,8,11:15,,,57.20
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,F,2,2,0,11:20,,,47.67
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"PRIETO BOTO, Olatz",2014,CN Menditxo,F,2,2,1,11:20,,,45.83
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"SALOMAO ANTEPARA, Gabriel",2014,CN Menditxo,M,2,2,2,11:20,,,44.47
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"DAQUANNO, Gaia",2014,CN Menditxo,F,2,2,3,11:20,,,42.47
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,M,2,2,4,11:20,,,39.80
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,M,2,2,5,11:20,,,40.07
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,F,2,2,6,11:20,,,42.53
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,F,2,2,7,11:20,,,45.82
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"SANTOS GARCIA, Uxue",2014,CN Menditxo,F,2,2,8,11:20,,,46.21
+Trofeo Olentzero Menditxo,2026-12-20,9,50 Braza,"MARCO GARCIA, June",2014,CN Menditxo,F,2,2,9,11:20,,,48.14
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"BARRIO ARZAMENDI, Oihan",2012,CN Menditxo,M,1,5,3,11:20,,,
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"OTERINO GARCIA-MENDAZA, Edurne",2009,CN Menditxo,F,1,5,4,11:20,,,59.22
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"BARANCO CARCEDO, Eneko",2010,CN Menditxo,M,1,5,5,11:20,,,
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"IBARRA FERNANDEZ, Iris",2012,CN Menditxo,F,2,5,1,11:20,,,46.56
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CARAZO ARISTIMUÑO, Nerea",2011,CN Menditxo,F,2,5,2,11:20,,,46.10
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"ORTIZ DE ZARATE VILLEN, Leizuri",2012,CN Menditxo,F,2,5,3,11:20,,,44.68
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"DAQUANNO, Giorgia",2012,CN Menditxo,F,2,5,4,11:20,,,44.37
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"GAISAN PEREZ, Leire",2003,CN Menditxo,F,2,5,5,11:20,,,44.64
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"FREIRE MARTIN, Haizea",2013,CN Menditxo,F,2,5,6,11:20,,,45.42
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"GRISALEÑA SAN JOSE, Olaia",2013,CN Menditxo,F,2,5,7,11:20,,,45.62
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CASADO BAZAN, Alain",2013,CN Menditxo,M,2,5,8,11:20,,,57.01
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"PULIDO CRESPO, Nahia",2011,CN Menditxo,F,3,5,0,11:25,,,43.68
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"FDZ. DE LABASTIDA DIAZ, Ainhize",2011,CN Menditxo,F,3,5,1,11:25,,,42.53
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"HERNANDEZ QUEREJAZU, John",2011,CN Menditxo,M,3,5,2,11:25,,,42.77
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"LOPEZ DE MUNAIN SEDANO, Oier",2011,CN Menditxo,M,3,5,3,11:25,,,40.81
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"MENDIA GAINZARAIN, Oihan",2011,CN Menditxo,M,3,5,4,11:25,,,40.68
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"HERRANZ FDZ DE LANDA, Haizea",2011,CN Menditxo,F,3,5,5,11:25,,,40.78
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"SAINZ MONGE, Idurre",2011,CN Menditxo,F,3,5,6,11:25,,,41.12
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"MENDIBE SAN JUAN, Amaia",2011,CN Menditxo,F,3,5,7,11:25,,,42.61
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"NUÑEZ ASPIAZU, Miren",2011,CN Menditxo,F,3,5,8,11:25,,,42.89
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"EGUIDON VARGAS, Maren",2013,CN Menditxo,F,3,5,9,11:25,,,44.16
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"ZUFIAUR GOMEZ, Maite",2011,CN Menditxo,F,4,5,0,11:25,,,38.83
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"ANGULO SANTAMARIA, Irune",2011,CN Menditxo,F,4,5,1,11:25,,,38.50
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"SASIAIN IRAURGI, Lur",2007,CN Menditxo,F,4,5,2,11:25,,,37.11
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"PEÑA BARCENA, Alvaro",2009,CN Menditxo,M,4,5,3,11:25,,,35.95
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"GARCIA DE LOMANA VESGA, Nacho",2010,CN Menditxo,M,4,5,4,11:25,,,35.08
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"SAINZ MONGE, Iker",2009,CN Menditxo,M,4,5,5,11:25,,,35.77
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CASTELLANO LOPEZ, Maialen",2006,CN Menditxo,F,4,5,6,11:25,,,36.04
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"RUIZ GARITANO, Izaro",2008,CN Menditxo,F,4,5,7,11:25,,,37.48
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"VARA DIAZ DE GARAYO, Aimar",2011,CN Menditxo,M,4,5,8,11:25,,,39.31
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CONDE GARCIA, Aingeru",2010,CN Menditxo,M,4,5,9,11:25,,,40.07
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"MONDEJAR MOYA, Ekine",2007,CN Menditxo,F,5,5,0,11:30,,,32.45
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"CANTERO RISQUE, Danel",2002,CN Menditxo,M,5,5,1,11:30,,,32.27
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"HERVIAS FERNANDEZ, Saul",1999,CN Menditxo,M,5,5,2,11:30,,,31.05
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"LIZARDUY CASTILLO, Sergio",2006,CN Menditxo,M,5,5,3,11:30,,,30.55
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"NANCLARES IBARGUTXI, Xabier",2003,CN Menditxo,M,5,5,4,11:30,,,29.13
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"RITUERTO PEREZ DEL NOTARIO, Iker",2007,CN Menditxo,M,5,5,5,11:30,,,29.84
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"SASTRE OCHOA DE EGUILEOR, Aitor",2002,CN Menditxo,M,5,5,6,11:30,,,31.01
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"FERNANDEZ HUARTE, Asier",2007,CN Menditxo,M,5,5,7,11:30,,,31.41
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"GOTXIKOA TORRECILLA, Ainhoa",2005,CN Menditxo,F,5,5,8,11:30,,,32.39
+Trofeo Olentzero Menditxo,2026-12-20,10,50 Braza,"HORNAS GONZALEZ, Gorka",2008,CN Menditxo,M,5,5,9,11:30,,,34.28
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"BARTOLOME EIGUREN, Eñaut",2019,CN Menditxo,M,1,1,0,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"DIAZ VECILLAS, Aihotz",2019,CN Menditxo,,1,1,1,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"IBAÑEZ SOLETO, Danel",2020,CN Menditxo,M,1,1,2,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"MATA FERNANDEZ, Sara",2020,CN Menditxo,F,1,1,3,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"SIERRA PEREZ, Alai",2020,CN Menditxo,,1,1,4,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"ARTARAZ LAGO, Malen",2020,CN Menditxo,F,1,1,5,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"ESCUDERO CABALLERO, Libe",2020,CN Menditxo,F,1,1,6,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"RODRIGUEZ, Unai",2019,CN Menditxo,M,1,1,7,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"MARTINEZ DE ESTIVARIZ ERQUICIA, Leire",2020,CN Menditxo,F,1,1,8,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,11,25 Libre,"LAFITA, Jon",2019,CN Menditxo,M,1,1,9,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"GOIKOETXEA BAHON, Mikel",2018,CN Menditxo,M,1,4,1,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MATA FERNANDEZ, Asier",2016,CN Menditxo,M,1,4,2,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"TELLETXE GONZALEZ, Izar",2017,CN Menditxo,F,1,4,3,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"HERMOSILLA BARRIO, Aiur",2018,CN Menditxo,M,1,4,4,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"VAZQUEZ MANTAS, June",2018,CN Menditxo,F,1,4,5,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MARTIN MARTIN, Amaia",2017,CN Menditxo,F,1,4,6,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"LOPEZ DE MUNAIN SEDANO, Iker",2018,CN Menditxo,M,1,4,7,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SEDO MARTIN, Oihan",2018,CN Menditxo,M,2,4,0,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"AGUILAR DONAYRE, Yosmar Julio Cesar",2017,CN Menditxo,M,2,4,1,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SANCHEZ RODRIGUEZ, Jon",2018,CN Menditxo,M,2,4,2,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SANCHEZ PARRA, Erik",2016,CN Menditxo,M,2,4,3,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ETXEBARRIA LOPEZ, Alaia",2016,CN Menditxo,F,2,4,4,11:30,,,1:13.91
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MONTOYA ESCUDERO, Ada",2017,CN Menditxo,F,2,4,5,11:30,,,1:17.53
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"AGUADO MARTINEZ, Fernando",2018,CN Menditxo,M,2,4,6,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SANCHEZ TIERRADENTRO, Milan Camilo",2016,CN Menditxo,M,2,4,7,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"GONZALEZ MARTIN, Danel",2018,CN Menditxo,M,2,4,8,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"DE MIGUEL ESPARTERO, Maria",2018,CN Menditxo,F,2,4,9,11:30,,,
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MATIAS PRADA, Alba",2016,CN Menditxo,F,3,4,0,11:35,,,1:00.03
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ETXANIZ ZUBIZARRETA, Asier",2016,CN Menditxo,M,3,4,1,11:35,,,55.64
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"GARITAGOITIA VAZQUEZ, Irati",2016,CN Menditxo,F,3,4,2,11:35,,,54.40
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ETXANIZ ZUBIZARRETA, Oier",2017,CN Menditxo,M,3,4,3,11:35,,,53.18
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SAN MIGUEL DEL VAL, Garazi",2017,CN Menditxo,F,3,4,4,11:35,,,51.91
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"BLANCO ARANDA, Evan",2016,CN Menditxo,,3,4,5,11:35,,,52.18
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MARTINEZ GOMEZ, Jimena",2016,CN Menditxo,F,3,4,6,11:35,,,53.97
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ZUBILLAGA BLAHUT, Lea",2017,CN Menditxo,F,3,4,7,11:35,,,54.91
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ETXANIZ ZUBIZARRETA, Eneko",2016,CN Menditxo,M,3,4,8,11:35,,,55.95
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"ESCUDERO CABALLERO, Naroa",2017,CN Menditxo,F,3,4,9,11:35,,,1:04.90
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"AGUADO MARTINEZ, Francisco Javier",2016,CN Menditxo,M,4,4,0,11:35,,,50.79
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"AGUIRRE SANTIBAÑEZ, Naroa",2016,CN Menditxo,F,4,4,1,11:35,,,46.85
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"BAZAN ALVAREZ, Martina",2016,CN Menditxo,F,4,4,2,11:35,,,44.69
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"GOIKOETXEA FERRO, Lain",2016,CN Menditxo,,4,4,3,11:35,,,42.43
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SIERRA PEREZ, Kilian",2016,CN Menditxo,M,4,4,4,11:35,,,37.76
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MARCO GARCIA, Maialen",2016,CN Menditxo,F,4,4,5,11:35,,,41.20
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"SALOMAO ANTEPARA, Thiago",2017,CN Menditxo,M,4,4,6,11:35,,,43.62
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"MEDINA VARA, Nahia",2016,CN Menditxo,F,4,4,7,11:35,,,46.34
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"FERNANDEZ, Ane Fernandez",2016,CN Menditxo,F,4,4,8,11:35,,,48.29
+Trofeo Olentzero Menditxo,2026-12-20,12,50 Libre,"CANTERA VAZQUEZ, David",2016,CN Menditxo,M,4,4,9,11:35,,,51.07
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"FIDALGO MONTES, Elias",2015,CN Menditxo,M,1,2,0,11:40,,,53.62
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"DURAN JORGE, Danel",2015,CN Menditxo,M,1,2,1,11:40,,,43.50
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"BASTON VARELA, Carla",2014,CN Menditxo,F,1,2,2,11:40,,,39.47
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"MENDIBE SAN JUAN, Maider",2014,CN Menditxo,F,1,2,3,11:40,,,39.19
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"DE COS ASCARZA, Xabier",2015,CN Menditxo,M,1,2,4,11:40,,,39.13
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"GIL LOPEZ, Erik",2014,CN Menditxo,M,1,2,5,11:40,,,38.71
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"SANTOS GARCIA, Uxue",2014,CN Menditxo,F,1,2,6,11:40,,,39.21
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"ZERUKO CANTERA VAZQUEZ, Adrian",2014,CN Menditxo,M,1,2,7,11:40,,,40.38
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"VELEZ DE MENDIZABAL SERRANO, Sergio",2015,CN Menditxo,M,1,2,8,11:40,,,45.46
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"SEDO MARTIN, Ibai",2014,CN Menditxo,M,2,2,0,11:40,,,37.67
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"MARTINEZ DE AGIRRE MARTINEZ, Oihu",2014,CN Menditxo,M,2,2,1,11:40,,,36.31
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"PRIETO BOTO, Olatz",2014,CN Menditxo,F,2,2,2,11:40,,,35.68
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"ARETXEDERRETA PALACIOS, Eider",2014,CN Menditxo,F,2,2,3,11:40,,,33.95
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"ANTOLIN CARDENAS, Asier",2014,CN Menditxo,M,2,2,4,11:40,,,30.59
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"DAQUANNO, Gaia",2014,CN Menditxo,F,2,2,5,11:40,,,32.13
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"EGUIGUREN SANCHEZ, Carla",2014,CN Menditxo,F,2,2,6,11:40,,,34.59
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"SALOMAO ANTEPARA, Gabriel",2014,CN Menditxo,M,2,2,7,11:40,,,35.68
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"MARCO GARCIA, June",2014,CN Menditxo,F,2,2,8,11:40,,,36.79
+Trofeo Olentzero Menditxo,2026-12-20,13,50 Libre,"MONTOYA ESCUDERO, Unax",2014,CN Menditxo,M,2,2,9,11:40,,,38.34
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"BARRIO ARZAMENDI, Oihan",2012,CN Menditxo,M,1,5,3,11:40,,,
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"NUÑEZ ASPIAZU, Miren",2011,CN Menditxo,F,1,5,4,11:40,,,35.56
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"OTERINO GARCIA-MENDAZA, Edurne",2009,CN Menditxo,F,1,5,5,11:40,,,37.60
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"IBARRA FERNANDEZ, Iris",2012,CN Menditxo,F,2,5,1,11:45,,,35.02
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"SAINZ MONGE, Idurre",2011,CN Menditxo,F,2,5,2,11:45,,,33.48
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"FREIRE MARTIN, Haizea",2013,CN Menditxo,F,2,5,3,11:45,,,32.90
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"MENDIBE SAN JUAN, Amaia",2011,CN Menditxo,F,2,5,4,11:45,,,32.43
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CONDE GARCIA, Aingeru",2010,CN Menditxo,M,2,5,5,11:45,,,32.49
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CASADO BAZAN, Alain",2013,CN Menditxo,M,2,5,6,11:45,,,33.37
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"ZUFIAUR GOMEZ, Maite",2011,CN Menditxo,F,2,5,7,11:45,,,34.63
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"GRISALEÑA SAN JOSE, Olaia",2013,CN Menditxo,F,2,5,8,11:45,,,35.56
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"BARANCO CARCEDO, Eneko",2010,CN Menditxo,M,3,5,0,11:45,,,31.97
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"FDZ. DE LABASTIDA DIAZ, Ainhize",2011,CN Menditxo,F,3,5,1,11:45,,,31.50
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"DAQUANNO, Giorgia",2012,CN Menditxo,F,3,5,2,11:45,,,31.39
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"GAISAN PEREZ, Leire",2003,CN Menditxo,F,3,5,3,11:45,,,31.01
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"ANGULO SANTAMARIA, Irune",2011,CN Menditxo,F,3,5,4,11:45,,,30.54
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"HERRANZ FDZ DE LANDA, Haizea",2011,CN Menditxo,F,3,5,5,11:45,,,30.58
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"PULIDO CRESPO, Nahia",2011,CN Menditxo,F,3,5,6,11:45,,,30.76
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"ORTIZ DE ZARATE VILLEN, Leizuri",2012,CN Menditxo,F,3,5,7,11:45,,,31.05
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"EGUIDON VARGAS, Maren",2013,CN Menditxo,F,3,5,8,11:45,,,31.56
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CARAZO ARISTIMUÑO, Nerea",2011,CN Menditxo,F,3,5,9,11:45,,,32.18
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"LOPEZ DE MUNAIN SEDANO, Oier",2011,CN Menditxo,M,4,5,0,11:45,,,29.38
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"MENDIA GAINZARAIN, Oihan",2011,CN Menditxo,M,4,5,1,11:45,,,29.13
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CASTELLANO LOPEZ, Maialen",2006,CN Menditxo,F,4,5,2,11:45,,,28.80
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"GOTXIKOA TORRECILLA, Ainhoa",2005,CN Menditxo,F,4,5,3,11:45,,,27.28
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"HORNAS GONZALEZ, Gorka",2008,CN Menditxo,M,4,5,4,11:45,,,26.86
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"VARA DIAZ DE GARAYO, Aimar",2011,CN Menditxo,M,4,5,5,11:45,,,27.28
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"SAINZ MONGE, Iker",2009,CN Menditxo,M,4,5,6,11:45,,,27.91
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"RUIZ GARITANO, Izaro",2008,CN Menditxo,F,4,5,7,11:45,,,28.72
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"SASIAIN IRAURGI, Lur",2007,CN Menditxo,F,4,5,8,11:45,,,29.27
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"HERNANDEZ QUEREJAZU, John",2011,CN Menditxo,M,4,5,9,11:45,,,30.47
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"PEÑA BARCENA, Alvaro",2009,CN Menditxo,M,5,5,0,11:45,,,26.53
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"GARCIA DE LOMANA VESGA, Nacho",2010,CN Menditxo,M,5,5,1,11:45,,,25.49
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"HERVIAS FERNANDEZ, Saul",1999,CN Menditxo,M,5,5,2,11:45,,,25.06
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"SASTRE OCHOA DE EGUILEOR, Aitor",2002,CN Menditxo,M,5,5,3,11:45,,,23.49
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"FERNANDEZ HUARTE, Asier",2007,CN Menditxo,M,5,5,4,11:45,,,22.55
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"LIZARDUY CASTILLO, Sergio",2006,CN Menditxo,M,5,5,5,11:45,,,23.95
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"NANCLARES IBARGUTXI, Xabier",2003,CN Menditxo,M,5,5,6,11:45,,,24.44
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"RITUERTO PEREZ DEL NOTARIO, Iker",2007,CN Menditxo,M,5,5,7,11:45,,,24.73
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"CANTERO RISQUE, Danel",2002,CN Menditxo,M,5,5,8,11:45,,,25.66
+Trofeo Olentzero Menditxo,2026-12-20,14,50 Libre,"MONDEJAR MOYA, Ekine",2007,CN Menditxo,F,5,5,9,11:45,,,26.44
+Trofeo Olentzero Menditxo,2026-12-20,15,50 Libre,"LOPEZ DE SABANDO GONZALEZ, Uztaritz",2006,CN Menditxo,M,1,1,4,11:50,,,25.07
