@@ -4766,7 +4766,7 @@ function render(){
   if(view==="topfina"){renderClass(vw,finaN);return;}
 
   // per-prueba (marcas / minimas)
-  /* EN MÍNIMAS, TODAS LAS PRUEBAS CON MÍNIMA AUNQUE NO LA HAYA NADADO NADIE (Fran, 20-dic-2026, DIARIO §140) */
+  /* EN MÍNIMAS, TODAS LAS PRUEBAS CON MÍNIMA AUNQUE NO LA HAYA NADADO NADIE (Fran, 20-dic-2026, DIARIO §141) */
   const present=view==="minimas"?ordPruebas([...new Set([...pruebasPresent(),...PRUEBA_ORDER.filter(p=>minRefCard(p)),...noofPresent()])])
     :view==="marcas"?ordPruebas([...pruebasPresent(),...noofPresent()]):pruebasPresent();
   if(present.length&&!present.includes(activePrueba))activePrueba=present[0];
