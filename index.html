@@ -416,9 +416,13 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .insSede{font-size:12px;font-weight:700;color:var(--brand-deep);margin:14px 0 2px;padding-top:8px;border-top:1px solid var(--line)}
 .insSede.pri{border-top:0;padding-top:0}
 .insSer .insH{color:var(--brand-deep);font-weight:700}
-.insNad{display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.5}
+.insNad{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0}
 .insCa{flex:0 0 50px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.insClub{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.insCol{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.insNm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.insClub{font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.insMb{flex:0 0 auto;min-width:44px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.insMb.nt,.insNad.otra .insMb{color:var(--muted)}
 .insNota{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4}
 /* PRÓXIMA COMPETICIÓN DE LA FICHA (Fran, 12-dic-2026, DIARIO §94, variante G1): tarjeta blanca sin… */
 .insCard{background:#f3f9fb;border:1px solid var(--line);border-radius:16px;padding:12px 12px 4px;margin:-4px 0 16px;box-shadow:0 1px 2px rgba(11,42,58,.04),0 4px 14px rgba(11,61,92,.06)}
@@ -3236,8 +3240,18 @@ function insBloque(e,sx){
       h+=`<div class="insSer">Serie ${s}${S[0].series?" de "+S[0].series:""}${S[0].hora?` · <span class="insH">${S[0].dia?esc(S[0].dia)+" ":""}~${esc(S[0].hora)}</span>`:""}</div>`
         +S.map(r=>insNad(r,!enCat(r))).join("");});});
   return h+`<div class="insNota">Todas las pruebas y series de chicas y chicos, en el orden del programa; en gris, quien no es del sexo o la categoría elegidos. ~ = hora estimada de la serie; es orientativa, conviene estar con margen.</div></div>`;}
-/* Un renglón de serie: calle, nombre, año y club. `otra` = de otra edad (gris); `yo` = la de la ficha. */
-function insNad(r,otra,yo){return `<div class="insNad${otra?" otra":""}${yo?" yo":""}${yo?"":mioCls(r.nadadora)}"><span class="insCa">Calle ${r.calle}</span><span class="insNm">${yo?"":mioSt(r.nadadora)}${esc(shortName(r.nadadora))} <span class="insAn">${esc(String(anioTxt(r.anio)).slice(-2))}</span></span><span class="insClub">${esc(String(r.club).replace(/^C[NI] /,""))}</span></div>`;}
+/* MEJOR MARCA AL LADO (Fran, 20-dic-2026, DIARIO §138, muestra C): la de la app, en la piscina de esa competición
+   (la misma que el «A BATIR» de la ficha); sin marca, «—». Índice hecho una vez por cada ALLRECS/ALLNOOF. */
+const _MBX=new WeakMap();
+function insMejor(n,p,l50){let m=_MBX.get(ALLRECS);
+  if(!m||m.nf!==ALLNOOF){m={nf:ALLNOOF,x:new Map()};
+    for(const A of [ALLRECS,ALLNOOF])for(const x of A){if(!x.tiempo)continue;const c=toCs(x.tiempo);if(!(c>0&&isFinite(c)))continue;
+      const k=x.nadadora+"|"+x.prueba+"|"+(es50(x.competi)?1:0),o=m.x.get(k);if(!o||c<o.c)m.x.set(k,{c:c,t:x.tiempo});}
+    _MBX.set(ALLRECS,m);}
+  const o=m.x.get(n+"|"+p+"|"+(l50?1:0));return o?o.t:null;}
+/* Un renglón de serie: calle; nombre y año, y debajo el club; a la derecha su mejor marca. `otra` = de otra edad (gris); `yo` = la de la ficha. */
+function insNad(r,otra,yo){const mb=insMejor(r.nadadora,r.prueba,es50(r.competi));
+  return `<div class="insNad${otra?" otra":""}${yo?" yo":""}${yo?"":mioCls(r.nadadora)}"><span class="insCa">Calle ${r.calle}</span><span class="insCol"><span class="insNm">${yo?"":mioSt(r.nadadora)}${esc(shortName(r.nadadora))} <span class="insAn">${esc(String(anioTxt(r.anio)).slice(-2))}</span></span><span class="insClub">${esc(String(r.club).replace(/^C[NI] /,""))}</span></span><span class="insMb${mb?"":" nt"}">${mb?esc(mb):"—"}</span></div>`;}
 /* Ficha: arriba de las pestañas, solo si esa persona está en la lista de una próxima. */
 function insFicha(name){const hoy=hoyISO();let h="";
   insVivas().forEach(e=>{const L=insDe(e).filter(r=>r.nadadora===name);if(!L.length)return;
