@@ -4766,7 +4766,9 @@ function render(){
   if(view==="topfina"){renderClass(vw,finaN);return;}
 
   // per-prueba (marcas / minimas)
-  const present=(view==="marcas"||view==="minimas")?ordPruebas([...pruebasPresent(),...noofPresent()]):pruebasPresent();
+  /* EN MÍNIMAS, TODAS LAS PRUEBAS CON MÍNIMA AUNQUE NO LA HAYA NADADO NADIE (Fran, 20-dic-2026, DIARIO §140) */
+  const present=view==="minimas"?ordPruebas([...new Set([...pruebasPresent(),...PRUEBA_ORDER.filter(p=>minRefCard(p)),...noofPresent()])])
+    :view==="marcas"?ordPruebas([...pruebasPresent(),...noofPresent()]):pruebasPresent();
   if(present.length&&!present.includes(activePrueba))activePrueba=present[0];
   const chips1=present.map(p=>`<button class="chip ${stKlass(p)}${esNoof(p)?" noof":""} ${p===activePrueba?"on":""}" data-p="${esc(p)}">${esc(p)}</button>`).join("");
   const chips=chips1.repeat(CHIP_COP);
@@ -4814,7 +4816,7 @@ function render(){
   }).join("");
   /* RECUADROS DE MARCAS DEL MISMO ANCHO (Fran, 15-dic-2026, DIARIO §111): `--tch` = caracteres del… */
   const tch=Math.max(0,...rk.map(r=>String(r.tiempo||"").length));
-  const body=rk.length?`<div class="list" style="--tch:${tch}">${rows}</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`;
+  const body=rk.length?`<div class="list" style="--tch:${tch}">${rows}</div>`:(view==="minimas"?`<div class="empty">Todavía no la ha nadado nadie.</div>`:`<div class="empty">Sin ${sexFilter==="M"?"nadadores":"nadadoras"} para esta selección.</div>`);
   /* PASTILLAS QUE DESAPARECÍAN (Fran, 24-nov-2026, iPhone; DIARIO §13) */
   const chipKey=present.join("|"),resto=`${view==="minimas"?minRefCard(activePrueba):""}${body}`;
   let oldCe=vw.querySelector(".chips");
