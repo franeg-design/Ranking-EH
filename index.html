@@ -1155,24 +1155,34 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .mbOtra{font-size:11px;font-weight:600;color:#9fb3bd;margin-top:4px;line-height:13px;white-space:nowrap}
 .mbOtra .mono{font-weight:700}
 .pRow>.ucRow{width:calc(100% + 26px);margin:10px -13px -10px;border-radius:0}
+/* MMP/progreso de la ficha: cada prueba en su tarjeta, para que se vea de cuál es la franja (Fran, 22-dic-2026, DIARIO §145) */
+.pList.pTar{background:none;border:0;border-radius:0;box-shadow:none}
+.pTar>.pRow{background:var(--surface);border:1px solid var(--line)!important;border-radius:14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(11,42,58,.06),0 1px 2px rgba(11,42,58,.04)}
 .mmRecs{margin-top:6px}
 .mmRow>.stamp{z-index:2}   /* el sello pasa por encima del recuadro, no se esconde detrás */
 .p50Band{margin:3px -10px -5px;padding:2px 6px;background:var(--brand-deep);color:#fff;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;line-height:13px;text-align:center;white-space:nowrap}
-.ucRow{flex-basis:auto;width:calc(100% + 24px);margin:10px -12px -10px;padding:5px 12px 6px;display:flex;align-items:stretch;background:rgba(11,42,58,.03);border-top:1px solid rgba(11,42,58,.06);border-radius:0 0 12px 12px}
-.ucC{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 4px;border-left:1px solid rgba(11,42,58,.07)}
-.ucC:first-child{flex:1.9 1 0;border-left:none;align-items:flex-start;padding-left:0}
-.ucC:nth-child(3){flex:1.35 1 0}.ucC:last-child{flex:.7 1 0;padding-right:0}
-.ucK{font-size:9px;font-weight:800;letter-spacing:.03em;color:var(--muted);opacity:.7;white-space:nowrap}
-.ucV{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:15px}
-.ucV b,.ucV .mono{font-weight:700}.ucC.up .ucV{color:var(--good)}.ucNo{opacity:.6;font-weight:500}
-.ucV .u{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;margin-left:2px}
-.ucV .pt{font-weight:500;font-size:11px}.ucV .ptS{display:none}
-@media (max-width:340px){.ucV .ptD{display:none}.ucV .ptS{display:inline}}   /* 320 px: «19º/20» */
+.ucRow{flex-basis:auto;width:calc(100% + 24px);margin:10px -12px -10px;padding:4px 12px;background:rgba(11,42,58,.03);border-top:1px solid rgba(11,42,58,.06);border-radius:0 0 12px 12px;box-sizing:border-box}
+/* FRANJA EN DOS LÍNEAS (Fran, 22-dic-2026, DIARIO §145): competición, fecha y medalla o puesto; debajo, tiempo, diferencia, mínima y puntos */
+.uL{display:flex;align-items:center;gap:6px;height:16px;white-space:nowrap}
+.uN{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:700;color:var(--ink)}
+.uX{flex:none;font-size:11px;font-weight:500;color:var(--muted)}.uX b{font-size:12px;font-weight:700;color:var(--ink)}
+.uX.up,.uX.up b{color:var(--good)}
+.uR{flex:none;margin-left:auto;display:flex;align-items:center;gap:7px}
+.uM{display:inline-flex;align-items:center;gap:5px}.uM i{width:12px;height:12px;border-radius:50%;flex:none}
+.uM i.oro{background:radial-gradient(circle at 35% 35%,#fbe7a6,var(--gold));box-shadow:0 0 0 1px var(--gold)}
+.uM i.plata{background:radial-gradient(circle at 35% 35%,#f1f4f6,var(--silver));box-shadow:0 0 0 1px var(--silver)}
+.uM i.bronce{background:radial-gradient(circle at 35% 35%,#f1cfae,var(--bronze));box-shadow:0 0 0 1px var(--bronze)}
+.uT{font-size:12px;font-weight:700;color:var(--ink)}
+.uD{font-size:11px;font-weight:700;color:var(--muted)}.uD.up{color:var(--good)}.uD.no{font-family:'Inter',sans-serif;font-weight:600;opacity:.6}
+.uMi{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ink)}.uMi .s{display:none}
 .ucB{display:inline-flex;gap:4px;align-items:center}.ucB .mb{margin:0!important;vertical-align:0}
-.ucFe{margin-left:4px}.ucTd{font-weight:700;color:var(--ink)}.ucDf{margin-left:6px;font-weight:700;font-size:11px}.ucDf.up{color:var(--good)}
+/* móviles estrechos: lo que se quita o abrevia para que quepa el caso más lleno */
+@media (max-width:380px){.uY.l,.uCt{display:none}}
+@media (max-width:374px){.ucRow{padding-left:10px;padding-right:10px}.uMi.dos .l{display:none}.uMi.dos .s{display:inline}}
+@media (max-width:340px){.uL{gap:4px}.uR{gap:4px}.uN,.uT{font-size:11px}.uN{letter-spacing:-.03em}.uT,.uD{letter-spacing:-.03em}.uX,.uX b,.uD{font-size:10px}.uMi .l,.uPi{display:none}.uMi .s{display:inline}}
 /* «PUM» (Fran, 5-dic-2026, DIARIO §47): al llegar la franja un poco por debajo de la mitad de la… */
 .ucP{display:inline-block}.ucP.go{animation:popTag .5s cubic-bezier(.2,1.7,.35,1) both}
-.ucB.ucP{position:relative;z-index:1}.ucB.ucP.go{animation:popMin .6s cubic-bezier(.2,1.7,.35,1) both}   /* la mínima, más grande (Fran) */
+.ucB.ucP{display:inline-flex;position:relative;z-index:1;transform-origin:right center}.ucB.ucP.go{animation:popMin .6s cubic-bezier(.2,1.7,.35,1) both}   /* la mínima, más grande (Fran) */
 @keyframes popMin{0%{transform:scale(1)}50%{transform:scale(2)}100%{transform:scale(1)}}
 /* marca anterior, pequeña bajo el tiempo nuevo; el nuevo la parte como una cinta de meta con breakPrev (DIARIO §58) */
 .row.rM>.right .time .tPrev{display:block;font-size:11px;line-height:13px;height:13px;overflow:visible;color:var(--muted);white-space:nowrap}
@@ -4268,12 +4278,22 @@ function clasIdx(){let m=_CLX.get(CLAS);if(m)return m;const a=new Map(),t=new Ma
     if(/^\d+$/.test(q.pos)){const g=q.num+"\t"+q.sec+"\t"+q.fecha+"\t"+q.prueba+"\t"+q.competi;t.set(g,(t.get(g)||0)+1);}});
   m={a:a,t:t};_CLX.set(CLAS,m);return m;}
 function puestoDe(n,rc){if(!CLAS||!rc)return null;const I=clasIdx(),cn=calNorm(rc.competi);const x=(I.a.get(n+"\t"+rc.prueba+"\t"+rc.fecha+"\t"+rc.tiempo)||[]).find(q=>calNorm(q.competi)===cn);if(!(x&&/^\d+$/.test(x.pos)))return null;const t=I.t.get(x.num+"\t"+x.sec+"\t"+x.fecha+"\t"+x.prueba+"\t"+x.competi)||0;return{p:x.pos,t:t};}
-function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),fe=fmtMarca(rc),pu=puestoDe(r.name,rc);
-  const c=(k,v,x)=>`<div class="ucC${x||""}"><span class="ucK">${k}</span><span class="ucV">${v}</span></div>`,no='<span class="ucNo">—</span>';
-  const d=ev?(ev.dir==="up"?" up":" dn"):"";
-  const df=ev?`<span class="ucDf${d} mono">${ev.dir==="up"?"−":"+"}${fmtClock(ev.d)}</span>`:(bestBefore(r.name,r.prueba,ultDesdeDe(r.name,r.prueba))===null?'<span class="ucDf ucNo">1ª marca</span>':'<span class="ucDf ucNo">= MMP</span>');
-  return`<div class="ucRow">${c(`ÚLT. COMP.<span class="ucFe">${fe}</span>`,`<span class="mono ucTd">${esc(rc.tiempo)}</span>${df}`)}${c("PUESTO",pu?`<b>${pu.p}º</b><span class="pt"><span class="ptD"> de </span><span class="ptS">/</span>${pu.t}</span>`:no)}${c("MÍNIMA",bd?`<span class="ucB ucP">${bd}</span>`:no)}`
-   +c("FINA",(ev&&ev.fp)?`<span class="mono">${ev.fp>0?"+":"−"}${Math.abs(ev.fp)}</span>`:no,d)+`</div>`;}
+/* FRANJA EN DOS LÍNEAS (Fran, 22-dic-2026, DIARIO §145). La diferencia, en tiempo y en puntos, es con su mejor marca anterior EN LA MISMA PISCINA */
+function prevPool(n,pr,D0,L){let q=Infinity;(prevBestIdx()[n+"|"+pr]||[]).forEach(e=>{if(e[0]<D0&&!!e[2]===!!L&&e[1]<q)q=e[1];});return isFinite(q)?q:null;}
+/* Nombre de la competición en la franja: sin «(50 m)», EH, y los de más de 26 letras, abreviados para que quepan */
+function ucComp(c){c=String(c||"").replace(/\s*\(50 m\)$/,"").replace("Euskal Herria","EH").replace(/^Campeonato /,"Cto ");
+  return c.length>26?c.replace(/J[úu]nior-Absoluto/,"Jún-Abs").replace("Alevín-Infantil","Alev-Inf").replace("Internacional","Int."):c;}
+function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),L=es50(rc.competi),D0=ultDesdeDe(r.name,r.prueba),cs=toCs(rc.tiempo),f=fina(r.prueba,cs,rc.fecha,L);
+  const q=prevPool(r.name,r.prueba,D0,L),otra=q===null&&bestBefore(r.name,r.prueba,D0)!==null,dt=q===null?0:cs-q,dp=q===null?0:f-fina(r.prueba,q,rc.fecha,L);
+  const nom=ucComp(rc.competi),fm=fmtMarca(rc),fe=fm.replace(/ (\d\d)$/,`<span class="uY${nom.length>29||fm.length>10?" l":""}"> $1</span>`);
+  const md=(rc.medalla||[]).slice().sort((a,b)=>MED_ORD[a.m]-MED_ORD[b.m])[0],pu=md?null:puestoDe(r.name,rc);
+  const der1=md?`<span class="uX uM"><i class="${md.m}"></i><b>${MED_LAB[md.m]}</b></span>${md.cat&&nom.length<28?`<span class="uX uCt">${esc(md.cat)}</span>`:""}`:(pu?`<span class="uX"><b>${pu.p}º</b> de ${pu.t}</span>`:"");
+  const df=q===null?`<span class="uD no">${otra?`1ª en ${L?50:25} m`:"1ª marca"}</span>`:(dt?`<span class="uD mono${dt<0?" up":""}">${dt<0?"−":"+"}${fmtClock(Math.abs(dt))}</span>`:'<span class="uD no">= su marca</span>');
+  const pi=L&&!otra?`<span class="uX">${bd?"":'<span class="uPi">Piscina </span>'}50 m</span>`:"";
+  const dos=bd.includes("mbEH")&&bd.includes("mbESP"),mi=bd?`<span class="uMi${dos?" dos":""}"><span>Mín<span class="l">ima</span><span class="s">.</span></span><span class="ucB ucP">${bd}</span></span>`:"";
+  /* Puntos: la diferencia; el total solo en su primera marca en esa piscina, si no es la del recuadro de arriba */
+  const pt=dp?`<span class="uX${dp>0?" up":""}"><b>${dp>0?"+":"−"}${Math.abs(dp)}</b> FINA</span>`:(otra&&!(rc.fecha===r.fecha&&rc.tiempo===r.tiempo)?`<span class="uX"><b>${f}</b> FINA</span>`:"");
+  return`<div class="ucRow"><div class="uL"><span class="uN">${esc(nom)}</span><span class="uX">${fe}</span><span class="uR">${der1}</span></div><div class="uL"><span class="uT mono">${esc(rc.tiempo)}</span>${df}${pi}<span class="uR">${mi}${pt}</span></div></div>`;}
 /* Franja de la última competición también en la ficha (MMP/progreso), la misma del ranking y con… (DIARIO §118) */
 function uFicha(name,p,b,cs,ev){const r={...b,name,prueba:p,cs};let bd="";
   if(newMin(r,PAR_EH))bd+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
@@ -4679,13 +4699,14 @@ function render(){
   // legend
   const legs={marcas:"<span style='font-weight:700'>Ranking por mejor marca (MMP).</span> Cada "+(sexFilter==="M"?"nadador":"nadadora")+" con su mejor marca "+(isHist()?"de todas las temporadas"+scopeTxt():"de la temporada")+" en la prueba elegida. Los <b>puntos FINA</b> sirven para comparar marcas de pruebas distintas: cuantos más, mejor."+((isHist()||SEASONS.indexOf(season)<1)?"":"<br><span style='font-weight:600;letter-spacing:.02em;margin-right:5px'>MMP</span>bajo el club: su mejor marca de temporadas anteriores, mientras no la supere.")
      +"<div class='lgH'>Franja gris: la última competición</div>Sale si nadó esta prueba la última vez que la nadaron los de su provincia (ese fin de semana, donde fuera). Se queda hasta que su provincia vuelva a nadarla."
-     +"<div class='lgI'><b>ÚLT. COMP.</b> tiempo de ese día y diferencia con su mejor marca anterior: <span style='color:var(--good);font-weight:700'>−</span> en verde si la bajó, <span style='color:var(--muted);font-weight:700'>+</span> en gris si no («1ª marca» si no tenía).</div>"
-     +"<div class='lgI'><b>PUESTO</b> en el acta · <b>MÍNIMA</b> EH o ESP conseguida ese día · <b>FINA</b> puntos ganados o perdidos.</div>"
+     +"<div class='lgI'><b>Arriba</b>: competición, fecha y la medalla oficial o, si no la hay, el puesto en el acta.</div>"
+     +"<div class='lgI'><b>Abajo</b>: tiempo de ese día y diferencia, en tiempo y en puntos FINA, con su mejor marca anterior en la misma piscina: en verde si mejora, en gris si no («1ª en 50 m» si no tenía en esa piscina).</div>"
+     +"<div class='lgI'><b>Mínima</b> EH o ESP: solo sale si la consiguió ese día.</div>"
      +"<div class='lgH'>Flechas</div>↑ ↓ puestos ganados o perdidos con la última competición · <span class='pos new' style='display:inline-block;margin-top:0;padding:0 5px;font-size:10px'>nuevo</span> primera marca en esta prueba."
      +"<div class='lgH'>Piscina de 50 m</div>La franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> al pie del recuadro indica que la marca se nadó en piscina de 50. Va en la misma lista y se ordena por tiempo, pero sus puntos salen de la tabla de 50: por eso puede tener más puntos que una marca de 25 más rápida.",
     marcasFicha:"<div class='lgH' style='margin-top:0'>En la ficha</div><b>Nº 4 de 115 en Euskal Herria</b> y debajo <b>Nº 2 de 16 en Bizkaia</b>: su puesto en la prueba entre "+(sexFilter==="M"?"los nadadores":"las nadadoras")+" del año elegido arriba, en Euskal Herria y en su provincia."
      +"<div class='lgI'><b>Recuadro</b>: fecha, su mejor marca y puntos FINA. Arriba en oro, plata o bronce si es 1º, 2º o 3º. La franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> al pie: marca nadada en piscina de 50, puntúa con la tabla de 50.</div>"
-     +"<div class='lgI'><b>Franja gris</b>: la última competición, como en el ranking (ÚLT. COMP. · PUESTO · MÍNIMA · FINA).</div>"
+     +"<div class='lgI'><b>Franja gris</b>: la última competición, como en el ranking: arriba, competición, fecha y medalla o puesto; abajo, tiempo, diferencia con su mejor marca anterior en la misma piscina, mínima si la consiguió y puntos FINA ganados o perdidos.</div>"
      +"<div class='lgI'><b>Medallas</b> bajo el puesto: medallas oficiales de un Cto. de España o de Euskal Herria, una moneda por medalla. No son las insignias 🏅 del juego.</div>"
      +"<div class='lgH'>Al tocar una prueba</div>Se abre en su propia pantalla, con cuatro pestañas: Progreso, Su sitio, Historial y Datos. Allí, el botón ⓘ explica la pestaña que tengas abierta."
      +"<div class='lgH'>⚔️ Duelo</div>Elige "+(sexFilter==="M"?"un rival":"una rival")+" y compara prueba a prueba; el marcador cuenta solo las pruebas que han nadado "+(sexFilter==="M"?"los dos":"las dos")+".",
@@ -5172,7 +5193,7 @@ function renderProfile(vw){
     /* `pList` deja ver lo que se sale de la tarjeta: la prueba desplegada necesita pintar su marco… */
     const sinB=sinH?`<div class="pSinH">Sin tiempo ${MPOOL?(_P50?"en piscina de 50 m ":"en piscina de 25 m "):""}esta temporada</div>`+sinH:"";
     const poolH=""; /* Sin franja «Mínimas de piscina de…»: repetía el selector de piscina de encima (Fran, 11-dic-2026, DIARIO §89). */
-    return `<div class="profile pList">${poolH}${mh?`<div class="pMinHead"><div class="mhBox">${mh}</div></div>`:""}${rows}${sinB}</div>`;
+    return `<div class="profile pList${view==="marcas"?" pTar":""}">${poolH}${mh?`<div class="pMinHead"><div class="mhBox">${mh}</div></div>`:""}${rows}${sinB}</div>`;
   }).join("");
   _P50=false;
   clubFilter=savedClub;provFilter=savedProv;sexFilter=savedSex;RECORDS=savedRec;MAXFECHA=savedMax;MAXJOR=savedJor;
