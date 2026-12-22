@@ -1362,7 +1362,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
     </div>
 
     <div class="tabs" id="tabs">
-      <button data-v="marcas" class="on">Marcas (MMP)</button>
+      <button data-v="marcas" class="on">Marcas</button>
       <button data-v="minimas">Mínimas</button>
       <button data-v="foto" style="display:none">📸 Foto</button>
       <button data-v="topfina">Top FINA</button>
@@ -4743,7 +4743,7 @@ function render(){
   if(fo)PREV_YRS=true;else{const cs=el("clubBox");if(cs)cs.style.display="";{const pb=el("provBox");if(pb)pb.style.display="";}const sx=el("segSex");if(sx)sx.style.display="";const tb=el("tabs");if(tb)tb.style.display="";}
 
   // legend
-  const legs={marcas:"<span style='font-weight:700'>Ranking por mejor marca (MMP).</span> Cada "+(sexFilter==="M"?"nadador":"nadadora")+" con su mejor marca "+(isHist()?"de todas las temporadas"+scopeTxt():"de la temporada")+" en la prueba elegida. Los <b>puntos FINA</b> sirven para comparar marcas de pruebas distintas: cuantos más, mejor."+((isHist()||SEASONS.indexOf(season)<1)?"":"<br><span style='font-weight:600;letter-spacing:.02em;margin-right:5px'>MMP</span>bajo el club: su mejor marca de temporadas anteriores, mientras no la supere.")
+  const legs={marcas:"<span style='font-weight:700'>"+(isHist()?"Ranking por mejor marca (MMP).":"Ranking por mejor marca de la temporada.")+"</span> Cada "+(sexFilter==="M"?"nadador":"nadadora")+" con su mejor marca "+(isHist()?"de todas las temporadas"+scopeTxt():"de la temporada")+" en la prueba elegida. Los <b>puntos FINA</b> sirven para comparar marcas de pruebas distintas: cuantos más, mejor."+(isHist()?"":"<br>La mejor marca de siempre (MMP) está en <b>Histórico</b>.")+((isHist()||SEASONS.indexOf(season)<1)?"":"<br><span style='font-weight:600;letter-spacing:.02em;margin-right:5px'>MMP</span>bajo el club: su mejor marca de temporadas anteriores, mientras no la supere.")
      +"<div class='lgH'>Franja gris: la última competición</div>Sale si nadó esta prueba la última vez que la nadaron los de su provincia (ese fin de semana, donde fuera). Se queda hasta que su provincia vuelva a nadarla o, si la temporada ha terminado, hasta dos semanas después de su última competición."
      +"<div class='lgI'><b>Arriba</b>: competición, fecha y la medalla oficial o, si no la hay, el puesto en el acta.</div>"
      +"<div class='lgI'><b>Abajo</b>: tiempo de ese día y diferencia, en tiempo y en puntos FINA, con su mejor marca anterior en la misma piscina: en verde si mejora, en gris si no («1ª en 50 m» si no tenía en esa piscina).</div>"
@@ -4818,7 +4818,7 @@ function render(){
   const st=el("secTitle");if(st)st.textContent=fo?"Fichas individuales":(isHist()?"Ranking histórico":"Ranking de la temporada");
   const sc=el("secdiv");if(sc&&sc.classList)sc.classList.toggle("fmode",fo);
   const tbs=el("tabs");
-  if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=(isHist()||catFilter==="master")?"none":"";const fo2=fo;const lbl=fo2?{marcas:"MMP/progreso",minimas:"Mínimas",topfina:"Récords"}:{marcas:"Marcas (MMP)",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});
+  if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=(isHist()||catFilter==="master")?"none":"";const fo2=fo;const lbl=fo2?{marcas:"MMP/progreso",minimas:"Mínimas",topfina:"Récords"}:{marcas:isHist()?"Marcas (MMP)":"Marcas",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});
     /* Ficha del Histórico (§115): pestaña Foto; MMP/progreso solo encendida en AHORA. */
     const HF=fichaHist(),bF=tbs.querySelector('button[data-v="foto"]');if(bF)bF.style.display=HF?"":"none";
     if(HF){const ft=catHist!=="all"&&view==="marcas";tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;bt.classList.toggle("on",v==="foto"?ft:(v===view&&!ft));});}}
