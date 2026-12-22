@@ -194,7 +194,16 @@ body.fhist #histBox.hb{margin-top:-2px}
 .tag.no{color:#c0392b;background:none;padding:2px 0}
 .tag.na{color:var(--muted);background:none;padding:2px 0}
 /* Mínimas del ranking, M1 (DIARIO §50): círculos bajo el club y mejor marca de cada piscina a la derecha. */
-/* DIARIO §121: EH y ESP siempre en dos líneas alineadas (Fran: igual en todas las filas) */.mcR{display:grid;grid-template-columns:auto auto auto;justify-content:start;align-items:baseline;column-gap:6px;row-gap:1px;margin-top:6px}.mcR>.mcT{display:contents}.mcT .pc{text-align:right}.mcT .d.na{grid-column:span 2}
+/* MÍNIMAS DEL RANKING EN FRANJA (Fran, 22-dic-2026, DIARIO §147): al pie, EH a la izquierda y ESP a la derecha; diferencia y % */
+.row.rMi{flex-wrap:wrap;row-gap:0;align-items:center}
+.ucRow.miF{display:flex;padding-top:6px;padding-bottom:6px}
+.miN{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;height:16px;white-space:nowrap;font-size:12px;font-weight:700}
+.miN+.miN{border-left:1px solid rgba(11,42,58,.12);padding-left:10px;margin-left:10px}
+.miN .mb{flex:none;margin:0;width:28px;padding:0;text-align:center;background:#fff;box-sizing:border-box}
+.miN .mb.no{color:var(--muted);border:1px solid #b9c9d1}
+.miN .d{color:#c0392b}.miN .p{margin-left:auto;color:var(--ink)}.miN.ok .d,.miN.ok .p{color:var(--good)}
+.miN .na{font-size:11px;font-weight:600;color:var(--muted)}
+@media (max-width:340px){.miN{gap:4px;font-size:11px;letter-spacing:-.03em}.miN+.miN{padding-left:6px;margin-left:6px}.miN .mb{width:25px}}
 
 
 
@@ -1253,12 +1262,6 @@ body:has(.backFloat) .foot{padding-bottom:64px}
 @keyframes rlFd{from{opacity:0}}
 @keyframes rlSlam{0%{opacity:0;transform:rotate(-6deg) scale(2.7)}60%{opacity:1}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.rlSw,.rlFd,.rlGd,.rlBy,.rlSt.slam{animation:none!important}}
-/* MÍNIMAS DEL RANKING EN TEXTO (Fran, 15-dic-2026, DIARIO §120, R1; sustituye a los círculos de agua del §50). */
-.mcT{display:flex;align-items:baseline;gap:5px;font-size:12px;white-space:nowrap;line-height:16px}
-.mcT b{font-weight:800;color:var(--ink);font-size:11px;letter-spacing:.03em}
-.mcT .pc{font-family:'Space Mono',monospace;font-weight:700;color:var(--ink);font-size:13px}
-.mcT .d{font-weight:700;font-size:11px}.mcT .d.no{color:#c0392b}.mcT .d.na{color:var(--muted);font-weight:600}
-.mcT.ok b,.mcT.ok .pc,.mcT.ok .d{color:var(--good)}
 </style>
 </head>
 <body>
@@ -3483,12 +3486,12 @@ function hasMin(rec,par){const nm=rec.name||rec.nadadora;
 /* Mínimas del ranking, M1 (Fran, 5-dic-2026, DIARIO §50). Mejor marca de UNA piscina y círculo de una
    mínima: ver `minRing` (agua, Q1). */
 function bestOfPool(recs,name,prueba,l50){let b=null,bc=Infinity;for(const r of recs){if(r.nadadora===name&&r.prueba===prueba&&es50(r.competi)===l50){const c=toCs(r.tiempo);if(c<bc){bc=c;b=r;}}}return b;}
-/* MÍNIMAS DEL RANKING EN TEXTO (Fran, 15-dic-2026, DIARIO §120, R1; ⛔ sustituye a los círculos de… */
+/* MÍNIMAS DEL RANKING EN FRANJA (Fran, 22-dic-2026, DIARIO §147): diferencia y %; la etiqueta, con su color solo si la tiene */
 function minRing(par,lab,mf){
   const rt=minRow(par,mf);
-  if(!rt)return `<div class="mcT"><b>${lab}</b><span class="d na">sin mínima</span></div>`;
-  const ok=rt.got;
-  return `<div class="mcT${ok?" ok":""}"><b>${lab}</b><span class="pc">${Math.floor(rt.mc/rt.cs*100)}%</span><span class="d ${ok?"ok":"no"}">${ok?"−"+fmtClock(rt.mc-rt.cs):"+"+fmtClock(rt.cs-rt.mc)}</span></div>`;}
+  const ok=!!(rt&&rt.got),b=`<span class="mb ${ok?"mb"+lab:"no"}">${lab}</span>`;
+  if(!rt)return `<div class="miN">${b}<span class="na">sin mínima</span></div>`;
+  return `<div class="miN${ok?" ok":""}">${b}<span class="d mono">${ok?"−"+fmtClock(rt.mc-rt.cs):"+"+fmtClock(rt.cs-rt.mc)}</span><span class="p">${Math.floor(rt.mc/rt.cs*100)}%</span></div>`;}
 /* MINIMAS POR PISCINA */
 let PAR_EH=null,PAR_ESP=null,RUTA_CACHE=null;
 function parOf(par){return Array.isArray(par)?par:[par,null];}
@@ -4722,7 +4725,7 @@ function render(){
      +"<div class='lgH'>⚔️ Duelo</div>Elige "+(sexFilter==="M"?"un rival":"una rival")+" y compara prueba a prueba; el marcador cuenta solo las pruebas que han nadado "+(sexFilter==="M"?"los dos":"las dos")+".",
     /* Las CUATRO leyendas que pueden ver una pastilla de piscina la explican: `marcas` y `marcasFicha`… */
     minimas:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>)."
-     +"<br>Bajo el club, cada mínima con su <b>%</b> (mínima ÷ su tiempo) y la diferencia. <b style='color:#0c7c55'>EH 112% −3.60</b> en verde: ya la tiene (más de 100 %: va por debajo de la mínima) · <b>ESP 93%</b> <b style='color:#c0392b'>+4.35</b>: lo que le falta."
+     +"<br>Abajo, cada mínima con la diferencia y el <b>%</b> (mínima ÷ su tiempo). En verde, ya la tiene: <b style='color:#0c7c55'>−3.60 · 112%</b> (más de 100 %: va por debajo de la mínima). Si no, <b style='color:#c0392b'>+4.35</b> es lo que le falta."
      +"<div class='lgH'>Piscina de 25 y de 50</div>En el recuadro, la marca con la que se miden las mínimas, con su fecha y sus puntos FINA; la franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> si es de 50. Debajo, en gris, su mejor marca en la otra piscina."
      +"<div class='lgH'>Recuadro de arriba</div>Las mínimas de la prueba por año de nacimiento. «—»: no hay mínima para esa prueba y año.",
     minimasFicha:"La <b>mínima</b> es el tiempo que hay que hacer para nadar el campeonato de Euskal Herria (<b>EH</b>) o de España (<b>ESP</b>). "
@@ -4833,7 +4836,7 @@ function render(){
       /* DÓNDE VA LA PASTILLA (§4.35) */
       /* ⛔ La pastilla delante del tiempo / bajo el club (§4.35) queda SUPERADA por la M1 (Fran,… (DIARIO §50) */
       const b25=bestOfPool(RECORDS,r.name,r.prueba,false),b50=bestOfPool(RECORDS,r.name,r.prueba,true);
-      sub=`<div class="mcR">${minRing(PAR_EH,"EH",mfR)}${minRing(PAR_ESP,"ESP",mfR)}</div>`;
+      ucL=`<div class="ucRow miF">${minRing(PAR_EH,"EH",mfR)}${minRing(PAR_ESP,"ESP",mfR)}</div>`;
       /* ⛔ La M1 (PISCINA 25 m / 50 m a la derecha) queda SUPERADA por la MA (Fran, 15-dic-2026, DIARIO… (DIARIO §118) */
       const mm=mfR||b25||b50,ot=mm?(es50(mm.competi)?b25:b50):null;
       right=mm?mBox(mm,fina(r.prueba,toCs(mm.tiempo),mm.fecha,es50(mm.competi)),true)+(ot?`<div class="mbOtra">en ${es50(mm.competi)?"25":"50"} m <span class="mono">${esc(ot.tiempo)}</span></div>`:""):`<div class="time mono">${esc(r.tiempo)}</div>`;
@@ -4843,7 +4846,7 @@ function render(){
     const pvR=podOn&&r.fecha>=pdC?podPrevMap(pdC,r.prueba)[r.name]:undefined,esNuevo=podOn&&r.fecha>=pdC&&pvR===undefined&&bestBefore(r.name,r.prueba,r.fecha)===null;
     const podA=(podOn&&(esNuevo||(pvR!==undefined&&pvR>r.rank)))
       ?` data-pod="${esNuevo?0:pvR}" data-pk="${esc([season,sexFilter,catFilter,provFilter,_P50?"50":"25",r.prueba,r.name,r.fecha].join("|"))}"`:"";
-    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":""}"${podA}${ckA} style="border-left-color:${m.rail}${(view==="marcas"||view==="minimas")&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(anioTxt(r.anio))}</span>`:` · ${esc(anioTxt(r.anio))}`}${badges}</div>${sub}</div><div class="right${view==="minimas"?" mbCol":""}">${right}</div>${ucL}</div>`;
+    return `<div class="row${mioCls(r.name)}${view==="marcas"?" rM":" rMi"}"${podA}${ckA} style="border-left-color:${m.rail}${(view==="marcas"||view==="minimas")&&r.rank<=3?`;--rc:${m.bg};--rt:${m.ink}`:""}"><div class="rkwrap"><div class="rk" style="background:${m.bg};color:${m.ink}">${r.rank}</div>${posTag(r,prev)}</div><div class="mid"><div class="name" data-n="${esc(r.name)}">${mioSt(r.name)}${esc(r.name)}</div><div class="club">${CLUB_PROV[r.club]?`<span class="ptag p${PROV_AB[CLUB_PROV[r.club]]}">${PROV_AB[CLUB_PROV[r.club]]}</span>`:""}${esc(r.club)}${view==="marcas"?`<span class="ucY"> · ${esc(anioTxt(r.anio))}</span>`:` · ${esc(anioTxt(r.anio))}`}${badges}</div>${sub}</div><div class="right${view==="minimas"?" mbCol":""}">${right}</div>${ucL}</div>`;
   }).join("");
   /* RECUADROS DE MARCAS DEL MISMO ANCHO (Fran, 15-dic-2026, DIARIO §111): `--tch` = caracteres del… */
   const tch=Math.max(0,...rk.map(r=>String(r.tiempo||"").length));
