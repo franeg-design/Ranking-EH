@@ -4269,6 +4269,16 @@ function toggleMio(n){if(MIOS.has(n))MIOS.delete(n);else MIOS.add(n);try{localSt
 function goProfile(n){if(!n)return;mode="fichas";query=n;badgesFor=null;cmpA=null;cmpB=null;compsFor=null;compFecha=null;const s=el("search");if(s){s.value=n;}const sg=el("searchSug");if(sg){sg.style.display="none";sg.innerHTML="";}render();scrollSec();}
 /* FRANJA DE LA ÚLTIMA COMPETICIÓN (Fran, 4-dic-2026, DIARIO §45, muestra J1) */
 /* La franja sale a TODO el que nadó la prueba la última vez que la nadó su provincia (ultDesdeDe… (DIARIO §84, DIARIO §45) */
+/* TEMPORADA TERMINADA, SIN FRANJA (Fran, 22-dic-2026, DIARIO §146): a las 2 semanas de su última competición. Terminada = ya
+   es otra temporada o, en julio y agosto, no le queda nada por nadar en el CALENDARIO. Los parones de invierno no cuentan */
+const TEMP_FIN=14;let _TCR=null,_TCH="",_TCV={};
+function tempCerrada(T){const hoy=hoyISO();if(_TCR!==ALLRECS||_TCH!==hoy){_TCR=ALLRECS;_TCH=hoy;_TCV={};}
+  if(T in _TCV)return _TCV[T];
+  const u=ALLRECS.reduce((m,r)=>r.fecha>m&&seasonOf(r.fecha)===T?r.fecha:m,"");let v=false;
+  if(u){const d=new Date(u+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+TEMP_FIN);
+    v=hoy>d.toISOString().slice(0,10)&&(seasonOf(hoy)!==T||(/-0[78]-/.test(u)&&!(CALENDARIO[T]||[]).some(e=>e.f>=hoy)));}
+  return _TCV[T]=v;}
+function franjaViva(n,pr){const D0=ultDesdeDe(n,pr),x=recsNP(n,pr).find(r=>r.fecha>=D0);return !x||!tempCerrada(seasonOf(x.fecha));}
 function ultRec(n,pr){const D0=ultDesdeDe(n,pr);let b=null,bc=Infinity;for(const s of recsNP(n,pr)){if(s.fecha<D0)continue;const c=toCs(s.tiempo);if(isFinite(c)&&c>0&&c<bc){bc=c;b=s;}}return b;}
 /* Puesto y de cuántos: los clasificados (puesto numérico) de su misma clasificación del acta. */
 /* Índice de CLAS hecho una vez por cada CLAS (DIARIO §116): las filas de cada… */
@@ -4298,7 +4308,7 @@ function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),L=es50(rc.competi
 function uFicha(name,p,b,cs,ev){const r={...b,name,prueba:p,cs};let bd="";
   if(newMin(r,PAR_EH))bd+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
   if(newMin(r,PAR_ESP))bd+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
-  const ur=ultRec(name,p);return (ur||bd)?ucLine(ev,bd,r,ur):"";}
+  const ur=ultRec(name,p);return (ur||bd)&&franjaViva(name,p)?ucLine(ev,bd,r,ur):"";}
 /* Pastilla ÚLT. COMP. (en las listas la sustituyó la franja, DIARIO §45; en la ficha también desde §118). */
 function deltaTag(ev){if(!ev)return"";
   const c=ev.dir==="up"?"up":"down",sg=ev.dir==="up"?"−":"+";
@@ -4698,7 +4708,7 @@ function render(){
 
   // legend
   const legs={marcas:"<span style='font-weight:700'>Ranking por mejor marca (MMP).</span> Cada "+(sexFilter==="M"?"nadador":"nadadora")+" con su mejor marca "+(isHist()?"de todas las temporadas"+scopeTxt():"de la temporada")+" en la prueba elegida. Los <b>puntos FINA</b> sirven para comparar marcas de pruebas distintas: cuantos más, mejor."+((isHist()||SEASONS.indexOf(season)<1)?"":"<br><span style='font-weight:600;letter-spacing:.02em;margin-right:5px'>MMP</span>bajo el club: su mejor marca de temporadas anteriores, mientras no la supere.")
-     +"<div class='lgH'>Franja gris: la última competición</div>Sale si nadó esta prueba la última vez que la nadaron los de su provincia (ese fin de semana, donde fuera). Se queda hasta que su provincia vuelva a nadarla."
+     +"<div class='lgH'>Franja gris: la última competición</div>Sale si nadó esta prueba la última vez que la nadaron los de su provincia (ese fin de semana, donde fuera). Se queda hasta que su provincia vuelva a nadarla o, si la temporada ha terminado, hasta dos semanas después de su última competición."
      +"<div class='lgI'><b>Arriba</b>: competición, fecha y la medalla oficial o, si no la hay, el puesto en el acta.</div>"
      +"<div class='lgI'><b>Abajo</b>: tiempo de ese día y diferencia, en tiempo y en puntos FINA, con su mejor marca anterior en la misma piscina: en verde si mejora, en gris si no («1ª en 50 m» si no tenía en esa piscina).</div>"
      +"<div class='lgI'><b>Mínima</b> EH o ESP: solo sale si la consiguió ese día.</div>"
@@ -4812,7 +4822,7 @@ function render(){
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
       /* Si bajó su marca anterior, debajo del tiempo nuevo va esa marca, pequeña y sin tachar; al… (DIARIO §58) */
-      const ur=ultRec(r.name,r.prueba),hayUc=!!(ur||badges),sube=!!(ev&&ev.dir==="up");
+      const ur=ultRec(r.name,r.prueba),hayUc=!!(ur||badges)&&franjaViva(r.name,r.prueba),sube=!!(ev&&ev.dir==="up");
       right=`<div class="time mono">${dstr}${sube?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}${sube&&hayUc?`<span class="tPrev">${esc(fmtClock(ev.lat+ev.d))}</span>`:""}</div><div><span class="tag fina">${f} FINA</span></div>${es50(r.competi)?p50Band():""}`;
       ucL=hayUc?ucLine(ev,badges,r,ur):"";badges="";
       /* clave de la marca para contar las veces que ha salido su efecto (DIARIO §86) */
