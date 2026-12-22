@@ -23,6 +23,7 @@
 --good-deep:#0b5c40;
 --violet:#6d4bc4;--violet-deep:#5b3fa8;--ink-soft:#3c5a68;}
 *{box-sizing:border-box;margin:0;padding:0}
+button,select,input{font-family:inherit}   /* sin esto el móvil les pone su propia letra (DIARIO §149) */
 html,body{height:100%}
 body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 .mono{font-family:'Space Mono',ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
@@ -65,7 +66,7 @@ select.seasonSel.hist option{font-style:normal;color:#000}
 .provPills .pn{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#fff}
 .provPills button.on{background:linear-gradient(135deg,var(--c1),var(--c));color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.8),0 4px 12px rgba(0,0,0,.25)}
 .provPills button.on .pd{background:#fff}
-.ptag{display:inline-block;font-family:"Space Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.04em;padding:1px 5px;border-radius:6px;background:var(--chip);color:var(--muted);margin-right:5px;vertical-align:1px}.ptag.pARA{color:#d4465a;background:rgba(212,70,90,.12)}.ptag.pBIZ{color:#1e9e6a;background:rgba(30,158,106,.13)}.ptag.pGIP{color:#2b6fd6;background:rgba(43,111,214,.12)}.ptag.pNAV{color:#c98a1c;background:rgba(201,138,28,.14)}
+.ptag{display:inline-block;font-family:"Space Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.04em;padding:1px 5px;border-radius:6px;background:var(--chip);color:var(--muted);margin-right:5px;vertical-align:1px}.ptag.pARA{color:#b52e44;background:rgba(212,70,90,.12)}.ptag.pBIZ{color:#0f7048;background:rgba(30,158,106,.13)}.ptag.pGIP{color:#2b6fd6;background:rgba(43,111,214,.12)}.ptag.pNAV{color:#8a5a00;background:rgba(201,138,28,.14)}
 .clubsel:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,124,147,.14)}
 .lane{display:flex;gap:7px;margin-top:14px}
 /* Corchera de ARRIBA, encima de «Natación · Temporada»: toda la cabecera entre dos corcheras iguales (Fran, 7-dic-2026, variante D, DIARIO §68). */
@@ -154,7 +155,7 @@ body.fhist #histBox.hb{margin-top:-2px}
 .rk{min-width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:var(--chip);color:var(--muted)}
 .pos{font-size:12px;font-weight:800;line-height:1;margin-top:2px}
 .pos.new{font-size:9px;font-weight:700}
-.pos.up{color:var(--good)} .pos.down{color:var(--warn)} .pos.eq{color:#b9c9d0} .pos.new{color:var(--brand)}
+.pos.up{color:var(--good)} .pos.down{color:var(--warn)} .pos.eq{color:#5f7a87} .pos.new{color:var(--brand)}
 .mid{flex:1;min-width:0}
 .name{font-weight:600;font-size:14px;line-height:1.22}
 /* ZONA DE TOQUE DEL NOMBRE (21-ago-2026) */
@@ -238,6 +239,12 @@ body.fhist #histBox.hb{margin-top:-2px}
 .sitem .pts{color:var(--ink)}
 .big,.sst .n,.sumline b,.time{font-variant-numeric:tabular-nums}
 .empty{text-align:center;color:var(--muted);padding:30px 16px;font-size:14px}
+/* AL ABRIR (DIARIO §149): aviso de carga y controles en gris hasta que llegan los datos. */
+body.carga .foot,body.carga .shareFt{visibility:hidden}
+body.carga .fuse,body.carga #segYear,body.carga .tabs{opacity:.45;pointer-events:none}
+body.carga #segYear button{color:transparent;background:none;box-shadow:none}
+.cargaT{text-align:center;font-size:14px;font-weight:600;color:var(--muted);padding:10px 0 14px}
+.cargaF{height:78px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(var(--chip),var(--chip)) 12px 24px/30px 30px no-repeat,linear-gradient(var(--chip),var(--chip)) 56px 24px/45% 12px no-repeat,linear-gradient(var(--chip),var(--chip)) 56px 45px/30% 9px no-repeat,linear-gradient(var(--chip),var(--chip)) right 12px center/84px 52px no-repeat,var(--surface)}
 .empty.tall{min-height:calc(100vh - 210px)}
 .empty b{color:var(--ink)}
 .profile{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 3px rgba(11,42,58,.06),0 1px 2px rgba(11,42,58,.04)}
@@ -516,7 +523,7 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .histRow.hdsq .ht{font-weight:700;font-size:11px;letter-spacing:.03em;color:#a25510}
 .histRow.hdsq .hc,.histRow.hdsq .hd{color:var(--muted)}
 .hmmp{font-size:9px;font-weight:800;color:var(--good);border:1px solid var(--good);border-radius:6px;padding:0 4px}
-.cmpCard.tall{min-height:calc(100vh - 210px)}
+.cmpCard.tall{display:flex;flex-direction:column;height:calc(100vh - 262px);min-height:300px}   /* la lista de rivales llena la tarjeta (DIARIO §149) */
 .cmpCard{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 3px rgba(11,42,58,.06),0 1px 2px rgba(11,42,58,.04)}
 
 .cmpHead{background:linear-gradient(160deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;padding:13px;font-size:14px;position:relative}
@@ -542,7 +549,7 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 
 
 .cd{display:block;font-size:9px;color:var(--muted);font-weight:400}
-.cmpList{max-height:330px;overflow:auto;border-top:1px solid var(--line)}
+.cmpList{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--line)}
 .cmpPick{min-height:44px;display:flex;align-items:center;padding:9px 13px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;cursor:pointer}
 
 /* Duelo rediseñado (Fran, 13-dic-2026, B5, DIARIO §102): ficha = azul verdoso (izq.), rival = morado (der.) */
@@ -1051,8 +1058,7 @@ html.psOpen .legPop{z-index:90}
 /* CALCADA A `.paBox` (Fran, 26-ago-2026) */
 .pgBox{display:flex;align-items:center;margin-top:14px;border:1px solid var(--line);border-radius:10px;
   padding:9px 11px;gap:11px}
-.pgBox .h{flex:1;min-width:0;font-size:11px;line-height:1.35;color:var(--muted);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pgBox .h{flex:1;min-width:0;font-size:11px;line-height:1.35;color:var(--muted)}   /* en dos líneas si no cabe (DIARIO §149) */
 .pgBox .h .v{font-family:'Space Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;
   font-size:13px;font-weight:700;color:var(--good)}
 .pgBox .sep{flex:0 0 1px;align-self:stretch;background:var(--line)}
@@ -1189,7 +1195,7 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .uM i.plata{background-image:var(--med-plata)}
 .uM i.bronce{background-image:var(--med-bronce)}
 .uT{font-size:12px;font-weight:700;color:var(--ink)}
-.uD{font-size:11px;font-weight:700;color:var(--muted)}.uD.up{color:var(--good)}.uD.no{font-family:'Inter',sans-serif;font-weight:600;opacity:.6}
+.uD{font-size:11px;font-weight:700;color:var(--muted)}.uD.up{color:var(--good)}.uD.no{font-family:'Inter',sans-serif;font-weight:600}
 .uMi{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ink)}.uMi .s{display:none}
 .ucB{display:inline-flex;gap:4px;align-items:center}.ucB .mb{margin:0!important;vertical-align:0}
 /* móviles estrechos: lo que se quita o abrevia para que quepa el caso más lleno */
@@ -1269,9 +1275,13 @@ body:has(.backFloat) .foot{padding-bottom:64px}
 @keyframes rlFd{from{opacity:0}}
 @keyframes rlSlam{0%{opacity:0;transform:rotate(-6deg) scale(2.7)}60%{opacity:1}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.rlSw,.rlFd,.rlGd,.rlBy,.rlSt.slam{animation:none!important}}
+/* MÓVILES PEQUEÑOS (DIARIO §149): provincias, título y apellidos largos sin pisarse. */
+@media (max-width:400px){.provPills{padding:5px 3px;gap:2px}.provPills .pt{gap:3px;letter-spacing:-.02em}.provPills .pd{width:6px;height:6px}}
+@media (max-width:380px){.provPills .pt{font-size:11px}}
+@media (max-width:340px){.puesto{font-size:11px}.pTab{white-space:nowrap}.provPills .pt{font-size:10px;letter-spacing:-.03em}.titleRow{gap:6px}.title{font-size:16px}.row .name{overflow-wrap:anywhere}}
 </style>
 </head>
-<body>
+<body class="carga">
 <div class="ios-blur-fix" aria-hidden="true"></div>
 <div class="shell">
   <header class="head">
@@ -1356,7 +1366,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
       <button data-n="9">9 mejores</button>
     </div>
 
-    <div id="view"></div>
+    <div id="view"><div class="cargaT" role="status">🏊 Cargando las marcas…</div><div class="list" aria-hidden="true"><div class="cargaF"></div><div class="cargaF"></div><div class="cargaF"></div><div class="cargaF"></div></div></div>
 
     <button class="shareFt" id="shareApp" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10H16"/></svg><span>Compartir la app</span></button>
     <div class="foot">© 2026 franeg-design · Diseño y desarrollo de Ranking Euskal Herria<br>Contacto: <a href="mailto:libre-08.rueda@icloud.com">libre-08.rueda@icloud.com</a></div>
@@ -1949,8 +1959,9 @@ function verYearActivo(){
 function multiYear(){return isHist()||catFilter==="master";}
 const el=id=>document.getElementById(id);
 
-function splitLine(line){const o=[];let c="",q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else{if(ch==='"')q=true;else if(ch===","){o.push(c);c="";}else c+=ch;}}o.push(c);return o;}
-function parseCSV(t){const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim());if(!L.length)return[];const H=splitLine(L[0]).map(h=>h.trim());const out=[];ALLDSQ=[];ALLNOOF=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};H.forEach((h,k)=>o[h]=(c[k]??"").trim());const r={prueba:o.Prueba||"",nadadora:o.Nadadora||"",anio:mAnio(o["Año"]||o.Anio||"",o.Competicion||o["Competición"]||""),club:o.Club||"",tiempo:o.Tiempo||"",fecha:o.Fecha||"",competi:o.Competicion||o["Competición"]||"",sexo:(String(o.Sexo||o.SEXO||"F").trim().toUpperCase()==="M"?"M":"F"),parciales:o.Parciales||o.parciales||"",medalla:normMed(o.Medalla)};
+/* Atajo sin letra a letra cuando no hay comillas dobles escapadas (DIARIO §149): mismo resultado, arranque más rápido. */
+function splitLine(line){if(line.indexOf('"')<0)return line.split(",");if(line.indexOf('""')<0){const s=line.split('"');if(s.length%2){const o=[""];for(let i=0;i<s.length;i++){if(i%2)o[o.length-1]+=s[i];else{const p=s[i].split(",");o[o.length-1]+=p[0];for(let j=1;j<p.length;j++)o.push(p[j]);}}return o;}}const o=[];let c="",q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else{if(ch==='"')q=true;else if(ch===","){o.push(c);c="";}else c+=ch;}}o.push(c);return o;}
+function parseCSV(t){const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim());if(!L.length)return[];const H=splitLine(L[0]).map(h=>h.trim());const out=[];ALLDSQ=[];ALLNOOF=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};for(let k=0;k<H.length;k++)o[H[k]]=(c[k]??"").trim();const r={prueba:o.Prueba||"",nadadora:o.Nadadora||"",anio:mAnio(o["Año"]||o.Anio||"",o.Competicion||o["Competición"]||""),club:o.Club||"",tiempo:o.Tiempo||"",fecha:o.Fecha||"",competi:o.Competicion||o["Competición"]||"",sexo:(String(o.Sexo||o.SEXO||"F").trim().toUpperCase()==="M"?"M":"F"),parciales:o.Parciales||o.parciales||"",medalla:normMed(o.Medalla)};
     {const dm=DIA_MARCA[[r.fecha,r.competi,r.prueba,r.nadadora,r.tiempo].join("|")];if(dm)r.dia=dm;}
     /* DESCALIFICACIONES (jul-2026): filas con Estado=DSQ y Tiempo vacío */
     if(!r.prueba||!r.nadadora)continue;
@@ -2001,7 +2012,9 @@ function fmtDate(f,c){const p=f.split("-");if(p.length<3)return f;const D=c!=nul
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function nameWords(s){return normName(s).split(/[\s\-'’.]+/).filter(Boolean);}
 function nameMatch(n,qw){const ws=nameWords(n);return qw.every(w=>ws.some(x=>x.startsWith(w)));}
-function normName(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/,/g," ").replace(/\s+/g," ").trim();}
+const _NN=new Map();
+function normName(s){s=String(s);let v=_NN.get(s);if(v===undefined){v=normName0(s);_NN.set(s,v);}return v;}
+function normName0(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/,/g," ").replace(/\s+/g," ").trim();}
 function titleCase(s){return s.toLowerCase().split(" ").map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(" ");}
 const PARTIC=/^(de|del|la|las|los|el|al|da|das|dos|di|van|von|mc|san|santa|ben)$/i;
 function shortName(n){const p=String(n).split(",");const w=(p[0]||"").trim().split(/\s+/).filter(Boolean);
@@ -2148,10 +2161,11 @@ function noofCard(FE){const FD=jorD(FE),L=poolRecs(noofScope()).filter(r=>jorK(r
   return h+SUM_CLOSE+`</div>`;}
 /* COMPETICIONES POR PROVINCIA (Fran, 22-nov-2026, DIARIO §8) */
 const COMP_TODAS=/^(Cto\.? (de )?España|Cto\.? (EH|Euskal Herria))/i;
-let _CPROV={},_CPROVN="";
+let _CPROV={},_CPROVN="",_CPIDX=null,_CPM=null;
 function compProv(f){const n=ALLRECS.length;if(n+""!==_CPROVN){_CPROV={};_CPROVN=n+"";}
-  if(_CPROV[f]!==undefined)return _CPROV[f];const c={};let comp="";
-  ALLRECS.forEach(r=>{if(jorK(r)!==f)return;comp=r.competi;const p=CLUB_PROV[r.club];if(p)c[p]=(c[p]||0)+1;});
+  if(_CPROV[f]!==undefined)return _CPROV[f];
+  if(_CPIDX!==ALLRECS){_CPIDX=ALLRECS;_CPM=new Map();ALLRECS.forEach(r=>{const k=jorK(r);let x=_CPM.get(k);if(!x)_CPM.set(k,x={c:{},comp:""});x.comp=r.competi;const p=CLUB_PROV[r.club];if(p)x.c[p]=(x.c[p]||0)+1;});}
+  const x=_CPM.get(f)||{c:{},comp:""},c=x.c,comp=x.comp;
   let best="all",bn=0;if(!COMP_TODAS.test(comp))Object.keys(c).forEach(p=>{if(c[p]>bn){bn=c[p];best=p;}});
   return _CPROV[f]=best;}
 function calProv(e){return e.prov||(COMP_TODAS.test(e.n)?"all":"Álava");}
@@ -5237,6 +5251,7 @@ async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-cache"}).then(
   JOR_DIAS=parseDias(await pDias);DIA_MARCA=parseDiaMarca(await pDiaM);
   ALLRECS=parseCSV(txt);_B50=null;_TPL=null;_T1=null;_PREVB=null;_PMMP=null;_ANIO=null;
   applySex();
+  try{document.body.classList.remove("carga");}catch(e){}
   try{vistoAlArrancar();}catch(e){}
   /* (§4.86) La clasificación completa llega después, sin hacer esperar a la app. */
   window.__claP=pCla.then(t=>{CLAS=parseCla(t);if(sumShown)renderSummary(sumFecha);else{try{if(document.querySelector&&document.querySelector(".ucRow"))render();}catch(e){}}});}
@@ -5563,6 +5578,31 @@ try{
   setTimeout(()=>{try{pedirTxt(urlApp()).then(t=>{if(t&&/<html/i.test(t))APP_HUELLA=huellaTxt(t);});}catch(e){}},5000);
 }catch(e){}
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+
+/* «ATRÁS» DEL MÓVIL (DIARIO §149): cada pantalla de dentro (ficha, Duelo, Insignias, Competiciones, prueba, competición,
+   leyenda) deja un paso en el historial; «atrás» hace lo mismo que el botón de volver de esa pantalla, sin salir de la app. */
+(function(){if(typeof history==="undefined"||!history.pushState||typeof location==="undefined")return;
+ const leyenda=()=>{const p=el("legPop");return !!p&&p.style.display!=="none";};
+ function nivel(){let n=0;
+  if(mode==="fichas")n=1+(cmpB?2:(cmpA||badgesFor)?1:compsFor?(compFecha?2:1):0);else if(sumShown)n=1;
+  return n+(PSHEET?1:0)+(leyenda()?1:0);}
+ function vuelve(){
+  if(leyenda()){el("legPop").style.display="none";return;}
+  if(PSHEET){cerrarPrueba();return;}
+  if(mode==="fichas"){el("backFloat").click();return;}
+  const c=el("sumClose");if(c)c.click();}
+ let N=(history.state&&history.state.reh)||0,espera=false;
+ function cuadra(){if(espera)return;const n=nivel();
+  if(n>N){try{history.scrollRestoration="manual";}catch(e){}while(N<n)history.pushState({reh:++N},"");}
+  else if(n<N){const d=n-N;N=n;espera=true;history.go(d);}}
+ const luego=()=>setTimeout(cuadra,0);
+ ["click","change","keydown"].forEach(t=>document.addEventListener(t,luego));
+ window.addEventListener("popstate",e=>{N=(e.state&&e.state.reh)||0;
+  if(espera){espera=false;cuadra();return;}
+  for(let i=0;i<8&&nivel()>N;i++){const a=nivel();vuelve();if(nivel()>=a)break;}
+  luego();});
+ luego();
+})();
 
 /* Compartir la app (DIARIO §129): enlace limpio, sin ?… ni #…; menú del móvil o, si no hay, copiar. */
 (function(){const b=document.getElementById("shareApp");if(!b)return;
