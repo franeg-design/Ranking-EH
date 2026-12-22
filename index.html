@@ -678,26 +678,33 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .syear{font-size:11px;font-weight:800;color:var(--brand-deep);margin-top:6px;letter-spacing:.05em}
 .scat{font-size:12px;font-weight:700;color:var(--brand);margin-top:10px;padding-top:8px;border-top:1px solid var(--chip);letter-spacing:.02em}
 /* MEDALLAS REALES (§4.78), variante B elegida por Fran: cinta blanca con borde y moneda del metal */
+/* Moneda con canto, relieve y el puesto grabado (Fran, 22-dic-2026, DIARIO §148) */
+:root{--med-oro:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 25.6%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff3c4%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23f0c247%22/%3E%3Cstop offset=%221%22 stop-color=%22%23c8931b%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22h%22 x1=%221%22 y1=%221%22 x2=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff3c4%22/%3E%3Cstop offset=%22.6%22 stop-color=%22%23f0c247%22/%3E%3Cstop offset=%221%22 stop-color=%22%23c8931b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%2212%22 cy=%2213.7%22 r=%2211%22 fill=%22%238a5f0c%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22url(%23g)%22 stroke=%22%23a8740f%22 stroke-width=%22.7%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.5%22 fill=%22url(%23h)%22 stroke=%22%23a8740f%22 stroke-width=%22.6%22/%3E%3Cg transform=%22translate(.5 .7)%22%3E%3Ctext x=%2212%22 y=%2216.6%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22900%22 font-size=%2213.5%22 fill=%22%23fff3c4%22%3E1%3C/text%3E%3C/g%3E%3Ctext x=%2212%22 y=%2216.6%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22900%22 font-size=%2213.5%22 fill=%22%238a5f0c%22%3E1%3C/text%3E%3C/svg%3E");--med-plata:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 25.6%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23cfd8de%22/%3E%3Cstop offset=%221%22 stop-color=%22%239aa8b2%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22h%22 x1=%221%22 y1=%221%22 x2=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22.6%22 stop-color=%22%23cfd8de%22/%3E%3Cstop offset=%221%22 stop-color=%22%239aa8b2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%2212%22 cy=%2213.7%22 r=%2211%22 fill=%22%235f6d77%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22url(%23g)%22 stroke=%22%237d8b95%22 stroke-width=%22.7%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.5%22 fill=%22url(%23h)%22 stroke=%22%237d8b95%22 stroke-width=%22.6%22/%3E%3Cg transform=%22translate(.5 .7)%22%3E%3Ctext x=%2212%22 y=%2216.6%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22900%22 font-size=%2213.5%22 fill=%22%23ffffff%22%3E2%3C/text%3E%3C/g%3E%3Ctext x=%2212%22 y=%2216.6%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22900%22 font-size=%2213.5%22 fill=%22%235f6d77%22%3E2%3C/text%3E%3C/svg%3E");--med-bronce:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 25.6%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fbdcc0%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23d99a63%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ab6a35%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22h%22 x1=%221%22 y1=%221%22 x2=%220%22 y2=%220%22%3E%3Cstop offset=%220%22 stop-color=%22%23fbdcc0%22/%3E%3Cstop offset=%22.6%22 stop-color=%22%23d99a63%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ab6a35%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%2212%22 cy=%2213.7%22 r=%2211%22 fill=%22%236d3d17%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22url(%23g)%22 stroke=%22%238f5427%22 stroke-width=%22.7%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.5%22 fill=%22url(%23h)%22 stroke=%22%238f5427%22 stroke-width=%22.6%22/%3E%3Cg transform=%22translate(.5 .7)%22%3E%3Ctext x=%2212%22 y=%2216.6%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22900%22 font-size=%2213.5%22 fill=%22%23fbdcc0%22%3E3%3C/text%3E%3C/g%3E%3Ctext x=%2212%22 y=%2216.6%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-weight=%22900%22 font-size=%2213.5%22 fill=%22%236d3d17%22%3E3%3C/text%3E%3C/svg%3E")}
+.rmCats i,.rmB i,.uM i{background:center/contain no-repeat}
 .rmB{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;line-height:1;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px 2px 3px;border-radius:999px;background:#fff;vertical-align:1px;white-space:nowrap;flex:none}
-.rmB i{width:13px;height:13px;border-radius:50%;display:inline-block;flex:none}
-.rmB.oro{border:1.5px solid var(--gold);color:#8a6512}.rmB.oro i{background:radial-gradient(circle at 35% 35%,#fbe7a6,var(--gold))}
-.rmB.plata{border:1.5px solid var(--silver);color:#56656f}.rmB.plata i{background:radial-gradient(circle at 35% 35%,#f1f4f6,var(--silver))}
-.rmB.bronce{border:1.5px solid var(--bronze);color:#8a5426}.rmB.bronce i{background:radial-gradient(circle at 35% 35%,#f1cfae,var(--bronze))}
-.rmB.mini{font-size:9px;padding:1px 6px 1px 2px;gap:3px;margin-left:4px}.rmB.mini i{width:10px;height:10px}
+.rmB i{width:13px;height:14px;display:inline-block;flex:none}
+.rmB.oro{border:1.5px solid var(--gold);color:#8a6512}.rmB.oro i{background-image:var(--med-oro)}
+.rmB.plata{border:1.5px solid var(--silver);color:#56656f}.rmB.plata i{background-image:var(--med-plata)}
+.rmB.bronce{border:1.5px solid var(--bronze);color:#8a5426}.rmB.bronce i{background-image:var(--med-bronce)}
+.rmB.mini{font-size:9px;padding:1px 6px 1px 2px;gap:3px;margin-left:4px}.rmB.mini i{width:10px;height:11px}
 .sumline.realMed{border-color:#ecd28e;background:linear-gradient(180deg,#fff8e6,#fff 70%)}
 .sumline.realMed .lbl{color:#8a6512}.sumline.realMed .of{text-transform:none;font-weight:600;color:var(--muted)}
 .sumline.realMed .sitem{margin-top:6px}.sumline.realMed .rmB{min-width:78px;margin-right:2px}
 .gameHdr{display:flex;align-items:center;gap:8px;margin:16px 2px 0;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .gameHdr em{order:1;font-style:normal;text-transform:none;font-weight:600;background:var(--chip);border-radius:999px;padding:1px 7px;letter-spacing:0}
 .gameHdr::after{content:"";order:2;flex:1;height:1px;background:var(--line)}
-.rmLine{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin-top:5px}
+.rmBox{position:relative;z-index:1;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+.rmLine{display:flex;align-items:flex-start;gap:6px;line-height:16px;margin-top:4px}
+.rmLine .rmC{white-space:nowrap;min-width:128px;flex:none}
+.rmCats{display:flex;flex-wrap:wrap;gap:2px 7px}
+.rmCats span{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap}
 .sumline.realMed .rmItem{margin-top:8px}.sumline.realMed .rmPs{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.sumline.realMed .rmPs .rmB{min-width:0;margin:0}
 .rmMas{font-size:9px;font-weight:800;color:var(--muted);margin-left:2px;flex:none}
 .rmC{font-size:11px;color:var(--muted);font-weight:600}
-.rmCoins{display:inline-flex;gap:2px;flex:none}.rmCoins i{width:13px;height:13px;border-radius:50%;display:inline-block}
-.rmCoins i.oro{background:radial-gradient(circle at 35% 35%,#fbe7a6,var(--gold));box-shadow:0 0 0 1px var(--gold)}
-.rmCoins i.plata{background:radial-gradient(circle at 35% 35%,#f1f4f6,var(--silver));box-shadow:0 0 0 1px var(--silver)}
-.rmCoins i.bronce{background:radial-gradient(circle at 35% 35%,#f1cfae,var(--bronze));box-shadow:0 0 0 1px var(--bronze)}
+.rmCats i{width:15px;height:16px;flex:none}
+.rmCats i.oro{background-image:var(--med-oro)}
+.rmCats i.plata{background-image:var(--med-plata)}
+.rmCats i.bronce{background-image:var(--med-bronce)}
 .rmDet .rmDetT{font-size:12px;font-weight:700;color:#8a6512;margin-bottom:2px}
 .rmDetR{margin-top:6px}.rmDetR .rmPs{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
 .sNum{display:inline-block;min-width:22px;font-size:11px;font-weight:700;color:var(--muted)}
@@ -1177,10 +1184,10 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .uX{flex:none;font-size:11px;font-weight:500;color:var(--muted)}.uX b{font-size:12px;font-weight:700;color:var(--ink)}
 .uX.up,.uX.up b{color:var(--good)}
 .uR{flex:none;margin-left:auto;display:flex;align-items:center;gap:7px}
-.uM{display:inline-flex;align-items:center;gap:5px}.uM i{width:12px;height:12px;border-radius:50%;flex:none}
-.uM i.oro{background:radial-gradient(circle at 35% 35%,#fbe7a6,var(--gold));box-shadow:0 0 0 1px var(--gold)}
-.uM i.plata{background:radial-gradient(circle at 35% 35%,#f1f4f6,var(--silver));box-shadow:0 0 0 1px var(--silver)}
-.uM i.bronce{background:radial-gradient(circle at 35% 35%,#f1cfae,var(--bronze));box-shadow:0 0 0 1px var(--bronze)}
+.uM{display:inline-flex;align-items:center;gap:5px}.uM i{width:14px;height:15px;flex:none}
+.uM i.oro{background-image:var(--med-oro)}
+.uM i.plata{background-image:var(--med-plata)}
+.uM i.bronce{background-image:var(--med-bronce)}
 .uT{font-size:12px;font-weight:700;color:var(--ink)}
 .uD{font-size:11px;font-weight:700;color:var(--muted)}.uD.up{color:var(--good)}.uD.no{font-family:'Inter',sans-serif;font-weight:600;opacity:.6}
 .uMi{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ink)}.uMi .s{display:none}
@@ -3972,13 +3979,12 @@ function histPill(name,p){
   if(!n)return"";
   return `<button type="button" class="hPill hp2">${ICONO.reloj}Historial de tiempos<span class="chev">▾</span></button>`;
 }
-/* MEDALLAS REALES EN LA FICHA (§4.78): una cinta por medalla de esa prueba, bajo «Nº n de N» */
+/* MEDALLAS REALES EN LA FICHA (Fran, 22-dic-2026, DIARIO §148): una línea por campeonato a todo el ancho, siempre con su
+   fecha, y cada medalla con su categoría */
 function medRecs(name,p){return RECORDS.filter(r=>r.nadadora===name&&r.prueba===p&&r.medalla&&r.medalla.length).sort((a,b)=>a.fecha<b.fecha?-1:1);}
 function medLine(name,p){
-  /* §4.79: con varias medallas por nado, la cinta entera no cabe en la fila cerrada (seis cintas de… */
   const M=medRecs(name,p);if(!M.length)return"";
-  const n={};M.forEach(r=>{const c=compCorta(r.competi);n[c]=(n[c]||0)+1;});
-  return M.map(r=>{const c=compCorta(r.competi);return `<div class="rmLine"><span class="rmCoins">${r.medalla.map(x=>`<i class="${x.m}"></i>`).join("")}</span><span class="rmC">${esc(c.replace("Euskal Herria","EH"))}${n[c]>1?" · "+fmtMarca(r):""}</span></div>`;}).join("");
+  return `<div class="rmBox">`+M.map(r=>`<div class="rmLine"><span class="rmC">${esc(compCorta(r.competi).replace("Euskal Herria","EH"))} · ${fmtMarca(r)}</span><span class="rmCats">${r.medalla.map(x=>`<span><i class="${x.m}"></i>${esc(x.cat||MED_LAB[x.m])}</span>`).join("")}</span></div>`).join("")+`</div>`;
 }
 function medDet(name,p){
   const M=medRecs(name,p);if(!M.length)return"";
@@ -4720,7 +4726,7 @@ function render(){
     marcasFicha:"<div class='lgH' style='margin-top:0'>En la ficha</div><b>Nº 4 de 115 en Euskal Herria</b> y debajo <b>Nº 2 de 16 en Bizkaia</b>: su puesto en la prueba entre "+(sexFilter==="M"?"los nadadores":"las nadadoras")+" del año elegido arriba, en Euskal Herria y en su provincia."
      +"<div class='lgI'><b>Recuadro</b>: fecha, su mejor marca y puntos FINA. Arriba en oro, plata o bronce si es 1º, 2º o 3º. La franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> al pie: marca nadada en piscina de 50, puntúa con la tabla de 50.</div>"
      +"<div class='lgI'><b>Franja gris</b>: la última competición, como en el ranking: arriba, competición, fecha y medalla o puesto; abajo, tiempo, diferencia con su mejor marca anterior en la misma piscina, mínima si la consiguió y puntos FINA ganados o perdidos.</div>"
-     +"<div class='lgI'><b>Medallas</b> bajo el puesto: medallas oficiales de un Cto. de España o de Euskal Herria, una moneda por medalla. No son las insignias 🏅 del juego.</div>"
+     +"<div class='lgI'><b>Medallas</b> bajo el puesto: medallas oficiales de un Cto. de España o de Euskal Herria, con su fecha y su categoría (1 oro, 2 plata, 3 bronce). No son las insignias 🏅 del juego.</div>"
      +"<div class='lgH'>Al tocar una prueba</div>Se abre en su propia pantalla, con cuatro pestañas: Progreso, Su sitio, Historial y Datos. Allí, el botón ⓘ explica la pestaña que tengas abierta."
      +"<div class='lgH'>⚔️ Duelo</div>Elige "+(sexFilter==="M"?"un rival":"una rival")+" y compara prueba a prueba; el marcador cuenta solo las pruebas que han nadado "+(sexFilter==="M"?"los dos":"las dos")+".",
     /* Las CUATRO leyendas que pueden ver una pastilla de piscina la explican: `marcas` y `marcasFicha`… */
@@ -5183,7 +5189,7 @@ function renderProfile(vw){
         /* `.pCols` CUELGA DIRECTO DE `.pRow`, que es quien lleva el relleno */
         return `<div class="pRow tog pmRow" style="${anim}">${stamp}<div class="pCols"><div class="mid">`+
           `<div class="prueba ${stKlass(p)}">${esc(p)}<span class="pchev">›</span></div>`+
-          `<div class="puesto">${P3?puesto3(rkList,name,enProv?savedProv:""):puestoF}</div>${medLine(name,p)}</div>${der}</div>`+uFicha(name,p,b,cs,ev)+
+          `<div class="puesto">${P3?puesto3(rkList,name,enProv?savedProv:""):puestoF}</div></div>${der}</div>${medLine(name,p)}`+uFicha(name,p,b,cs,ev)+
           `<div class="pBody">${pantallaPrueba(name,p,b,cs,f,CATH&&{},savedProv,{rk,rkList,puestoTxt})}</div></div>`;
       }
       return `<div class="pRow mmRow" style="${anim}">${stamp}<div class="mHead"><div><div class="prueba ${stKlass(p)}">${esc(p)}</div><div class="puesto">${puestoF}</div></div>${der}</div><div class="mmRecs">${detail}</div></div>`;
