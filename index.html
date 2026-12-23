@@ -1849,9 +1849,11 @@ function pintaHistTxt(){const t=el("histTxt"),cap=el("histCap"),hb=el("histBox")
   }else{
     const c=catHist,uno=x=>x==="absoluta"?(fem?"absoluta":"absoluto"):(CAT_LAB[x]||"").toLowerCase(),
       o=(!yearAll()&&yearFilter.length===1&&ORD_LAB[yearFilter[0]])?" de "+ORD_LAB[yearFilter[0]]:"",fn=fichaHist()?fichaNombre():"";
-    if(fn){const r0=ALLRECS.find(r=>r.nadadora===fn),hoy=r0?grupoDe(r0.anio,hoyHist()):"";
+    if(fn){const r0=ALLRECS.find(r=>r.nadadora===fn),hoy=r0?grupoDe(r0.anio,hoyHist()):"",
+        /* Con un año elegido (1.º, 2.º, 3.º) de su categoría de hoy, se dice en qué año está ahora (Fran, 24-dic-2026, DIARIO §160). */
+        oh=(o&&hoy===c)?ordenDe(r0.anio,hoyHist()):"",ya=oh&&oh===yearFilter[0];
       q="<span>"+esc((fn.split(", ")[1]||fn).split(" ")[0])+", cuando era…</span>";
-      h="Solo las marcas que hizo <b>siendo "+uno(c)+o+"</b>."+(!hoy?"":hoy===c?" Es su categoría de hoy.":" Hoy es <b>"+uno(hoy)+"</b>.");}
+      h="Solo las marcas que "+(ya?"hace":"hizo")+" <b>siendo "+uno(c)+o+"</b>."+(!hoy?"":ya?" Es su año actual.":oh?" Ahora es <b>"+uno(c)+" de "+ORD_LAB[oh]+"</b>.":hoy===c?" Es su categoría de hoy.":" Hoy es <b>"+uno(hoy)+"</b>.");}
     else{q="<span>Cuando eran…</span>";
       h="Solo las marcas que hicieron <b>siendo "+catPl(c,fem)+o+"</b>"+(c==="absoluta"||c==="master"?".":", aunque hoy sean mayores.");}
   }
