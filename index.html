@@ -1227,6 +1227,8 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 @media (max-width:374px){.title{font-size:19px}}
 @media (max-width:380px){.secdiv span{font-size:19px}}
 /* Con «← Volver» flotando, el pie (contacto) quedaba tapado: hueco debajo solo mientras está el botón. */
+/* «↑ Subir» en listas de más de 50 (Fran, 23-dic-2026, DIARIO §155): misma pastilla que «← Volver» */
+.subirF{gap:7px}
 body:has(.backFloat) .foot{padding-bottom:64px}
 /* Aviso «Sin conexión» arriba del todo (DIARIO §56) */
 .offBar{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff6e0;border:1px solid #f0d9a0;color:#6b4e00;font-size:13px;line-height:1.35;text-align:center}
@@ -1385,6 +1387,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
     <div class="foot">© 2026 franeg-design · Diseño y desarrollo de Ranking Euskal Herria<br>Contacto: <a href="mailto:libre-08.rueda@icloud.com">libre-08.rueda@icloud.com</a></div>
 
     <button id="backFloat" class="backFloat" style="display:none">← Volver</button>
+    <button id="subirF" class="backFloat subirF" type="button" style="display:none" aria-label="Subir al inicio de la lista"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg>Subir</button>
     <button id="infoFab" class="infoFab" aria-label="Leyenda">ⓘ</button>
     <div class="legPop" id="legPop" style="display:none"><div class="legPopCard" id="legPopCard"><button class="legPopX" id="legPopX" aria-label="Cerrar">✕</button><div class="legPopHead">Leyenda</div><div class="legPopBody" id="legPopBody"></div></div></div>
 </main>
@@ -5600,6 +5603,22 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.se
 })();
 
 /* Compartir la app (DIARIO §129): enlace limpio, sin ?… ni #…; menú del móvil o, si no hay, copiar. */
+/* «↑ SUBIR» (Fran, 23-dic-2026, DIARIO §155): solo en rankings de más de 50, desde que asoma la fila 50; lleva a la
+   Nº 1 con la fila de pruebas encima. Se vuelve a mirar al deslizar y cada vez que se repinta la lista. */
+(function(){const b=document.getElementById("subirF"),vw=document.getElementById("view");
+  if(!b||!vw||!vw.querySelector||!window.addEventListener||!window.MutationObserver)return;
+  let raf=0,on=false;
+  const mira=()=>{raf=0;
+    const li=mode==="ranking"&&!cmpA&&!badgesFor&&!compsFor?vw.querySelector(".list"):null,f=li&&li.children.length>50?li.children[49]:null;
+    const v=!!f&&f.classList.contains("row")&&f.getBoundingClientRect().top<window.innerHeight;
+    if(v!==on){on=v;b.style.display=v?"inline-flex":"none";}};
+  const pide=()=>{if(!raf)raf=requestAnimationFrame(mira);};
+  window.addEventListener("scroll",pide,{passive:true});window.addEventListener("resize",pide,{passive:true});
+  new MutationObserver(pide).observe(vw,{childList:true});
+  b.addEventListener("click",()=>{const d=vw.querySelector(".chipwrap")||vw.querySelector(".list");if(!d)return;
+    const y=Math.max(0,(window.scrollY||0)+d.getBoundingClientRect().top-8),q=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:y,behavior:q?"auto":"smooth"});});
+})();
 (function(){const b=document.getElementById("shareApp");if(!b)return;
  function aviso(t){const d=document.createElement("div");d.className="shareOk";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2000);}
  b.addEventListener("click",async()=>{let url="https://franeg-design.github.io/Ranking-EH/";
