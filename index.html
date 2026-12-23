@@ -393,6 +393,14 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .sbTxt{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:.11em;color:#f6d89f;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .sbArrow{margin-left:auto;font-size:22px;line-height:1;color:#f2cd82;text-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .3s ease}
 .sumBand.open .sbArrow{transform:rotate(180deg)}
+.sbStar{color:#f6c84a}
+.favOpt .fvT{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.favOpt .fvT b{font-size:14px;font-weight:700;color:var(--brand-deep);line-height:1.25}
+.favOpt .fvT i{font-style:normal;font-size:12px;color:var(--muted)}
+.favOpt .fvG{font-size:19px;color:var(--muted);line-height:1}
+.favNo{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:13px;line-height:1.45;color:var(--muted)}
+.favNo b{display:block;font-size:14px;color:var(--brand-deep);margin-bottom:3px}
+.favNo span{color:#d39a1c;font-size:16px}
 .sumMenu{position:relative;z-index:2;max-height:0;overflow:hidden;opacity:0;transition:max-height .38s ease,opacity .28s ease,margin .28s ease;display:flex;flex-direction:column;gap:1px}
 .sumMenu.open{max-height:none;opacity:1;margin-top:8px}
 .sumOpt{min-height:44px;display:flex;align-items:center;gap:11px;width:100%;text-align:left;font-family:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-left:3px solid transparent;border-radius:10px;padding:11px 13px}
@@ -3323,6 +3331,8 @@ function calLeg(){const ch=sexFilter==="M"?"chicos":"chicas";
    +`<div class="lgF">Fuentes: calendarios de las federaciones de Álava, Bizkaia, Gipuzkoa y Navarra, y normativas de la RFEN. Actualizado el ${esc(CAL_ACT)}; las fechas pueden cambiar.</div><div style="border-top:1px solid var(--line);margin:12px 0 4px"></div>`;}
 function renderSummary(fecha){
   const box=el("summary");if(!box)return;
+  /* Al entrar o salir del Histórico, lo abierto en la banda se cierra: allí es ★ Favoritas (DIARIO §156) */
+  if(SUM_HIST!==isHist()){if(SUM_HIST!==null){sumOpen=false;sumShown=false;calAll=false;}SUM_HIST=isHist();}
   if(mode==="fichas"){renderFichSummary(box);return;}
   /* Con el calendario (§4.72) una categoría puede tener próximas aunque aún no tenga ni una fila. */
   const CALS=calScope();
@@ -3419,7 +3429,9 @@ function renderSummary(fecha){
     if(prox.length)rows+=`<div class="calSec${disp.length?" sep":""}">📅 Próximas</div>`+prox.map((e,i)=>calRow(e,hoy,i===0)).join("");
     rows+=`<button class="sumClose calCerrar" id="calCerrar">✕ Cerrar</button>`;
   }
-  const band=`<button class="sumBand${sumOpen?" open":""}" id="sumBand"><span class="sbIcon">🏆</span><span class="sbTxt">COMPETICIONES</span><span class="sbArrow">▾</span></button>`;
+  const FV=isHist()?favLista():null,fv1=!!FV&&FV.length===1;
+  if(FV)rows=favRows(FV);
+  const band=FV?`<button class="sumBand${sumOpen?" open":""}" id="sumBand"><span class="sbIcon sbStar">★</span><span class="sbTxt">${fv1?esc(shortName(FV[0].nadadora).split(" ")[0].toUpperCase()):favRot(FV).toUpperCase()}</span><span class="sbArrow">${fv1?"›":"▾"}</span></button>`:`<button class="sumBand${sumOpen?" open":""}" id="sumBand"><span class="sbIcon">🏆</span><span class="sbTxt">COMPETICIONES</span><span class="sbArrow">▾</span></button>`;
   const menu=`<div class="sumMenu${sumOpen?" open":""}">${rows}</div>`;
   const cuerpo=(sumShown&&h)?`<div class="sumWrap">${h}</div>`:"";
   const PHR="No puedes poner un límite a nada. Cuanto más sueñas, más lejos llegas.",SIGN="Michael Phelps";
@@ -4273,6 +4285,18 @@ function renderCompareInner(vw){
   vw.innerHTML=`<div class="cmpCard dzCard"><div class="dzHd">${half(recA,sA,"a")}<div class="dzTot"><div class="dzN">${sc(C.wa+N.wa,C.wb+N.wb)}</div><div class="dzNl">GANADAS</div></div>${half(recB,sB,"b")}</div>${body||'<div class="empty">Sin pruebas que comparar.</div>'}</div>`;
 }
 /* (21-nov-2026, §4.88) AL ABRIR UNA COMPETICIÓN DE LA LISTA, QUE SE VEA. La lista se cierra y la… */
+/* ★ FAVORITAS EN EL HISTÓRICO (Fran, 23-dic-2026, DIARIO §156): ocupa el sitio de Competiciones. Una sola: su nombre y directo
+   a su ficha. Género: todas chicas, «favoritas»; si hay algún chico, «favoritos»; sin ninguna, según Fem. o Masc. */
+let SUM_HIST=null;
+function favLista(){const m=new Map();if(MIOS.size)for(const r of ALLRECS)if(MIOS.has(r.nadadora)){const b=m.get(r.nadadora);if(!b||r.fecha>b.fecha)m.set(r.nadadora,r);}
+  return [...m.values()].sort((a,b)=>shortName(a.nadadora).localeCompare(shortName(b.nadadora),"es"));}
+/* Siempre en MMP: en «Por edades» podría no haber nadado en la categoría elegida y saldría vacía */
+function abreFav(n){if(catHist!=="all")cambiarCat("all",true);goProfile(n);}
+function favRot(L){return (L.length?L.some(r=>r.sexo==="M"):sexFilter==="M")?"favoritos":"favoritas";}
+function favRows(L){
+  if(!L.length)return `<div class="favNo"><b>Todavía no tienes ${favRot(L)}</b>Entra en la ficha de ${sexFilter==="M"?"un nadador":"una nadadora"} y toca la estrella <span>☆</span> que hay junto a su nombre. Aparecerá aquí.</div>`;
+  return L.map(r=>`<button class="sumOpt favOpt" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="fvT"><b>${esc(shortName(r.nadadora))}</b><i>${esc(r.club)} · ${esc(anioTxt(r.anio))}</i></span><span class="fvG">›</span></button>`).join("");
+}
 function verBanda(){
   try{
     const b=el("sumBand");if(!b||!b.getBoundingClientRect)return;
@@ -5326,7 +5350,9 @@ el("summary").addEventListener("click",e=>{
   const cl=e.target.closest("#sumClose");
   /* (§4.74) Cierra la competición y DEJA LA LISTA ABIERTA; la banda, después, lo cierra todo. */
   if(cl){sumShown=false;sumOpen=true;renderSummary(sumFecha);try{window.scrollTo({top:0,behavior:"smooth"});}catch(e){window.scrollTo(0,0);}return;}
+  const fo=e.target.closest(".favOpt");if(fo){abreFav(fo.dataset.n);return;}
   const band=e.target.closest("#sumBand");
+  if(band&&isHist()){const L=favLista();if(L.length===1){abreFav(L[0].nadadora);return;}}
   if(band){
     if(sumShown||sumOpen){sumShown=false;sumOpen=false;calAll=false;}   // algo abierto -> cerrar todo (y la lista vuelve a la vista corta)
     else{sumOpen=true;}                                     // todo cerrado -> desplegar
