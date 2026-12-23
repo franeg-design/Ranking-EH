@@ -4793,7 +4793,7 @@ function render(){
         +". Solo aparece quien tiene marca en las dos.";})(),topfinaFicha:"Una calle por <b>récord de su edad</b>: el de su provincia (Álava, Bizkaia, Gipuzkoa), el de su federación (<b>EH</b>; <b>Navarra</b> en Navarra) y el de <b>España</b>. La línea amarilla de la pared es el récord. La nadadora está donde iría cuando la del récord toca la pared: <b>le faltan</b> ese tiempo y esos metros. A la derecha, el <b>%</b> (récord ÷ su marca)."
      +"<br>Si es suyo o lo bate, la calle se pone dorada con el sello <b>RÉCORD BATIDO</b> y 100 %. «Pendiente de homologar»: su marca es mejor, pero la federación aún no la ha apuntado."
      +"<br>La edad es la que cumple en el año de la marca, como cuentan las federaciones. Sin récord para su edad no sale nada; por encima de las edades de la tabla, sale el absoluto."
-     +"<div class='lgH'>Puesto</div><b>Nº 4 de 16</b> cuenta solo las marcas de la piscina elegida, entre "+(sexFilter==="M"?"los":"las")+" del año elegido arriba. Por eso puede no coincidir con el de MMP/progreso."};
+     +"<div class='lgH'>Puesto</div><b>Nº 4 de 16</b> cuenta solo las marcas de la piscina elegida, entre "+(sexFilter==="M"?"los":"las")+" del año elegido arriba. Por eso puede no coincidir con el de la pestaña Marcas."};
   /* En Histórico la leyenda de la vista no basta: hay que explicar el modo entero, porque cambian el… */
   /* Leyenda de las líneas orientativas de las no oficiales (§4.71): la usan el ranking y la ficha. */
   const NOOF_MIN_LEG="Estas pruebas no tienen mínimas propias. Se da una <b>orientativa</b>, EH y ESP, sacada de la distancia oficial "
@@ -4827,7 +4827,7 @@ function render(){
   const st=el("secTitle");if(st)st.textContent=fo?"Fichas individuales":(isHist()?"Ranking histórico":"Ranking de la temporada");
   const sc=el("secdiv");if(sc&&sc.classList)sc.classList.toggle("fmode",fo);
   const tbs=el("tabs");
-  if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=(isHist()||catFilter==="master")?"none":"";const fo2=fo;const lbl=fo2?{marcas:"MMP/progreso",minimas:"Mínimas",topfina:"Récords"}:{marcas:isHist()&&catHist==="all"?"Marcas (MMP)":"Marcas",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});
+  if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=(isHist()||catFilter==="master")?"none":"";const fo2=fo;const lbl=fo2?{marcas:isHist()?"Marcas (MMP)":"Marcas",minimas:"Mínimas",topfina:"Récords"}:{marcas:isHist()&&catHist==="all"?"Marcas (MMP)":"Marcas",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});
     /* Ficha del Histórico (§115): pestaña Por edades; MMP/progreso solo encendida fuera de ella. */
     const HF=fichaHist(),bF=tbs.querySelector('button[data-v="foto"]');if(bF)bF.style.display=HF?"":"none";
     if(HF){const ft=catHist!=="all"&&view==="marcas";tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;bt.classList.toggle("on",v==="foto"?ft:(v===view&&!ft));});}}
