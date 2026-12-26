@@ -4226,7 +4226,7 @@ function histBox(name,p){
   const all=histRows(name,p);
   if(!all.length)return"";
   const best=all.reduce((m,r)=>(!r.dsq&&r.cs<m)?r.cs:m,Infinity);
-  /* MMT (Fran, 26-dic-2026, DIARIO §159): la mejor de la temporada cuando ya traía una más rápida de una temporada anterior */
+  /* MMT (Fran, 26-dic-2026, DIARIO §162): la mejor de la temporada cuando ya traía una más rápida de una temporada anterior */
   const pv=isHist()?null:prevSeasonBest(name,p,season),tag=pv&&pv.cs<best?"MMT":"MMP";
   return `<div class="histBox">`+all.map(r=>{
     if(r.dsq){
