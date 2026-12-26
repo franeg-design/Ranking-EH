@@ -3763,7 +3763,7 @@ function legPrueba(t){const M=sexFilter==="M",la=M?"el":"la",nad=M?"nadadores":"
     +I("<b>Arrastra el dedo</b> sobre la montaña: sale el tiempo de ese punto del eje (el del eje, no la marca de nadie). Al levantar el dedo, se va solo a los dos segundos.")
     +"<div class='lgF'>Si "+(M?"algún nadador va muy rezagado":"alguna nadadora va muy rezagada")+", queda fuera del dibujo para que se vea bien el grueso del grupo, y el borde izquierdo sale desvanecido para avisarlo. Se deja fuera el 5 % más lento, nunca su marca.</div>";
   if(t==="hist")return H(["Historial de tiempos",0])
-    +"Todos sus tiempos "+(isHist()?"registrados":"de la temporada")+" en esta prueba, con el día y la competición. <span class='mb' style='margin-left:0'>MMP</span> marca su mejor marca."
+    +"Todos sus tiempos "+(isHist()?"registrados":"de la temporada")+" en esta prueba, con el día y la competición. <span class='mb' style='margin-left:0'>MMP</span> marca su mejor marca"+(isHist()?".":" personal. Si ya tenía una mejor de una temporada anterior, pone <span class='mb' style='margin-left:0'>MMT</span> (mejor marca de la temporada).")
     +I("Arriba, una línea con cada vez que la nadó: su tiempo, el día y, en verde, lo que bajó si fue marca nueva. Su mejor marca va en color y las de piscina de 50 llevan «50 m».")
     +I("Con 5 o más veces, los puntos se separan según los días entre una y otra (una pausa larga se acorta y va a trazos). Desliza hacia la izquierda para ver las anteriores.")
     +I("Las descalificaciones también salen. Si ganó medallas oficiales (Cto. de España o de Euskal Herria), sale la mejor, con «+N» si hay más.");
@@ -4226,12 +4226,14 @@ function histBox(name,p){
   const all=histRows(name,p);
   if(!all.length)return"";
   const best=all.reduce((m,r)=>(!r.dsq&&r.cs<m)?r.cs:m,Infinity);
+  /* MMT (Fran, 26-dic-2026, DIARIO §159): la mejor de la temporada cuando ya traía una más rápida de una temporada anterior */
+  const pv=isHist()?null:prevSeasonBest(name,p,season),tag=pv&&pv.cs<best?"MMT":"MMP";
   return `<div class="histBox">`+all.map(r=>{
     if(r.dsq){
       const c=[esc(r.competi||""),r.motivo?esc(r.motivo.toLowerCase()):""].filter(Boolean).join(" · ");
       return `<div class="histRow hdsq"><span class="hd">${fmtMarca(r)}</span><span class="hc">${c}</span><span class="ht">DSQ</span></div>`;
     }
-    return `<div class="histRow${r.cs===best?" hbest":""}"><span class="hd">${fmtMarca(r)}</span><span class="hc">${esc(r.competi||"")}</span>${r.medalla&&r.medalla.length?rmPill(["oro","plata","bronce"][medBest(r.medalla)],true)+(r.medalla.length>1?`<span class="rmMas">+${r.medalla.length-1}</span>`:""):""}<span class="ht mono">${esc(r.tiempo)}</span>${r.cs===best?'<span class="hmmp">MMP</span>':""}</div>`;
+    return `<div class="histRow${r.cs===best?" hbest":""}"><span class="hd">${fmtMarca(r)}</span><span class="hc">${esc(r.competi||"")}</span>${r.medalla&&r.medalla.length?rmPill(["oro","plata","bronce"][medBest(r.medalla)],true)+(r.medalla.length>1?`<span class="rmMas">+${r.medalla.length-1}</span>`:""):""}<span class="ht mono">${esc(r.tiempo)}</span>${r.cs===best?'<span class="hmmp">'+tag+'</span>':""}</div>`;
   }).join("")+`</div>`;
 }
 /* DUELO EN HISTÓRICO (Fran, 15-dic-2026, DIARIO §112): se compara con cualquier nadadora de… */
