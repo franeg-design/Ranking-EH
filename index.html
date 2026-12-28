@@ -56,6 +56,9 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);bac
 .seasonPill{flex:0 0 auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;white-space:nowrap}
 .segSexH{display:inline-flex;flex:0 0 auto;margin-left:auto;position:relative;z-index:2;gap:4px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:2px}
 .segSexH button{display:inline-flex;align-items:center;gap:4px;border:none;background:transparent;color:rgba(255,255,255,.72);font-family:inherit;font-weight:700;font-size:12px;border-radius:999px;padding:3px 12px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+/* Zona que responde al dedo, más alta que el botón y sin cambiar cómo se ve (Fran, 28-dic-2026, DIARIO §165) */
+.segSexH button{position:relative}
+.segSexH button::after{content:"";position:absolute;inset:-9px -3px}
 .segSexH button.on{background:rgba(255,255,255,.9);color:#123a52}
 
 /* Altura atada a la de `.segSexH` (Fran, 10-ago-2026; recalibrada el 14-ago-2026): el desplegable… */
@@ -570,7 +573,10 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 
 .cd{display:block;font-size:9px;color:var(--muted);font-weight:400}
 .cmpList{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--line)}
-.cmpPick{min-height:44px;display:flex;align-items:center;padding:9px 13px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;cursor:pointer}
+.cmpPick .cpT{display:block;min-width:0}
+.cmpPick .cpT b{display:block;font-weight:600}
+.cmpPick .cpT i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--muted);margin-top:1px}
+.cmpPick{min-height:44px;display:flex;align-items:center;gap:9px;padding:9px 13px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;cursor:pointer}
 
 /* Duelo rediseñado (Fran, 13-dic-2026, B5, DIARIO §102): ficha = azul verdoso (izq.), rival = morado (der.) */
 .dzCard{--dzA:#0e7c93;--dzB:#7b4fc4;--dzAL:#e6f4f7;--dzBL:#f1ebfa}
@@ -622,7 +628,7 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .dzC.dzRt{align-items:flex-end}
 .dzC .mono{font-size:14px;color:var(--ink)}
 .dzM{font-size:11px;color:var(--muted);white-space:nowrap}
-.dzNo{font-size:11px;color:#9fb5bf}
+.dzNo{font-size:11px;color:#5a7282}
 .dzS .dzPn{align-self:center;padding:0 4px}
 @media (max-width:380px){.dzL1,.dzL2,.dzS{grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);column-gap:4px}.dzC{padding-right:4px}.dzC.dzRt{padding-left:4px;padding-right:13px}}
 /* Buscador y clubes en una sola barra partida (Fran, 12-dic-2026, variante D2, DIARIO §96): «Busca… */
@@ -656,6 +662,7 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .sugPick:last-child{border-bottom:none}
 .sugPick:active{background:var(--chip)}
 .sugPick .sgN{font-size:14px;font-weight:700;color:var(--brand-deep)}
+.sugPick .sgC{display:block;font-weight:700;color:var(--brand)}
 .sugPick .sgM{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600;text-align:right}
 
 /* MMP/PROGRESO: DOS GRÁFICOS POR PRUEBA (18-ago-2026, §4.38) */
@@ -1157,7 +1164,7 @@ html.psOpen .legPop{z-index:90}
 .rB .tm{font-weight:700;text-align:right}
 .rB .ex{grid-column:2/6;font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:-2px}
 .rB .ex .mb{margin-left:0}
-.rB.ext .nm2,.rB.ext .tm,.rB.ext .ps,.rB.ext .an,.rB.ext .cl,.rB.ext .ex{color:#93a7b1}
+.rB.ext .nm2,.rB.ext .tm,.rB.ext .ps,.rB.ext .an,.rB.ext .cl,.rB.ext .ex{color:#647985}
 .rB.ext .nm2,.rB.ext .tm{font-weight:500}
 .rsMej{color:var(--good);font-weight:700}
 .rsEst{font-size:10px;font-weight:800;padding:1px 5px;border-radius:6px;background:#e7edf1;color:#5b7384}
@@ -1194,7 +1201,7 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 .mBox .time{display:block;font-size:16px;line-height:19px;min-width:calc(var(--tch,0) * 1ch)}
 .mBox .time .tdate{display:block;margin:0 -10px 3px;padding:2px 10px;line-height:13px;font-size:11px;font-weight:700;background:var(--rc,rgba(14,124,147,.12));color:var(--rt,var(--brand-deep))}
 .mBox .mbF{font-size:11px;font-weight:700;color:var(--brand);line-height:13px;margin-top:1px;white-space:nowrap}
-.mbOtra{font-size:11px;font-weight:600;color:#9fb3bd;margin-top:4px;line-height:13px;white-space:nowrap}
+.mbOtra{font-size:11px;font-weight:600;color:#5a7282;margin-top:4px;line-height:13px;white-space:nowrap}
 .mbOtra .mono{font-weight:700}
 .pRow>.ucRow{width:calc(100% + 26px);margin:10px -13px -10px;border-radius:0}
 /* MMP/progreso de la ficha: cada prueba en su tarjeta, para que se vea de cuál es la franja (Fran, 22-dic-2026, DIARIO §145) */
@@ -1233,7 +1240,7 @@ html.pwa .ios-blur-fix{display:block;position:fixed;top:0;left:0;right:0;height:
 
 /* Pantallas estrechas: el título no cabía en ≤374 px (Android de 360) y «Ranking de la temporada»… (DIARIO §55) */
 @media (max-width:374px){.title{font-size:19px}}
-@media (max-width:380px){.secdiv span{font-size:19px}}
+@media (max-width:420px){.secdiv{gap:9px;letter-spacing:.03em}.secdiv span{font-size:19px}}   /* a 390-393 px las corcheras se quedaban en dos puntos (DIARIO §165) */
 /* Con «← Volver» flotando, el pie (contacto) quedaba tapado: hueco debajo solo mientras está el botón. */
 /* «↑ Subir» en listas de más de 50 (Fran, 23-dic-2026, DIARIO §155): misma pastilla que «← Volver» */
 .subirF{gap:7px}
@@ -1728,8 +1735,10 @@ function claveEdad(r){
     return catOf(r.anio,r.fecha)==="absjov"?String(r.anio):"abs";
   if(isHist()&&catFilter!=="all"){const o=ordenDe(r.anio,r.fecha);if(o)return o;}
   return r.anio;}   /* sin orden (absoluto) se vuelve al año, o los botones saldrían vacíos */
-const ABS_LAB={all:"Abs + Abs joven",abs:"Absoluto","2006":"Joven 06","2007":"Joven 07","0607":"Abs joven"};
-function claveLab(v){if(catFilter==="absoluta")return ABS_LAB[v]||v;
+const ABS_LAB={all:"Abs + Abs joven",abs:"Absoluto",absj:"Abs joven"};
+/* Los años de «Abs joven» salen de los datos: dentro de Absoluta, `claveEdad` solo da un año a quien es abs. joven (DIARIO §165). */
+function esAnio(k){return /^\d{4}$/.test(k);}
+function claveLab(v){if(catFilter==="absoluta")return ABS_LAB[v]||(esAnio(v)?"Joven "+v.slice(2):v);
   if(catFilter==="master")return /^M\d/.test(v)?mLab(v):v;
   if(isHist()&&catFilter!=="all"){
     /* Por edades: «1.º año · 12» (la edad de ese año dentro de la categoría; DIARIO §104). */
@@ -1866,19 +1875,18 @@ function hoyTag(anio){if(!isHist()||catFilter==="all"||mode==="fichas")return ""
 /* Las claves de año (o cohorte) del ámbito: las que pinta el selector de año */
 function clavesAmbito(){return [...new Set(ALLRECS.filter(r=>(isHist()||seasonOf(r.fecha)===season)&&(!catFilter||catFilter==="all"||grupoDe(r.anio,r.fecha)===catFilter)).map(claveEdad).filter(Boolean))].sort();}
 function fillYears(only){const seg=el("segYear");if(!seg)return;const all=clavesAmbito();const ys=(only&&only.length)?only.slice().sort():all;
-  /* `0607` NO es una clave de fila —ninguna nadadora tiene `claveEdad()==="0607"`—, así que esta… */
-  yearFilter=yearFilter.filter(y=>ys.includes(y)||(y==="0607"&&(ys.includes("2006")||ys.includes("2007"))));/* En Histórico conviven cohortes de varias temporadas, así que la etiqueta "Alevín 13/14" dejaría… */
+  /* `absj` NO es una clave de fila —ninguna nadadora tiene `claveEdad()==="absj"`—, así que esta… */
+  yearFilter=yearFilter.filter(y=>ys.includes(y)||(y==="absj"&&ys.some(esAnio)));/* En Histórico conviven cohortes de varias temporadas, así que la etiqueta "Alevín 13/14" dejaría… */
   /* SOLO EL NOMBRE DE LA CATEGORÍA, sin la lista de años (Fran, 26-ago-2026) */
   const lab=isHist()?(catFilter==="all"?"Todas":"Todos"):(CAT_LAB[catFilter]||"Alevín");
   /* ABSOLUTA (§4.45): CINCO botones fijos, en este orden y con estos nombres —los eligió Fran el… */
   if(catFilter==="absoluta"){
-    const hay0607=ys.indexOf("2006")>=0||ys.indexOf("2007")>=0;
+    const jov=ys.filter(esAnio);
     const bt=(v,txt,act)=>`<button data-y="${v}"${act?' class="on"':''}>${txt}</button>`;
     seg.innerHTML=bt("all",ABS_LAB.all,yearPick("all"))
       +(ys.indexOf("abs")>=0?bt("abs",ABS_LAB.abs,yearPick("abs")):"")
-      +(hay0607?bt("0607",ABS_LAB["0607"],yearPick("0607")):"")
-      +(ys.indexOf("2006")>=0?bt("2006",ABS_LAB["2006"],yearPick("2006")):"")
-      +(ys.indexOf("2007")>=0?bt("2007",ABS_LAB["2007"],yearPick("2007")):"");
+      +(jov.length?bt("absj",ABS_LAB.absj,yearPick("absj")):"")
+      +jov.map(y=>bt(y,claveLab(y),yearPick(y))).join("");
   }else
   seg.innerHTML=`<button data-y="all"${yearPick("all")?' class="on"':''}>${lab}</button>`
     +ys.map(y=>`<button data-y="${y}"${yearPick(y)?' class="on"':''}>${claveLab(y)}</button>`).join("");if(seg.classList){seg.classList.toggle("wide",!!(only&&only.length));
@@ -1955,7 +1963,7 @@ function yearAll(){return !yearFilter.length;}
 /* DOS PREGUNTAS DISTINTAS, Y CONFUNDIRLAS FUE EL FALLO DE «ABS JOVEN» (21-ago-2026): ·… */
 function yearOn(k){
   if(yearFilter.indexOf(k)>=0)return true;
-  return yearFilter.indexOf("0607")>=0&&(k==="2006"||k==="2007");
+  return yearFilter.indexOf("absj")>=0&&esAnio(k);
 }
 function yearPick(v){return v==="all"?yearAll():yearFilter.indexOf(v)>=0;}
 /* Pinta el estado de los botones */
@@ -2043,27 +2051,27 @@ function shortName(n){const p=String(n).split(",");const w=(p[0]||"").trim().spl
   const first=(p[1]||"").trim();return (titleCase(first)+" "+titleCase(sur.join(" "))).trim();}
 /* UNA MEDALLA POR PERSONA, CATEGORÍA Y DÍA (jul-2026) */
 function unoPorNadador(arr){const vistos=new Set();return arr.filter(x=>vistos.has(x.name)?false:(vistos.add(x.name),true));}
+/* EN FORMA (Fran, 28-dic-2026, DIARIO §165): solo quien nadó esa competición, y se suma lo que ha mejorado en SUS 3 últimas (antes, las
+   3 últimas de toda Euskal Herria, que podían ser de otras provincias). De cada competición, su mayor mejora en puntos sobre su
+   mejor marca anterior de la temporada en la misma piscina; si no mejoró, 0. Las mejoras se calculan una vez por RECORDS. */
+const _FMX=new WeakMap();
+function formaMejoras(){let M=_FMX.get(RECORDS);if(M)return M;M=new Map();_FMX.set(RECORDS,M);
+  porNombre(RECORDS).forEach((L0,n)=>{const L=L0.slice().sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:0),J=new Map(),pb={};let i=0;
+    while(i<L.length){let j=i;while(j<L.length&&L[j].fecha===L[i].fecha)j++;
+      const hoy=L.slice(i,j),ks=hoy.map(r=>(isHist()?seasonOf(r.fecha)+"|":"")+r.prueba+"|"+es50(r.competi));
+      hoy.forEach((r,x)=>{const p=pb[ks[x]];if(p===undefined)return;
+        const g=Math.max(0,finaR(r)-fina(r.prueba,p,r.fecha,es50(r.competi))),k=jorK(r),o=J.get(k);if(!o||g>o.g)J.set(k,{k:k,f:r.fecha,g:g});});
+      hoy.forEach((r,x)=>{const c=toCs(r.tiempo);if(pb[ks[x]]===undefined||c<pb[ks[x]])pb[ks[x]]=c;});
+      i=j;}
+    M.set(n,[...J.values()]);});
+  return M;}
 function formaList(topN,upto){
-  /* En Histórico las jornadas de todas las temporadas están juntas: sin acotar, "las 3 últimas" de… */
-  const lim=isHist()&&upto?seasonOf(jorD(upto)):null;
-  const fechas=jorList(RECORDS).filter(f=>(!upto||f<=upto)&&(!lim||seasonOf(jorD(f))===lim));
-  /* RENDIMIENTO (jul-2026): esto era un RECORDS.some() DENTRO de otro RECORDS.some(), o sea releer… */
-  const primera={};
-  RECORDS.forEach(r=>{const k=r.nadadora+"|"+r.prueba;if(primera[k]===undefined||r.fecha<primera[k])primera[k]=r.fecha;});
-  /* Lo mismo en una pasada (DIARIO §116): las jornadas en las que alguien nadó una prueba que ya había nadado antes. */
-  const conRep=new Set();RECORDS.forEach(r=>{const f=jorK(r);if(primera[r.nadadora+"|"+r.prueba]<jorD(f))conRep.add(f);});
-  const qual=fechas.filter(f=>conRep.has(f));
-  const last3=qual.slice(-3);
-  if(last3.length<2)return null;
-  const totals={};
-  last3.forEach(f=>{
-    const D=jorD(f);
-    const pb={};RECORDS.forEach(r=>{if(r.fecha<D){const k=r.nadadora+"|"+r.prueba,c=toCs(r.tiempo);if(pb[k]===undefined||c<pb[k])pb[k]=c;}});
-    const bg={};RECORDS.forEach(r=>{if(jorK(r)===f){const prev=pb[r.nadadora+"|"+r.prueba];if(prev!==undefined){const g=finaR(r)-fina(r.prueba,prev.cs,D,prev.largo);if(bg[r.nadadora]===undefined||g>bg[r.nadadora])bg[r.nadadora]=g;}}});
-    Object.keys(bg).forEach(n=>{totals[n]=(totals[n]||0)+Math.max(0,bg[n]);});
-  });
-  const arr=Object.keys(totals).map(n=>({name:n,total:totals[n]})).filter(x=>x.total>0).sort((a,b)=>b.total-a.total);
-  return arr.length?{torneos:last3.length,list:arr.slice(0,topN)}:null;
+  const D=jorD(upto),S=isHist()?seasonOf(D):null,M=formaMejoras(),arr=[];
+  [...new Set(RECORDS.filter(r=>jorK(r)===upto).map(r=>r.nadadora))].forEach(n=>{
+    const L=(M.get(n)||[]).filter(x=>(x.f<D||x.k===upto)&&(!S||seasonOf(x.f)===S)).slice(-3),t=L.reduce((a,x)=>a+x.g,0);
+    if(t>0)arr.push({name:n,total:t});});
+  arr.sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+  return arr.length?{list:arr.slice(0,topN)}:null;
 }
 let MED_CACHE={};
 function medalTable(){
@@ -2086,14 +2094,14 @@ function medalTable(){
     const latest=RECORDS.filter(r=>jorK(r)===JK);if(!latest.length)return;
     const comp=latest[0].competi||"";
     if(esCtoEsp(comp))return;  // los Ctos. de España no reparten insignias (§4.78)
-    const pb={};latest.forEach(r=>{const k=r.nadadora+"|"+r.prueba;if(pb[k]===undefined){const b=prevBest(r.nadadora,r.prueba,F);if(b!==null)pb[k]=b;}});
+    const pb={};latest.forEach(r=>{const k=r.nadadora+"|"+r.prueba;if(pb[k]===undefined){const b=prevBestPool(r.nadadora,r.prueba,F,es50(r.competi));if(b!==null)pb[k]=b;}});
     const bests=[],gains=[];
     latest.forEach(r=>{const cs=toCs(r.tiempo),f=finaR(r),prev=pb[r.nadadora+"|"+r.prueba];
-      bests.push({f:f,name:r.nadadora,prueba:r.prueba,anio:r.anio});
-      if(prev!==undefined&&cs<prev.cs)gains.push({g:f-fina(r.prueba,prev.cs,r.fecha,prev.largo),name:r.nadadora,prueba:r.prueba});
+      if(f>0)bests.push({f:f,name:r.nadadora,prueba:r.prueba,anio:r.anio});
+      if(prev!==undefined&&cs<prev.cs){const g=f-fina(r.prueba,prev.cs,r.fecha,prev.largo);if(g>0)gains.push({g:g,name:r.nadadora,prueba:r.prueba});}
     });
     // 0) Mejor nadador/a del día: suma de FINA de todas sus pruebas, por año
-    const totF={};latest.forEach(r=>{const k=r.nadadora;if(!totF[k])totF[k]={f:0,anio:r.anio,n:0};totF[k].f+=finaR(r);totF[k].n++;});
+    const totF={};latest.forEach(r=>{const k=r.nadadora,f=finaR(r);if(!f)return;if(!totF[k])totF[k]={f:0,anio:r.anio,n:0};totF[k].f+=f;totF[k].n++;});
     const bsw=Object.keys(totF).map(n=>({name:n,f:totF[n].f,anio:totF[n].anio,n:totF[n].n}));
     const GK=b=>claveMed(b.anio,F);
     [...new Set(bsw.map(GK))].sort().forEach(y=>{
@@ -2249,7 +2257,7 @@ function pcTraNota(tr,haySal){
   /* Guardarraíl de arriba: `d>B[1]` es binario, así que basta pasarse una décima del borde para… */
   const casi=tr.sc!=null&&tr.sc>=90;
   const p1=tr.cad===100?"100":"50";
-  const cab=`Tu ritmo de crucero (<b>${fmtClock(Math.round(tr.cru))}</b>, la media de los parciales intermedios) va un <b>${f}</b> más lento que tu primer ${p1} (${fmtClock(tr.t1)}). Lo habitual es entre un ${nc(B[0])} y un ${nc(B[1])}%`;
+  const cab=`Tu ritmo de crucero (<b>${fmtClock(Math.round(tr.cru))}</b>, la media de los parciales intermedios) va un <b>${f}</b> ${d<0?"más rápido":"más lento"} que tu primer ${p1} (${fmtClock(tr.t1)}). Lo habitual es ${d<0?"ir ":""}entre un ${nc(B[0])} y un ${nc(B[1])}%${d<0?" más lento":""}`;
   const t=(d>B[1]&&casi)?cab+`: te has pasado un pelo, pero tan poco que no cuenta como error.`
         :d>B[1]?cab+`: hay un escalón grande entre tu primer ${p1} y el resto de la carrera.`
         :d<B[0]?cab+`: tu ritmo de carrera está cerca del de salida, así que has entrado en él sin escalón. No resta: comparando a ${NADADOR()} consigo ${sexFilter==="M"?"mismo":"misma"}, este es el reparto que aparece en sus mejores carreras, no en las peores.`
@@ -2386,7 +2394,7 @@ function prevSeasonBest(nad,prueba,sea){
     ALLRECS.forEach(r=>{
       const s=seasonOf(r.fecha);if(!s)return;
       const c=toCs(r.tiempo);if(!isFinite(c))return;
-      (_PMMP[r.nadadora+"|"+r.prueba]=_PMMP[r.nadadora+"|"+r.prueba]||[]).push({s:s,cs:c,f:r.fecha,t:r.tiempo});
+      (_PMMP[r.nadadora+"|"+r.prueba]=_PMMP[r.nadadora+"|"+r.prueba]||[]).push({s:s,cs:c,f:r.fecha,t:r.tiempo,dia:r.dia,fecha:r.fecha,competi:r.competi});
     });
     Object.keys(_PMMP).forEach(k=>_PMMP[k].sort((a,b)=>a.f<b.f?-1:(a.f>b.f?1:0)));
   }
@@ -2865,7 +2873,7 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
         const dv=(c-m)/m*100,sc=pcScore1(dv,B[0],B[1],B[2]);
         rows.push(pcRow(((i+1)*step)+"m",vals[i],pcNom(i,cs.length,true),pcNivel(sc),bw(c)));
       });
-      if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:step+" m · Salida",t:`Tu primer ${step} de esta carrera (<b>${vals[0]}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
+      if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:step+" m · Salida",t:`Tu primer ${step} de esta carrera (<b>${esc(vals[0])}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
         pcSalToque(evSal,dist,null)});
       else if(inval)notes.push({k:"na",m:step+" m · Salida",t:`En algún 100 ${est.toLowerCase()} ya has hecho un primer 50 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}). Esa marca de 50 se ha quedado vieja para compararte, así que la salida no lleva nota. La regularidad y el escalón hasta el ritmo de crucero sí se valoran igual.`});
       // 65% regularidad + 20% Salida + 15% Transición, normalizado a lo disponible
@@ -2931,13 +2939,13 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
     const esTxt=!ES?"":(` Comparado con ${esRef}, el de hoy ha ido un <b>${nc(Math.abs(ES.p).toFixed(1))}%</b> ${ES.p<0?"más rápido":"más lento"}`
       /* AQUÍ IBA UNA COLETILLA SOBRE EL REPARTO ("y el reparto cargó más en la salida que entonces") */
       +".");
-    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(s1).key:"na",m:"50 m · Salida",t:`Tu primer 50 de esta carrera (<b>${vals[0]}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
+    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(s1).key:"na",m:"50 m · Salida",t:`Tu primer 50 de esta carrera (<b>${esc(vals[0])}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
       esTxt+pcSalToque(evSal,100,ES?ES.p:null)});
     else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`En algún 100 ${est.toLowerCase()} ya has hecho un primer 50 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}). Esa marca de 50 se ha quedado vieja para compararte, así que la salida no lleva nota.`+
       esTxt+pcSalSinRef(s2,caidaFuera,d,B,est,ES?ES.p>0:false)});
     else notes.push({k:"na",m:"50 m · Salida",t:`La salida no se puede valorar: tu primer 50 se compara con tu mejor marca en la prueba de 50 ${est.toLowerCase()}, y todavía no la has nadado.`+esTxt+(ES?pcSalSinRef(s2,caidaFuera,d,B,est,ES.p>0):"")});
     /* Aquí había una aclaración larga que compaginaba la caída con la VUELTA cuando se contradecían */
-    notes.push({k:pcNivel(s2).key,m:"100 m · Final",t:`Tu 2º 50 (<b>${vals[1]}</b>) ha ido un <b>${fmtp(Math.abs(d))}</b> ${d>=0?"más lento":"más rápido"} que el 1º (${vals[0]}). En ${est.toLowerCase()}, lo bueno es que el 2º 50 vaya entre un ${nc(B[0])} y un ${nc(B[1])}% más lento.`
+    notes.push({k:pcNivel(s2).key,m:"100 m · Final",t:`Tu 2º 50 (<b>${esc(vals[1])}</b>) ha ido un <b>${fmtp(Math.abs(d))}</b> ${d>=0?"más lento":"más rápido"} que el 1º (${esc(vals[0])}). En ${est.toLowerCase()}, lo bueno es que el 2º 50 vaya entre un ${nc(B[0])} y un ${nc(B[1])}% más lento.`
       /* La caída no depende de ninguna referencia externa: compara los dos largos entre sí */
       /* Misma regla: la coletilla comenta la caída que se acaba de escribir dos palabras antes, así que… */
       +pcT(scTxt(),PC_TFIN100)});
@@ -3018,7 +3026,7 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
     rows.push(pcRow("100m",vals[1],"Crucero",pcNivel(s2),bw(cs[1])));
     rows.push(pcRow("150m",vals[2],"Crucero",pcNivel(s3),bw(cs[2])));
     rows.push(pcRow("200m",vals[3],"Final",pcNivel(sFin),bw(cs[3])));
-    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:"50 m · Salida",t:`Tu primer 50 de esta carrera (<b>${vals[0]}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
+    if(sal)notes.push({k:pcSalPuntua(evSal)?pcNivel(sSal).key:"na",m:"50 m · Salida",t:`Tu primer 50 de esta carrera (<b>${esc(vals[0])}</b>) ha ido ${pcSalCmp(sal.d,sal.B)} tu mejor marca en la prueba de 50 ${est.toLowerCase()}${pcRefP(sal,fecha)}. En un ${prueba.toLowerCase()} lo normal es que vaya entre un ${nc(sal.B[0])} y un ${nc(sal.B[1])}% más lento.`+
       pcSalToque(evSal,200,null)});
     else if(inval)notes.push({k:"na",m:"50 m · Salida",t:`En algún 100 ${est.toLowerCase()} ya has hecho un primer 50 más rápido que tu mejor marca en la prueba de 50 ${est.toLowerCase()} (<b>${fmtClock(inval.b50)}</b>${pcRefF(inval,fecha)}). Esa marca de 50 se ha quedado vieja para compararte, así que la salida no lleva nota. El escalón hasta el ritmo de crucero, el crucero y el final sí se valoran igual.`});
     else notes.push({k:"na",m:"50 m · Salida",t:`La salida no se puede valorar: tu primer 50 se compara con tu mejor marca en la prueba de 50 ${est.toLowerCase()}, y todavía no la has nadado.`});
@@ -3026,13 +3034,13 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
     const dv2=Math.abs((cs[1]-cru)/cru*100), dv3=Math.abs((cs[2]-cru)/cru*100), dvm=Math.max(dv2,dv3);
     const sCru=(s2+s3)/2;
     notes.push({k:pcNivel(sCru).key,m:"100-150 m · Crucero",
-      t:`Tu ritmo de crucero es la media del 2º y el 3er 50 (${vals[1]} y ${vals[2]}): <b>${fmtClock(Math.round(cru))}</b>. Esos dos 50 se separan de esa media como mucho un <b>${fmtp(dvm)}</b>.`+pcT(sCru,PC_TCRU200)});
+      t:`Tu ritmo de crucero es la media del 2º y el 3er 50 (${esc(vals[1])} y ${esc(vals[2])}): <b>${fmtClock(Math.round(cru))}</b>. Esos dos 50 se separan de esa media como mucho un <b>${fmtp(dvm)}</b>.`+pcT(sCru,PC_TCRU200)});
     /* Si el Crucero ya ha mandado series largas a ritmo fijo, el Final no lo repite: salían tres veces… */
     /* La coletilla NO puede contradecir la cifra que acaba de escribirse */
     const tFin=pcT(df<0?Math.max(sFin,70):Math.min(sFin,89),PC_TFIN200);
     const yaDicho=notes.some(n=>/[Ss]eries largas a ritmo/.test(n.t))&&/[Ss]eries largas a ritmo/.test(tFin);
     notes.push({k:pcNivel(sFin).key,m:"200 m · Final",
-      t:`El último 50 (<b>${vals[3]}</b>) ha ido un <b>${dec(Math.abs(df))}%</b> ${df>=0?"más lento":"más rápido"} que tu ritmo de crucero (${fmtClock(Math.round(cru))}, la media del 2º y el 3er 50).`
+      t:`El último 50 (<b>${esc(vals[3])}</b>) ha ido un <b>${dec(Math.abs(df))}%</b> ${df>=0?"más lento":"más rápido"} que tu ritmo de crucero (${fmtClock(Math.round(cru))}, la media del 2º y el 3er 50).`
         +(yaDicho?tFin.replace(/\s*Series largas a ritmo (fijo|constante)[^.]*\./,""):tFin)});
     /* El tramo más flojo, para no mandar pulir "el tramo que flojea" sin decir cuál — y para no
        mandarlo cuando no hay ninguno por debajo de Buen ritmo. */
@@ -3115,7 +3123,7 @@ function ajustaFName(box){
 function renderFichSummary(box){
   const found=query.trim()?foundSwimmers():[];const name=found.length?found[0].name:null;
   if(!name){box.innerHTML="";return;}
-  const rec0=ALLRECS.find(r=>r.nadadora===name)||ALLNOOF.find(r=>r.nadadora===name)||{};
+  const P0=personas().get(name),rec0=(P0&&(P0.c[catFilter]||P0.r))||ALLRECS.find(r=>r.nadadora===name)||ALLNOOF.find(r=>r.nadadora===name)||{};   /* su club de ahora, no el primero que tuvo */
   /* Quien solo tiene marcas no oficiales (§4.69) no tiene comparativa, insignias ni competiciones… */
   const pills=soloNoof(name)?`<div class="fPills"><span class="soloNoofNote">Solo marcas en pruebas no convencionales</span></div>`
     :`<div class="fPills"><button class="cmpBtn" data-n="${esc(name)}">⚔️ Duelo</button><button class="badgeBtn" data-n="${esc(name)}">🏅 Insignias</button><button class="compBtn" data-n="${esc(name)}">Competiciones</button></div>`;
@@ -3212,14 +3220,35 @@ function parseCla(t){const L=String(t||"").replace(/\r/g,"").split("\n").filter(
   const H=splitLine(L[0]).map(h=>h.trim());if(["Clasificacion","Puesto","Nadadora","Prueba","Fecha"].some(c=>H.indexOf(c)<0))return[];
   const out=[];for(let i=1;i<L.length;i++){const c=splitLine(L[i]);const o={};H.forEach((h,k)=>o[h]=(c[k]??"").trim());
     if(!o.Nadadora||!o.Prueba||!o.Fecha)continue;
-    out.push({competi:o.Competicion||"",fecha:o.Fecha,num:+o.NumPrueba||0,prueba:o.Prueba,sexo:String(o.Sexo).trim().toUpperCase()==="M"?"M":"F",
+    out.push({competi:o.Competicion||"",fecha:o.Fecha,num:+o.NumPrueba||0,prueba:o.Prueba,sexo:String(o.Sexo).trim().toUpperCase(),
       sec:o.Clasificacion||"",pos:o.Puesto||"",nadadora:o.Nadadora,anio:mAnio(o["Año"]||"",o.Competicion),club:o.Club||"",tiempo:o.Tiempo||"",dsq:o.Estado==="DSQ",motivo:o.Motivo||""});}
-  return out;}
+  return claTramos(out);}
+/* TRAMOS (DIARIO §165): hay actas que ponen varias clasificaciones seguidas bajo el mismo título y la numeración vuelve a
+   empezar en 1. Cada una es una tabla aparte (`tr`): si no, «1º de 2» salía «1º de 26». Un empate repite número y tiempo, no corta.
+   Las filas sin sexo en el acta («X») toman el del nadador y, si no se conoce, el de su tramo. */
+function claTramos(L){const U={},T={};
+  L.forEach(r=>{const k=[r.competi,r.fecha,r.num,r.prueba,r.sec,r.sexo].join("|"),u=U[k]||(U[k]={n:0,p:0,t:""});
+    if(/^\d+$/.test(r.pos)){const p=+r.pos;if(p===1&&(u.p>1||(u.p===1&&u.t!==r.tiempo)))u.n++;u.p=p;u.t=r.tiempo;}
+    r.tr=u.n;if(r.sexo!=="M"&&r.sexo!=="F"){const g=k+"|"+r.tr;(T[g]=T[g]||[]).push(r);}});
+  const G=Object.keys(T);if(!G.length)return L;
+  const S=new Map();[ALLRECS,ALLNOOF,ALLDSQ].forEach(A=>A.forEach(r=>S.set(r.nadadora,r.sexo)));
+  G.forEach(g=>{let m=0,f=0;T[g].forEach(r=>{const x=S.get(r.nadadora);if(x){r.sexo=x;x==="M"?m++:f++;}});
+    T[g].forEach(r=>{if(r.sexo!=="M"&&r.sexo!=="F")r.sexo=m>f?"M":"F";});});
+  return L;}
 /* Lo que se ve: la competición, el sexo del ámbito y SOLO las clasificaciones en las que nada… */
 function claVista(comp,fd){if(!CLAS||!CLAS.length)return[];
   const R=CLAS.filter(r=>r.fecha===fd&&r.sexo===sexFilter&&calNorm(r.competi)===calNorm(comp));
-  const ok=new Set();R.forEach(r=>{if(grupoDe(r.anio,fd)===catFilter)ok.add(r.num+"|"+r.sec);});
-  return R.filter(r=>ok.has(r.num+"|"+r.sec));}
+  const ok=new Set();R.forEach(r=>{if(grupoDe(r.anio,fd)===catFilter)ok.add(claK(r));});
+  return R.filter(r=>ok.has(claK(r)));}
+function claK(r){return r.num+"|"+r.sec+"|"+r.tr;}
+/* Título de cada tabla. Con varios tramos, sus años; con eliminatoria y final (todos los de la segunda están en la primera), cuál es cuál. */
+function claTit(R,k){const x=R.find(r=>claK(r)===k),sec=x.sec,H=[...new Set(R.filter(r=>r.sec===sec).map(claK))];
+  const nm=q=>[...new Set(R.filter(r=>claK(r)===q).map(r=>r.nadadora))];
+  if(H.some(q=>q!==k&&q.replace(/\|\d+$/,"")===k.replace(/\|\d+$/,""))){
+    const a=[...new Set(R.filter(r=>claK(r)===k).map(r=>/^M\d/.test(r.anio)?mLab(mGrupo(r.anio,r.fecha)):String(r.anio)))].filter(Boolean).sort();
+    return sec+(a.length?" · "+a.join(", "):"");}
+  if(H.length===2){const A=nm(H[0]),B=nm(H[1]);if(B.length&&B.every(n=>A.indexOf(n)>=0))return sec+(k===H[0]?" · Eliminatorias":" · Final");}
+  return sec;}
 function clubCorto(c){return String(c||"").replace(/^(C\.\s*Igeriketa|C\.?\s*N\.?|C\.?\s*D\.?|C\.?\s*I\.?)\s+/i,"").trim()||c;}
 function resTabs(){return `<div class="rsTabs"><button class="rsTab${SUM_TAB==="res"?"":" on"}" data-t="sum">Resumen</button><button class="rsTab${SUM_TAB==="res"?" on":""}" data-t="res">Resultados</button></div>`;}
 /* Panel «Resultados» */
@@ -3228,17 +3257,17 @@ function resPanel(CL,comp,FD,latest,pb,TBS){
   if(prs.indexOf(RES_PR)<0)RES_PR=prs[0];
   let h=`<div class="rsChips">`+prs.map(p=>`<button class="chip rsPr ${stKlass(p)}${esNoof(p)?" noof":""}${p===RES_PR?" on":""}" data-p="${esc(p)}">${esc(p)}</button>`).join("")+`</div>`;
   const R=CL.filter(r=>r.prueba===RES_PR);
-  const secs=[];R.forEach(r=>{const k=r.num+"|"+r.sec;if(secs.indexOf(k)<0)secs.push(k);});
-  const fichas=new Set(ALLRECS.map(x=>x.nadadora));ALLNOOF.forEach(x=>fichas.add(x.nadadora));
-  secs.forEach(k=>{const rows=R.filter(r=>r.num+"|"+r.sec===k);
-    h+=`<div class="sumline"><span class="lbl">${esc(rows[0].sec)}</span><div class="rBh"><span>#</span><span>Nombre</span><span>Año</span><span>Club</span><span>Tiempo</span></div>`;
+  const secs=[];R.forEach(r=>{const k=claK(r);if(secs.indexOf(k)<0)secs.push(k);});
+  const fichas=personas();   /* quien tiene ficha en lo que se está mirando */
+  secs.forEach(k=>{const rows=R.filter(r=>claK(r)===k);
+    h+=`<div class="sumline"><span class="lbl">${esc(claTit(R,k))}</span><div class="rBh"><span>#</span><span>Nombre</span><span>Año</span><span>Club</span><span>Tiempo</span></div>`;
     rows.forEach(r=>{const ala=!!CLUB_PROV[r.club];let ex="";
       if(r.dsq)ex=esc(r.motivo||"");
       else{const pts=esNoof(r.prueba)?0:fina(r.prueba,toCs(r.tiempo),FD,es50(comp));
         if(pts)ex+=`<span>${pts}&nbsp;<span class="pts">FINA</span></span>`;
         const rec=ala?latest.find(x=>x.nadadora===r.nadadora&&x.prueba===r.prueba&&x.tiempo===r.tiempo):null;
         if(rec){const prev=pb[rec.nadadora+"|"+rec.prueba],cs=toCs(rec.tiempo);
-          if(prev===undefined)ex+=`<span class="rsEst">Estreno</span>`;
+          if(prev===undefined)ex+=bestBefore(rec.nadadora,rec.prueba,FD)===null?`<span class="rsEst">Estreno</span>`:"";
           else if(cs<prev.cs)ex+=`<span class="rsMej">⭐ −${fmtClock(prev.cs-cs)}</span>`;
           minNuevas(rec,FD,TBS).forEach(t=>{ex+=`<span class="mb ${t==="ESP"?"mbESP":"mbEH"}">${t}</span>`;});}}
       const link=ala&&fichas.has(r.nadadora);
@@ -3357,14 +3386,14 @@ function renderSummary(fecha){
   if(latest.length){
   const comp=latest[0].competi||"Última competición";
   /* Mejor marca anterior SIN corte de temporada (ago-2026): así en la primera jornada de una… */
-  const pb={};latest.forEach(r=>{const k=r.nadadora+"|"+r.prueba;if(pb[k]===undefined){const b=prevBest(r.nadadora,r.prueba,FD);if(b!==null)pb[k]=b;}});
+  const pb={};latest.forEach(r=>{const k=r.nadadora+"|"+r.prueba;if(pb[k]===undefined){const b=prevBestPool(r.nadadora,r.prueba,FD,es50(r.competi));if(b!==null)pb[k]=b;}});
   /* Las mínimas de ESTA competición, no las de la temporada que se esté mirando */
   const TBS=tablesAt(FD);
   const swimmers=new Set(latest.map(r=>r.nadadora));
   let mejoras=0;const bests=[],gains=[],newmin=[];
   latest.forEach(r=>{const cs=toCs(r.tiempo),f=finaR(r),k=r.nadadora+"|"+r.prueba,prev=pb[k];
-    bests.push({f:f,name:r.nadadora,prueba:r.prueba,tiempo:r.tiempo,anio:r.anio});
-    if(prev!==undefined&&cs<prev.cs){mejoras++;gains.push({g:f-fina(r.prueba,prev.cs,r.fecha,prev.largo),name:r.nadadora,prueba:r.prueba,d:prev.cs-cs});}
+    if(f>0)bests.push({f:f,name:r.nadadora,prueba:r.prueba,tiempo:r.tiempo,anio:r.anio});   /* 2000 y 3000 no dan puntos */
+    if(prev!==undefined&&cs<prev.cs){mejoras++;const g=f-fina(r.prueba,prev.cs,r.fecha,prev.largo);if(g>0)gains.push({g:g,name:r.nadadora,prueba:r.prueba,d:prev.cs-cs});}
     /* Mínima nueva por piscina: se rehace con las marcas anteriores a esta jornada, igual que en newMin() */
     minNuevas(r,FD,TBS).forEach(t=>newmin.push({n:shortName(r.nadadora),p:r.prueba,t:t}));
   });
@@ -3386,9 +3415,9 @@ function renderSummary(fecha){
     h+=`<div class="sumline realMed"><span class="lbl">Medallas del campeonato <span class="of">· oficiales</span></span>`+RM.map(r=>`<div class="sitem rmItem"><div>${esc(shortName(r.nadadora))} · <span class="pr ${stKlass(r.prueba)}">${esc(abbrev(r.prueba))}</span> · <span class="mono">${esc(r.tiempo)}</span></div><div class="rmPs">${rmPills(r.medalla)}</div></div>`).join("")+`</div>`;
     if(!esp)h+=`<div class="gameHdr"><span>Insignias del día</span><em>juego</em></div>`;
   }
-  if(esp)h+=`<div class="sumNote">En los Ctos. de España no se reparten insignias: van muy pocos de Álava y el podio saldría casi solo.</div>`;
+  if(esp)h+=`<div class="sumNote">En los Ctos. de España no se reparten insignias: van pocos de Euskal Herria y el podio saldría casi solo.</div>`;
   // Mejor nadador/a del día: suma de FINA de todas sus pruebas (sin relevos), por año
-  const totF={};latest.forEach(r=>{const k=r.nadadora;if(!totF[k])totF[k]={f:0,anio:r.anio,n:0};totF[k].f+=finaR(r);totF[k].n++;});
+  const totF={};latest.forEach(r=>{const k=r.nadadora,f=finaR(r);if(!f)return;if(!totF[k])totF[k]={f:0,anio:r.anio,n:0};totF[k].f+=f;totF[k].n++;});
   const bestSw=Object.keys(totF).map(n=>({name:n,f:totF[n].f,anio:totF[n].anio,n:totF[n].n})).sort((a,b)=>b.f-a.f);
   const GK=b=>claveMed(b.anio,FD);
   if(bestSw.length){const byB=grupoAnios([...new Set(bestSw.map(GK))],FD);
@@ -3403,7 +3432,7 @@ function renderSummary(fecha){
   }).join("")+`</div>`;}
   if(gains.length)h+=`<div class="sumline"><span class="lbl">Mayores progresiones del día</span>`+unoPorNadador(gains).slice(0,3).map((g,i)=>`<div class="sitem">${md[i]} ${esc(shortName(g.name))} · <span class="pr ${stKlass(g.prueba)}">${esc(abbrev(g.prueba))}</span> · <b>+${g.g}</b><span class="pts">FINA</span> <span class="mono dlt">−${fmtClock(g.d)}</span></div>`).join("")+`</div>`;
   const forma=esp?null:formaList(3,FE);
-  if(!esp)h+=`<div class="sumline"><span class="lbl">${sexFilter==="M"?"Nadadores":"Nadadoras"} en forma 🔥 <span style="text-transform:none;font-weight:600;color:var(--muted)">(mayor progresión acumulada en las 3 últimas jornadas)</span></span>`+(forma?forma.list.map((x,i)=>`<div class="sitem">${md[i]} ${esc(shortName(x.name))} · <b>+${x.total}</b><span class="pts">FINA</span></div>`).join(""):"<div class='sitem' style='color:var(--muted)'>aún sin datos suficientes</div>")+`</div>`;
+  if(!esp)h+=`<div class="sumline"><span class="lbl">${sexFilter==="M"?"Nadadores":"Nadadoras"} en forma 🔥 <span style="text-transform:none;font-weight:600;color:var(--muted)">(mayor progresión en sus 3 últimas competiciones)</span></span>`+(forma?forma.list.map((x,i)=>`<div class="sitem">${md[i]} ${esc(shortName(x.name))} · <b>+${x.total}</b><span class="pts">FINA</span></div>`).join(""):"<div class='sitem' style='color:var(--muted)'>aún sin datos suficientes</div>")+`</div>`;
   /* Se muestran TAMBIÉN en Histórico (decisión de Fran, ago-2026): una mínima conseguida ese día es… */
   if(newmin.length)h+=`<div class="sumline"><span class="lbl">Mínimas nuevas</span>`+newmin.map(x=>`<div class="sitem"><span class="mb ${x.t==="ESP"?"mbESP":"mbEH"}" style="margin-left:0">${esc(x.t)}</span> ${esc(x.n)} · ${esc(x.p)}</div>`).join("")+`</div>`;
   h+=SUM_CLOSE;
@@ -3493,7 +3522,9 @@ function evolution(name,prueba){const sw=recsNP(name,prueba);if(!sw.length)retur
 function abbrev(p){const sp=p.split(" ");const st={"Libre":"L","Espalda":"E","Braza":"B","Mariposa":"M","Estilos":"Est"}[sp[1]]||sp[1];return sp[0]+" "+st;}
 /* Marcas agrupadas por nadadora, en el orden de la lista y con las nadadoras en el orden en que… (DIARIO §116) */
 function porNombre(R){const G=new Map();for(const r of R){let a=G.get(r.nadadora);if(!a)G.set(r.nadadora,a=[]);a.push(r);}return G;}
-function finaClass(recs,N){const R=poolRecs(recs);const G=porNombre(R),names=[...G.keys()];const arr=[];names.forEach(n=>{const byP={};for(const r of G.get(n)){const c=toCs(r.tiempo);if(byP[r.prueba]===undefined||c<byP[r.prueba].cs)byP[r.prueba]={cs:c,f:r.fecha,l:es50(r.competi)};}const list=Object.keys(byP).map(p=>({f:fina(p,byP[p].cs,byP[p].f,byP[p].l),p:p})).filter(x=>x.f>0).sort((a,b)=>b.f-a.f);if(list.length<N)return;const top=list.slice(0,N);const sum=top.reduce((a,b)=>a+b.f,0);const rec=G.get(n)[0];arr.push({name:n,club:rec.club,anio:rec.anio,sum:sum,ntot:list.length,pruebas:top.map(x=>abbrev(x.p))});});arr.sort((a,b)=>b.sum-a.sum||a.name.localeCompare(b.name));arr.forEach((x,i)=>{x.rank=(i>0&&x.sum===arr[i-1].sum)?arr[i-1].rank:i+1;});return arr;}
+/* TOP FINA POR PUNTOS (Fran, 28-dic-2026, DIARIO §165): de cada prueba cuenta la marca que más puntos da, no la más rápida: una de 50 m
+   puede ser más lenta y valer más. */
+function finaClass(recs,N){const R=poolRecs(recs);const G=porNombre(R),names=[...G.keys()];const arr=[];names.forEach(n=>{const byP={};for(const r of G.get(n)){const f=finaR(r);if(byP[r.prueba]===undefined||f>byP[r.prueba])byP[r.prueba]=f;}const list=Object.keys(byP).map(p=>({f:byP[p],p:p})).filter(x=>x.f>0).sort((a,b)=>b.f-a.f);if(list.length<N)return;const top=list.slice(0,N);const sum=top.reduce((a,b)=>a+b.f,0);const rec=G.get(n)[0];arr.push({name:n,club:rec.club,anio:rec.anio,sum:sum,ntot:list.length,pruebas:top.map(x=>abbrev(x.p))});});arr.sort((a,b)=>b.sum-a.sum||a.name.localeCompare(b.name));arr.forEach((x,i)=>{x.rank=(i>0&&x.sum===arr[i-1].sum)?arr[i-1].rank:i+1;});return arr;}
 
 /* "nuevo" = primer registro en esta prueba, que es lo que promete la leyenda */
 function posTag(cur,prevMap){if(!(cur.name in prevMap))return bestBefore(cur.name,cur.prueba,cur.fecha)===null?'<div class="pos new">nuevo</div>':"";const d=prevMap[cur.name]-cur.rank;if(d>0)return `<div class="pos up">↑${d}</div>`;if(d<0)return `<div class="pos down">↓${-d}</div>`;return '<div class="pos eq">=</div>';}
@@ -3798,8 +3829,8 @@ function legPodios(nad,corto,progExtra){
   const pAnio=(catFilter==="absoluta")?"para toda la categoría":"por año";
   return "🏆 <b>"+L[0]+"</b>: más puntos FINA sumando todas sus pruebas de ese día; "+pAnio+".<br>"
    +"<b>"+L[1]+"</b>: las marcas con más puntos FINA; "+pAnio+".<br>"
-   +"<b>"+L[2]+"</b>: más puntos FINA ganados sobre su mejor marca anterior"+(progExtra||"")+".<br>"
-   +"<b>"+L[3]+"</b>: más progresión en las 3 últimas jornadas.";}
+   +"<b>"+L[2]+"</b>: más puntos FINA ganados sobre su mejor marca anterior en la misma piscina"+(progExtra||"")+".<br>"
+   +"<b>"+L[3]+"</b>: más puntos ganados en sus 3 últimas competiciones, entre quienes nadaron esta.";}
 function legOlimpico(){return "Se ordena como un medallero olímpico: oros, luego platas, luego bronces. Los Ctos. de España no reparten insignias.";}
 /* El ámbito, en una sola expresión: era justo lo que se le olvidó al medallero del Top FINA. */
 function legAmbito(){return isHist()?"de todas las temporadas"+scopeTxt():"de esta temporada";}
@@ -3810,7 +3841,7 @@ function sumLeg(){const nad=sexFilter==="M"?"nadador":"nadadora";/* Aquí vivía
    +"<br>"+rmPill("oro")+" "+rmPill("plata")+" "+rmPill("bronce")+" medallas <b>oficiales</b> de un Cto. de España o de Euskal Herria. No son insignias del juego."
    +"<br>En los <b>Ctos. de España</b> no hay podios: salen los mejores en lista."
    +"<div class='lgH'>Resultados</div>El acta completa, prueba a prueba, con los puestos oficiales. Los clubes de fuera de las cuatro provincias van en gris. "
-   +"Junto a cada marca de aquí: puntos FINA, ⭐ si mejora su marca (y cuánto), <span class='rsEst'>Estreno</span> si nadaba la prueba por primera vez y las mínimas nuevas."
+   +"Junto a cada marca de aquí: puntos FINA, ⭐ si mejora su marca en esa piscina, de 25 o de 50 (y cuánto), <span class='rsEst'>Estreno</span> si nadaba la prueba por primera vez y las mínimas nuevas."
    +"<br><span style='color:var(--muted)'>El resumen no cambia con los filtros de año y club, que solo mueven el ranking.</span><div style='margin:9px 0 8px;border-top:1px solid var(--line)'></div>";}
 let BAR_T=0,BAR_IO=null,BAR_PEND=[],BAR_HOOK=false,PREV_FO=null,PREV_YRS=false,mode="ranking",badgesFor=null,sumOpen=false,sumFecha=null,sumShown=false,calAll=false,BAND_KEY=null,compsFor=null,compFecha=null;
 function fireBar(el){
@@ -4238,20 +4269,22 @@ function histBox(name,p){
 }
 /* DUELO EN HISTÓRICO (Fran, 15-dic-2026, DIARIO §112): se compara con cualquier nadadora de… */
 function renderCompare(vw){
-  const _ss=sexFilter,_sr=RECORDS,_sm=MAXFECHA,_sj=MAXJOR,_cf=catFilter;
+  const _ss=sexFilter,_sr=RECORDS,_sm=MAXFECHA,_sj=MAXJOR,_cf=catFilter,_cl=clubFilter,_pv=provFilter,_yr=yearFilter;
+  clubFilter="all";provFilter="all";yearFilter=[];   /* los «Nº», entre todos: no según lo que hubiera filtrado en el ranking */
   if(isHist())catFilter="all";
   const SREC=scopeRecs();
   const _a=SREC.find(r=>r.nadadora===cmpA);
   if(_a&&_a.sexo!==sexFilter){sexFilter=_a.sexo;setRecs(SREC.filter(r=>r.sexo===sexFilter));}
   else if(isHist())setRecs(SREC.filter(r=>r.sexo===sexFilter));
-  try{renderCompareInner(vw);}finally{sexFilter=_ss;RECORDS=_sr;MAXFECHA=_sm;MAXJOR=_sj;catFilter=_cf;}
+  try{renderCompareInner(vw);}finally{sexFilter=_ss;RECORDS=_sr;MAXFECHA=_sm;MAXJOR=_sj;catFilter=_cf;clubFilter=_cl;provFilter=_pv;yearFilter=_yr;}
 }
 function renderCompareInner(vw){
   const recA=RECORDS.find(r=>r.nadadora===cmpA);
   if(!recA){vw.innerHTML=`<div class="empty">No hay datos de <b>${esc(cmpA)}</b> en esta categoría. <button class="cmpClose" style="position:static;width:auto;border-radius:9px;padding:2px 10px;background:var(--chip);color:var(--brand-deep);border:1px solid var(--line)">Cerrar</button></div>`;return;}
   if(!cmpB){
     const names=[...new Set(RECORDS.map(r=>r.nadadora))].filter(n=>n!==cmpA).sort();
-    vw.innerHTML=`<div class="cmpCard tall"><div class="cmpHead">Comparar a <b>${esc(shortName(cmpA))}</b> con…</div><div style="padding:10px 13px 4px"><input id="cmpSearch" class="search" style="padding-left:14px" placeholder="Escribe el nombre del rival…" autocomplete="off"/></div><div class="cmpList">${names.map(n=>`<div class="cmpPick" data-n="${esc(n)}">${esc(n)}</div>`).join("")}</div></div>`;
+    const cl={};RECORDS.forEach(r=>{const x=cl[r.nadadora];if(!x||r.fecha>x.fecha)cl[r.nadadora]=r;});   /* su club de ahora */
+    vw.innerHTML=`<div class="cmpCard tall"><div class="cmpHead">Comparar a <b>${esc(shortName(cmpA))}</b> con…</div><div style="padding:10px 13px 4px"><input id="cmpSearch" class="search" style="padding-left:14px" placeholder="Escribe el nombre del rival…" autocomplete="off"/></div><div class="cmpList">${names.map(n=>{const x=cl[n];return `<div class="cmpPick" data-n="${esc(n)}">${logoImg(x.club,"sm")}<span class="cpT"><b>${esc(n)}</b><i>${esc(x.club)} · ${esc(anioTxt(x.anio))}</i></span></div>`;}).join("")}</div></div>`;
     const inp=el("cmpSearch");
     if(inp)inp.addEventListener("input",()=>{const q2=normName(inp.value),qw2=q2.split(" ");vw.querySelectorAll(".cmpPick").forEach(d=>{d.style.display=!q2||nameMatch(d.dataset.n,qw2)?"":"none";});});
     return;
@@ -4298,7 +4331,7 @@ let SUM_HIST=null;
 function favLista(){const m=new Map();if(MIOS.size)for(const r of ALLRECS)if(MIOS.has(r.nadadora)){const b=m.get(r.nadadora);if(!b||r.fecha>b.fecha)m.set(r.nadadora,r);}
   return [...m.values()].sort((a,b)=>shortName(a.nadadora).localeCompare(shortName(b.nadadora),"es"));}
 /* Siempre en MMP: en «Por edades» podría no haber nadado en la categoría elegida y saldría vacía */
-function abreFav(n){if(catHist!=="all")cambiarCat("all",true);goProfile(n);}
+function abreFav(n){guardaSitio();if(catHist!=="all")cambiarCat("all",true);goProfile(n);}
 function favRot(L){return (L.length?L.some(r=>r.sexo==="M"):sexFilter==="M")?"favoritos":"favoritas";}
 function favRows(L){
   if(!L.length)return `<div class="favNo"><b>Todavía no tienes ${favRot(L)}</b>Entra en la ficha de ${sexFilter==="M"?"un nadador":"una nadadora"} y toca la estrella <span>☆</span> que hay junto a su nombre. Aparecerá aquí.</div>`;
@@ -4327,7 +4360,41 @@ const MIOS_K="rehMios";const MIOS=(()=>{try{const a=JSON.parse(localStorage.getI
 function mioCls(n){return MIOS.has(n)?" mio":"";}
 function mioSt(n){return MIOS.has(n)?'<span class="stI">★</span>':"";}
 function toggleMio(n){if(MIOS.has(n))MIOS.delete(n);else MIOS.add(n);try{localStorage.setItem(MIOS_K,JSON.stringify([...MIOS]));}catch(e){}return MIOS.has(n);}
-function goProfile(n){if(!n)return;mode="fichas";query=n;badgesFor=null;cmpA=null;cmpB=null;compsFor=null;compFecha=null;const s=el("search");if(s){s.value=n;}const sg=el("searchSug");if(sg){sg.style.display="none";sg.innerHTML="";}render();scrollSec();}
+/* PERSONAS de lo que se está mirando (la temporada, o todas en Histórico): su última marca (`r`) y la última en cada categoría
+   (`c`). Con ellas el buscador y los nombres de Resultados llegan a cualquiera, esté en la categoría que esté (DIARIO §165). */
+let _PER=null;
+function personas(){if(_PER&&_PER.R===ALLRECS&&_PER.s===season)return _PER.m;
+  const m=new Map(),H=isHist();[ALLRECS,ALLNOOF].forEach(L=>L.forEach(r=>{if(!H&&seasonOf(r.fecha)!==season)return;
+    let p=m.get(r.nadadora);if(!p)m.set(r.nadadora,p={r:r,c:{}});else if(r.fecha>p.r.fecha)p.r=r;
+    const g=grupoDe(r.anio,r.fecha);if(g&&(!p.c[g]||r.fecha>p.c[g].fecha))p.c[g]=r;}));
+  _PER={R:ALLRECS,s:season,m:m};return m;}
+/* Categoría en la que se abre su ficha: "" si ya está en la que se mira. Quien nada en Absoluta y en Máster, en Absoluta. */
+function catDePersona(n){const p=personas().get(n);if(!p||!catFilter||catFilter==="all"||p.c[catFilter])return"";
+  if(isHist())return"all";
+  const cs=Object.keys(p.c).sort((a,b)=>(a==="master")-(b==="master")||(p.c[a].fecha<p.c[b].fecha?1:-1));return cs[0]||"";}
+/* VOLVER AL MISMO SITIO (Fran, 28-dic-2026, DIARIO §165): al abrir una ficha se apunta cómo estaba el ranking (altura, pestaña,
+   prueba, filtros y competición abierta) y al volver se deja igual. Desde el BUSCADOR se vuelve al buscador y en la categoría y
+   Fem./Masc. de quien se buscó (Fran), no en las de antes. */
+let SITIO=null;
+function guardaSitio(){if(SITIO||mode==="fichas")return;
+  SITIO={y:window.scrollY||window.pageYOffset||0,view:view,years:yearFilter.slice(),club:clubFilter,prueba:activePrueba,ct:catTemp,ch:catHist,
+    open:sumOpen,shown:sumShown,all:calAll,f:sumFecha,tab:SUM_TAB,pr:RES_PR};}
+function sitioBuscado(S){const p=personas().get(S.bus);if(!p)return false;
+  let c=isHist()?S.ch:S.ct;if(c!=="all"&&!p.c[c])c=Object.keys(p.c).sort((a,b)=>(a==="master")-(b==="master")||(p.c[a].fecha<p.c[b].fecha?1:-1))[0]||c;
+  if(c===(isHist()?S.ch:S.ct)&&p.r.sexo===sexFilter)return false;
+  if(isHist())S.ch=c;else S.ct=c;
+  if(p.r.sexo!==sexFilter){sexFilter=p.r.sexo;el("segSex").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.s===sexFilter));}
+  S.years=[];S.open=S.shown=S.all=false;return true;}
+function vuelveSitio(){const S=SITIO;SITIO=null;if(!S){render();window.scrollTo({top:0,behavior:"smooth"});return;}
+  const cat=(S.bus?sitioBuscado(S):false)||S.ct!==catTemp||S.ch!==catHist;
+  catTemp=S.ct;catHist=S.ch;view=S.view;yearFilter=S.years;clubFilter=S.club;activePrueba=S.prueba;
+  sumOpen=S.open;sumShown=S.shown;calAll=S.all;sumFecha=S.f;SUM_TAB=S.tab;RES_PR=S.pr;
+  if(cat)applySex();else render();
+  let y=S.y;if(S.bus){const w=document.querySelector(".searchwrap");if(w&&w.getBoundingClientRect)y=Math.min(y,Math.max(0,(window.scrollY||0)+w.getBoundingClientRect().top-12));}
+  window.scrollTo(0,y);}
+function goProfile(n,bus){if(!n)return;guardaSitio();if(bus&&SITIO)SITIO.bus=n;const otra=catDePersona(n);mode="fichas";query=n;badgesFor=null;cmpA=null;cmpB=null;compsFor=null;compFecha=null;const s=el("search");if(s){s.value=n;}const sg=el("searchSug");if(sg){sg.style.display="none";sg.innerHTML="";}
+  if(otra){if(isHist())catHist=otra;else catTemp=otra;yearFilter=[];applySex();}else render();
+  scrollSec();}
 /* FRANJA DE LA ÚLTIMA COMPETICIÓN (Fran, 4-dic-2026, DIARIO §45, muestra J1) */
 /* La franja sale a TODO el que nadó la prueba la última vez que la nadó su provincia (ultDesdeDe… (DIARIO §84, DIARIO §45) */
 /* TEMPORADA TERMINADA, SIN FRANJA (Fran, 22-dic-2026, DIARIO §146): a las 2 semanas de su última competición. Terminada = ya
@@ -4346,9 +4413,11 @@ function ultRec(n,pr){const D0=ultDesdeDe(n,pr);let b=null,bc=Infinity;for(const
 const _CLX=new WeakMap();
 function clasIdx(){let m=_CLX.get(CLAS);if(m)return m;const a=new Map(),t=new Map();
   CLAS.forEach(q=>{const k=q.nadadora+"\t"+q.prueba+"\t"+q.fecha+"\t"+q.tiempo;let l=a.get(k);if(!l)a.set(k,l=[]);l.push(q);
-    if(/^\d+$/.test(q.pos)){const g=q.num+"\t"+q.sec+"\t"+q.fecha+"\t"+q.prueba+"\t"+q.competi;t.set(g,(t.get(g)||0)+1);}});
+    if(/^\d+$/.test(q.pos)){const g=q.num+"\t"+q.sec+"\t"+q.tr+"\t"+q.fecha+"\t"+q.prueba+"\t"+q.competi;t.set(g,(t.get(g)||0)+1);}});
   m={a:a,t:t};_CLX.set(CLAS,m);return m;}
-function puestoDe(n,rc){if(!CLAS||!rc)return null;const I=clasIdx(),cn=calNorm(rc.competi);const x=(I.a.get(n+"\t"+rc.prueba+"\t"+rc.fecha+"\t"+rc.tiempo)||[]).find(q=>calNorm(q.competi)===cn);if(!(x&&/^\d+$/.test(x.pos)))return null;const t=I.t.get(x.num+"\t"+x.sec+"\t"+x.fecha+"\t"+x.prueba+"\t"+x.competi)||0;return{p:x.pos,t:t};}
+function puestoDe(n,rc){if(!CLAS||!rc)return null;const I=clasIdx(),cn=calNorm(rc.competi);const x=(I.a.get(n+"\t"+rc.prueba+"\t"+rc.fecha+"\t"+rc.tiempo)||[]).find(q=>calNorm(q.competi)===cn);if(!(x&&/^\d+$/.test(x.pos)))return null;const t=I.t.get(x.num+"\t"+x.sec+"\t"+x.tr+"\t"+x.fecha+"\t"+x.prueba+"\t"+x.competi)||0;return{p:x.pos,t:t};}
+/* Lo mismo que prevBest(), solo en su piscina: ⭐, mejoras y progresiones comparan 25 con 25 y 50 con 50, como la franja (Fran, 28-dic-2026, DIARIO §165) */
+function prevBestPool(n,pr,D,L){const q=prevPool(n,pr,D,L);return q===null?null:{cs:q,largo:!!L};}
 /* FRANJA EN DOS LÍNEAS (Fran, 22-dic-2026, DIARIO §145). La diferencia, en tiempo y en puntos, es con su mejor marca anterior EN LA MISMA PISCINA */
 function prevPool(n,pr,D0,L){let q=Infinity;(prevBestIdx()[n+"|"+pr]||[]).forEach(e=>{if(e[0]<D0&&!!e[2]===!!L&&e[1]<q)q=e[1];});return isFinite(q)?q:null;}
 /* Nombre de la competición en la franja: sin «(50 m)», EH, y los de más de 26 letras, abreviados para que quepan */
@@ -4359,11 +4428,11 @@ function ucLine(ev,bd,r,ur){const rc=ev&&ev.rec?ev.rec:(ur||r),L=es50(rc.competi
   const nom=ucComp(rc.competi),fm=fmtMarca(rc),fe=fm.replace(/ (\d\d)$/,`<span class="uY${nom.length>29||fm.length>10?" l":""}"> $1</span>`);
   const md=(rc.medalla||[]).slice().sort((a,b)=>MED_ORD[a.m]-MED_ORD[b.m])[0],pu=md?null:puestoDe(r.name,rc);
   const der1=md?`<span class="uX uM"><i class="${md.m}"></i><b>${MED_LAB[md.m]}</b></span>${md.cat&&nom.length<28?`<span class="uX uCt">${esc(md.cat)}</span>`:""}`:(pu?`<span class="uX"><b>${pu.p}º</b> de ${pu.t}</span>`:"");
-  const df=q===null?`<span class="uD no">${otra?`1ª en ${L?50:25} m`:"1ª marca"}</span>`:(dt?`<span class="uD mono${dt<0?" up":""}">${dt<0?"−":"+"}${fmtClock(Math.abs(dt))}</span>`:'<span class="uD no">= su marca</span>');
-  const pi=L&&!otra?`<span class="uX">${bd?"":'<span class="uPi">Piscina </span>'}50 m</span>`:"";
+  const df=q===null?"":(dt?`<span class="uD mono${dt<0?" up":""}">${dt<0?"−":"+"}${fmtClock(Math.abs(dt))}</span>`:'<span class="uD no">= su marca</span>');
+  const pi=L&&!(otra&&rc.fecha===r.fecha&&rc.tiempo===r.tiempo)?`<span class="uX">${bd?"":'<span class="uPi">Piscina </span>'}50 m</span>`:"";
   const dos=bd.includes("mbEH")&&bd.includes("mbESP"),mi=bd?`<span class="uMi${dos?" dos":""}"><span>Mín<span class="l">ima</span><span class="s">.</span></span><span class="ucB ucP">${bd}</span></span>`:"";
   /* Puntos: la diferencia; el total solo en su primera marca en esa piscina, si no es la del recuadro de arriba */
-  const pt=dp?`<span class="uX${dp>0?" up":""}"><b>${dp>0?"+":"−"}${Math.abs(dp)}</b> FINA</span>`:(otra&&!(rc.fecha===r.fecha&&rc.tiempo===r.tiempo)?`<span class="uX"><b>${f}</b> FINA</span>`:"");
+  const pt=dp?`<span class="uX${dp>0?" up":""}"><b>${dp>0?"+":"−"}${Math.abs(dp)}</b> FINA</span>`:(f&&otra&&!(rc.fecha===r.fecha&&rc.tiempo===r.tiempo)?`<span class="uX"><b>${f}</b> FINA</span>`:"");
   return`<div class="ucRow"><div class="uL"><span class="uN">${esc(nom)}</span><span class="uX">${fe}</span><span class="uR">${der1}</span></div><div class="uL"><span class="uT mono">${esc(rc.tiempo)}</span>${df}${pi}<span class="uR">${mi}${pt}</span></div></div>`;}
 /* Franja de la última competición también en la ficha (MMP/progreso), la misma del ranking y con… (DIARIO §118) */
 function uFicha(name,p,b,cs,ev){const r={...b,name,prueba:p,cs};let bd="";
@@ -4731,7 +4800,7 @@ function fichaHistLayout(){const hb=el("histBox"),tb=el("tabs");if(!hb||!tb||!hb
   const nm=fichaNombre(),mis=susCats(nm);
   if(sc)sc.querySelectorAll("button").forEach(b=>b.classList.toggle("off",!mis[b.dataset.c]&&b.dataset.c!==catHist));
   if(sy){const ks=new Set(ALLRECS.filter(r=>r.nadadora===nm&&grupoDe(r.anio,r.fecha)===catHist).map(claveEdad));
-    sy.querySelectorAll("button").forEach(b=>{const y=b.dataset.y;b.classList.toggle("off",y!=="all"&&y!=="0607"&&!ks.has(y)&&!yearFilter.includes(y));});}}
+    sy.querySelectorAll("button").forEach(b=>{const y=b.dataset.y;b.classList.toggle("off",y!=="all"&&y!=="absj"&&!ks.has(y)&&!yearFilter.includes(y));});}}
 function render(){
   if(PSHEET){PSHEET=null;document.documentElement.classList.remove("psOpen");}
   const fo=(mode==="fichas");
@@ -4740,8 +4809,8 @@ function render(){
   try{document.body.classList.toggle("mfich",fo);}catch(e){}
   try{document.body.classList.toggle("mduel",fo&&!!cmpA);}catch(e){}
   {const fn=fo?((query.trim()&&foundSwimmers()[0]||{}).name||""):"";const bk=fo?("f|"+fn+((cmpA||badgesFor||compsFor)?"|sub":"")):"r";if(bk!==BAND_KEY){BAND_KEY=bk;if(fo){sumOpen=false;sumShown=false;}renderSummary(sumFecha);}}
-  el("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   if((isHist()||catFilter==="master")&&view==="minimas")view="marcas";
+  el("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
   const perPrueba=(view==="marcas"||view==="minimas");
   /* En ABSOLUTO no hay selector de años: la fila entera se oculta (decisión de Fran, 20-ago-2026) */
   /* SUPERADO por §4.45: en ABSOLUTO la fila de años se ocultaba entera porque el botón agregado… */
@@ -4771,7 +4840,7 @@ function render(){
   const legs={marcas:"<span style='font-weight:700'>"+(isHist()?(catHist==="all"?"Ranking por mejor marca (MMP).":"Ranking por mejor marca en esa categoría."):"Ranking por mejor marca de la temporada.")+"</span> Cada "+(sexFilter==="M"?"nadador":"nadadora")+" con su mejor marca "+(isHist()?"de todas las temporadas"+scopeTxt():"de la temporada")+" en la prueba elegida. Los <b>puntos FINA</b> sirven para comparar marcas de pruebas distintas: cuantos más, mejor."+(isHist()?"":"<br>La mejor marca de siempre (MMP) está en <b>Histórico</b>.")+((isHist()||SEASONS.indexOf(season)<1)?"":"<br><span style='font-weight:600;letter-spacing:.02em;margin-right:5px'>MMP</span>bajo el club: su mejor marca de temporadas anteriores, mientras no la supere.")
      +"<div class='lgH'>Franja gris: la última competición</div>Sale si nadó esta prueba la última vez que la nadaron los de su provincia (ese fin de semana, donde fuera). Se queda hasta que su provincia vuelva a nadarla o, si la temporada ha terminado, hasta dos semanas después de su última competición."
      +"<div class='lgI'><b>Arriba</b>: competición, fecha y la medalla oficial o, si no la hay, el puesto en el acta.</div>"
-     +"<div class='lgI'><b>Abajo</b>: tiempo de ese día y diferencia, en tiempo y en puntos FINA, con su mejor marca anterior en la misma piscina: en verde si mejora, en gris si no («1ª en 50 m» si no tenía en esa piscina).</div>"
+     +"<div class='lgI'><b>Abajo</b>: tiempo de ese día y diferencia, en tiempo y en puntos FINA, con su mejor marca anterior en la misma piscina: en verde si mejora, en gris si no. Si es su primera marca en esa piscina, solo el tiempo.</div>"
      +"<div class='lgI'><b>Mínima</b> EH o ESP: solo sale si la consiguió ese día.</div>"
      +"<div class='lgH'>Flechas</div>↑ ↓ puestos ganados o perdidos con la última competición · <span class='pos new' style='display:inline-block;margin-top:0;padding:0 5px;font-size:10px'>nuevo</span> primera marca en esta prueba."
      +"<div class='lgH'>Piscina de 50 m</div>La franja <span class='p50Band' style='display:inline-block;margin:0;padding:0 6px;border-radius:6px'>Piscina 50 m</span> al pie del recuadro indica que la marca se nadó en piscina de 50. Va en la misma lista y se ordena por tiempo, pero sus puntos salen de la tabla de 50: por eso puede tener más puntos que una marca de 25 más rápida.",
@@ -4791,7 +4860,7 @@ function render(){
      +"<div class='lgH'>Piscina de 25 y de 50</div>El selector de arriba elige la piscina, y todo habla de ella: su mejor marca, su puesto y la mínima de esa piscina. "
      +"Solo <b>Mínimas conseguidas</b> cuenta las dos, porque una mínima vale se haga donde se haga; si la tiene en la otra piscina, el sello lo dice («CLASIFICADA EH EN 50 m»)."
      +"<div class='lgH'>Sin tiempo</div>Al final, las pruebas que aún no ha nadado en esa piscina, con sus mínimas.",
-    topfina:"<span style='font-weight:700'>Ranking por puntos <span style='color:var(--brand)'>FINA</span>.</span> Suma los puntos de sus "+finaN+" mejores pruebas, así que solo salen "+(sexFilter==="M"?"los":"las")+" que han nadado al menos "+finaN+". Los puntos sirven para comparar marcas de pruebas distintas: cuantos más, mejor.",topfinaRey:(function(){const ra={Libre:"del",Espalda:"de la",Braza:"de la",Mariposa:"de la",Estilos:"de los"};const st=ra[finaSel]?finaSel:"";return "<span style='font-weight:700'>👑 "+(sexFilter==="M"?"Rey":"Reina")+" "+(st?ra[st]+" "+st.toLowerCase():"de cada estilo")+".</span> Suma de los puntos FINA de su mejor marca en cada distancia nadada "+(st?"en "+st.toLowerCase():"de ese estilo")+". No exige un número mínimo de pruebas."})(),topfinaMed:"🏅 <span style='font-weight:700'>Medallero de insignias.</span> Las insignias son un <b>juego</b>, no medallas reales: se gana una por cada podio (🥇🥈🥉) de los resúmenes de las competiciones "+legAmbito()+":<br>"+legPodios(sexFilter==="M"?"nadador":"nadadora",true)+"<br>"+legOlimpico(),topfinaSpec:(function(){/* Se genera desde SPEC_FINA/SPEC_LAB: si mañana aparece un perfil nuevo, o Gran fondo deja de… */
+    topfina:"<span style='font-weight:700'>Ranking por puntos <span style='color:var(--brand)'>FINA</span>.</span> Suma los puntos de sus "+finaN+" mejores pruebas, así que solo salen "+(sexFilter==="M"?"los":"las")+" que han nadado al menos "+finaN+". De cada prueba cuenta la marca que más puntos da, sea de piscina de 25 o de 50. Los puntos sirven para comparar marcas de pruebas distintas: cuantos más, mejor.",topfinaRey:(function(){const ra={Libre:"del",Espalda:"de la",Braza:"de la",Mariposa:"de la",Estilos:"de los"};const st=ra[finaSel]?finaSel:"";return "<span style='font-weight:700'>👑 "+(sexFilter==="M"?"Rey":"Reina")+" "+(st?ra[st]+" "+st.toLowerCase():"de cada estilo")+".</span> Suma de los puntos FINA de su mejor marca en cada distancia nadada "+(st?"en "+st.toLowerCase():"de ese estilo")+". No exige un número mínimo de pruebas."})(),topfinaMed:"🏅 <span style='font-weight:700'>Medallero de insignias.</span> Las insignias son un <b>juego</b>, no medallas reales: se gana una por cada podio (🥇🥈🥉) de los resúmenes de las competiciones "+legAmbito()+":<br>"+legPodios(sexFilter==="M"?"nadador":"nadadora",true)+"<br>"+legOlimpico(),topfinaSpec:(function(){/* Se genera desde SPEC_FINA/SPEC_LAB: si mañana aparece un perfil nuevo, o Gran fondo deja de… */
       const ks=Object.keys(SPEC_FINA).filter(k=>k!=="gfo"||hayGF());
       return "<span style='font-weight:700'>"+ks.map(k=>SPEC_LAB[k].split(" ")[0]).join("")+" Especialistas.</span> Suma de los puntos FINA de sus mejores marcas en dos distancias: "
         +ks.map(k=>"<b>"+SPEC_LAB[k].split(" ").slice(1).join(" ")+"</b> = "+SPEC_FINA[k][0]+" + "+SPEC_FINA[k][1]).join(" · ")
@@ -4866,14 +4935,14 @@ function render(){
     if(view==="marcas"){
       /* MMP DE TEMPORADAS ANTERIORES (ago-2026) */
       const pm=isHist()?null:prevSeasonBest(r.name,r.prueba,season);
-      if(pm&&pm.cs<r.cs)sub=`<div class="mmpPrev"><span class="lb">MMP</span><span class="mono">${esc(pm.t)}</span> · ${fmtDate(pm.f)}</div>`;
+      if(pm&&pm.cs<r.cs)sub=`<div class="mmpPrev"><span class="lb">MMP</span><span class="mono">${esc(pm.t)}</span> · ${pm.dia?fmtDate(pm.dia):fmtDate(pm.f)}</div>`;
       const f=fina(r.prueba,r.cs,r.fecha,es50(r.competi));const ev=evolution(r.name,r.prueba);
       const dstr=!/^Ranking /.test(r.competi||"")?`<span class="tdate">${fmtMarca(r)}</span>`:"";
       if(newMin(r,PAR_EH))badges+='<span class="mb mbEH" style="margin-right:4px">EH</span>';
       if(newMin(r,PAR_ESP))badges+='<span class="mb mbESP" style="margin-right:4px">ESP</span>';
       /* Si bajó su marca anterior, debajo del tiempo nuevo va esa marca, pequeña y sin tachar; al… (DIARIO §58) */
       const ur=ultRec(r.name,r.prueba),hayUc=!!(ur||badges)&&franjaViva(r.name,r.prueba),sube=!!(ev&&ev.dir==="up");
-      right=`<div class="time mono">${dstr}${sube?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}${sube&&hayUc?`<span class="tPrev">${esc(fmtClock(ev.lat+ev.d))}</span>`:""}</div><div><span class="tag fina">${f} FINA</span></div>${es50(r.competi)?p50Band():""}`;
+      right=`<div class="time mono">${dstr}${sube?`<span class="ucP tBig">${esc(r.tiempo)}</span>`:esc(r.tiempo)}${sube&&hayUc?`<span class="tPrev">${esc(fmtClock(ev.lat+ev.d))}</span>`:""}</div><div>${f?`<span class="tag fina">${f} FINA</span>`:""}</div>${es50(r.competi)?p50Band():""}`;
       ucL=hayUc?ucLine(ev,badges,r,ur):"";badges="";
       /* clave de la marca para contar las veces que ha salido su efecto (DIARIO §86) */
       if(hayUc){const rc=ev&&ev.rec?ev.rec:(ur||r);ckA=` data-ek="${esc([sexFilter,r.prueba,r.name,rc.fecha,rc.tiempo].join("|"))}"`;}
@@ -4949,7 +5018,7 @@ function render(){
   vw.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{activePrueba=c.dataset.p;render();});
 }
 
-function finaStyle(recs,stroke){const R=poolRecs(recs);const G=porNombre(R),names=[...G.keys()];const arr=[];names.forEach(n=>{const byP={};for(const r of G.get(n)){if(r.prueba.split(" ")[1]!==stroke)continue;const c=toCs(r.tiempo);if(byP[r.prueba]===undefined||c<byP[r.prueba].cs)byP[r.prueba]={cs:c,f:r.fecha,l:es50(r.competi)};}const list=Object.keys(byP).map(p=>({f:fina(p,byP[p].cs,byP[p].f,byP[p].l),p:p,cs:byP[p].cs})).filter(x=>x.f>0).sort((a,b)=>b.f-a.f);if(!list.length)return;const sum=list.reduce((a,b)=>a+b.f,0);const rec=G.get(n)[0];arr.push({name:n,club:rec.club,anio:rec.anio,sum:sum,ntot:list.length,pruebas:list.map(x=>abbrev(x.p))});});arr.sort((a,b)=>b.sum-a.sum||a.name.localeCompare(b.name));arr.forEach((x,i)=>{x.rank=(i>0&&x.sum===arr[i-1].sum)?arr[i-1].rank:i+1;});return arr;}
+function finaStyle(recs,stroke){const R=poolRecs(recs);const G=porNombre(R),names=[...G.keys()];const arr=[];names.forEach(n=>{const byP={};for(const r of G.get(n)){if(r.prueba.split(" ")[1]!==stroke)continue;const f=finaR(r);if(byP[r.prueba]===undefined||f>byP[r.prueba])byP[r.prueba]=f;}const list=Object.keys(byP).map(p=>({f:byP[p],p:p})).filter(x=>x.f>0).sort((a,b)=>b.f-a.f);if(!list.length)return;const sum=list.reduce((a,b)=>a+b.f,0);const rec=G.get(n)[0];arr.push({name:n,club:rec.club,anio:rec.anio,sum:sum,ntot:list.length,pruebas:list.map(x=>abbrev(x.p))});});arr.sort((a,b)=>b.sum-a.sum||a.name.localeCompare(b.name));arr.forEach((x,i)=>{x.rank=(i>0&&x.sum===arr[i-1].sum)?arr[i-1].rank:i+1;});return arr;}
 function finaSpec(recs,dA,dB){const R=poolRecs(recs);const G=porNombre(R),names=[...G.keys()];const arr=[];names.forEach(n=>{let a=null,b=null;for(const r of G.get(n)){const d=r.prueba.split(" ")[0];if(d!==dA&&d!==dB)continue;const f=finaR(r);if(d===dA&&(!a||f>a.f))a={f:f,p:r.prueba};if(d===dB&&(!b||f>b.f))b={f:f,p:r.prueba};}if(!a||!b)return;const rec=G.get(n)[0];arr.push({name:n,club:rec.club,anio:rec.anio,sum:a.f+b.f,pruebas:[abbrev(a.p),abbrev(b.p)]});});arr.sort((x,y)=>y.sum-x.sum||x.name.localeCompare(y.name));arr.forEach((x,i)=>{x.rank=(i>0&&x.sum===arr[i-1].sum)?arr[i-1].rank:i+1;});return arr;}
 /* PERFILES DEL TOP FINA. `finaSpec` exige las DOS distancias, así que un perfil cuyas pruebas no… */
 const SPEC_FINA={spr:["50","100"],mid:["200","400"],fon:["400","800"],gfo:["800","1500"]};
@@ -5062,7 +5131,10 @@ function foundSwimmers(){
   const seen=new Set(),cand=[];
   SREC.forEach(r=>{if(seen.has(r.nadadora))return;seen.add(r.nadadora);cand.push({name:r.nadadora,sexo:r.sexo,anio:r.anio,club:r.club});});
   noofScopeAll().forEach(r=>{if(seen.has(r.nadadora))return;seen.add(r.nadadora);cand.push({name:r.nadadora,sexo:r.sexo,anio:r.anio,club:r.club});});
-  return cand.filter(c=>{const hay=normName(c.name+" "+c.club);return qtok.every(t=>hay.includes(t));});
+  const F=cand.filter(c=>{const hay=normName(c.name+" "+c.club);return qtok.every(t=>hay.includes(t));});
+  /* El nombre exacto, el primero: «ana» también está dentro de «Anaitasuna» y salía la ficha con el nombre de otra persona (DIARIO §165). */
+  const q=normName(query),i=F.findIndex(c=>normName(c.name)===q);if(i>0)F.unshift(F.splice(i,1)[0]);
+  return F;
 }
 function renderBadges(vw,name){
   /* `.slice()`: `yearFilter` es una lista y se muta al alternar pastillas; guardar la referencia… */
@@ -5134,7 +5206,9 @@ function renderProfile(vw){
     /* Las no convencionales siguen también a los años marcados, como las demás (§114). */
     const NSC=yearAll()?noofScope():noofScope().filter(r=>yearOn(claveEdad(r)));
     const NOFR=NSC.filter(r=>r.nadadora===name);
-    const ordFicha=(view==="marcas"||view==="minimas")?ordPruebas([...PRUEBA_ORDER,...new Set(NOFR.map(r=>r.prueba))]):PRUEBA_ORDER;
+    /* 2000 y 3000 Libre (sin puntos FINA) no están en PRUEBA_ORDER: en Marcas, las que haya nadado (DIARIO §165). */
+    const FUERA=view==="marcas"?RECORDS.filter(r=>r.nadadora===name&&PRUEBA_ORDER.indexOf(r.prueba)<0).map(r=>r.prueba):[];
+    const ordFicha=(view==="marcas"||view==="minimas")?ordPruebas([...PRUEBA_ORDER,...new Set([...FUERA,...NOFR.map(r=>r.prueba)])]):PRUEBA_ORDER;
     const rows=ordFicha.map(p=>{
       if(esNoof(p)){if(MPOOL&&_P50)return"";
         /* (§36) También el «Nº de N» de las no oficiales sigue a la provincia elegida, con la misma salida a las cuatro. */
@@ -5248,7 +5322,7 @@ function renderProfile(vw){
     }
     _MINSTRICT=false;_RALL=null;RECORDS=RALL;
     /* Sin esto, quien no haya nadado nunca en largo veria un panel en blanco sin explicacion. */
-    if(_P50&&!rows&&!sinH)return `<div class="profile"><div class="pRow"><div class="mid"><div class="puesto">Sin marcas en piscina de 50 m.</div></div></div></div>`;
+    if((view==="topfina"||_P50)&&!rows.trim()&&!sinH&&(_P50||!soloNoofTemp(name)))return `<div class="profile"><div class="pRow"><div class="mid"><div class="puesto">Sin marcas en piscina de ${_P50?50:25} m.</div></div></div></div>`;
     if(!rows.trim()&&!sinH&&soloNoofTemp(name))return `<div class="profile"><div class="pRow"><div class="mid"><div class="puesto">Solo tiene marcas en pruebas no convencionales: están en <b>Marcas</b> y <b>Mínimas</b>.</div></div></div></div>`;
     /* `pList` deja ver lo que se sale de la tarjeta: la prueba desplegada necesita pintar su marco… */
     const sinB=sinH?`<div class="pSinH">Sin tiempo ${MPOOL?(_P50?"en piscina de 50 m ":"en piscina de 25 m "):""}esta temporada</div>`+sinH:"";
@@ -5263,23 +5337,25 @@ function renderProfile(vw){
 
 /* Aviso «Sin conexión» (DIARIO §56): OFF_DESDE = cuándo se guardó la copia que sirve sw.js (0 = datos de la red);
    OFF_SIN = no hay ni red ni copia. */
-let OFF_DESDE=0,OFF_SIN=false;
+let OFF_DESDE=0,OFF_SIN=false,OFF_LENTO=false;   /* OFF_LENTO: hay red, pero tardaba y sw.js ha dado la copia (DIARIO §165) */
 function pintaOff(){try{
   const b=document.querySelector("main.body");if(!b||(!OFF_DESDE&&!OFF_SIN))return;
   let d=document.getElementById("offBar");if(!d){d=document.createElement("div");d.id="offBar";d.className="offBar";b.insertBefore(d,b.firstChild);}
   let t;
   if(OFF_SIN)t="<b>Sin conexión</b> · abre la app con internet para ver los datos";
   else{const f=new Date(OFF_DESDE),M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-    t=`<b>Sin conexión</b> · datos guardados el ${f.getDate()} ${M[f.getMonth()]}, ${String(f.getHours()).padStart(2,"0")}:${String(f.getMinutes()).padStart(2,"0")}`;}
+    t=`<b>${OFF_LENTO?"Poca cobertura":"Sin conexión"}</b> · datos guardados el ${f.getDate()} ${M[f.getMonth()]}, ${String(f.getHours()).padStart(2,"0")}:${String(f.getMinutes()).padStart(2,"0")}`;}
   d.innerHTML="📵 "+t;
 }catch(e){}}
-async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pCla=fetch("clasificaciones.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDiaM=fetch("dia_marca.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-cache"});if(res.ok){try{OFF_DESDE=+(res.headers.get("X-Reh-Guardado")||0)||0;}catch(e){}const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);UPD_INFO={};DATA_MAP=mapaCSV(t,UPD_INFO);}}}catch(e){}if(txt===null){txt=SAMPLE_CSV;OFF_SIN=true;}pintaOff();
-  const tIns=await pIns;INSCRITOS=parseIns(tIns);INS_MAP=mapaCSV(tIns);
+async function boot(){const pIns=fetch("inscritos.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():null).catch(()=>null);const pCla=fetch("clasificaciones.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDias=fetch("dias.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");const pDiaM=fetch("dia_marca.csv",{cache:"no-cache"}).then(r=>r&&r.ok?r.text():"").catch(()=>"");let txt=null;try{const res=await fetch("data.csv",{cache:"no-cache"});if(res.ok){try{OFF_DESDE=+(res.headers.get("X-Reh-Guardado")||0)||0;OFF_LENTO=res.headers.get("X-Reh-Motivo")==="lento";}catch(e){}const t=await res.text();if(parseCSV(t).length){txt=t;DATA_HUELLA=huellaTxt(t);UPD_INFO={};DATA_MAP=mapaCSV(t,UPD_INFO);}}}catch(e){}if(txt===null){txt=SAMPLE_CSV;OFF_SIN=true;}pintaOff();
+  const tIns=await pIns;INSCRITOS=parseIns(tIns||"");INS_MAP=tIns===null?null:mapaCSV(tIns);   /* null: no llegó, no es que no haya */
   JOR_DIAS=parseDias(await pDias);DIA_MARCA=parseDiaMarca(await pDiaM);
   ALLRECS=parseCSV(txt);_B50=null;_TPL=null;_T1=null;_PREVB=null;_PMMP=null;_ANIO=null;
   applySex();
   try{document.body.classList.remove("carga");}catch(e){}
   try{vistoAlArrancar();}catch(e){}
+  /* Abierta con la copia porque la red iba lenta: a los 20 s se mira si ya han llegado datos nuevos, y sale «Actualizar» */
+  if(OFF_LENTO)setTimeout(()=>{UPD_ULT=0;mirarDatosNuevos();},20000);
   /* (§4.86) La clasificación completa llega después, sin hacer esperar a la app. */
   window.__claP=pCla.then(t=>{CLAS=parseCla(t);if(sumShown)renderSummary(sumFecha);else{try{if(document.querySelector&&document.querySelector(".ucRow"))render();}catch(e){}}});}
 /* LA CATEGORÍA ES ÁMBITO, NO FILTRO DE TABLA (ago-2026) */
@@ -5292,9 +5368,12 @@ function applySex(){
   const fem=sexFilter!=="M";
   const s=el("search");if(s)s.placeholder=fem?"Nadadora…":"Nadador…";
   fillCats();fillYears();fillClubs();fillSeasons();
+  /* La lista del buscador era la de antes del cambio */
+  if(s&&mode!=="fichas"&&String(s.value||"").trim())renderSug(s.value,false);else hideSug();
   renderSummary(sumFecha);
   render();}
-function fillClubs(){const cs=[...new Set(RECORDS.map(r=>r.club).filter(c=>c&&provOk(c)))].sort((a,b)=>a.localeCompare(b));const sel=el("clubSel");if(!sel)return;
+function fillClubs(){const cs=[...new Set(RECORDS.map(r=>r.club).filter(c=>c&&provOk(c)))].sort((a,b)=>a.localeCompare(b));if(clubFilter!=="all"&&cs.indexOf(clubFilter)<0)clubFilter="all";   /* ese club no nada en lo que se mira ahora */
+const sel=el("clubSel");if(!sel)return;
 sel.innerHTML='<option value="all">Todos los clubes</option>'+cs.map(c=>`<option value="${esc(c)}"${c===clubFilter?" selected":""}>${esc(c)}</option>`).join("");clubLbl();}
 /* Rótulo de la mitad de clubes (DIARIO §96): «Todos los clubes» con 🛡️ (G) o escudo + nombre del… */
 function clubLbl(){try{const sel=el("clubSel"),ph=document.querySelector(".clubPh"),ce=document.querySelector(".clubEsc");if(!sel||!ph)return;
@@ -5328,20 +5407,26 @@ function renderSug(q,abrir){
     else head=`Sin ${sexFilter==="M"?"nadadores":"nadadoras"} en ${esc(cl)}`;}
   else list=busca(null);
   const hd=head?`<div class="sugHead">${head}</div>`:"";
-  if(!list.length){box.innerHTML=hd+(head&&!qn?"":`<div class="sugEmpty">Sin resultados</div>`);box.style.display="block";return;}
+  /* Los de las demás categorías, debajo y con la suya puesta. Con un club elegido que sí tiene a quien se busca, no hacen falta. */
+  let otros="";
+  if(qn&&catFilter&&catFilter!=="all"&&!(cl&&list.length&&list[0].club===cl&&!/^Ningun/.test(head))){const O=[];
+    personas().forEach((p,n)=>{if(!p.c[catFilter]&&nameMatch(n,qw)){const c=catDePersona(n),g=c==="all"?grupoDe(p.r.anio,hoyHist()):c;O.push({r:p.c[g]||p.r,g:g,k:nameWords(String(n).split(",").slice(1).join(" ")).some(x=>x.startsWith(qw[0]))?0:1});}});
+    O.sort((a,b)=>(a.r.sexo===sexFilter?0:1)-(b.r.sexo===sexFilter?0:1)||a.k-b.k||shortName(a.r.nadadora).localeCompare(shortName(b.r.nadadora)));
+    if(O.length)otros=`<div class="sugHead">En otras categorías</div>`+O.slice(0,30).map(o=>`<div class="sugPick" data-n="${esc(o.r.nadadora)}">${logoImg(o.r.club,"sm")}<span class="sgN">${esc(shortName(o.r.nadadora))}</span><span class="sgM">${esc(o.r.club)} · ${esc(anioTxt(o.r.anio))}${o.g?`<b class="sgC">${o.g==="absoluta"&&o.r.sexo==="M"?"Absoluto":esc(CAT_LAB[o.g]||o.g)}</b>`:""}</span></div>`).join("");}
+  if(!list.length){box.innerHTML=otros||(hd+(head&&!qn?"":`<div class="sugEmpty">Sin resultados</div>`));box.style.display="block";return;}
   const enClub=cl&&list[0].club===cl&&!/^Ningun/.test(head);
-  box.innerHTML=hd+list.slice(0,enClub?200:40).map(r=>`<div class="sugPick" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="sgN">${esc(shortName(r.nadadora))}</span><span class="sgM">${enClub?"":esc(r.club)+" · "}${esc(anioTxt(r.anio))}</span></div>`).join("");
+  box.innerHTML=hd+list.slice(0,enClub?200:40).map(r=>`<div class="sugPick" data-n="${esc(r.nadadora)}">${logoImg(r.club,"sm")}<span class="sgN">${esc(shortName(r.nadadora))}</span><span class="sgM">${enClub?"":esc(r.club)+" · "}${esc(anioTxt(r.anio))}</span></div>`).join("")+otros;
   box.style.display="block";
 }
 function hideSug(){const b=el("searchSug");if(b){b.style.display="none";b.innerHTML="";}}
 el("search").addEventListener("input",e=>{el("clear").style.display=e.target.value.trim()?"block":"none";renderSug(e.target.value,true);});
 el("search").addEventListener("focus",e=>{if(clubFilter&&clubFilter!=="all")renderSug(e.target.value,true);});
-el("searchSug").addEventListener("click",e=>{const sp=e.target.closest?e.target.closest(".sugPick"):null;if(sp){hideSug();goProfile(sp.dataset.n);}});
+el("searchSug").addEventListener("click",e=>{const sp=e.target.closest?e.target.closest(".sugPick"):null;if(sp){hideSug();goProfile(sp.dataset.n,true);}});
 el("clear").addEventListener("click",()=>{query="";el("search").value="";el("clear").style.display="none";hideSug();badgesFor=null;cmpA=null;cmpB=null;compsFor=null;compFecha=null;render();if(mode==="fichas")scrollSec();});
 el("backFloat").addEventListener("click",()=>{if(compFecha){compFecha=null;render();scrollSec();return;}if(compsFor){compsFor=null;render();scrollSec();return;}if(badgesFor){badgesFor=null;render();scrollSec();return;}
   /* Comparaciones en dos pasos: desde el cara a cara se vuelve al buscador de rival (para encadenar… */
   if(cmpB){cmpB=null;render();scrollSec();return;}
-  if(cmpA){cmpA=null;cmpB=null;render();scrollSec();return;}mode="ranking";query="";cmpA=null;cmpB=null;const s=el("search");if(s)s.value="";render();window.scrollTo({top:0,behavior:"smooth"});});
+  if(cmpA){cmpA=null;cmpB=null;render();scrollSec();return;}mode="ranking";query="";cmpA=null;cmpB=null;const s=el("search");if(s)s.value="";vuelveSitio();});
 el("infoFab").addEventListener("click",()=>{const pop=el("legPop"),bd=el("legPopBody");if(pop&&bd&&PSHEET){const tb=PSHEET.sh.querySelector(".pTab.on");bd.innerHTML=legPrueba(tb&&tb.dataset?tb.dataset.t:"prog");pop.style.display="flex";return;}if(pop&&bd){bd.innerHTML=(sumShown?(String(sumFecha||"").indexOf("CAL|")===0?calLeg():sumLeg()):"")+(LEG_HTML||"");pop.style.display="flex";}});
 el("summary").addEventListener("click",e=>{
   const t=e.target&&e.target.closest?e.target.closest:null;if(!t)return;
@@ -5461,7 +5546,7 @@ el("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
         const c=cs.length?cs.reduce((a,x)=>sc[x]>sc[a]?x:a):catDefault();cambiarCat(c,true);}else render();return;}
     view=v;if(catHist!=="all"){cambiarCat("all",true);return;}render();return;}
   view=b.dataset.v;render();});
-el("segSex").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sexFilter=b.dataset.s;el("segSex").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));applySex();});
+el("segSex").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sexFilter=b.dataset.s;el("segSex").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));guardaAmbito();applySex();});
 function cambiarCat(c,hist){
   if(hist){if(c!=="all")catFoto=c;if(c===catHist)return;catHist=c;}else{if(c===catTemp)return;catTemp=c;}
   if(hist!==isHist()){fillCats();return;}   /* tocar el de arriba estando en Histórico: solo se anota
@@ -5475,7 +5560,7 @@ function cambiarCat(c,hist){
   /* Aquí había un `if(fechaPrev&&summaryFechas().indexOf(fechaPrev)<0){sumFecha=null;render();}`. Se… */
   if(compPrev&&!ALLRECS.some(r=>r.nadadora===compPrev&&r.sexo===sexFilter&&(isHist()||seasonOf(r.fecha)===season)&&(!catFilter||catFilter==="all"||grupoDe(r.anio,r.fecha)===catFilter))){compsFor=null;badgesFor=null;cmpA=null;cmpB=null;render();}
 }
-el("segCatH").addEventListener("change",e=>{cambiarCat(e.target.value,false);});
+el("segCatH").addEventListener("change",e=>{cambiarCat(e.target.value,false);guardaAmbito();});
 el("segCat").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.classList.contains("off"))cambiarCat(b.dataset.c,true);});
 /* Interruptor MMP / Por edades del Histórico (DIARIO §104, §153). Por edades vuelve a la última categoría elegida. */
 el("histSw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -5502,11 +5587,11 @@ function provCounts(){const c={all:new Set()};["Álava","Bizkaia","Gipuzkoa","Na
 function paintProv(){const box=el("provPills");if(!box)return;let n;try{n=provCounts();}catch(e){n={};}
   box.querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.p===provFilter);const x=b.querySelector(".pn");if(x)x.textContent=(n[b.dataset.p]!=null?n[b.dataset.p]:"");});
   const cs=el("segCatH"),hb=el("histBox"),hm=hb&&hb.className?String(hb.className):"";
-  let cl=(cs&&cs.selectedOptions&&cs.selectedOptions[0])?cs.selectedOptions[0].text:"",ys=yearAll()?"":" "+yearFilter.join(", ");
+  let cl=(cs&&cs.selectedOptions&&cs.selectedOptions[0])?cs.selectedOptions[0].text:"",ys=yearAll()?"":catFilter==="absoluta"?" · "+yearFilter.map(claveLab).join(", "):" "+yearFilter.join(", ");
   /* Histórico (DIARIO §153): «desde 2025/26», «nacidas en 2012» o «siendo alevines · 1.º año». */
   if(hm.indexOf("ahora")>=0){const yy=yearFilter.slice().sort();ys="";
     cl=yearAll()?"desde "+SEASONS[0]:(yy.every(y=>/^\d{4}$/.test(y))?(sexFilter==="M"?"nacidos en ":"nacidas en "):"")+yy.map(claveLab).join(", ");}
-  else if(hm.indexOf("foto")>=0){cl="siendo "+catPl(catHist,sexFilter!=="M");ys=yearAll()?"":" · "+yearFilter.map(y=>ORD_LAB[y]||y).join(", ");}
+  else if(hm.indexOf("foto")>=0){cl="siendo "+catPl(catHist,sexFilter!=="M");ys=yearAll()?"":" · "+yearFilter.map(y=>ORD_LAB[y]||(catFilter==="absoluta"?claveLab(y):y)).join(", ");}
   const cp=el("provCap");if(cp)cp.textContent=(sexFilter==="M"?"Nadadores":"Nadadoras")+" en el ranking"+(cl?" · "+cl:"")+ys;
   try{pintaHistTxt();}catch(e){}}
 (function(){const box=el("provPills");const P=["all","Álava","Bizkaia","Gipuzkoa","Navarra"];
@@ -5516,6 +5601,19 @@ function paintProv(){const box=el("provPills");if(!box)return;let n;try{n=provCo
 })();
 
 el("seasonSel").addEventListener("change",e=>{season=e.target.value;histSel(e.target);yearFilter=[];clubFilter="all";query="";badgesFor=null;cmpA=null;cmpB=null;compsFor=null;compFecha=null;const s=el("search");if(s)s.value="";applySex();});
+
+/* LA APP RECUERDA categoría y Fem./Masc. (Fran, 28-dic-2026, DIARIO §165): solo lo elegido a mano, no lo que cambie al abrir la
+   ficha de alguien de otra categoría. Al tocar «Actualizar» (recarga), además, la temporada, la provincia y lo que se miraba. */
+const AMB_K="rehAmbito",VUELTA_K="rehVuelta";
+function guardaAmbito(){try{localStorage.setItem(AMB_K,JSON.stringify({c:catTemp,s:sexFilter}));}catch(e){}}
+function guardaVuelta(){try{const S=SITIO||{ct:catTemp,ch:catHist,view:view,years:yearFilter,club:clubFilter,prueba:activePrueba};
+  sessionStorage.setItem(VUELTA_K,JSON.stringify({t:season,s:sexFilter,p:provFilter,c:S.ct,h:S.ch,v:S.view,y:S.years,k:S.club,a:S.prueba}));}catch(e){}}
+(function(){try{const a=JSON.parse(localStorage.getItem(AMB_K)||"null");
+    if(a){if(a.s==="M"||a.s==="F")sexFilter=a.s;if(CAT_LAB[a.c])catTemp=a.c;}}catch(e){}
+  try{const z=JSON.parse(sessionStorage.getItem(VUELTA_K)||"null");sessionStorage.removeItem(VUELTA_K);
+    if(z){season=z.t||"";if(z.s==="M"||z.s==="F")sexFilter=z.s;if(PROV_COL[z.p])provFilter=z.p;if(CAT_LAB[z.c])catTemp=z.c;if(z.h==="all"||CAT_LAB[z.h])catHist=z.h;
+      if(["marcas","minimas","topfina"].indexOf(z.v)>=0)view=z.v;if(Array.isArray(z.y))yearFilter=z.y.map(String);if(z.k)clubFilter=z.k;if(z.a)activePrueba=z.a;}}catch(e){}
+  try{el("segSex").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.s===sexFilter));}catch(e){}})();
 
 boot();
 try{
@@ -5531,7 +5629,7 @@ const VISTO_K="rehVisto";
 function guardaVisto(d,i){try{localStorage.setItem(VISTO_K,JSON.stringify({d:d||{},i:i||{}}));}catch(e){}}
 function vistoAlArrancar(){if(DATA_MAP===null)return;let v=null;
   try{v=JSON.parse(localStorage.getItem(VISTO_K)||"null");}catch(e){v=null;}
-  guardaVisto(DATA_MAP,INS_MAP);
+  guardaVisto(DATA_MAP,INS_MAP||(v&&v.i));
   if(!v||typeof v!=="object"||!v.d||typeof v.d!=="object")return;
   UPD_RES=cambiosMapa(v.d,DATA_MAP);UPD_SER=INS_MAP?cambiosMapa(v.i||{},INS_MAP):[];
   if(UPD_RES.length+UPD_SER.length){UPD_YA=true;pintaUpd();}}
@@ -5603,25 +5701,30 @@ try{
   const u=document.createElement("div");u.className="updBar";u.setAttribute("role","button");
   u.addEventListener("click",()=>{
     if(UPD_YA&&!UPD_APP){UPD_YA=false;UPD_RES=[];UPD_SER=[];document.body.classList.remove("updOn");return;}
-    if(UPD_ND||UPD_NI)guardaVisto(UPD_ND||DATA_MAP,UPD_NI||INS_MAP);location.reload();});document.body.appendChild(u);
+    if(UPD_ND||UPD_NI)guardaVisto(UPD_ND||DATA_MAP,UPD_NI||INS_MAP);guardaVuelta();location.reload();});document.body.appendChild(u);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)mirarDatosNuevos();});
   window.addEventListener("pageshow",e=>{if(e.persisted)mirarDatosNuevos();});
   setTimeout(()=>{try{pedirTxt(urlApp()).then(t=>{if(t&&/<html/i.test(t))APP_HUELLA=huellaTxt(t);});}catch(e){}},5000);
 }catch(e){}
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+if("serviceWorker" in navigator){const nuevo=!navigator.serviceWorker.controller;
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  /* Primera visita: los datos se pidieron antes de que sw.js estuviera; se vuelven a pedir (salen de la memoria del navegador) para que quede copia. */
+  if(nuevo)navigator.serviceWorker.addEventListener("controllerchange",()=>setTimeout(()=>["data.csv","inscritos.csv","clasificaciones.csv","dias.csv","dia_marca.csv"].forEach(f=>fetch(f,{cache:"force-cache"}).catch(()=>{})),3000),{once:true});}
 
 /* «ATRÁS» DEL MÓVIL (DIARIO §149): cada pantalla de dentro (ficha, Duelo, Insignias, Competiciones, prueba, competición,
    leyenda) deja un paso en el historial; «atrás» hace lo mismo que el botón de volver de esa pantalla, sin salir de la app. */
 (function(){if(typeof history==="undefined"||!history.pushState||typeof location==="undefined")return;
  const leyenda=()=>{const p=el("legPop");return !!p&&p.style.display!=="none";};
- function nivel(){let n=0;
-  if(mode==="fichas")n=1+(cmpB?2:(cmpA||badgesFor)?1:compsFor?(compFecha?2:1):0);else if(sumShown)n=1;
+ /* La lista de competiciones es un paso y la competición abierta, dos; la ficha se suma a lo que hubiera debajo (DIARIO §165). */
+ function nivel(){let n=0;const S=SITIO;
+  if(mode==="fichas")n=1+(S?(S.shown?2:S.open?1:0):0)+(cmpB?2:(cmpA||badgesFor)?1:compsFor?(compFecha?2:1):0);else n=sumShown?2:sumOpen?1:0;
   return n+(PSHEET?1:0)+(leyenda()?1:0);}
  function vuelve(){
   if(leyenda()){el("legPop").style.display="none";return;}
   if(PSHEET){cerrarPrueba();return;}
   if(mode==="fichas"){el("backFloat").click();return;}
-  const c=el("sumClose");if(c)c.click();}
+  const c=el("sumClose");if(sumShown&&c)c.click();
+  else{sumShown=false;sumOpen=false;calAll=false;renderSummary(sumFecha);}}
  let N=(history.state&&history.state.reh)||0,espera=false;
  function cuadra(){if(espera)return;const n=nivel();
   if(n>N){try{history.scrollRestoration="manual";}catch(e){}while(N<n)history.pushState({reh:++N},"");}
