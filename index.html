@@ -3359,7 +3359,7 @@ function insBloque(e,sx){
   /* Pasada la fecha (queda en «Disputadas» como «sin resultados») ya no se enseña: igual que en la ficha. */
   if(hoyISO()>e.f)return "";
   if(!insDe(e).some(r=>r.sexo===sx&&grupoDe(r.anio,e.f)===catFilter))return "";
-  const k=e.n+"|"+e.f,am=sx+"|"+catFilter;if(!LS[k]||LS[k].am!==am)LS[k]={e:e,sx:sx,am:am};
+  const k=e.n+"|"+e.f,T=LS[k]||(LS[k]={});T.e=e;T.sx=sx;
   if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{const w=document.querySelector(".lsW");if(w)lsCentra(w);});
   return lsHtml(k);}
 /* Las series en el orden del programa. Por NÚMERO de prueba, no por nombre: un mismo día puede haber dos «25 Braza» */
@@ -3383,7 +3383,7 @@ function lsHtml(k){const T=LS[k],e=T.e,sx=T.sx,enCat=r=>r.sexo===sx&&grupoDe(r.a
   if(sedes.length>1&&sedes.indexOf(T.sd)<0){const x=H0.find(fav)||H0.find(q=>q.R.some(enCat));T.sd=(x&&x.sd)||sedes[0];}
   const H=sedes.length>1?H0.filter(x=>x.sd===T.sd):H0,now=lsAhora(H);
   let c=H.findIndex(x=>x.n===T.n&&x.s===T.s);
-  if(c<0){c=now;if(c<0)c=H.findIndex(fav);if(c<0)c=H.findIndex(x=>x.R.some(enCat));if(c<0)c=0;}
+  if(c<0)c=Math.max(now,0);   /* la que toca si se está nadando; si no, la primera (Fran, 28-dic-2026, DIARIO §167) */
   const X=H[c];T.n=X.n;T.s=X.s;
   const nums=[...new Set(H.map(x=>x.n))],sexo=n=>{const S=new Set();H.forEach(x=>{if(x.n===n)x.R.forEach(r=>S.add(r.sexo));});return S.size>1?"Mixta":S.has("M")?"Masc.":"Fem.";};
   const hora=x=>x.h?(x.d?esc(x.d)+" ":"")+"~"+esc(x.h):"",est=n=>ALLRECS.some(r=>r.nadadora===n);
@@ -3445,7 +3445,7 @@ function insFicha(name){const hoy=hoyISO();let h="";
       +`</div>`;});
   return h;}
 function insLeg(nb){const el1=nb==="nadador"?"el más lento":"la más lenta";
-  return `<div class="lgH">Series y calles</div><div>Cuando la federación publica la lista de salida, la próxima competición enseña todas sus series, de chicas y de chicos, en el orden del programa. Eliges la <b>prueba</b> y el <b>número de serie</b>, y sale esa serie calle a calle; con «Serie siguiente» las recorres todas. La calle con fondo <b>blanco</b> es de quien nada en la categoría elegida y la <b>★</b>, de tus favoritos. Al tocar un nombre se abre su ficha. El día de la competición se abre por la serie que toca según la hora prevista, con el aviso <b>Ahora (aprox.)</b>. En la ficha de cada ${nb} sale su <b>serie</b> y su <b>calle</b>, y al tocar la prueba, la serie entera. En «Próximas» lo avisa la pastilla <span class="calSer">Series</span>. Todo desaparece al cargar los resultados.</div>`
+  return `<div class="lgH">Series y calles</div><div>Cuando la federación publica la lista de salida, la próxima competición enseña todas sus series, de chicas y de chicos, en el orden del programa. Eliges la <b>prueba</b> y el <b>número de serie</b>, y sale esa serie calle a calle; con «Serie siguiente» las recorres todas. La calle con fondo <b>blanco</b> es de quien nada en la categoría elegida y la <b>★</b>, de tus favoritos. Al tocar un nombre se abre su ficha. Se abre por la primera serie; mientras se está nadando, por la que toca según la hora prevista, con el aviso <b>Ahora (aprox.)</b>. En la ficha de cada ${nb} sale su <b>serie</b> y su <b>calle</b>, y al tocar la prueba, la serie entera. En «Próximas» lo avisa la pastilla <span class="calSer">Series</span>. Todo desaparece al cargar los resultados.</div>`
    +`<div class="lgH">La hora (~)</div><div>Es <b>estimada</b>: desde la hora de inicio suma, serie a serie, lo que tardaría ${el1} más 55 s de cambio, redondeado a 5 minutos hacia antes. Al final de la sesión puede desviarse varios minutos: conviene ir con margen.</div>`;}
 function calLeg(){const ch=sexFilter==="M"?"chicos":"chicas";
   return `<div class="lgH">Próximas competiciones</div><div>Las del calendario que aún no tienen resultados, de la más cercana a la más lejana. Al tocar una: fecha, lugar, horario y pruebas individuales de ${ch}.</div>`
@@ -5545,7 +5545,7 @@ el("summary").addEventListener("click",e=>{
   /* (§4.89) «✕ Cerrar» lo cierra todo, como la banda, y la pantalla sube a la banda si se había… */
   if(e.target.closest("#calCerrar")){calAll=false;sumOpen=false;sumShown=false;renderSummary(sumFecha);verBanda();return;}
   const opt=e.target.closest(".sumOpt");
-  if(opt){sumFecha=opt.dataset.f;sumOpen=false;sumShown=true;renderSummary(sumFecha);verBanda();return;}
+  if(opt){for(const k in LS)delete LS[k];sumFecha=opt.dataset.f;sumOpen=false;sumShown=true;renderSummary(sumFecha);verBanda();return;}
 });
 el("legPop").addEventListener("click",e=>{if(e.target===el("legPop")||e.target.closest("#legPopX"))el("legPop").style.display="none";});
 el("view").addEventListener("click",e=>{
