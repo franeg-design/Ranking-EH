@@ -3467,7 +3467,7 @@ function insBloque(e,sx){
   const k=e.n+"|"+e.f,T=LS[k]||(LS[k]={});T.e=e;T.sx=sx;
   if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{const w=document.querySelector(".lsW");if(w)lsCentra(w);});
   return lsHtml(k);}
-/* Las series EN EL ORDEN EN QUE SE NADAN (Fran, 28-dic-2026, DIARIO §170): el de la lista de salida, de arriba abajo, que es el de las
+/* Las series EN EL ORDEN EN QUE SE NADAN (Fran, 28-dic-2026, DIARIO §171): el de la lista de salida, de arriba abajo, que es el de las
    filas de inscritos.csv. Por NÚMERO de prueba, no por nombre: un mismo día puede haber dos «25 Braza». */
 function lsSeries(e){const G=new Map();
   insDe(e).forEach(r=>{const k=[r.sede,r.dia,r.num,r.serie].join("|");let x=G.get(k);if(!x)G.set(k,x={n:String(r.num),s:r.serie,R:[],h:r.hora,d:r.dia,sd:r.sede});x.R.push(r);});
@@ -3493,7 +3493,7 @@ function lsAhora(H){const hoy=hoyISO(),D=new Date(),ah=typeof window!=="undefine
   const h0=lsMin(H[I[a]].h);let p=a;while(p>0&&lsMin(H[I[p-1]].h)===h0)p--;
   const h1=a+1<I.length?lsMin(H[I[a+1]].h):h0+10;   /* varias series con la misma hora: se reparten hasta la hora siguiente */
   return I[p+Math.min(a-p,Math.floor((ah-h0)/Math.max(1,h1-h0)*(a-p+1)))];}
-/* La hora, para que no se confunda con un tiempo: con reloj y «h» en el botón de la prueba y con «h aprox.» en la cabecera azul de la serie; sin marca de «ahora» (Fran, 28-dic-2026, DIARIO §170) */
+/* La hora, para que no se confunda con un tiempo: con reloj y «h» en el botón de la prueba y con «h aprox.» en la cabecera azul de la serie; sin marca de «ahora» (Fran, 28-dic-2026, DIARIO §171) */
 const LS_RJ='<svg class="lsRj" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M8 4.2V8l2.6 1.7"/></svg>';
 function lsHtml(k){const T=LS[k],e=T.e,sx=T.sx,enCat=r=>r.sexo===sx&&grupoDe(r.anio,e.f)===catFilter,fav=x=>x.R.some(r=>MIOS.has(r.nadadora));
   const H0=lsSeries(e),sedes=[...new Set(H0.map(x=>x.sd).filter(Boolean))];
