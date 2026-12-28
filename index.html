@@ -130,7 +130,7 @@ body.fhist #histBox.hb{margin-top:-2px}
 #histBox.hb .seg button{background:rgba(255,255,255,.55)}
 #histBox.hb .seg button.on{background:var(--surface)}
 #histBox.hb.foto .seg button.on{color:#6b3f00;box-shadow:inset 0 0 0 1.5px var(--amber),0 1px 3px rgba(0,0,0,.08)}
-/* AÑOS POR CATEGORÍA (Fran, 28-dic-2026, diseño B2, DIARIO §168): una ficha por categoría con sus años (MMP) o sus edades (Por edades). */
+/* AÑOS POR CATEGORÍA (Fran, 28-dic-2026, diseño B2, DIARIO §169): una ficha por categoría con sus años (MMP) o sus edades (Por edades). */
 #histBox{--co:var(--brand);--coH:#0a5c70;--coL:#b9dde5;--coF:#d3ecf1;--coT:#0a5c70}
 #histBox.foto{--co:var(--amber);--coH:#8a5200;--coL:#efd3a4;--coF:#fde6c0;--coT:#6b3f00}
 #histBox.hb #segYear.coh{flex-direction:column;align-items:stretch;gap:6px;padding:2px 0 3px}
@@ -1917,7 +1917,7 @@ function pintaHistTxt(){const t=el("histTxt"),cap=el("histCap"),hb=el("histBox")
 function hoyTag(anio){if(!isHist()||catFilter==="all"||mode==="fichas")return "";
   const g=grupoDe(anio,hoyHist());if(!g||g===catFilter)return "";
   return ` <span class="hoyC">hoy ${g==="absoluta"?(sexFilter==="M"?"absoluto":"absoluta"):(CAT_LAB[g]||g).toLowerCase()}</span>`;}
-/* AÑOS POR CATEGORÍA EN EL HISTÓRICO (Fran, 28-dic-2026, diseño B2, DIARIO §168). Cada casilla lleva una o varias claves de `yearFilter`:
+/* AÑOS POR CATEGORÍA EN EL HISTÓRICO (Fran, 28-dic-2026, diseño B2, DIARIO §169). Cada casilla lleva una o varias claves de `yearFilter`:
    en MMP, su año de nacimiento bajo la categoría de HOY (los absolutos, juntos en «≤ AAAA», con la clave `abs`); en Por edades, su edad. */
 function cohOn(){const hb=el("histBox");return isHist()&&!!(hb&&/\bhb\b/.test(String(hb.className||"")));}
 let _COHM=null;
