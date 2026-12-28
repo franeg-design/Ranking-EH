@@ -4012,7 +4012,7 @@ function legPrueba(t){const M=sexFilter==="M",la=M?"el":"la",nad=M?"nadadores":"
     +I("<b>Más "+(M?"rápido":"rápida")+" que</b> el X %: la parte de la lista que tiene por detrás.")
     +H(["Mínimas",1])+"Lo que le falta para la mínima de Euskal Herria y la de España (en pequeño, el tiempo de la mínima), o «conseguida»."
     +H(["Su mejor marca",1])+"Dónde y cuándo la hizo, su puesto en la clasificación oficial de esa competición y su <b>ritmo medio</b>: su mejor marca repartida en tramos de 50."
-    +H(["Parciales de su mejor marca",1])+"Cada 50 m de esa carrera, con una barra (más larga, más rápido)."
+    +H(["Parciales de su mejor marca",1])+"Cada 50 m de esa carrera (o cada 100, si el acta no trae más), con una barra (más larga, más rápido)."
     +I("<b>Su primer 50, entre "+(M?"todos":"todas")+"</b>: el puesto de su primer 50 frente al primer 50 de las mejores marcas de esta prueba con los mismos parciales.")
     +I("<b>Del 1º al último 50 pierde</b>: cuánto más lento va su último 50 que el primero. Al lado, la media de "+(M?"los demás":"las demás")+" en sus mejores marcas.")
     +I("<b>Frente a la media</b>: «aguanta mejor», «igual que la media» (si se queda a menos del 10 %) o «se le cae más».");
@@ -4384,16 +4384,16 @@ function datosPrueba(name,p,cs,b){
     (dist>=100?row("Ritmo medio",`${fm(Math.round(cs/(dist/50)))}<i>cada 50</i>`):"")+
     row("Cuándo",`${fmtMarca(b)}`+(dias>=0?`<i>${dias===0?"hoy":dias===1?"hace 1 día":"hace "+dias+" días"}</i>`:""))+`</div>`;
   const pa=(b.parciales||"").split(";").map(x=>x.trim()).filter(Boolean).map(toCs).filter(x=>isFinite(x)&&x>0);
-  if(pa.length>=2){const mn=Math.min(...pa);
+  if(pa.length>=2){const mn=Math.min(...pa),ps=pa.length*100===dist?100:50;   /* cada 100 si el acta no trae los de 50 (DIARIO §172) */
     /* LO QUE PIERDE DEL 1º AL ÚLTIMO 50 (Fran, 7-dic-2026, §65): su caída frente a la media de las… */
     const f1=[],cae=[];L.forEach(q=>{const r=recsNP(q.name,p).find(x=>x.tiempo===q.tiempo&&x.parciales);if(!r)return;
       const v=r.parciales.split(";").map(x=>x.trim()).filter(Boolean).map(toCs);if(v.length!==pa.length||!v.every(x=>isFinite(x)&&x>0))return;f1.push(v[0]);if(q.name!==name)cae.push(v[v.length-1]-v[0]);});
     const r1=1+f1.filter(v=>v<pa[0]).length,n5=f1.length>=5,yoC=pa[pa.length-1]-pa[0];
     const med=cae.length>=4?Math.round(cae.reduce((x,y)=>x+y,0)/cae.length):null;
     const ver=med==null?"":yoC<=0?`<span class="ok">acaba más ${M?"rápido":"rápida"}</span>`:Math.abs(yoC-med)<=Math.abs(med)*0.1?"igual que la media":yoC<med?`<span class="ok">aguanta mejor</span>`:"se le cae más";
-    h+=`<div class="dG"><div class="dT">Parciales de su mejor marca</div>`+pa.map((x,i)=>`<div class="sp"><span class="a">${i+1}º 50</span><div class="pBar"><i style="width:${Math.round(mn/x*100)}%"></i></div><span class="m mono">${fm(x)}</span></div>`).join("")+
-      (n5?row(`Su primer 50, entre ${M?"todos":"todas"}`,`Nº ${r1}<i>de ${f1.length}</i>`):"")+
-      (med!=null?row(`Del 1º al último 50 ${yoC<0?"gana":"pierde"}`,`${fm(Math.abs(yoC))}<i>la media, ${med<0?"−":""}${fm(Math.abs(med))}</i>`)+row("Frente a la media",ver):"")+`</div>`;}
+    h+=`<div class="dG"><div class="dT">Parciales de su mejor marca</div>`+pa.map((x,i)=>`<div class="sp"><span class="a">${i+1}º ${ps}</span><div class="pBar"><i style="width:${Math.round(mn/x*100)}%"></i></div><span class="m mono">${fm(x)}</span></div>`).join("")+
+      (n5?row(`Su primer ${ps}, entre ${M?"todos":"todas"}`,`Nº ${r1}<i>de ${f1.length}</i>`):"")+
+      (med!=null?row(`Del 1º al último ${ps} ${yoC<0?"gana":"pierde"}`,`${fm(Math.abs(yoC))}<i>la media, ${med<0?"−":""}${fm(Math.abs(med))}</i>`)+row("Frente a la media",ver):"")+`</div>`;}
   h+=`</div>`;
   return h;
 }
