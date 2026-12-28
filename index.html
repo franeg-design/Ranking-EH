@@ -2779,6 +2779,38 @@ const PC_TFINF=[" Te quedaba depósito para el final.",
   " El último parcial ha sido más lento que el ritmo que llevabas.",
   " El final ha sido bastante más lento que el ritmo que llevabas: es donde más tiempo se pierde."];
 /* En Histórico cada carrera se juzga con las bandas de SU temporada */
+/* FALLO DEL CRONÓMETRO (Fran, 28-dic-2026, DIARIO §167): un toque registrado tarde o antes de tiempo alarga un parcial y acorta el de al
+   lado. La carrera va sin nota de ritmo: no es verdad que se hundiera. Devuelve el primero de los dos tramos, o -1.
+   Los dos tienen que desviarse en sentido CONTRARIO y salirse de lo que hacen sus vecinos: quien se hunde de verdad no recupera en el
+   50 siguiente lo que perdió. Umbrales sacados de las 32.000 carreras; en la duda, la nota se queda. */
+function pcReloj(prueba,cs){
+  const n=cs.length,P0=prueba.split(" ")[1];if(n<4||parseInt(prueba,10)/n!==50)return -1;
+  if(P0==="Estilos"){
+    if(n===4){const R=[.215,.253,.298,.234],T=cs.reduce((a,b)=>a+b,0),d=cs.map((c,i)=>c/T/R[i]-1);
+      for(let i=0;i<3;i++)if(d[i]*d[i+1]<0&&Math.min(Math.abs(d[i]),Math.abs(d[i+1]))>=.18)return i;}
+    if(n===8)for(const i of [1,3,5]){const a=cs[i]/cs[i-1]/(i===1?1.17:1)-1,b=cs[i+1]/cs[i+2]/(i===5?1.03:1)-1;   /* cada 50 con el otro de su mismo estilo */
+      if(a*b<0&&Math.min(Math.abs(a),Math.abs(b))>=.15)return i;}
+    return -1;}
+  const q=cs.map((c,i)=>i===0?c/(P0==="Mariposa"?.85:.88):i===n-1&&n>4?c/.955:c);
+  for(let i=0;i<n-1;i++){
+    const N=[];for(let j=Math.max(0,i-3);j<Math.min(n,i+5);j++)if(j!==i&&j!==i+1)N.push(q[j]);
+    N.sort((x,y)=>x-y);const h=N.length>>1,m=N.length%2?N[h]:(N[h-1]+N[h])/2,a=q[i]/m-1,b=q[i+1]/m-1;
+    if(a*b>=0||(n===4&&N[1]>N[0]*1.15))continue;
+    const lo=Math.min(q[i],q[i+1]),hi=Math.max(q[i],q[i+1]);const z=N.length>=5?1:0;
+    if(hi<N[N.length-1-z]*1.03||lo>N[z]*.97)continue;   /* z: por si hay otro fallo cerca */
+    const x=Math.abs(a),y=Math.abs(b),t=Math.min(x,y);
+    /* Rápido y después lento: al salir puede ser una salida fuerte; al final, un esprint antes de tiempo. Ahí se pide más. */
+    if(i===0?t>=(a<0?.12:.08):i===n-2?(a<0?x>=.14&&y>=.08:t>=.10):t>=(n===4?.10:.08))return i;}
+  return -1;}
+/* Mirados uno a uno y confirmados con sus otras carreras; quedan por debajo de los umbrales. nadador|fecha|prueba|tiempo → tramo */
+const PC_RELOJ={"PEÑA OLEAGA, Laida|2025-10-26|200 Estilos|2:47.98":1,"IPINZA VIDAL, Maddi|2026-05-10|200 Libre|2:22.94":2,"ROSAS GONZALEZ, Enara|2026-03-07|800 Libre|13:20.06":14};
+function pcRelojTxt(prueba,parc,nadadora,fecha){
+  const v=String(parc||"").split(";").map(x=>x.trim());if(!v.every(Boolean))return "";
+  const cs=v.map(toCs),t=cs.reduce((a,b)=>a+b,0);let k=pcReloj(prueba,cs);
+  if(k<0)for(const q in PC_RELOJ){const a=q.split("|");if(a[0]===nadadora&&a[1]===fecha&&a[2]===prueba&&Math.abs(toCs(a[3])-t)<=2)k=PC_RELOJ[q];}
+  if(k<0)return "";
+  const L=cs[k]>cs[k+1],m=i=>`el de los <b>${(i+1)*50} m</b> (${v[i]})`;
+  return `Parece un fallo del cronometraje: ${m(k)} sale demasiado ${L?"largo":"corto"} y ${m(k+1)}, demasiado ${L?"corto":"largo"}, como si un toque se hubiera registrado ${L?"tarde":"antes de tiempo"}. El tiempo final no cambia, pero con esos dos parciales no se puede valorar el ritmo.`;}
 function pcAnalyse(prueba,parc,nadadora,fecha,competi){
   /* Cada carrera se juzga con las bandas de SU temporada y de SU categoría */
   const L=es50(competi);
@@ -2787,6 +2819,7 @@ function pcAnalyse(prueba,parc,nadadora,fecha,competi){
   applySeasonPace(seasonOf(fecha),cat,L);
   try{
     if(!pcCal(prueba))return pcSoloParciales(prueba,parc,L?"sin50":"sin");
+    const rl=pcRelojTxt(prueba,parc,nadadora,fecha);if(rl){const x=pcSoloParciales(prueba,parc,"sin");if(x)x.glob=rl;return x;}
     return pcAnalyseIn(prueba,parc,nadadora,fecha,L);
   }finally{applySeasonPace();}
 }
@@ -4867,7 +4900,7 @@ function legCompsIn(cat,larga){
    +"<div class='lgF'>Si un tramo no lleva nota (por ejemplo, la Salida casi siempre), su peso se reparte entre los demás.</div>"
    +"<div class='lgH'>9 · Cuándo no se valora</div>"
    +T("La línea gris de arriba no es la nota.","En todas las pruebas, encima del análisis, sale una línea gris con <b>esta marca frente a tu mejor marca anterior en esa misma prueba</b>, en segundos y centésimas. Es solo el crono: <b>no tiene que ver con la nota de ritmo</b>, que mide cómo repartiste, no cuánto bajaste. Si te quedas a menos del <b>2 %</b>, dice que la tienes al alcance (cuando no se baja marca, lo habitual es quedarse a un 1,7 %). Tampoco cuenta para nada.")
-   +T("Sin nota:","en los <b>50</b> no hay tramos que comparar, así que esa línea es lo único que sale. En el <b>100 estilos</b> cada 50 mezcla dos estilos, así que solo se enseñan los parciales. Si el acta trae los parciales <b>incompletos</b>, se enseñan los que hay sin valorar. Si solo los trae <b>cada 100</b> (pasa en algunos 800, y en piscina de 50 a menudo en el 200 y el fondo), no hay 1er 50 que medir: no se valoran ni la Salida ni la Transición, y sin parciales de 50 no hay nada que comparar.")
+   +T("Sin nota:","en los <b>50</b> no hay tramos que comparar, así que esa línea es lo único que sale. En el <b>100 estilos</b> cada 50 mezcla dos estilos, así que solo se enseñan los parciales. Si el acta trae los parciales <b>incompletos</b>, se enseñan los que hay sin valorar. Si solo los trae <b>cada 100</b> (pasa en algunos 800, y en piscina de 50 a menudo en el 200 y el fondo), no hay 1er 50 que medir: no se valoran ni la Salida ni la Transición, y sin parciales de 50 no hay nada que comparar. Tampoco se valora si un <b>toque se registró mal</b>: un parcial sale demasiado largo y el de al lado demasiado corto, o al revés. Quien se hunde de verdad no recupera en el 50 siguiente lo que ha perdido; en la duda, la nota se queda.")
    +T("Salida sin referencia:","si antes de esa competición aún no habías nadado ninguna prueba de 50 de ese estilo, la Salida sale en gris como <i>sin referencia</i> y la global se calcula con el resto. Pasa sobre todo a principio de temporada; según nadas pruebas de 50, se van valorando.")
    +T("Cada piscina, con sus rangos.","En piscina de 50 el esfuerzo se reparte de otra manera (un 200 lleva 3 virajes en vez de 7), así que no vale juzgarla con los rangos de 25 m: cada categoría tiene su <b>tabla propia de 50 m</b>, y por venir de muestras distintas, una nota de 50 m y una de 25 m <b>no se comparan entre sí</b>. Tampoco se mezclan las marcas: tu marca de 50 y tu mejor 100 se buscan siempre <b>en la misma piscina</b> que la carrera.")
    +"<div class='lgH'>10 · De dónde salen estos números</div><div class='lgF'>"
