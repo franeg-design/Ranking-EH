@@ -482,12 +482,11 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .lsPr i{font-style:normal;color:#a97b12}.lsPr.on i{color:#ffd23f}
 .lsPr.st-l{--lc:#0b6e82}.lsPr.st-e{--lc:#0b7550}.lsPr.st-b{--lc:#94570a}.lsPr.st-m{--lc:#5b2fb8}.lsPr.st-x{--lc:#43596a}
 .lsN{flex:0 0 auto;position:relative;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font:700 14px 'Space Grotesk',sans-serif;color:var(--muted);cursor:pointer}
-.lsN.ya{background:var(--chip)}.lsN.on{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
-.lsN.now::after{content:"";position:absolute;left:50%;bottom:5px;width:14px;height:3px;margin-left:-7px;border-radius:3px;background:#e05252}
+.lsN.on{background:var(--brand-deep);color:#fff;border-color:var(--brand-deep)}
 .lsN i{position:absolute;right:3px;top:0;font-style:normal;font-size:11px;color:#a97b12}.lsN.on i{color:#ffd23f}
 .lsPool{border-radius:16px;overflow:hidden;background:linear-gradient(170deg,#0e7590,#0b3d5c);color:#fff}
-.lsT{display:flex;align-items:center;gap:8px;padding:11px 13px 10px;white-space:nowrap}.lsT b{font:700 16px 'Space Grotesk',sans-serif}.lsT .h{margin-left:auto;font:700 16px 'Space Mono',monospace}.lsT .h small{font:600 12px Inter,sans-serif;margin-right:5px}
-.lsT .nw{font-size:11px;font-weight:700;background:#ffd23f;color:#0b2a3a;border-radius:999px;padding:2px 9px}
+.lsT{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px 10px;white-space:nowrap}.lsT b{font:700 16px 'Space Grotesk',sans-serif}.lsT .h{display:flex;align-items:center;gap:6px;font:700 15px Inter,sans-serif}.lsT .h small{font-size:12px;font-weight:500;margin-left:-1px}
+.lsRj{width:11px;height:11px;margin:0 3px 0 4px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;vertical-align:-1.5px}
 .lsL{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:11px;align-items:center;min-height:52px;padding:6px 13px 6px 11px;position:relative;box-sizing:border-box}
 .lsL::before{content:"";position:absolute;left:0;right:0;top:-2px;height:4px;background:repeating-linear-gradient(90deg,#e05252 0 9px,#fff 9px 18px);opacity:.75}
 .lsL[data-n]{cursor:pointer}.lsL[data-n]:active{background:rgba(255,255,255,.12)}
@@ -497,7 +496,7 @@ body.updOn .backFloat{bottom:calc(92px + env(safe-area-inset-bottom))}
 .lsL .m{font:700 14px 'Space Mono',monospace;text-align:right}
 .lsL.cat .c{background:#fff;color:var(--brand-deep)}
 .lsL.fav{background:rgba(255,210,63,.20);box-shadow:inset 4px 0 0 #ffd23f}.lsL.fav .c{background:#ffd23f;color:#0b2a3a}
-@media (max-width:340px){.lsT{gap:6px;padding:10px 9px}.lsT b,.lsT .h{font-size:14px;letter-spacing:-.03em}.lsT .nw{padding:2px 6px;letter-spacing:-.03em}.lsL{gap:8px;padding:6px 9px 6px 8px;grid-template-columns:28px minmax(0,1fr) auto}.lsL .c{width:28px}.lsL .n{font-size:13px;letter-spacing:-.02em}.lsL .k{letter-spacing:-.02em}.lsL .m{font-size:13px;letter-spacing:-.04em}}
+@media (max-width:340px){.lsT{gap:6px;padding:10px 9px}.lsT b{font-size:15px}.lsT .h{font-size:14px}.lsL{gap:8px;padding:6px 9px 6px 8px;grid-template-columns:28px minmax(0,1fr) auto}.lsL .c{width:28px}.lsL .n{font-size:13px;letter-spacing:-.02em}.lsL .k{letter-spacing:-.02em}.lsL .m{font-size:13px;letter-spacing:-.04em}}
 .lsNav{display:flex;gap:8px;margin:10px 0 0}.lsNav button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 13px Inter,sans-serif;color:var(--brand-deep);cursor:pointer}.lsNav button:disabled{opacity:.4}
 .insNad{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0}
 .insCa{flex:0 0 50px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -3468,12 +3467,22 @@ function insBloque(e,sx){
   const k=e.n+"|"+e.f,T=LS[k]||(LS[k]={});T.e=e;T.sx=sx;
   if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>{const w=document.querySelector(".lsW");if(w)lsCentra(w);});
   return lsHtml(k);}
-/* Las series en el orden del programa. Por NÚMERO de prueba, no por nombre: un mismo día puede haber dos «25 Braza» */
-function lsSeries(e){const A=insDe(e),pos=n=>{const v=parseFloat(n);return isNaN(v)?Infinity:v;},G=new Map();
-  A.forEach(r=>{if(!G.has(r.num))G.set(r.num,new Map());const S=G.get(r.num);if(!S.has(r.serie))S.set(r.serie,[]);S.get(r.serie).push(r);});
-  const H=[];[...G.keys()].map((n,i)=>[n,i]).sort((a,b)=>(pos(a[0])-pos(b[0]))||(a[1]-b[1])).forEach(([n])=>{
-    [...G.get(n).keys()].sort((a,b)=>a-b).forEach(q=>{const R=G.get(n).get(q).sort((a,b)=>a.calle-b.calle);H.push({n:n,s:q,R:R,h:R[0].hora,d:R[0].dia,sd:R[0].sede});});});
-  return H;}
+/* Las series EN EL ORDEN EN QUE SE NADAN (Fran, 28-dic-2026, DIARIO §170): el de la lista de salida, de arriba abajo, que es el de las
+   filas de inscritos.csv. Por NÚMERO de prueba, no por nombre: un mismo día puede haber dos «25 Braza». */
+function lsSeries(e){const G=new Map();
+  insDe(e).forEach(r=>{const k=[r.sede,r.dia,r.num,r.serie].join("|");let x=G.get(k);if(!x)G.set(k,x={n:String(r.num),s:r.serie,R:[],h:r.hora,d:r.dia,sd:r.sede});x.R.push(r);});
+  const H=[...G.values()];H.forEach(x=>x.R.sort((a,b)=>a.calle-b.calle));return lsOrden(H,e);}
+/* Primero, el día. Dentro del día manda la lista; las horas son estimadas y bailan 5 minutos, así que solo mueven una serie si la
+   contradicen en más de 20 (una serie que se nada por la tarde aunque el acta la ponga con las de la mañana). Si una prueba se
+   parte en dos ratos, sale dos veces, cada una en su sitio. */
+function lsOrden(H,e){const D=[];for(let t=calD(e.d||e.f),f=calD(e.f);t<=f&&D.length<12;t=new Date(t.getTime()+864e5))D.push(CAL_DS[t.getUTCDay()]);
+  const dia=x=>Math.max(0,D.indexOf(String(x.d||"").toLowerCase())),O=[];
+  H.map((x,i)=>[x,i]).sort((a,b)=>dia(a[0])-dia(b[0])||a[1]-b[1]).forEach(([x])=>{const m=lsMin(x.h);let q=O.length;
+    if(m>=0)for(let i=O.length-1;i>=0;i--){const y=O[i],v=lsMin(y.h);if(y.sd!==x.sd||y.d!==x.d||v<0)break;if(v-m>20)q=i;}
+    O.splice(q,0,x);});
+  const V={};let a=null,k="";
+  O.forEach(x=>{const b=x.sd+"|"+x.d+"|"+x.n;if(b!==a){a=b;V[b]=(V[b]||0)+1;k=b+"|"+V[b];}x.n=k;});
+  return O;}
 /* Por dónde irá la competición, según las horas estimadas: -1 si no es hoy, no ha empezado, ha acabado o no hay horas. */
 function lsMin(h){const m=/(\d+):(\d+)/.exec(h||"");return m?+m[1]*60+ +m[2]:-1;}
 function lsAhora(H){const hoy=hoyISO(),D=new Date(),ah=typeof window!=="undefined"&&window.__HOY?lsMin(window.__HORA):D.getHours()*60+D.getMinutes();
@@ -3484,6 +3493,8 @@ function lsAhora(H){const hoy=hoyISO(),D=new Date(),ah=typeof window!=="undefine
   const h0=lsMin(H[I[a]].h);let p=a;while(p>0&&lsMin(H[I[p-1]].h)===h0)p--;
   const h1=a+1<I.length?lsMin(H[I[a+1]].h):h0+10;   /* varias series con la misma hora: se reparten hasta la hora siguiente */
   return I[p+Math.min(a-p,Math.floor((ah-h0)/Math.max(1,h1-h0)*(a-p+1)))];}
+/* La hora, para que no se confunda con un tiempo: con reloj y «h» en el botón de la prueba y con «h aprox.» en la cabecera azul de la serie; sin marca de «ahora» (Fran, 28-dic-2026, DIARIO §170) */
+const LS_RJ='<svg class="lsRj" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/><path d="M8 4.2V8l2.6 1.7"/></svg>';
 function lsHtml(k){const T=LS[k],e=T.e,sx=T.sx,enCat=r=>r.sexo===sx&&grupoDe(r.anio,e.f)===catFilter,fav=x=>x.R.some(r=>MIOS.has(r.nadadora));
   const H0=lsSeries(e),sedes=[...new Set(H0.map(x=>x.sd).filter(Boolean))];
   if(sedes.length>1&&sedes.indexOf(T.sd)<0){const x=H0.find(fav)||H0.find(q=>q.R.some(enCat));T.sd=(x&&x.sd)||sedes[0];}
@@ -3492,17 +3503,17 @@ function lsHtml(k){const T=LS[k],e=T.e,sx=T.sx,enCat=r=>r.sexo===sx&&grupoDe(r.a
   if(c<0)c=Math.max(now,0);   /* la que toca si se está nadando; si no, la primera (Fran, 28-dic-2026, DIARIO §167) */
   const X=H[c];T.n=X.n;T.s=X.s;
   const nums=[...new Set(H.map(x=>x.n))],sexo=n=>{const S=new Set();H.forEach(x=>{if(x.n===n)x.R.forEach(r=>S.add(r.sexo));});return S.size>1?"Mixta":S.has("M")?"Masc.":"Fem.";};
-  const hora=x=>x.h?(x.d?esc(x.d)+" ":"")+"~"+esc(x.h):"",est=n=>ALLRECS.some(r=>r.nadadora===n);
+  const hora=x=>x.h?" "+LS_RJ+(x.d?esc(x.d)+" ":"")+esc(x.h)+" h":x.d||(sedes.length<2&&x.sd)?" · "+esc(x.d||x.sd):"",est=n=>ALLRECS.some(r=>r.nadadora===n);
   return `<div class="sumline insLine lsW" data-k="${esc(k)}"><div class="lsH"><b>Lista de salida</b><span>${nums.length} ${nums.length===1?"prueba":"pruebas"} · ${H.length} series</span></div>`
     +(sedes.length>1?`<div class="lsD">${sedes.map(q=>`<button type="button" data-sd="${esc(q)}"${q===T.sd?' class="on"':""}>📍 ${esc(q)}</button>`).join("")}</div>`:"")
     +`<div class="lsP">${nums.map(n=>{const x=H.find(q=>q.n===n),h=hora(x);
-      return `<button type="button" class="lsPr ${stKlass(x.R[0].prueba)}${n===T.n?" on":""}" data-pr="${esc(n)}"><b>${esc(x.R[0].prueba)}</b><small>${sexo(n)}${h?" · "+h:""}${H.some(q=>q.n===n&&fav(q))?" <i>★</i>":""}</small></button>`;}).join("")}</div>`
-    +`<div class="lsS">${H.map((x,i)=>x.n!==T.n?"":`<button type="button" class="lsN${i===c?" on":""}${now>=0&&i<now?" ya":""}${i===now?" now":""}" data-se="${x.s}" aria-label="Serie ${x.s}">${x.s}${fav(x)?"<i>★</i>":""}</button>`).join("")}</div>`
-    +`<div class="lsPool"><div class="lsT"><b>Serie ${X.s}${X.R[0].series?" de "+X.R[0].series:""}</b>${c===now?'<span class="nw">Ahora (aprox.)</span>':""}${X.h?`<span class="h">${X.d?`<small>${esc(X.d)}</small>`:""}~${esc(X.h)}</span>`:""}</div>`
+      return `<button type="button" class="lsPr ${stKlass(x.R[0].prueba)}${n===T.n?" on":""}" data-pr="${esc(n)}"><b>${esc(x.R[0].prueba)}</b><small>${sexo(n)}${h}${H.some(q=>q.n===n&&fav(q))?" <i>★</i>":""}</small></button>`;}).join("")}</div>`
+    +`<div class="lsS">${H.map((x,i)=>x.n!==T.n?"":`<button type="button" class="lsN${i===c?" on":""}" data-se="${x.s}" aria-label="Serie ${x.s}">${x.s}${fav(x)?"<i>★</i>":""}</button>`).join("")}</div>`
+    +`<div class="lsPool"><div class="lsT"><b>Serie ${X.s}${X.R[0].series?" de "+X.R[0].series:""}</b>${X.h?`<span class="h">${X.d?esc(X.d)+" ":""}${esc(X.h)} h<small>aprox.</small></span>`:""}</div>`
     +X.R.map(r=>{const m=insMejor(r.nadadora,r.prueba,es50(r.competi))||r.marca||"—",f=MIOS.has(r.nadadora);
       return `<div class="lsL${enCat(r)?" cat":""}${f?" fav":""}"${est(r.nadadora)?` data-n="${esc(r.nadadora)}"`:""}><span class="c">${r.calle}</span><span style="min-width:0"><span class="n">${f?"★ ":""}${esc(shortName(r.nadadora))} <i>${esc(String(anioTxt(r.anio)).slice(-2))}</i></span><span class="k">${esc(r.club)}</span></span><span class="m">${esc(m)}</span></div>`;}).join("")
     +`</div><div class="lsNav"><button type="button" data-g="${c-1}"${c?"":" disabled"}>‹ Serie anterior</button><button type="button" data-g="${c+1}"${c<H.length-1?"":" disabled"}>Serie siguiente ›</button></div>`
-    +`<div class="insNota">Calle con fondo blanco: nada en la categoría elegida. El tiempo es su mejor marca. ~ = hora estimada: conviene estar con margen.</div></div>`;}
+    +`<div class="insNota">Calle con fondo blanco: nada en la categoría elegida. El tiempo es su mejor marca. La hora es aproximada: conviene estar con margen.</div></div>`;}
 /* La prueba y la serie elegidas, a la vista dentro de sus filas */
 function lsCentra(w){[[".lsP",".lsPr.on"],[".lsS",".lsN.on"],[".lsD",".on"]].forEach(([a,b])=>{const c=w.querySelector(a),x=c&&c.querySelector(b);
   if(x)c.scrollLeft=x.offsetLeft-c.offsetLeft-c.clientWidth/2+x.offsetWidth/2;});}
@@ -3516,9 +3527,6 @@ function lsToque(t){const w=t.closest(".lsW");if(!w)return false;const k=w.datas
     else if(D.se!==undefined)T.s=+D.se;
     else if(D.g!==undefined&&H[+D.g]){T.n=H[+D.g].n;T.s=H[+D.g].s;}}
   lsPinta(k);return true;}
-/* «Ahora» se pone al día solo mientras la lista está a la vista; no mueve la serie que se está mirando */
-if(typeof setInterval==="function"&&typeof document!=="undefined"&&document.addEventListener){const f=()=>{const w=document.hidden?null:document.querySelector(".lsW");if(w&&w.dataset&&w.dataset.k&&LS[w.dataset.k].e.f>=hoyISO()&&w.querySelector(".lsN"))lsPinta(w.dataset.k);};
-  setInterval(f,60000);document.addEventListener("visibilitychange",f);}
 /* MEJOR MARCA AL LADO (Fran, 20-dic-2026, DIARIO §138, muestra C): la de la app, en la piscina de esa competición
    (la misma que el «A BATIR» de la ficha); si no tiene, el tiempo de inscripción del PDF de series (Marca de inscritos.csv,
    DIARIO §139); sin ninguno, «—». Índice hecho una vez por cada ALLRECS/ALLNOOF. */
@@ -3551,8 +3559,8 @@ function insFicha(name){const hoy=hoyISO();let h="";
       +`</div>`;});
   return h;}
 function insLeg(nb){const el1=nb==="nadador"?"el más lento":"la más lenta";
-  return `<div class="lgH">Series y calles</div><div>Cuando la federación publica la lista de salida, la próxima competición enseña todas sus series, de chicas y de chicos, en el orden del programa. Eliges la <b>prueba</b> y el <b>número de serie</b>, y sale esa serie calle a calle; con «Serie siguiente» las recorres todas. La calle con fondo <b>blanco</b> es de quien nada en la categoría elegida y la <b>★</b>, de tus favoritos. Al tocar un nombre se abre su ficha. Se abre por la primera serie; mientras se está nadando, por la que toca según la hora prevista, con el aviso <b>Ahora (aprox.)</b>. En la ficha de cada ${nb} sale su <b>serie</b> y su <b>calle</b>, y al tocar la prueba, la serie entera. En «Próximas» lo avisa la pastilla <span class="calSer">Series</span>. Todo desaparece al cargar los resultados.</div>`
-   +`<div class="lgH">La hora (~)</div><div>Es <b>estimada</b>: desde la hora de inicio suma, serie a serie, lo que tardaría ${el1} más 55 s de cambio, redondeado a 5 minutos hacia antes. Al final de la sesión puede desviarse varios minutos: conviene ir con margen.</div>`;}
+  return `<div class="lgH">Series y calles</div><div>Cuando la federación publica la lista de salida, la próxima competición enseña todas sus series, de chicas y de chicos, en el orden del programa. Eliges la <b>prueba</b> y el <b>número de serie</b>, y sale esa serie calle a calle; con «Serie siguiente» las recorres todas. La calle con fondo <b>blanco</b> es de quien nada en la categoría elegida y la <b>★</b>, de tus favoritos. Al tocar un nombre se abre su ficha. Se abre por la primera serie; mientras se está nadando, por la que toca según la hora prevista. En la ficha de cada ${nb} sale su <b>serie</b> y su <b>calle</b>, y al tocar la prueba, la serie entera. En «Próximas» lo avisa la pastilla <span class="calSer">Series</span>. Todo desaparece al cargar los resultados.</div>`
+   +`<div class="lgH">La hora</div><div>Es <b>estimada</b>: desde la hora de inicio suma, serie a serie, lo que tardaría ${el1} más 55 s de cambio, redondeado a 5 minutos hacia antes. Al final de la sesión puede desviarse varios minutos: conviene ir con margen.</div>`;}
 function calLeg(){const ch=sexFilter==="M"?"chicos":"chicas";
   return `<div class="lgH">Próximas competiciones</div><div>Las del calendario que aún no tienen resultados, de la más cercana a la más lejana. Al tocar una: fecha, lugar, horario y pruebas individuales de ${ch}.</div>`
    +`<div class="lgH">Las pastillas</div><div>Van del color de su estilo. Borde discontinuo: prueba no convencional (25, 75, 150, 300 y 600 m). «Elige una»: de ese par solo se puede nadar una.</div>`
