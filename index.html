@@ -2703,6 +2703,7 @@ function pcCal(prueba){
   if(dist===200)return !!(PC_200||{})[est];
   return !!((PC_CV||{})[dist]&&PC_DER&&(PC_TRA||{})[prueba]);
 }
+const PC_M400={25:{alevin:[1.8,4.8,6.6],infantil:[2.5,5.5,7.2],junior:[2.8,5.8,7.2],absoluto:[2.8,5.6,7.1]},50:{alevin:[2.3,4.9,6.2],infantil:[3.3,6,7.7],junior:[2.9,5.9,7.2],absoluto:[2.7,5.8,7.2]}};   /* 50 m: Ctos. de España 2024/25 y 2025/26, 1.588 carreras (DIARIO §173) */
 const IM_LEGS=["Mariposa","Espalda","Braza","Libre"];
 function pcRow(met,tiempo,nom,n,w){
   /* `data-sc` NO ES DECORATIVO. `done()` necesita saber qué tramo se ha descolgado, y hasta hoy lo… */
@@ -3065,6 +3066,15 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
 ;
       return done(g,glob);
     }
+    /* 400 LIBRE CADA 100: dos mitades, como el 200 (DIARIO §173). Bandas propias de 100 en 100; sin banda, sin nota. */
+    const CM={absjov:"absoluto",master:"absoluto"},cm=catOf(anioDe(nadadora),fecha),M4=(PC_M400[L?50:25]||{})[CM[cm]||cm];
+    if(dist===400&&cada100&&est==="Libre"&&M4){
+      const h1=cs[0]+cs[1],h2=cs[2]+cs[3],d=(h2-h1)/h1*100,sc=pcScore1(d,M4[0],M4[1],M4[2]),nv=pcNivel(sc),cr=(cs[1]+cs[2])/2,df=(cs[3]-cr)/cr*100;
+      cs.forEach((c,i)=>rows.push(pcRow(((i+1)*100)+"m",vals[i],pcNom(i,4,true),PC_SIN_VAL,bw(c))));
+      notes.push({k:nv.key,m:"Caída · 2.ª mitad",t:`El segundo 200 (<b>${fmtClock(h2)}</b>) ha ido un <b>${fmtp(d)}</b> ${d>=0?"más lento":"más rápido"} que el primero (${fmtClock(h1)}). En las mejores carreras de su categoría la caída no suele pasar del ${nc(M4[1])}%.`});
+      notes.push({k:"na",m:"400 m · Final",t:`El último 100 (<b>${esc(vals[3])}</b>) ha ido un <b>${fmtp(df)}</b> ${df>=0?"más lento":"más rápido"} que los dos de en medio (${fmtClock(Math.round(cr))} de media).`});
+      return done(sc,"El acta trae los parciales cada 100 m, así que se mira cuánto cae la segunda mitad: la salida necesita los parciales cada 50.");
+    }
     cs.forEach((c,i)=>rows.push(pcRow(((i+1)*step)+"m",vals[i],pcNom(i,cs.length,true),PC_SIN_VAL,bw(c))));
     return {rows:rows,notes:[],glob:"Parciales de la prueba (sin datos suficientes para valorar la regularidad).",gkey:"na",lab:"Parciales",score:null};
   }
@@ -3134,17 +3144,16 @@ function pcAnalyseIn(prueba,parc,nadadora,fecha,L){
     const B=PC_200[est];
     const fh=cs[0],sh=cs[1],d=(sh-fh)/fh*100;
     let sc;
-    if(d<B[0])sc=pcOut(B[0]-d,B[0]-B[2],B[0]-B[4],30,0);
-    else if(d>B[1])sc=pcOut(d-B[1],B[3]-B[1],B[5]-B[1],60,50);
-    else sc=100;
+    if(d>B[1])sc=pcOut(d-B[1],B[3]-B[1],B[5]-B[1],60,50);
+    else sc=100;   /* caer menos de lo habitual es aguantar bien: no resta (DIARIO §173) */
     const nv=pcNivel(sc);
     rows.push(pcRow("100m",vals[0],"1.ª mitad",nv,bw(cs[0])));
     rows.push(pcRow("200m",vals[1],"2.ª mitad",nv,bw(cs[1])));
     notes.push({k:nv.key,m:"Reparto por mitades",
-      t:`La segunda mitad ${d>=0?"cae":"sube"} un <b>${fmtp(d)}</b> respecto a la primera`+
+      t:`La segunda mitad ha ido un <b>${fmtp(d)}</b> ${d>=0?"más lenta":"más rápida"} que la primera`+
         ` (lo habitual en ${est.toLowerCase()} es ${nc(B[0])}–${nc(B[1])}%).`+
         /* Se reusa `PC_T100`, que ya describe por estilo lo mismo -cuanto se cae la segunda parte y que… */
-        pcT(sc,PC_T100[est]||PC_T100.Libre)});
+        " "+(d<B[0]?"Has aguantado mejor de lo habitual: carrera muy pareja.":pcT(sc,PC_T100[est]||PC_T100.Libre))});
     const glob=`El acta trae los parciales cada 100 m, así que solo se puede mirar el reparto entre`+
       ` las dos mitades: la salida, el crucero y el cierre necesitan los parciales cada 50.`;
     return done(sc,glob);
