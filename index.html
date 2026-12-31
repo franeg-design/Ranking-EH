@@ -47,7 +47,7 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);bac
 /* pointer-events:none OBLIGATORIO. El resplandor es un div absoluto de 180x180 anclado arriba a la… */
 .glow{position:absolute;right:-40px;top:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
 /* Tres filas alineadas, cada una con su control pegado a la derecha: NATACIÓN → temporada ·… */
-.kickRow{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.kickRow{display:flex;align-items:center;gap:8px;position:relative;z-index:2;min-height:26px}
 /* «Natación» en MINÚSCULA, Space Grotesk 500 a 16px, SIN ola (Fran, 10-ago-2026, tras ver una… */
 .kicker{display:flex;align-items:center;gap:7px;flex:1 1 auto;min-width:0;font-family:'Space Grotesk',system-ui,sans-serif;font-size:16px;letter-spacing:.01em;opacity:.86;font-weight:500}
 .titleRow{display:flex;align-items:center;gap:10px;margin:8px 0 2px;position:relative;z-index:1}
@@ -65,9 +65,20 @@ body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);bac
 select.seasonSel{appearance:none;-webkit-appearance:none;padding:5px 24px 5px 12px;min-height:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;cursor:pointer}
 /* El selector de categoría es un DESPLEGABLE desde que hay cinco (19-ago-2026) */
 #segCatH{margin-left:auto}
-/* Histórico = carta antigua F (Fran, 14-dic-2026, DIARIO §108): ver histSel(). */
-select.seasonSel.hist{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:14px;line-height:14px;letter-spacing:.01em;color:#5b3a17;border:1px solid #a47c43;background-color:#efdcb2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235b3a17' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"),radial-gradient(circle at 18% 30%,rgba(140,95,40,.18) 0 2px,transparent 3px),radial-gradient(circle at 72% 70%,rgba(140,95,40,.15) 0 1.5px,transparent 2.5px),linear-gradient(180deg,#f7ecd2,#e2c793);background-repeat:no-repeat;background-position:right 9px center,0 0,0 0,0 0;box-shadow:0 2px 6px rgba(0,0,0,.28),inset 0 0 8px rgba(120,80,30,.4)}
-select.seasonSel.hist option{font-style:normal;color:#000}
+/* «MMP e Histórico»: pergamino de marfil y lacre rojo en el hueco entre la corchera y Fem. | Masc. (Fran, 31-dic-2026, DIARIO §178).
+   `.mmpR` es el dibujo; el desplegable de verdad va encima, transparente y del mismo tamaño. */
+.mmpR{display:none}
+select.seasonSel.hist,select.seasonSel.hist+.mmpR{position:absolute;right:0;top:-1px;width:106px;height:50px}
+select.seasonSel.hist{z-index:1;margin:0;border-radius:4px;padding:0;opacity:0;font-size:16px}
+select.seasonSel.hist+.mmpR{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.32));pointer-events:none}
+select.seasonSel.hist:focus-visible+.mmpR{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+.mmpR::before,.mmpR::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:8px;border-radius:4px;box-sizing:border-box;background:linear-gradient(90deg,#7e1620,#d9515c 45%,#8d1a25);border:1px solid #6b121b}
+.mmpR::before{left:0}.mmpR::after{right:0}
+.mmpP{position:absolute;inset:2px 5px;display:flex;align-items:center;justify-content:center;gap:5px;color:#a3202c;background:linear-gradient(180deg,#fffdf6,#f3e8cf);box-shadow:inset 7px 0 6px -5px rgba(120,30,30,.35),inset -7px 0 6px -5px rgba(120,30,30,.35)}
+.mmpP span{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.mmpP b{font:700 19px/1 Georgia,"Times New Roman",serif;letter-spacing:.08em;margin-right:-.08em}
+.mmpP em{font:italic 700 12.5px/1 Georgia,"Times New Roman",serif;color:#4a3a2c}
+.mmpP svg{flex:none}
 .sub{font-size:13px;opacity:.9;flex:0 1 auto;min-width:0}
 .subRow{display:flex;align-items:center;gap:10px;position:relative;z-index:1;margin-top:2px}
 .clubsel{min-height:44px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
@@ -1369,7 +1380,7 @@ body:has(.backFloat) .foot{padding-bottom:64px}
     <div class="kickRow">
       <div class="kicker">Natación</div>
       <span class="seasonPill" id="seasonLabel"></span>
-      <select class="seasonPill seasonSel" id="seasonSel" style="display:none"></select>
+      <select class="seasonPill seasonSel" id="seasonSel" style="display:none"></select><div class="mmpR" aria-hidden="true"><div class="mmpP"><span><b>MMP</b><em>e Histórico</em></span><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></div></div>
     </div>
     <div class="titleRow">
       <h1 class="title" id="h1t">Ranking Euskal Herria</h1>
@@ -1807,15 +1818,11 @@ function initSeasons(){SEASONS=[...new Set(ALLRECS.map(r=>seasonOf(r.fecha)).fil
   /* Con una sola temporada el Histórico sería idéntico a ella: no se ofrece. */
   if(isHist()){if(SEASONS.length<2)season=SEASONS[SEASONS.length-1]||"";}
   else if(!SEASONS.includes(season))season=SEASONS[SEASONS.length-1]||"";}
-/* HISTÓRICO COMO CARTA ANTIGUA (Fran, 14-dic-2026, muestra F, DIARIO §108) */
-function histSel(sel){if(!sel)return;const h=isHist();sel.classList.toggle("hist",h);sel.style.width="";if(!h)return;
-  try{const cs=getComputedStyle(sel),m=document.createElement("span");
-    m.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font:"+cs.font+";letter-spacing:"+cs.letterSpacing;
-    m.textContent="Histórico";document.body.appendChild(m);const w=m.getBoundingClientRect().width;m.remove();
-    if(w>0)sel.style.width=Math.ceil(w+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth)+1)+"px";}catch(e){}}
+/* En el Histórico el desplegable va como pergamino: lo pinta el CSS (`.mmpR`, DIARIO §178) */
+function histSel(sel){if(sel)sel.classList.toggle("hist",isHist());}
 function fillSeasons(){const multi=SEASONS.length>1;const sel=el("seasonSel");
   if(sel){sel.innerHTML=SEASONS.map(s2=>`<option value="${s2}"${s2===season?" selected":""}>Temporada ${s2}</option>`).join("")
-    +(multi?`<option value="${HIST}"${isHist()?" selected":""}>Histórico</option>`:"");sel.style.display=multi?"":"none";histSel(sel);}
+    +(multi?`<option value="${HIST}"${isHist()?" selected":""}>MMP e Histórico</option>`:"");sel.style.display=multi?"":"none";histSel(sel);}
   const lab=el("seasonLabel");if(lab){lab.textContent=isHist()?"Histórico":(season?("Temporada "+season):"");lab.style.display=multi?"none":"";}}
 /* El conmutador solo aparece cuando en lo que se está viendo conviven las dos categorías: en… */
 /* ÁMBITO ACTUAL: temporada (o todas, en Histórico) + CATEGORÍA. Antes esta expresión estaba… */
