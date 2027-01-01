@@ -1369,6 +1369,8 @@ body:has(.backFloat) .foot{padding-bottom:64px}
 @media (max-width:400px){.provPills{padding:5px 3px;gap:2px}.provPills .pt{gap:3px;letter-spacing:-.02em}.provPills .pd{width:6px;height:6px}}
 @media (max-width:380px){.provPills .pt{font-size:11px}}
 @media (max-width:340px){.puesto{font-size:11px}.pTab{white-space:nowrap}.provPills .pt{font-size:10px;letter-spacing:-.03em}.titleRow{gap:6px}.title{font-size:16px}.row .name{overflow-wrap:anywhere}}
+/* Nota «Privacidad y datos» al pie (Fran, 1-ene-2027, DIARIO §180) */
+.privBtn{background:none;border:0;padding:12px 10px;margin-top:2px;font:inherit;font-weight:700;color:var(--brand-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.privPop .lgH:first-child{margin-top:0}.privPop a{color:var(--brand-deep);font-weight:700}
 </style>
 </head>
 <body class="carga">
@@ -1459,11 +1461,17 @@ body:has(.backFloat) .foot{padding-bottom:64px}
     <div id="view"><div class="cargaT" role="status">🏊 Cargando las marcas…</div><div class="list" aria-hidden="true"><div class="cargaF"></div><div class="cargaF"></div><div class="cargaF"></div><div class="cargaF"></div></div></div>
 
     <button class="shareFt" id="shareApp" type="button"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10H16"/></svg><span>Compartir la app</span></button>
-    <div class="foot">© 2026 franeg-design · Diseño y desarrollo de Ranking Euskal Herria<br>Contacto: <a href="mailto:libre-08.rueda@icloud.com">libre-08.rueda@icloud.com</a></div>
+    <div class="foot">© 2026 franeg-design · Diseño y desarrollo de Ranking Euskal Herria<br>Contacto: <a href="mailto:libre-08.rueda@icloud.com">libre-08.rueda@icloud.com</a><br><button type="button" id="privBtn" class="privBtn">Privacidad y datos</button></div>
 
     <button id="backFloat" class="backFloat" style="display:none">← Volver</button>
     <button id="subirF" class="backFloat subirF" type="button" style="display:none" aria-label="Subir al inicio de la lista"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg>Subir</button>
     <button id="infoFab" class="infoFab" aria-label="Leyenda">ⓘ</button>
+    <div class="legPop privPop" id="privPop" style="display:none"><div class="legPopCard"><button class="legPopX" aria-label="Cerrar">✕</button><div class="legPopHead">Privacidad y datos</div><div class="legPopBody">
+<div class="lgH">No es una app oficial</div>Es un proyecto independiente: no es de ninguna federación ni club.
+<div class="lgH">De dónde salen los datos</div>De los resultados y listas de salida que publican las federaciones y los organizadores. Se muestran nombre, año de nacimiento, club y resultados. Puede haber errores: vale siempre el acta oficial.
+<div class="lgH">Corregir o quitar datos</div>Si eres tú, o eres su madre, padre o tutor, escribe a <a href="mailto:libre-08.rueda@icloud.com">libre-08.rueda@icloud.com</a> con el nombre y el club. Se corregirá o se quitará de la app.
+<div class="lgH">Cuando usas la app</div><div class="lgI">• No hay que registrarse.</div><div class="lgI">• Tus favoritas y tus ajustes se guardan solo en tu móvil.</div><div class="lgI">• La app está alojada en GitHub.</div><div class="lgI">• Se cuentan las visitas sin cookies y sin identificar a nadie.</div>
+</div></div></div>
     <div class="legPop" id="legPop" style="display:none"><div class="legPopCard" id="legPopCard"><button class="legPopX" id="legPopX" aria-label="Cerrar">✕</button><div class="legPopHead">Leyenda</div><div class="legPopBody" id="legPopBody"></div></div></div>
 </main>
 </div>
@@ -5516,6 +5524,7 @@ el("summary").addEventListener("click",e=>{
   const opt=e.target.closest(".sumOpt");
   if(opt){for(const k in LS)delete LS[k];sumFecha=opt.dataset.f;sumOpen=false;sumShown=true;renderSummary(sumFecha);verBanda();return;}
 });
+el("privBtn").addEventListener("click",()=>{el("privPop").style.display="flex";});el("privPop").addEventListener("click",e=>{if(e.target===el("privPop")||e.target.closest(".legPopX"))el("privPop").style.display="none";});
 el("legPop").addEventListener("click",e=>{if(e.target===el("legPop")||e.target.closest("#legPopX"))el("legPop").style.display="none";});
 el("view").addEventListener("click",e=>{
   const cl=s=>e.target&&e.target.closest?e.target.closest(s):null;
@@ -5772,15 +5781,15 @@ if("serviceWorker" in navigator){const nuevo=!navigator.serviceWorker.controller
   if(nuevo)navigator.serviceWorker.addEventListener("controllerchange",()=>setTimeout(()=>["data.csv","inscritos.csv","clasificaciones.csv","dias.csv","dia_marca.csv"].forEach(f=>fetch(f,{cache:"force-cache"}).catch(()=>{})),3000),{once:true});}
 
 /* «ATRÁS» DEL MÓVIL (DIARIO §149): cada pantalla de dentro (ficha, Duelo, Insignias, Competiciones, prueba, competición,
-   leyenda) deja un paso en el historial; «atrás» hace lo mismo que el botón de volver de esa pantalla, sin salir de la app. */
+   leyenda, nota de privacidad) deja un paso en el historial; «atrás» hace lo mismo que el botón de volver de esa pantalla, sin salir de la app. */
 (function(){if(typeof history==="undefined"||!history.pushState||typeof location==="undefined")return;
- const leyenda=()=>{const p=el("legPop");return !!p&&p.style.display!=="none";};
+ const leyenda=()=>["legPop","privPop"].some(i=>{const p=el(i);return !!p&&p.style.display!=="none";});
  /* La lista de competiciones es un paso y la competición abierta, dos; la ficha se suma a lo que hubiera debajo (DIARIO §165). */
  function nivel(){let n=0;const S=SITIO;
   if(mode==="fichas")n=1+(S?(S.shown?2:S.open?1:0):0)+(cmpB?2:(cmpA||badgesFor)?1:compsFor?(compFecha?2:1):0);else n=sumShown?2:sumOpen?1:0;
   return n+(PSHEET?1:0)+(leyenda()?1:0);}
  function vuelve(){
-  if(leyenda()){el("legPop").style.display="none";return;}
+  if(leyenda()){el("legPop").style.display=el("privPop").style.display="none";return;}
   if(PSHEET){cerrarPrueba();return;}
   if(mode==="fichas"){el("backFloat").click();return;}
   const c=el("sumClose");if(sumShown&&c)c.click();
