@@ -1909,6 +1909,8 @@ function puesto3(L,name,prov){const me=L.find(q=>q.name===name);if(!me)return "N
 /* Por edades, Absoluta con una sola casilla: «19-20 años» o «21 años o más». */
 function absEdad(){if(catHist!=="absoluta"||yearFilter.length!==1)return "";const a=catEdades().absjov;if(!a)return claveLab(yearFilter[0]);
   return yearFilter[0]==="absj"?a[0]+"-"+a[1]+" años":(a[1]+1)+" años o más";}
+/* Título entre corcheras: en el Histórico, el del modo elegido (Fran, 2-ene-2027, DIARIO §181). */
+function secTit(){return !isHist()?"Ranking de la temporada":catHist==="all"?"Mejor marca personal":"Histórico por categorías";}
 /* Rótulo y frase de la caja del Histórico: qué son los botones y qué marcas cuentan (Fran, 23-dic-2026, DIARIO §153). */
 function pintaHistTxt(){const t=el("histTxt"),cap=el("histCap"),hb=el("histBox");if(!t)return;
   const modo=hb&&hb.className?(String(hb.className).indexOf("foto")>=0?"foto":"ahora"):"";
@@ -3546,7 +3548,7 @@ function renderSummary(fecha){
   }else{
     phrase=`<div class="phrase" aria-hidden="true"><div class="phIn"><div class="phTxt">${PHR}</div></div><div class="phSign">${SIGN}</div></div>`;
   }
-  const _h=`<div class="topRow">${band}${phrase}</div>`+menu+cuerpo+`<div class="secdiv" id="secdiv"><span id="secTitle">${mode==="fichas"?"Fichas individuales":(isHist()?"Ranking histórico":"Ranking de la temporada")}</span></div>`;
+  const _h=`<div class="topRow">${band}${phrase}</div>`+menu+cuerpo+`<div class="secdiv" id="secdiv"><span id="secTitle">${mode==="fichas"?"Fichas individuales":secTit()}</span></div>`;
   /* Reasignar innerHTML destruye y recrea la tarjeta aunque el contenido sea idéntico, y con ella se… */
   if(box.innerHTML!==_h){
     /* la clase va ANTES de insertar: si se pusiera después, los hijos ya habrían arrancado su fundido */
@@ -4965,7 +4967,7 @@ function render(){
     if(fs.length&&insFicha(fs[0].name)){const sx0=((ALLRECS.find(r=>r.nadadora===fs[0].name)||ALLNOOF.find(r=>r.nadadora===fs[0].name)||{}).sexo)||sexFilter;
       LEG_HTML+="<div style='margin-top:9px;padding-top:9px;border-top:1px solid var(--line)'></div>"+insLeg(sx0==="M"?"nadador":"nadadora");}}
 
-  const st=el("secTitle");if(st)st.textContent=fo?"Fichas individuales":(isHist()?"Ranking histórico":"Ranking de la temporada");
+  const st=el("secTitle");if(st)st.textContent=fo?"Fichas individuales":secTit();
   const sc=el("secdiv");if(sc&&sc.classList)sc.classList.toggle("fmode",fo);
   const tbs=el("tabs");
   if(tbs&&tbs.querySelectorAll){const bm=tbs.querySelector('button[data-v="minimas"]');if(bm)bm.style.display=(isHist()||catFilter==="master")?"none":"";const fo2=fo;const lbl=fo2?{marcas:isHist()?"Marcas (MMP)":"Marcas",minimas:"Mínimas",topfina:"Récords"}:{marcas:isHist()&&catHist==="all"?"Marcas (MMP)":"Marcas",minimas:"Mínimas",topfina:"Top FINA"};tbs.querySelectorAll("button").forEach(bt=>{const v=bt.dataset?bt.dataset.v:null;if(v&&lbl[v])bt.textContent=lbl[v];});
